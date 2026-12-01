@@ -4,7 +4,7 @@ using 機能公開レベル = MyApp.NijoAttr.OperationAccessLevelAttribute.E_Val
 namespace MyApp.UnitTest;
 
 /// <summary>
-/// 処理に必要な権限の宣言（AUZ-007）
+/// 処理に必要な権限の宣言
 /// </summary>
 public partial class 処理の呼び出し可否 {
 
