@@ -19,7 +19,7 @@
 ↓
 TryValidate()【自動バリデーション（このページの内容）】
 ↓
-全経路で守るべきルールや、ユースケース固有のチェック（手動実装）
+手書きのチェック（スキーマ定義で表現できないもの）
 ↓
 エラーがあれば中断
 ↓
@@ -166,33 +166,22 @@ partial class OverridedDbContext {
 スキーマ定義では表現できない複雑なバリデーションは、`TryValidate()` が返すメッセージコンテナに追記する形で手動実装します。
 
 ```csharp
-private static void Validate受注(OrderCreateCommand command, OrderSaveCommandMessages messages) {
-
-    // 受注日が未来日でないかチェック
-    if (command.OrderDate > DateTime.Today) {
-        messages.OrderDate.AddError("受注日に未来日は指定できません。");
-    }
-
-    // 明細の合計数量チェック
-    var totalQty = command.OrderDetails.Sum(d => d.Quantity) ?? 0;
-    if (totalQty > 9999) {
-        messages.AddError("合計数量が上限を超えています。");
-    }
-}
-```
-
-```csharp
 command.TryValidate(out var validated, out var errors);
-Validate受注(command, errors);
-errors.CopyTo(messages);
 
+// 受注日が未来日でないかチェック
+if (command.OrderDate > DateTime.Today) {
+    errors.OrderDate.AddError("受注日に未来日は指定できません。");
+}
+
+// 明細の合計数量チェック
+var totalQty = command.OrderDetails.Sum(d => d.Quantity) ?? 0;
+if (totalQty > 9999) {
+    errors.AddError("合計数量が上限を超えています。");
+}
+
+errors.CopyTo(messages);
 if (validated == null || messages.HasError()) return;
 ```
-
-:::note どこに書くか
-- **このデータ構造が関係するどのユースケースからの更新でも守られるべきルール** → 名前付きのメソッドに切り出し、そのデータ構造を保存するすべてのコマンドから呼ぶ
-- **特定のユースケースでのみ適用されるルール** → コマンドの処理の中に実装
-:::
 
 ### カスタム属性による検証
 

@@ -19,11 +19,6 @@ partial class OverridedApplicationService {
             return;
         }
 
-        // 整合性チェックに使用するので書き換える前の値を控えておく
-        var before = command.売上の売上明細
-            .Select(x => new 売上明細の更新前の値(x.明細ID, x.区分, x.商品?.商品SEQ, x.売上数量, x.売上総額_税込))
-            .ToArray();
-
         var allocationPlans = new List<(売上詳細の売上明細DisplayData Detail, int RowIndex, List<(string StockId, int Deduct)> Plan)>();
 
         // 入荷明細のキャッシュ
@@ -201,7 +196,22 @@ partial class OverridedApplicationService {
         }
 
         command.TryValidate(out var validated, out var errors);
-        Validate売上修正(command, before, errors);
+        foreach (var (commandIndex, _) in addedRows) {
+            var detail = command.売上の売上明細[commandIndex];
+            var error = errors.売上の売上明細[commandIndex];
+
+            // 金額は、売上なら0以上、取消なら0以下
+            if (detail.区分 == 売上明細区分.売上 && detail.売上総額_税込 < 0) {
+                error.売上総額_税込.AddError(MSG_DEMO101.SalesAmountNegativeError());
+            }
+            if (detail.区分 == 売上明細区分.取消 && detail.売上総額_税込 > 0) {
+                error.売上総額_税込.AddError(MSG_DEMO101.CancelAmountPositiveError());
+            }
+            if (detail.売上数量 < 0) {
+                error.売上数量.AddError(MSG_DEMO101.DetailQuantityNegativeError());
+            }
+        }
+
         errors.CopyTo(messages);
         foreach (var (commandIndex, rowIndex) in addedRows) {
             errors.売上の売上明細[commandIndex].CopyTo(messages.売上詳細の売上明細[rowIndex]);

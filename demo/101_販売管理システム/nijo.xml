@@ -1343,18 +1343,10 @@ Webアプリケーションなので明示的にログアウトしない限り�
         DisplayName="売上明細なし（登録）"
         Template="売上明細を1件以上登録してください。"
         UniqueId="6a62f65b-8301-4138-b360-4136dc04a0a8" />
-      <SalesDetailMinCountError
-        DisplayName="売上明細なし"
-        Template="売上明細は1件以上必要です。"
-        UniqueId="8d1dee62-389d-41dd-8264-99a5328f6000" />
       <ExistingSalesDetailNotEditableError
         DisplayName="既存の売上明細の編集"
         Template="既存の売上明細の編集・削除はできません。新規追加のみ可能です。"
         UniqueId="1d30c897-8843-4a0e-a1b7-0df4ed91eacd" />
-      <CancelDetailOnCreateError
-        DisplayName="新規登録時の取消明細"
-        Template="新規登録時に取消明細を追加することはできません。"
-        UniqueId="8b29df0c-4229-47e3-ac23-d4012ff34239" />
       <SalesQuantityNonZeroError
         DisplayName="売上数量が0"
         Template="売上数量は0以外の整数を入力してください。"
@@ -1379,14 +1371,6 @@ Webアプリケーションなので明示的にログアウトしない限り�
         DisplayName="取消明細の金額が正"
         Template="取消明細の金額は0以下でなければなりません。"
         UniqueId="e6ed7f82-4f55-478a-9824-12832c260676" />
-      <AllocatedDetailDeleteError
-        DisplayName="在庫引当済みの明細の削除"
-        Template="在庫引当済みのため、既存の明細を削除することはできません。取消明細を追加して調整してください。"
-        UniqueId="284f2a5b-5e51-4744-8eff-04a693a0b778" />
-      <AllocatedDetailChangeError
-        DisplayName="在庫引当済みの明細の変更"
-        Template="在庫引当済みのため変更できません。新しい明細を追加して調整してください。"
-        UniqueId="7ac1189f-9eac-459f-891f-4e0ecfb814e7" />
       <InsufficientStockError
         DisplayName="在庫不足"
         Template="在庫不足です。（現在在庫: {現在在庫}）"

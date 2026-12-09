@@ -106,7 +106,12 @@ partial class OverridedApplicationService {
         }).ToList();
 
         command.TryValidate(out var validated, out var errors);
-        Validate売上新規(command, errors);
+        for (var i = 0; i < command.売上の売上明細.Count; i++) {
+            // 金額は手修正で負にできてしまうので、ここで弾く
+            if (command.売上の売上明細[i].売上総額_税込 < 0) {
+                errors.売上の売上明細[i].売上総額_税込.AddError(MSG_DEMO101.AmountMustBeZeroError());
+            }
+        }
         errors.CopyTo(messages);
         errors.売上の売上明細.CopyTo(messages.売上詳細の売上明細);
 

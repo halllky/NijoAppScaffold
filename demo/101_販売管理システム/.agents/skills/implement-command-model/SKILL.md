@@ -31,7 +31,7 @@ description: nijo.xml で として定義した処理を C# で実装・修正�
 |---|---|
 | 権限の確認 | `LoginUser` |
 | 読み込み・作成 | `DbContext.LoadForEdit{データモデル名}Async`、`DbContext.StartCreating{データモデル名}` |
-| 入力チェック | 生成されたコマンドの `TryValidate`、データモデル用のファイルに書いた名前付きのメソッド |
+| 入力チェック | 生成されたコマンドの `TryValidate` |
 | 入力チェックだけの判定 | `context.ValidationOnly`、確認メッセージは `context.Confirms` |
 | トランザクション | `BeginTransactionAsync`（アプリケーションサービスのもの） |
 | 保存 | `DbContext.TrySaveAsync` |

@@ -270,14 +270,16 @@ return new() { 売上SEQ = result.Updated.売上SEQ };
 - 一部が失敗しても他はコミットしたい場合は、コマンドの数だけ `TrySaveAsync` とコミットを繰り返してください。
 :::
 
-## 全経路で守るべきルール
+## 手書きのチェック
 
-「このデータは常にこうでなければならない」というルールで、スキーマ定義では表現できないものは、名前付きのメソッドに切り出して各コマンドから呼びます。
-検証メッセージの入れ物（`売上SaveCommandMessages`）に追記すれば `CopyTo` でまとめて画面に渡せます。
+スキーマ定義では表現できないチェックは、`TryValidate` の後で検証メッセージの入れ物（`売上SaveCommandMessages`）に追記します。
+自動生成のチェックのエラーと一緒に、`CopyTo` で画面に渡せます。
 
 ```csharp
 command.TryValidate(out var validated, out var errors);
-Validate売上新規(command, errors); // データモデルごとのファイルに定義しておく
+if (command.売上の売上明細.Count == 0) {
+    errors.売上の売上明細.AddError("売上明細は1件以上必要です。");
+}
 errors.CopyTo(messages);
 
 if (validated == null || messages.HasError()) return;
@@ -285,7 +287,7 @@ if (validated == null || messages.HasError()) return;
 
 独自のチェックのエラーは `TryValidate` が返す検証済みコマンドの有無に影響しません。保存を止めるには `messages.HasError()` を確認してください。
 
-保存後に常に行なう処理（外部システムへの通知など）も同様に、`TrySaveAsync` の成功後に明示的に呼びます。
+保存の後の処理（外部システムへの通知など）を自動で呼ぶ仕組みはありません。`TrySaveAsync` の成功後に呼んでください。
 
 ## 監査情報
 

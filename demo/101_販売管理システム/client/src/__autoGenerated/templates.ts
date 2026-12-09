@@ -248,17 +248,9 @@ export const createTemplates = <TKind extends TemplateKind>(templateKind: TKind)
      */
     SalesDetailRequiredError: (): string => `売上明細を1件以上登録してください。`,
     /**
-     * 売上明細なし
-     */
-    SalesDetailMinCountError: (): string => `売上明細は1件以上必要です。`,
-    /**
      * 既存の売上明細の編集
      */
     ExistingSalesDetailNotEditableError: (): string => `既存の売上明細の編集・削除はできません。新規追加のみ可能です。`,
-    /**
-     * 新規登録時の取消明細
-     */
-    CancelDetailOnCreateError: (): string => `新規登録時に取消明細を追加することはできません。`,
     /**
      * 売上数量が0
      */
@@ -283,14 +275,6 @@ export const createTemplates = <TKind extends TemplateKind>(templateKind: TKind)
      * 取消明細の金額が正
      */
     CancelAmountPositiveError: (): string => `取消明細の金額は0以下でなければなりません。`,
-    /**
-     * 在庫引当済みの明細の削除
-     */
-    AllocatedDetailDeleteError: (): string => `在庫引当済みのため、既存の明細を削除することはできません。取消明細を追加して調整してください。`,
-    /**
-     * 在庫引当済みの明細の変更
-     */
-    AllocatedDetailChangeError: (): string => `在庫引当済みのため変更できません。新しい明細を追加して調整してください。`,
     /**
      * 在庫不足
      */
@@ -630,17 +614,9 @@ export const TemplatePattern = {
      */
     SalesDetailRequiredError: (): string => `売上明細を1件以上登録してください。`,
     /**
-     * 売上明細なし
-     */
-    SalesDetailMinCountError: (): string => `売上明細は1件以上必要です。`,
-    /**
      * 既存の売上明細の編集
      */
     ExistingSalesDetailNotEditableError: (): string => `既存の売上明細の編集・削除はできません。新規追加のみ可能です。`,
-    /**
-     * 新規登録時の取消明細
-     */
-    CancelDetailOnCreateError: (): string => `新規登録時に取消明細を追加することはできません。`,
     /**
      * 売上数量が0
      */
@@ -665,14 +641,6 @@ export const TemplatePattern = {
      * 取消明細の金額が正
      */
     CancelAmountPositiveError: (): string => `取消明細の金額は0以下でなければなりません。`,
-    /**
-     * 在庫引当済みの明細の削除
-     */
-    AllocatedDetailDeleteError: (): string => `在庫引当済みのため、既存の明細を削除することはできません。取消明細を追加して調整してください。`,
-    /**
-     * 在庫引当済みの明細の変更
-     */
-    AllocatedDetailChangeError: (): string => `在庫引当済みのため変更できません。新しい明細を追加して調整してください。`,
     /**
      * 在庫不足
      */

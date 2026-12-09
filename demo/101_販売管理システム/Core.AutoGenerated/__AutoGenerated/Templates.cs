@@ -264,17 +264,9 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// </summary>
         public static string SalesDetailRequiredError() => $"売上明細を1件以上登録してください。";
         /// <summary>
-        /// 売上明細なし
-        /// </summary>
-        public static string SalesDetailMinCountError() => $"売上明細は1件以上必要です。";
-        /// <summary>
         /// 既存の売上明細の編集
         /// </summary>
         public static string ExistingSalesDetailNotEditableError() => $"既存の売上明細の編集・削除はできません。新規追加のみ可能です。";
-        /// <summary>
-        /// 新規登録時の取消明細
-        /// </summary>
-        public static string CancelDetailOnCreateError() => $"新規登録時に取消明細を追加することはできません。";
         /// <summary>
         /// 売上数量が0
         /// </summary>
@@ -299,14 +291,6 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// 取消明細の金額が正
         /// </summary>
         public static string CancelAmountPositiveError() => $"取消明細の金額は0以下でなければなりません。";
-        /// <summary>
-        /// 在庫引当済みの明細の削除
-        /// </summary>
-        public static string AllocatedDetailDeleteError() => $"在庫引当済みのため、既存の明細を削除することはできません。取消明細を追加して調整してください。";
-        /// <summary>
-        /// 在庫引当済みの明細の変更
-        /// </summary>
-        public static string AllocatedDetailChangeError() => $"在庫引当済みのため変更できません。新しい明細を追加して調整してください。";
         /// <summary>
         /// 在庫不足
         /// </summary>
@@ -662,17 +646,9 @@ public static class TemplatePattern {
         /// </summary>
         public static string SalesDetailRequiredError() => $"売上明細を1件以上登録してください。";
         /// <summary>
-        /// 売上明細なし
-        /// </summary>
-        public static string SalesDetailMinCountError() => $"売上明細は1件以上必要です。";
-        /// <summary>
         /// 既存の売上明細の編集
         /// </summary>
         public static string ExistingSalesDetailNotEditableError() => $"既存の売上明細の編集・削除はできません。新規追加のみ可能です。";
-        /// <summary>
-        /// 新規登録時の取消明細
-        /// </summary>
-        public static string CancelDetailOnCreateError() => $"新規登録時に取消明細を追加することはできません。";
         /// <summary>
         /// 売上数量が0
         /// </summary>
@@ -697,14 +673,6 @@ public static class TemplatePattern {
         /// 取消明細の金額が正
         /// </summary>
         public static string CancelAmountPositiveError() => $"取消明細の金額は0以下でなければなりません。";
-        /// <summary>
-        /// 在庫引当済みの明細の削除
-        /// </summary>
-        public static string AllocatedDetailDeleteError() => $"在庫引当済みのため、既存の明細を削除することはできません。取消明細を追加して調整してください。";
-        /// <summary>
-        /// 在庫引当済みの明細の変更
-        /// </summary>
-        public static string AllocatedDetailChangeError() => $"在庫引当済みのため変更できません。新しい明細を追加して調整してください。";
         /// <summary>
         /// 在庫不足
         /// </summary>
