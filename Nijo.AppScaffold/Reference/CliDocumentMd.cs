@@ -57,13 +57,13 @@ internal class CliDocumentMd {
         sb.AppendLine("## コマンド一覧");
         sb.AppendLine();
 
-        foreach (var command in rootCommand.Subcommands.OrderBy(c => c.Name)) {
+        foreach (var command in rootCommand.Subcommands.OrderBy(c => c.Name, StringComparer.Ordinal)) {
             sb.AppendLine($"- [`{command.Name}`](#{command.Name}) - {command.Description}");
         }
         sb.AppendLine();
 
         // 各コマンドの詳細
-        foreach (var command in rootCommand.Subcommands.OrderBy(c => c.Name)) {
+        foreach (var command in rootCommand.Subcommands.OrderBy(c => c.Name, StringComparer.Ordinal)) {
             RenderCommand(sb, command);
         }
 
@@ -136,7 +136,7 @@ internal class CliDocumentMd {
         if (command.Options.Any()) {
             sb.AppendLine("### オプション");
             sb.AppendLine();
-            foreach (var option in command.Options.OrderBy(o => o.Name)) {
+            foreach (var option in command.Options.OrderBy(o => o.Name, StringComparer.Ordinal)) {
                 RenderOption(sb, option);
             }
         }

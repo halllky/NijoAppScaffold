@@ -370,7 +370,7 @@ namespace Nijo.Parts.CSharp {
                             /// 引数のメッセージのコンテナの形と対応する既定のインスタンスを作成して返します。
                             /// </summary>
                             public static {{SETTER_INTERFACE}} {{GET_IMPL}}(Type type, IEnumerable<string> path, {{CONTEXT_CLASS}} context) {
-                        {{registered.OrderBy(kv => kv.Key).SelectTextTemplate(kv => $$"""
+                        {{registered.OrderBy(kv => kv.Key, StringComparer.Ordinal).SelectTextTemplate(kv => $$"""
                                 if (type == typeof({{kv.Key}})) return new {{kv.Value}}(path, context);
                         """)}}
 
@@ -379,7 +379,7 @@ namespace Nijo.Parts.CSharp {
                                                         || type.GetGenericTypeDefinition() == typeof({{SETTER_CONCRETE_CLASS_LIST}}<>))) {
                                     var itemType = type.GetGenericArguments()[0];
 
-                        {{registered.OrderBy(kv => kv.Key).SelectTextTemplate(kv => $$"""
+                        {{registered.OrderBy(kv => kv.Key, StringComparer.Ordinal).SelectTextTemplate(kv => $$"""
                                     if (itemType == typeof({{kv.Key}})) return new {{SETTER_CONCRETE_CLASS_LIST}}<{{kv.Key}}>(path, index => new {{kv.Value}}([.. path, index.ToString()], context), context);
                         """)}}
                                 }

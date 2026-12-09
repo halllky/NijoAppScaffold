@@ -77,7 +77,7 @@ public class SchemaGraphViewState {
         public override void Write(Utf8JsonWriter writer, JsonObject value, JsonSerializerOptions options) {
             // キーを昇順にソートして書き込み
             var sortedProperties = value
-                .OrderBy(kvp => kvp.Key)
+                .OrderBy(kvp => kvp.Key, StringComparer.Ordinal)
                 .ToList();
 
             writer.WriteStartObject();

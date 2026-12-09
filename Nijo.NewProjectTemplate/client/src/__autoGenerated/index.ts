@@ -4,9 +4,9 @@
 // ※ このファイルを生成したメソッド: Render
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
+export * from "./DisplayDataDeepEqualOption"
 export * from "./aggregate-metadata"
 export * from "./deep-equal-function"
-export * from "./DisplayDataDeepEqualOption"
 export * from "./model-types"
 
 import * as CommandParam from "./command-param"

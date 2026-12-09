@@ -55,7 +55,7 @@ namespace Nijo.StaticEnums {
 
                         namespace {{ctx.Config.RootNamespace}};
 
-                        {{_csSourceCode.OrderBy(source => source).SelectTextTemplate(source => $$"""
+                        {{_csSourceCode.OrderBy(source => source, StringComparer.Ordinal).SelectTextTemplate(source => $$"""
                         {{source}}
 
                         """)}}
@@ -64,14 +64,14 @@ namespace Nijo.StaticEnums {
             });
 
             ctx.ReactProject(dir => {
-                var defOrderByName = _staticEnums.OrderBy(def => def.TsTypeName).ToArray();
+                var defOrderByName = _staticEnums.OrderBy(def => def.TsTypeName, StringComparer.Ordinal).ToArray();
 
                 dir.Generate(new SourceFile {
                     FileName = TS_FILENAME,
                     Contents = $$"""
                         /** 列挙体の型マッピング */
                         export interface {{TS_TYPE_MAP}} {
-                        {{defOrderByName.OrderBy(def => def.TsTypeName).SelectTextTemplate(def => $$"""
+                        {{defOrderByName.SelectTextTemplate(def => $$"""
                           '{{def.TsTypeName}}': {{def.TsTypeName}}
                         """)}}
                         }
@@ -83,7 +83,7 @@ namespace Nijo.StaticEnums {
                         """)}}
                         }
 
-                        {{_tsSourceCode.OrderBy(source => source).SelectTextTemplate(source => $$"""
+                        {{_tsSourceCode.OrderBy(source => source, StringComparer.Ordinal).SelectTextTemplate(source => $$"""
                         {{source}}
 
                         """)}}

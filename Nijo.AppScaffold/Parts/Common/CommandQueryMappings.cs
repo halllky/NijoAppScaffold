@@ -117,7 +117,7 @@ namespace Nijo.Parts.Common {
             return aggregates
                 .Select(agg => new TypeScriptSectionRootModule(agg.GetRoot()))
                 .DistinctBy(module => module.ImportAlias)
-                .OrderBy(module => module.ImportAlias)
+                .OrderBy(module => module.ImportAlias, StringComparer.Ordinal)
                 .SelectTextTemplate(module => module.RenderImportFromRoot(typeOnly));
         }
         /// <summary>
@@ -167,7 +167,7 @@ namespace Nijo.Parts.Common {
                     /** ほかの集約から参照されているQueryModelの種類の一覧 */
                     export type {{REFERED_QUERY_MODEL_TYPE}}
                     {{If(targets.ReferedRefEntries.Length > 0, () => $$"""
-                    {{targets.ReferedRefEntries.OrderBy(x => x.CsClassName).SelectTextTemplate((refEntry, i) => $$"""
+                    {{targets.ReferedRefEntries.OrderBy(x => x.CsClassName, StringComparer.Ordinal).SelectTextTemplate((refEntry, i) => $$"""
                       {{(i == 0 ? "=" : "|")}} '{{refEntry.Aggregate.RefEntryName}}'
                     """)}}
                     """).Else(() => $$"""

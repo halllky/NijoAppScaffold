@@ -185,7 +185,7 @@ namespace Nijo {
                 // 属性を名前順にソート
                 var sortedAttributes = attributes
                     .Where(attr => attr.Name.LocalName != SchemaParseContext.ATTR_UNIQUE_ID)
-                    .OrderBy(attr => attr.Name.LocalName)
+                    .OrderBy(attr => attr.Name.LocalName, StringComparer.Ordinal)
                     .ToList();
 
                 // 既存の属性をすべて削除

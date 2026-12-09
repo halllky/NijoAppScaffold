@@ -350,7 +350,7 @@ namespace Nijo.Parts.Common {
                 .SelectMany(def => def.TsReferencedAggregates)
                 .Select(agg => new TypeScriptSectionRootModule(agg.GetRoot()))
                 .DistinctBy(module => module.ImportAlias)
-                .OrderBy(module => module.ImportAlias);
+                .OrderBy(module => module.ImportAlias, StringComparer.Ordinal);
             var usesEnumDefs = metadataAttributes.Any(x => x.Attribute.Type == NijoXmlCustomAttribute.E_Type.StaticEnum);
 
             return new SourceFile {

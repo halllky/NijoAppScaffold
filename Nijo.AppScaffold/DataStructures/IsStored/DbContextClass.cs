@@ -116,7 +116,7 @@ namespace Nijo.DataStructures.IsStored {
                     """)}}
                             ];
                         }
-                    {{_additionalMethods.OrderBy(method => method).SelectTextTemplate(method => $$"""
+                    {{_additionalMethods.OrderBy(method => method, StringComparer.Ordinal).SelectTextTemplate(method => $$"""
 
                         {{WithIndent(method)}}
                     """)}}

@@ -1,4 +1,5 @@
 using Nijo.CodeGenerating;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -43,10 +44,10 @@ namespace Nijo.Parts.JavaScript {
 
         void ISharedSourceFile<CodeRenderingContext>.Render(CodeRenderingContext ctx) {
             var modules = _modules
-                .OrderBy(fileName => fileName)
+                .OrderBy(fileName => fileName, StringComparer.Ordinal)
                 .ToArray();
             var namespaceModules = _namespaceModules
-                .OrderBy(x => x.Key)
+                .OrderBy(x => x.Key, StringComparer.Ordinal)
                 .Select(x => (FileName: x.Key, Alias: x.Value))
                 .ToArray();
 

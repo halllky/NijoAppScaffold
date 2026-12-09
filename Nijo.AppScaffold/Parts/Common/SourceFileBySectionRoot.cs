@@ -160,7 +160,7 @@ namespace Nijo.Parts.Common {
             IEnumerable<TypeScriptSectionRootModule> Normalize(IEnumerable<TypeScriptSectionRootModule> modules) => modules
                 .Where(module => module.ImportAlias != thisModule.ImportAlias)
                 .DistinctBy(module => module.ImportAlias)
-                .OrderBy(module => module.ImportAlias);
+                .OrderBy(module => module.ImportAlias, StringComparer.Ordinal);
 
             return $$"""
                 import type * as Util from ".."

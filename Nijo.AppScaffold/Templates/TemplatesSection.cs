@@ -1,6 +1,7 @@
 using Nijo.CodeGenerating;
 using Nijo.SchemaParsing;
 using Nijo.Util.DotnetEx;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
@@ -84,7 +85,7 @@ internal sealed class TemplatesSection : Section {
             .Select(el => el.Attribute(TemplateKindOption.ATTRIBUTE_NAME)?.Value)
             .OfType<string>()
             .Distinct()
-            .Order()
+            .Order(StringComparer.Ordinal)
             .ToArray();
     }
 
