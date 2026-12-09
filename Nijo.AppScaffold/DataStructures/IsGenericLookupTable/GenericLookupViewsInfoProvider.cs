@@ -28,14 +28,19 @@ internal class GenericLookupViewsInfoProvider : ISharedSourceFile<CodeRenderingC
 
     void ISharedSourceFile<CodeRenderingContext>.RegisterDependencies(CodeRenderingContext ctx) {
         // DbContextクラスに静的メソッドとインターフェースを追加
-        ctx.Use<DbContextClass>().AddAdditionalMethod(RenderViewsInfoMethod());
+        ctx.Use<DbContextClass>().AddAdditionalMethod(RenderViewsInfoMethod(ctx));
     }
 
     void ISharedSourceFile<CodeRenderingContext>.Render(CodeRenderingContext ctx) {
         // 追加コードはすべて RegisterDependencies で AddAdditionalMethod 済み
     }
 
-    private string RenderViewsInfoMethod() {
+    private string RenderViewsInfoMethod(CodeRenderingContext ctx) {
+        // ルート集約ごとのレンダリングは並列で行われ登録順が毎回変わるので、生成のたびに順番が変わらないよう並べ替える
+        var tables = _tables
+            .OrderBy(x => x.Root.GetIndexOfDataFlow(ctx.Schema))
+            .ToArray();
+
         return $$"""
             #region 汎用参照テーブルビュー情報
 
@@ -76,10 +81,10 @@ internal class GenericLookupViewsInfoProvider : ISharedSourceFile<CodeRenderingC
             /// ビューのSQL生成などに使用できます。
             /// </summary>
             public static IEnumerable<IGeneralLookupViewInfo> GetGeneralLookupViewsInfo() {
-            {{If(_tables.Count == 0, () => $$"""
+            {{If(tables.Length == 0, () => $$"""
                 yield break;
             """)}}
-            {{_tables.SelectTextTemplate(tableEntry => $$"""
+            {{tables.SelectTextTemplate(tableEntry => $$"""
                 {{WithIndent(RenderGeneralLookupViewInfoImpl(tableEntry.Root, tableEntry.Categories))}}
             """)}}
             }

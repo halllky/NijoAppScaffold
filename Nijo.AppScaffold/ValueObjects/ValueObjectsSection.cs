@@ -165,6 +165,10 @@ namespace Nijo.ValueObjects {
             }
 
             private SourceFile Render(CodeRenderingContext ctx) {
+                // ルート集約ごとのレンダリングは並列で行われ登録順が毎回変わるので、生成のたびに順番が変わらないよう並べ替える
+                var converterClassNames = _converterClassNames
+                    .Order(StringComparer.Ordinal)
+                    .ToArray();
 
                 return new SourceFile {
                     FileName = "ValueObjectJsonConverters.cs",
@@ -183,10 +187,10 @@ namespace Nijo.ValueObjects {
                             /// 自動生成された値オブジェクトのJSONシリアライザーの一覧を返します。
                             /// </summary>
                             public static IEnumerable<JsonConverter> GetConverters() {
-                        {{_converterClassNames.SelectTextTemplate(converterClassName => $$"""
+                        {{converterClassNames.SelectTextTemplate(converterClassName => $$"""
                                 yield return new {{converterClassName}}();
                         """)}}
-                        {{If(_converterClassNames.Count == 0, () => $$"""
+                        {{If(converterClassNames.Length == 0, () => $$"""
                                 yield break;
                         """)}}
                             }
