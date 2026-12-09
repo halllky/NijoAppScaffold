@@ -321,7 +321,7 @@ partial class DB接続あり_更新あり {
     }
 
     private static async Task<医療機器マスタUpdateCommand> Load医療機器マスタAsync(TestScopeImpl scope, int version) {
-        var loaded = await scope.App.DbContext.LoadForEdit医療機器マスタAsync(new 医療機器マスタKeyWithVersion(version) { 機器ID = "MED001" });
+        var loaded = await scope.App.DbContext.LoadForEdit医療機器マスタAsync(new(version) { 機器ID = "MED001" });
         return loaded ?? throw new InvalidOperationException("医療機器マスタが見つかりません。");
     }
 

@@ -86,7 +86,7 @@ partial class OverridedApplicationService {
     /// <returns>取り出したジョブ。待機中のジョブが無ければ null</returns>
     internal async Task<取り出したジョブ?> Take次のジョブAsync() {
         while (true) {
-            var candidate = (await DbContext.LoadForEditジョブAsync(query => query
+            var candidate = (await DbContext.LoadLatestForEditジョブWhereAsync(query => query
                 .Where(j => j.状態 == ジョブの状態.待機)
                 .OrderBy(j => j.CreatedAt)
                 .ThenBy(j => j.ジョブID)
@@ -149,7 +149,9 @@ partial class OverridedApplicationService {
     /// ジョブの結果を記録する。画面から起動したジョブなら、起動したユーザーに終了を通知する。
     /// </summary>
     internal async Task Recordジョブの結果Async(string ジョブID, ジョブの状態 状態, string? 結果メッセージ) {
-        var job = (await DbContext.LoadForEditジョブAsync(query => query.Where(j => j.ジョブID == ジョブID))).Single();
+        var job = await DbContext
+            .LoadLatestForEditジョブAsync(new() { ジョブID = ジョブID })
+            ?? throw new InvalidOperationException($"ジョブ {ジョブID} が見つかりません。");
         job.状態 = 状態;
         job.終了日時 = CurrentTime;
         job.結果メッセージ = 結果メッセージ;

@@ -20,6 +20,19 @@ partial class DB接続あり_更新あり {
     }
 
     [Test]
+    public async Task 読み込んだ時点のバージョンを期待するバージョンにして単数を読み込める() {
+        var db = TestUtilImpl.Instance.CreateScope(nameof(読み込んだ時点のバージョンを期待するバージョンにして単数を読み込める)).App.DbContext;
+        await using var tran = await db.Database.BeginTransactionAsync();
+        (await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid())).AssertSucceeded();
+        await db.機器分類マスタDbSet.ExecuteUpdateAsync(x => x.SetProperty(e => e.Version, 5));
+
+        var loaded = await db.LoadLatestForEdit機器分類マスタAsync(new() { 機器分類ID = "C1" });
+        loaded!.機器分類名 = "更新";
+
+        (await db.TrySaveAsync(loaded.AssertValid())).AssertSucceeded();
+    }
+
+    [Test]
     public void バージョンがnullのキーは作れない() {
         Assert.Throws<ArgumentNullException>(() => _ = new 機器分類マスタKeyWithVersion(null) { 機器分類ID = "X" });
     }
@@ -38,7 +51,7 @@ partial class DB接続あり_更新あり {
         var keys = Enumerable.Range(0, COUNT)
             .Select(i => new 機器分類マスタKeyWithVersion(0) { 機器分類ID = $"C{i}" })
             .Append(new 機器分類マスタKeyWithVersion(0) { 機器分類ID = "NOTHING" });
-        var loaded = await db.LoadForEdit機器分類マスタAsync(keys);
+        var loaded = await db.LoadForEdit機器分類マスタManyAsync(keys);
 
         Assert.Multiple(() => {
             Assert.That(loaded, Has.Count.EqualTo(COUNT));
@@ -76,7 +89,7 @@ partial class DB接続あり_更新あり {
             診療科 = new() { 診療科ID = DEPARTMENT_ID },
             日付 = date,
         };
-        var loaded = await db.LoadForEdit勤務スケジュールAsync([key]);
+        var loaded = await db.LoadForEdit勤務スケジュールManyAsync([key]);
 
         Assert.Multiple(() => {
             Assert.That(loaded.ContainsKey(key), Is.True, "別のインスタンスでも同じ値のキーなら引き当てられること");
@@ -93,7 +106,7 @@ partial class DB接続あり_更新あり {
             await tran.CommitAsync();
         }
 
-        var loaded = await db.LoadForEdit保守計画Async(query => query.Where(x => x.保守計画ID == "PLAN2"));
+        var loaded = await db.LoadLatestForEdit保守計画WhereAsync(query => query.Where(x => x.保守計画ID == "PLAN2"));
 
         Assert.Multiple(() => {
             Assert.That(loaded.Single().保守計画ID, Is.EqualTo("PLAN2"));
@@ -228,7 +241,7 @@ partial class DB接続あり_更新あり {
         await using var tran = await db.Database.BeginTransactionAsync();
         (await db.TrySaveAsync([Create機器分類(db, "UPD").AssertValid(), Create機器分類(db, "DEL").AssertValid()])).AssertSucceeded();
 
-        var loaded = await db.LoadForEdit機器分類マスタAsync([
+        var loaded = await db.LoadForEdit機器分類マスタManyAsync([
             new 機器分類マスタKeyWithVersion(0) { 機器分類ID = "UPD" },
             new 機器分類マスタKeyWithVersion(0) { 機器分類ID = "DEL" },
         ]);
@@ -276,19 +289,23 @@ partial class DB接続あり_更新あり {
         await using var tran = await db.Database.BeginTransactionAsync();
         (await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid())).AssertSucceeded();
 
-        // キーで読み込んだ場合も任意の条件で読み込んだ場合も排他が効く
-        var byKey = await db.LoadForEdit機器分類マスタAsync(new 機器分類マスタKeyWithVersion(0) { 機器分類ID = "C1" });
-        var byQuery = (await db.LoadForEdit機器分類マスタAsync(query => query.Where(x => x.機器分類ID == "C1"))).Single();
+        // バージョンを指定して読み込んだ場合も、読み込んだ時点のバージョンを使って読み込んだ場合も、楽観排他エラーになる
+        var byKey = await db.LoadForEdit機器分類マスタAsync(new(0) { 機器分類ID = "C1" });
+        var latestByKey = await db.LoadLatestForEdit機器分類マスタAsync(new() { 機器分類ID = "C1" });
+        var latestByQuery = (await db.LoadLatestForEdit機器分類マスタWhereAsync(query => query.Where(x => x.機器分類ID == "C1"))).Single();
         await db.機器分類マスタDbSet.ExecuteUpdateAsync(x => x.SetProperty(e => e.Version, 5));
 
         byKey!.機器分類名 = "更新";
         var byKeyResult = await db.TrySaveAsync(byKey.AssertValid());
-        byQuery.機器分類名 = "更新";
-        var byQueryResult = await db.TrySaveAsync(byQuery.AssertValid());
+        latestByKey!.機器分類名 = "更新";
+        var latestByKeyResult = await db.TrySaveAsync(latestByKey.AssertValid());
+        latestByQuery.機器分類名 = "更新";
+        var latestByQueryResult = await db.TrySaveAsync(latestByQuery.AssertValid());
 
         Assert.Multiple(() => {
             Assert.That(byKeyResult.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
-            Assert.That(byQueryResult.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
+            Assert.That(latestByKeyResult.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
+            Assert.That(latestByQueryResult.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
             Assert.That(byKeyResult.Errors.HasError(), Is.True);
         });
     }

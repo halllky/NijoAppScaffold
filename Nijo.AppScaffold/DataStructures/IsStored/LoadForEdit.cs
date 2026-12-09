@@ -85,7 +85,7 @@ internal static class LoadForEdit {
                 /// </summary>
                 /// <param name="keys">読み込むデータのキーと、画面表示時のバージョン</param>
                 /// <returns>読み込まれたデータ。見つからなかったものは結果に含まれません。</returns>
-                public async Task<IReadOnlyDictionary<{{key.ClassName}}, {{updateCommand.CsClassName}}>> LoadForEdit{{physicalName}}Async(IEnumerable<{{keyWithVersion}}> keys, CancellationToken ct = default) {
+                public async Task<IReadOnlyDictionary<{{key.ClassName}}, {{updateCommand.CsClassName}}>> LoadForEdit{{physicalName}}ManyAsync(IEnumerable<{{keyWithVersion}}> keys, CancellationToken ct = default) {
                     var expectedVersions = new Dictionary<{{key.ClassName}}, int>();
                     foreach (var key in keys) {
                         expectedVersions[key] = key.Version;
@@ -119,12 +119,35 @@ internal static class LoadForEdit {
                 }
 
                 /// <summary>
+                /// {{rootAggregate.DisplayName}} をキーで1件読み込みます。画面表示時のバージョンが無い更新で使用します。
+                /// 変更追跡は行いません。
+                /// 読み込んだ時点のバージョンが楽観排他制御で期待するバージョンになるので、読み込みから保存までの間に他者が更新した場合は楽観排他エラーになります。
+                /// </summary>
+                /// <param name="key">読み込むデータのキー</param>
+                /// <returns>読み込まれたデータ。見つからなかった場合は null</returns>
+                public async Task<{{updateCommand.CsClassName}}?> LoadLatestForEdit{{physicalName}}Async({{key.ClassName}} key, CancellationToken ct = default) {
+                    {{WithIndent(keyVariables("key"))}}
+
+                    var dbEntity = await {{dbEntity.DbSetName}}
+                        .AsNoTracking()
+            {{includes.SelectTextTemplate(source => $$"""
+                        {{source}}
+            """)}}
+                        .SingleOrDefaultAsync(e => {{predicate}}, ct)
+                        .ConfigureAwait(false);
+
+                    return dbEntity == null
+                        ? null
+                        : {{updateCommand.CsClassName}}.{{SaveCommand.FROM_DBENTITY}}(this, dbEntity, dbEntity.{{EFCoreEntity.VERSION}}!.Value);
+                }
+
+                /// <summary>
                 /// {{rootAggregate.DisplayName}} を任意の条件で読み込みます。更新開始時点で対象データのキーが分からない更新で使用します。
                 /// 変更追跡は行いません。
                 /// 読み込んだ時点のバージョンが楽観排他制御で期待するバージョンになるので、読み込みから保存までの間に他者が更新した場合は楽観排他エラーになります。
                 /// </summary>
                 /// <param name="query">読み込む条件。子孫の Include は適用済みなので指定不要です。</param>
-                public async Task<IReadOnlyList<{{updateCommand.CsClassName}}>> LoadForEdit{{physicalName}}Async(Func<IQueryable<{{dbEntity.CsClassName}}>, IQueryable<{{dbEntity.CsClassName}}>> query, CancellationToken ct = default) {
+                public async Task<IReadOnlyList<{{updateCommand.CsClassName}}>> LoadLatestForEdit{{physicalName}}WhereAsync(Func<IQueryable<{{dbEntity.CsClassName}}>, IQueryable<{{dbEntity.CsClassName}}>> query, CancellationToken ct = default) {
                     var source = {{dbEntity.DbSetName}}
                         .AsNoTracking()
             {{includes.SelectTextTemplate(source => $$"""

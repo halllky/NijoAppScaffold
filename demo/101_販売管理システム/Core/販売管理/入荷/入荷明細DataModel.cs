@@ -28,7 +28,7 @@ partial class OverridedApplicationService {
             })
             .ToArray();
 
-        var loaded = await DbContext.LoadForEdit入荷明細Async(keys);
+        var loaded = await DbContext.LoadForEdit入荷明細ManyAsync(keys);
 
         var commands = new List<ValidatedCommand<入荷明細UpdateCommand>>();
         foreach (var key in keys) {

@@ -30,7 +30,7 @@ description: nijo.xml で として定義した処理を C# で実装・修正�
 | 段 | 使うもの |
 |---|---|
 | 権限の確認 | `LoginUser` |
-| 読み込み・作成 | `DbContext.LoadForEdit{データモデル名}Async`、`DbContext.StartCreating{データモデル名}` |
+| 読み込み・作成 | `DbContext.LoadForEdit{データモデル名}Async`、`DbContext.LoadForEdit{データモデル名}ManyAsync`、`DbContext.LoadLatestForEdit{データモデル名}Async`、`DbContext.LoadLatestForEdit{データモデル名}WhereAsync`、`DbContext.StartCreating{データモデル名}` |
 | 入力チェック | 生成されたコマンドの `TryValidate` |
 | 入力チェックだけの判定 | `context.ValidationOnly`、確認メッセージは `context.Confirms` |
 | トランザクション | `BeginTransactionAsync`（アプリケーションサービスのもの） |
@@ -60,7 +60,8 @@ description: nijo.xml で として定義した処理を C# で実装・修正�
 - 項目名を読み替えて書き込みたいときや、画面に返さずにエラーの内容を見たいときだけ、 `TryValidate(out var validated, out var errors)` を使う。この場合は `errors.CopyTo(...)` などでエラーを渡し忘れないこと。
 - 保存の結果は `result.Success` で確かめ、失敗していれば `result.Errors.CopyTo(messages)` を呼んで抜ける。
 - 複数件はループの後でまとめて `TrySaveAsync` に渡す。
-- 更新・削除では、画面が読み込んだ時点のバージョンを引数から受け取って `{データモデル名}KeyWithVersion` に渡す。更新の開始時点でキーが分からない場合は `LoadForEdit{データモデル名}Async(query => ...)` で任意の条件で読み込み、読み込んだ時点のバージョンで排他をかける。
+- 更新・削除では、画面が読み込んだ時点のバージョンを引数から受け取って `{データモデル名}KeyWithVersion` に渡し、`LoadForEdit{データモデル名}Async` または `LoadForEdit{データモデル名}ManyAsync` で読み込む。
+- 画面で編集された行ではないなど、画面が読み込んだ時点のバージョンが無い場合だけ、`LoadLatestForEdit{データモデル名}Async`（キーで1件）または `LoadLatestForEdit{データモデル名}WhereAsync`（任意の条件）で読み込む。この場合は読み込んだ時点のバージョンで排他をかける。
 
 ## トランザクション
 

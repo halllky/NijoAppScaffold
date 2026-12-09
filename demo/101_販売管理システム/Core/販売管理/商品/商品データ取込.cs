@@ -64,7 +64,7 @@ partial class OverridedApplicationService {
 
         // 外部システムIDで検索。
         // 読み込み時点のバージョンで楽観排他をかける。
-        var loaded = await DbContext.LoadForEdit商品Async(query => query.Where(x => x.外部システム側ID == item.ExternalId));
+        var loaded = await DbContext.LoadLatestForEdit商品WhereAsync(query => query.Where(x => x.外部システム側ID == item.ExternalId));
         var existing = loaded.SingleOrDefault();
 
         ValidatedCommand<商品UpdateCommand>? validated;

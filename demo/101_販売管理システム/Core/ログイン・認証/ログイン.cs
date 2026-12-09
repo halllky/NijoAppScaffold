@@ -109,9 +109,8 @@ partial class OverridedApplicationService {
     /// 画面で編集された行ではないので、読み込み時点のバージョンで楽観排他をかける。
     /// </summary>
     private async Task TryRehashPasswordAsync(string employeeNumber, string password) {
-        var employee = (await DbContext
-            .LoadForEdit従業員Async(query => query.Where(x => x.従業員番号 == employeeNumber)))
-            .SingleOrDefault();
+        var employee = await DbContext
+            .LoadLatestForEdit従業員Async(new() { 従業員番号 = employeeNumber });
         if (employee == null) return;
 
         var passwordHash = PasswordHash.Create(password);

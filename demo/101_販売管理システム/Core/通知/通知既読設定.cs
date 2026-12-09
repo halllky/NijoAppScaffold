@@ -10,7 +10,8 @@ partial class OverridedApplicationService {
         // 他のユーザー宛ての通知は、存在しない通知と同じ扱いにし、存在することも知らせない。
         // 書き込むのは宛先の本人だけで、後から書いた方が勝っても困らないので、画面が読み込んだ時点ではなく、ここで読み込んだ時点のバージョンで楽観排他をかける
         var notificationId = param.通知ID;
-        var notification = (await DbContext.LoadForEdit通知Async(query => Filter自分宛て(query).Where(n => n.通知ID == notificationId)))
+        var notification = (await DbContext
+            .LoadLatestForEdit通知WhereAsync(query => Filter自分宛て(query).Where(n => n.通知ID == notificationId)))
             .SingleOrDefault();
         if (notification == null) {
             messages.AddError(MSG.NotificationNotFoundError());

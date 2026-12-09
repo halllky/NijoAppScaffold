@@ -10,7 +10,7 @@
 | 部品                            | 提供元                                 | 役割                                                 |
 | ------------------------------- | -------------------------------------- | ---------------------------------------------------- |
 | `StartCreating{集約名}()`       | 自動生成（DbContext）                  | 新規登録コマンドの作成                               |
-| `LoadForEdit{集約名}Async(...)` | 自動生成（DbContext）                  | 更新コマンドの読み込み                               |
+| `LoadForEdit{集約名}Async(...)` など | 自動生成（DbContext）             | 更新コマンドの読み込み                               |
 | `TryValidate(...)`              | 自動生成（各コマンド）                 | スキーマ定義から導かれる検証と楽観排他のチェック。エラーが無ければ検証済みコマンドを返す |
 | `ToDeleteCommand()`             | 自動生成（更新コマンド）               | 削除コマンドへの変換                                 |
 | `TrySaveAsync(...)`             | `Core/OverridedDbContext.TrySaveAsync.cs` | 保存の実行。**システムごとに書き換える前提の手書き** |
@@ -27,7 +27,7 @@ protected override async Task OnExecute売上一括更新Async(売上一括更�
     var keys = param.Rows
         .Where(x => x.ExistsInDatabase && (x.WillBeChanged || x.WillBeDeleted))
         .Select(x => new 売上KeyWithVersion(x.Version) { Id = x.Id });
-    var loaded = await DbContext.LoadForEdit売上Async(keys);
+    var loaded = await DbContext.LoadForEdit売上ManyAsync(keys);
 
     // ループ後にまとめて保存するのでメモリ上に蓄積する
     var saveCommands = new List<ValidatedCommand<売上UpdateCommand>>();
@@ -126,17 +126,28 @@ command.売上明細 = [
 
 ### 更新コマンド
 
-読み込み方は3通りあります。いずれも子孫集約ごと `AsNoTracking` で読み込まれます。
+読み込み方は4通りあります。いずれも子孫集約ごと `AsNoTracking` で読み込まれます。
+
+基本は、画面表示時のバージョンを指定して読み込む `LoadForEdit` です。
 
 ```csharp
 // キーで1件。見つからなければ null
-売上UpdateCommand? command = await DbContext.LoadForEdit売上Async(new 売上KeyWithVersion(param.Version) { 売上SEQ = param.売上SEQ });
+売上UpdateCommand? command = await DbContext.LoadForEdit売上Async(new(param.Version) { 売上SEQ = param.売上SEQ });
 
 // キーで複数件。見つからなかったものは結果の辞書に含まれない
-IReadOnlyDictionary<売上Key, 売上UpdateCommand> commands = await DbContext.LoadForEdit売上Async(keys);
+IReadOnlyDictionary<売上Key, 売上UpdateCommand> commands = await DbContext.LoadForEdit売上ManyAsync(keys);
+```
+
+画面表示時のバージョンが無い更新では `LoadLatestForEdit` を使います。
+バッチ処理や、画面で編集された行ではないデータの更新がこれにあたります。
+読み込んだ時点のバージョンが期待値になるので、読み込みから保存までの間に他者が更新すると楽観排他エラーになります。
+
+```csharp
+// キーで1件。見つからなければ null
+売上UpdateCommand? command = await DbContext.LoadLatestForEdit売上Async(new() { 売上SEQ = 売上SEQ });
 
 // 任意の条件。更新開始時点で対象データのキーが分からない更新で使う
-IReadOnlyList<売上UpdateCommand> commands = await DbContext.LoadForEdit売上Async(query => query.Where(x => x.売上日時 < threshold));
+IReadOnlyList<売上UpdateCommand> commands = await DbContext.LoadLatestForEdit売上WhereAsync(query => query.Where(x => x.売上日時 < threshold));
 ```
 
 `売上Key` は値で比較されるので、別のインスタンスでも同じ値であれば辞書を引けます。
@@ -144,9 +155,7 @@ IReadOnlyList<売上UpdateCommand> commands = await DbContext.LoadForEdit売上A
 :::warning バージョンの渡し方
 `売上KeyWithVersion` のバージョンには、**画面を初期表示したときに取得した値**を渡してください。更新直前に読み直した値を渡すと、利用者が画面を開いている間の他者の更新を黙って上書きしてしまいます。
 
-バージョンに null を渡すと `ArgumentNullException` になります。集約の更新では楽観排他を省略できません。
-
-任意の条件で読み込んだ場合は読み込んだ時点のバージョンが期待値になるので、読み込みから保存までの間に他者が更新すると楽観排他エラーになります。
+バージョンに null を渡すと `ArgumentNullException` になります。画面からバージョンが届かなかったときに、楽観排他をかけずに更新してしまうことを防ぐためです。
 :::
 
 ### 削除コマンド

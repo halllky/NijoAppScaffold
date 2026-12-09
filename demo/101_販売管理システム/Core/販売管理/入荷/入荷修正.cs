@@ -36,7 +36,7 @@ partial class OverridedApplicationService {
             .Where(x => x.入荷!.入荷ID == id)
             .ToListAsync();
 
-        var loaded = await DbContext.LoadForEdit入荷明細Async(existingDetails.Select(existingItem => new 入荷明細KeyWithVersion(
+        var loaded = await DbContext.LoadForEdit入荷明細ManyAsync(existingDetails.Select(existingItem => new 入荷明細KeyWithVersion(
             // 画面で表示していた明細は画面表示時のバージョンで排他をかける
             param.入荷商品一覧.FirstOrDefault(x => x.ExistsInDatabase && x.入荷明細ID == existingItem.入荷明細ID)?.Version ?? existingItem.Version) {
             入荷明細ID = existingItem.入荷明細ID,

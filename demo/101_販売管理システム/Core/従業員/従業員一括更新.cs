@@ -12,7 +12,7 @@ partial class OverridedApplicationService {
             .Select(x => new 従業員KeyWithVersion(x.従業員.Version) {
                 従業員番号 = x.従業員.従業員番号,
             });
-        var loaded = await DbContext.LoadForEdit従業員Async(keys);
+        var loaded = await DbContext.LoadForEdit従業員ManyAsync(keys);
 
         // ループ後にまとめて保存するのでメモリ上に蓄積する
         var saveCommands = new List<ValidatedCommand<従業員UpdateCommand>>();

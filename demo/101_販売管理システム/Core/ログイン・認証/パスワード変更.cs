@@ -47,9 +47,8 @@ partial class OverridedApplicationService {
 
         // 更新。
         // 画面で編集された行ではないので読み込み時点のバージョンで楽観排他をかける。
-        var employee = (await DbContext
-            .LoadForEdit従業員Async(query => query.Where(x => x.従業員番号 == employeeNumber)))
-            .SingleOrDefault();
+        var employee = await DbContext
+            .LoadLatestForEdit従業員Async(new() { 従業員番号 = employeeNumber });
         if (employee == null) {
             messages.AddError(MSG.DataNotFoundError());
             return;
