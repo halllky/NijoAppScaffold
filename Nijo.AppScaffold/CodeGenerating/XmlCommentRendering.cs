@@ -36,65 +36,64 @@ internal static class XmlCommentRendering {
     }
     /// <summary>
     /// C#用のXMLコメントまたはTypeScript用のJSDocコメントを生成します。
-    /// 物理名と DisplayName が異なる場合は DisplayName もコメントに含まれます。
-    /// 値が渡された場合は、IDE 上でシンボルにマウスカーソルを当てたときに値が見えるように、値もコメントに含まれます。
-    /// 物理名と DisplayName が一致しており、かつコメントも値も存在しない場合、XMLコメントやJsDocの開始終了のタグや記号すらも生成されません。
+    /// 値、DisplayName、コメントの順に、それぞれを段落として並べます。
+    /// 値は、IDE 上でシンボルにマウスカーソルを当てたときに見えるように、渡された場合に含まれます。
+    /// DisplayName は、物理名と異なる場合に含まれます。
+    /// 含めるものが何も無い場合、XMLコメントやJsDocの開始終了のタグや記号すらも生成されません。
     /// </summary>
     /// <param name="value">定数の値やテンプレート文字列など、コメントに含める値。改行を含まない前提。</param>
     internal static string RenderXmlCommentOrJsDoc(this XElement xElement, E_CsTs csts, string? value = null) {
         var physicalName = xElement.Name.LocalName;
         var displayName = xElement.GetDisplayName();
-        var hasDisplayName = physicalName != displayName;
 
         var rawComment = xElement.PreviousNode is XComment comment ? comment.Value.Trim() : string.Empty;
         var commentLines = rawComment
             .ReplaceLineEndings(Environment.NewLine)
             .Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
 
+        var paragraphs = new List<string[]>();
+        if (value != null) {
+            paragraphs.Add([value == string.Empty
+                ? EMPTY_VALUE
+                : csts == E_CsTs.CSharp ? $"<c>{EscapeXml(value)}</c>" : ToMarkdownCodeSpan(value)]);
+        }
+        if (physicalName != displayName) paragraphs.Add([displayName]);
+        if (commentLines.Length > 0) paragraphs.Add(commentLines);
+
         // レンダリングされるべき情報が一切無い場合
-        if (!hasDisplayName && commentLines.Length == 0 && value == null) {
+        if (paragraphs.Count == 0) {
             return SKIP_MARKER;
         }
 
         if (csts == E_CsTs.CSharp) {
-
+            // 2つ目以降の段落は para タグで囲む
             return $$"""
                 /// <summary>
-                {{If(hasDisplayName, () => $$"""
-                /// {{displayName}}
-                """)}}
-                {{If(hasDisplayName && commentLines.Length > 0, () => $$"""
+                {{paragraphs.SelectTextTemplate((lines, i) => $$"""
+                {{If(i > 0, () => $$"""
                 /// <para>
                 """)}}
-                {{commentLines.SelectTextTemplate(line => $$"""
+                {{lines.SelectTextTemplate(line => $$"""
                 /// {{line}}
                 """)}}
-                {{If(hasDisplayName && commentLines.Length > 0, () => $$"""
+                {{If(i > 0, () => $$"""
                 /// </para>
                 """)}}
-                {{If(value != null, () => $$"""
-                /// <para>値: {{(value == string.Empty ? EMPTY_VALUE : $"<c>{EscapeXml(value!)}</c>")}}</para>
                 """)}}
                 /// </summary>
                 """;
 
         } else {
+            // 段落の間は空行で区切る
             return $$"""
                 /**
-                {{If(hasDisplayName, () => $$"""
-                 * {{displayName}}
-                """)}}
-                {{If(hasDisplayName && commentLines.Length > 0, () => $$"""
+                {{paragraphs.SelectTextTemplate((lines, i) => $$"""
+                {{If(i > 0, () => $$"""
                  *
                 """)}}
-                {{commentLines.SelectTextTemplate(line => $$"""
+                {{lines.SelectTextTemplate(line => $$"""
                  * {{line}}
                 """)}}
-                {{If(value != null && (hasDisplayName || commentLines.Length > 0), () => $$"""
-                 *
-                """)}}
-                {{If(value != null, () => $$"""
-                 * 値: {{(value == string.Empty ? EMPTY_VALUE : ToMarkdownCodeSpan(value!))}}
                 """)}}
                  */
                 """;

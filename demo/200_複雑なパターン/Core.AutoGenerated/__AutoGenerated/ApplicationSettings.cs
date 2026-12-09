@@ -14,29 +14,37 @@ namespace MyApp;
 /// </summary>
 public static class ApplicationSettings {
     /// <summary>
+    /// <c>医療機器管理システム</c>
+    /// <para>
     /// アプリケーション名
+    /// </para>
     /// <para>
     /// クライアント側のトップページの表示に利用。
     /// </para>
-    /// <para>値: <c>医療機器管理システム</c></para>
     /// </summary>
     public const string AppName = "医療機器管理システム";
     /// <summary>
+    /// <c>1.0.0</c>
+    /// <para>
     /// バージョン
+    /// </para>
     /// <para>
     /// csprojファイルのバージョン番号と合わせること。
     /// </para>
-    /// <para>値: <c>1.0.0</c></para>
     /// </summary>
     public const string Version = "1.0.0";
     /// <summary>
+    /// <c>3</c>
+    /// <para>
     /// 最大リトライ回数
-    /// <para>値: <c>3</c></para>
+    /// </para>
     /// </summary>
     public const int MaxRetryCount = 3;
     /// <summary>
+    /// <c>30.5</c>
+    /// <para>
     /// タイムアウト秒数
-    /// <para>値: <c>30.5</c></para>
+    /// </para>
     /// </summary>
     public const decimal TimeoutSeconds = 30.5m;
     /// <summary>
@@ -44,18 +52,24 @@ public static class ApplicationSettings {
     /// </summary>
     public static class Database {
         /// <summary>
+        /// <c>30</c>
+        /// <para>
         /// 接続タイムアウト
-        /// <para>値: <c>30</c></para>
+        /// </para>
         /// </summary>
         public const int ConnectionTimeout = 30;
         /// <summary>
+        /// <c>60</c>
+        /// <para>
         /// コマンドタイムアウト
-        /// <para>値: <c>60</c></para>
+        /// </para>
         /// </summary>
         public const int CommandTimeout = 60;
         /// <summary>
+        /// <c>100</c>
+        /// <para>
         /// 最大接続数
-        /// <para>値: <c>100</c></para>
+        /// </para>
         /// </summary>
         public const int MaxConnections = 100;
     }
@@ -64,8 +78,10 @@ public static class ApplicationSettings {
     /// </summary>
     public static class API {
         /// <summary>
+        /// <c>https://api.example-medical-test.local.example.com</c>
+        /// <para>
         /// APIベースURL
-        /// <para>値: <c>https://api.example-medical-test.local.example.com</c></para>
+        /// </para>
         /// </summary>
         public const string BaseUrl = "https://api.example-medical-test.local.example.com";
     }
@@ -74,13 +90,17 @@ public static class ApplicationSettings {
     /// </summary>
     public static class UI {
         /// <summary>
+        /// <c>20</c>
+        /// <para>
         /// ページサイズ
-        /// <para>値: <c>20</c></para>
+        /// </para>
         /// </summary>
         public const int PageSize = 20;
         /// <summary>
+        /// <c>10.5</c>
+        /// <para>
         /// 最大ファイルサイズ(MB)
-        /// <para>値: <c>10.5</c></para>
+        /// </para>
         /// </summary>
         public const decimal MaxFileSize = 10.5m;
         /// <summary>
@@ -88,28 +108,38 @@ public static class ApplicationSettings {
         /// </summary>
         public static class Colors {
             /// <summary>
+            /// <c>#007bff</c>
+            /// <para>
             /// プライマリカラー
-            /// <para>値: <c>#007bff</c></para>
+            /// </para>
             /// </summary>
             public const string Primary = "#007bff";
             /// <summary>
+            /// <c>#6c757d</c>
+            /// <para>
             /// セカンダリカラー
-            /// <para>値: <c>#6c757d</c></para>
+            /// </para>
             /// </summary>
             public const string Secondary = "#6c757d";
             /// <summary>
+            /// <c>#28a745</c>
+            /// <para>
             /// 成功カラー
-            /// <para>値: <c>#28a745</c></para>
+            /// </para>
             /// </summary>
             public const string Success = "#28a745";
             /// <summary>
+            /// <c>#ffc107</c>
+            /// <para>
             /// 警告カラー
-            /// <para>値: <c>#ffc107</c></para>
+            /// </para>
             /// </summary>
             public const string Warning = "#ffc107";
             /// <summary>
+            /// <c>#dc3545</c>
+            /// <para>
             /// エラーカラー
-            /// <para>値: <c>#dc3545</c></para>
+            /// </para>
             /// </summary>
             public const string Error = "#dc3545";
         }
