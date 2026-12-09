@@ -17,13 +17,9 @@ partial class OverridedApplicationService {
                 消費税区分.軽減税率 => 1.08m,
                 _ => 1.00m,
             };
+            // 取消（赤伝）は数量が負なので、金額も負になる
             var multiplied = (item.売上数量 ?? 0m) * (item.商品?.売値単価_税抜 ?? 0m) * taxRate;
-            var rounded = Math.Round(multiplied, 0, MidpointRounding.AwayFromZero);
-
-            // 取消（赤伝）の場合は負の金額
-            item.売上総額_税込_自動計算 = item.区分 == 売上明細区分.売上
-                ? (int)rounded
-                : -(int)rounded;
+            item.売上総額_税込_自動計算 = (int)Math.Round(multiplied, 0, MidpointRounding.AwayFromZero);
         }
 
         param.合計金額 = param.売上詳細の売上明細.Sum(d => d.売上総額_税込_手修正

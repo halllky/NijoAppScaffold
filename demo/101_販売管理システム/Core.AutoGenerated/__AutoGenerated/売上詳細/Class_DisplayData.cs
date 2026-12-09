@@ -82,7 +82,7 @@ public partial class 売上詳細の売上明細DisplayData {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.RefTarget)]
     public 商品RefTarget 商品 { get; set; } = new();
     /// <summary>
-    /// 新規登録の場合は「売上」で固定。売上修正の場合は「修正」も選べる。
+    /// 新規登録の場合は「売上」で固定。売上修正の場合は「取消」も選べる。
     /// </summary>
     public 売上明細区分? 区分 { get; set; }
     /// <summary>

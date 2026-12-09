@@ -106,7 +106,7 @@ export type DisplayData_売上詳細の売上明細 = {
   明細ID?: string | null
   商品: 商品.RefTarget
   /**
-   * 新規登録の場合は「売上」で固定。売上修正の場合は「修正」も選べる。
+   * 新規登録の場合は「売上」で固定。売上修正の場合は「取消」も選べる。
    */
   区分?: EnumDefs.売上明細区分 | null
   /**
@@ -460,7 +460,7 @@ export const metadata = {
       uniqueId: '8c35dcac-1c74-4535-b2c0-fc5f50a37fdd',
       enumType: '売上明細区分',
       displayName: '区分',
-      comment: '新規登録の場合は「売上」で固定。売上修正の場合は「修正」も選べる。',
+      comment: '新規登録の場合は「売上」で固定。売上修正の場合は「取消」も選べる。',
     },
     '売上詳細の売上明細.売上数量': {
       kind: 'value',

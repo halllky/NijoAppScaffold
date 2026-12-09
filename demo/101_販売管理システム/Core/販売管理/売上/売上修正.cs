@@ -41,14 +41,23 @@ partial class OverridedApplicationService {
             }
 
             var productId = detail.商品.商品SEQ;
-            var quantity = detail.売上数量;
+            var quantity = detail.売上数量 ?? 0;
 
             if (productId == null) {
                 message.商品.AddError(MSG.SelectRequiredError("商品"));
                 continue;
             }
-            if (quantity == null || quantity == 0) {
-                message.売上数量.AddError(MSG_DEMO101.SalesQuantityNonZeroError());
+            if (detail.区分 == null) {
+                message.区分.AddError(MSG.SelectRequiredError("区分"));
+                continue;
+            }
+            // 取消は負の数量で登録する
+            if (detail.区分 == 売上明細区分.売上 && quantity <= 0) {
+                message.売上数量.AddError(MSG_DEMO101.SalesQuantityPositiveError());
+                continue;
+            }
+            if (detail.区分 == 売上明細区分.取消 && quantity >= 0) {
+                message.売上数量.AddError(MSG_DEMO101.CancelQuantityNegativeError());
                 continue;
             }
 
@@ -60,9 +69,9 @@ partial class OverridedApplicationService {
 
             var plan = new List<(string StockId, int Deduct)>();
 
-            if (quantity > 0) {
+            if (detail.区分 == 売上明細区分.売上) {
                 // 売上：在庫引当 (FIFO)
-                var needed = quantity.Value;
+                var needed = quantity;
 
                 while (needed > 0) {
                     // メモリ上の在庫から引当可能なものを探す
@@ -111,8 +120,7 @@ partial class OverridedApplicationService {
                 }
             } else {
                 // 取消：在庫戻し (LIFO)
-                var returnAmount = -quantity.Value; // 正の値
-                var needed = returnAmount;
+                var needed = -quantity; // 正の値
 
                 while (needed > 0) {
                     // メモリ上の在庫から戻し可能なものを探す
@@ -172,6 +180,9 @@ partial class OverridedApplicationService {
             return;
         }
 
+        // 念のため自動計算分の売上総額を再計算しておく
+        Simulate(param);
+
         // 備考の更新
         command.備考 = param.備考;
 
@@ -206,9 +217,6 @@ partial class OverridedApplicationService {
             }
             if (detail.区分 == 売上明細区分.取消 && detail.売上総額_税込 > 0) {
                 error.売上総額_税込.AddError(MSG_DEMO101.CancelAmountPositiveError());
-            }
-            if (detail.売上数量 < 0) {
-                error.売上数量.AddError(MSG_DEMO101.DetailQuantityNegativeError());
             }
         }
 

@@ -416,7 +416,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
           RefToObject="RefTarget"
           Type="ref-to:商品"
           UniqueId="398db3b4-a77e-45a2-881e-cad75af1bb46" />
-        <!--新規登録の場合は「売上」で固定。売上修正の場合は「修正」も選べる。-->
+        <!--新規登録の場合は「売上」で固定。売上修正の場合は「取消」も選べる。-->
         <区分
           Type="売上明細区分"
           UniqueId="8c35dcac-1c74-4535-b2c0-fc5f50a37fdd" />
@@ -1347,22 +1347,14 @@ Webアプリケーションなので明示的にログアウトしない限り�
         DisplayName="既存の売上明細の編集"
         Template="既存の売上明細の編集・削除はできません。新規追加のみ可能です。"
         UniqueId="1d30c897-8843-4a0e-a1b7-0df4ed91eacd" />
-      <SalesQuantityNonZeroError
-        DisplayName="売上数量が0"
-        Template="売上数量は0以外の整数を入力してください。"
-        UniqueId="3d7c015f-c569-4151-bd55-0222ed485572" />
       <SalesQuantityPositiveError
         DisplayName="売上数量が1未満"
         Template="売上数量は1以上の整数を入力してください。"
         UniqueId="cb7b5cab-7e26-4aa6-a4cf-e5d5a156057e" />
-      <DetailQuantityNegativeError
-        DisplayName="明細の個数が負"
-        Template="明細の個数は0以上でなければなりません。"
-        UniqueId="9ac63a4a-e2f0-40a3-83fd-411a4894621c" />
-      <AmountMustBeZeroError
-        DisplayName="金額が0以外"
-        Template="金額は0のみ指定可能です。"
-        UniqueId="d8288d7a-7255-4c98-a1bd-8fb70738d03a" />
+      <CancelQuantityNegativeError
+        DisplayName="取消の売上数量が-1より大きい"
+        Template="取消明細の売上数量は-1以下の整数を入力してください。"
+        UniqueId="12bef386-e9f3-45f0-9e37-48b6e7c40582" />
       <SalesAmountNegativeError
         DisplayName="売上明細の金額が負"
         Template="売上明細の金額は0以上でなければなりません。"

@@ -252,21 +252,13 @@ export const createTemplates = <TKind extends TemplateKind>(templateKind: TKind)
      */
     ExistingSalesDetailNotEditableError: (): string => `既存の売上明細の編集・削除はできません。新規追加のみ可能です。`,
     /**
-     * 売上数量が0
-     */
-    SalesQuantityNonZeroError: (): string => `売上数量は0以外の整数を入力してください。`,
-    /**
      * 売上数量が1未満
      */
     SalesQuantityPositiveError: (): string => `売上数量は1以上の整数を入力してください。`,
     /**
-     * 明細の個数が負
+     * 取消の売上数量が-1より大きい
      */
-    DetailQuantityNegativeError: (): string => `明細の個数は0以上でなければなりません。`,
-    /**
-     * 金額が0以外
-     */
-    AmountMustBeZeroError: (): string => `金額は0のみ指定可能です。`,
+    CancelQuantityNegativeError: (): string => `取消明細の売上数量は-1以下の整数を入力してください。`,
     /**
      * 売上明細の金額が負
      */
@@ -618,21 +610,13 @@ export const TemplatePattern = {
      */
     ExistingSalesDetailNotEditableError: (): string => `既存の売上明細の編集・削除はできません。新規追加のみ可能です。`,
     /**
-     * 売上数量が0
-     */
-    SalesQuantityNonZeroError: (): string => `売上数量は0以外の整数を入力してください。`,
-    /**
      * 売上数量が1未満
      */
     SalesQuantityPositiveError: (): string => `売上数量は1以上の整数を入力してください。`,
     /**
-     * 明細の個数が負
+     * 取消の売上数量が-1より大きい
      */
-    DetailQuantityNegativeError: (): string => `明細の個数は0以上でなければなりません。`,
-    /**
-     * 金額が0以外
-     */
-    AmountMustBeZeroError: (): string => `金額は0のみ指定可能です。`,
+    CancelQuantityNegativeError: (): string => `取消明細の売上数量は-1以下の整数を入力してください。`,
     /**
      * 売上明細の金額が負
      */

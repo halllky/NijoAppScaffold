@@ -268,21 +268,13 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// </summary>
         public static string ExistingSalesDetailNotEditableError() => $"既存の売上明細の編集・削除はできません。新規追加のみ可能です。";
         /// <summary>
-        /// 売上数量が0
-        /// </summary>
-        public static string SalesQuantityNonZeroError() => $"売上数量は0以外の整数を入力してください。";
-        /// <summary>
         /// 売上数量が1未満
         /// </summary>
         public static string SalesQuantityPositiveError() => $"売上数量は1以上の整数を入力してください。";
         /// <summary>
-        /// 明細の個数が負
+        /// 取消の売上数量が-1より大きい
         /// </summary>
-        public static string DetailQuantityNegativeError() => $"明細の個数は0以上でなければなりません。";
-        /// <summary>
-        /// 金額が0以外
-        /// </summary>
-        public static string AmountMustBeZeroError() => $"金額は0のみ指定可能です。";
+        public static string CancelQuantityNegativeError() => $"取消明細の売上数量は-1以下の整数を入力してください。";
         /// <summary>
         /// 売上明細の金額が負
         /// </summary>
@@ -650,21 +642,13 @@ public static class TemplatePattern {
         /// </summary>
         public static string ExistingSalesDetailNotEditableError() => $"既存の売上明細の編集・削除はできません。新規追加のみ可能です。";
         /// <summary>
-        /// 売上数量が0
-        /// </summary>
-        public static string SalesQuantityNonZeroError() => $"売上数量は0以外の整数を入力してください。";
-        /// <summary>
         /// 売上数量が1未満
         /// </summary>
         public static string SalesQuantityPositiveError() => $"売上数量は1以上の整数を入力してください。";
         /// <summary>
-        /// 明細の個数が負
+        /// 取消の売上数量が-1より大きい
         /// </summary>
-        public static string DetailQuantityNegativeError() => $"明細の個数は0以上でなければなりません。";
-        /// <summary>
-        /// 金額が0以外
-        /// </summary>
-        public static string AmountMustBeZeroError() => $"金額は0のみ指定可能です。";
+        public static string CancelQuantityNegativeError() => $"取消明細の売上数量は-1以下の整数を入力してください。";
         /// <summary>
         /// 売上明細の金額が負
         /// </summary>
