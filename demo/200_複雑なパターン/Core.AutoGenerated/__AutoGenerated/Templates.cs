@@ -44,6 +44,7 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
             /// <para>
             /// 引数が0個の場合のテスト
             /// </para>
+            /// <para>値: <c>正常に処理されました</c></para>
             /// </summary>
             public static string Success() => $"正常に処理されました";
             /// <summary>
@@ -51,6 +52,7 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
             /// <para>
             /// コロンの後ろには開発者向けの情報ではなくアプリケーションのユーザーに向けた文字にすること。
             /// </para>
+            /// <para>値: <c>エラーが発生しました: {詳細}</c></para>
             /// </summary>
             public static string Error(string 詳細) => $"エラーが発生しました: {TKind.文言(詳細)}";
             /// <summary>
@@ -58,16 +60,19 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
             /// <para>
             /// 引数が複数ある場合のテスト
             /// </para>
+            /// <para>値: <c>{フィールド名}フィールドで{エラーの種類}エラーが発生しました。詳細: {詳細}</c></para>
             /// </summary>
             public static string ValidationError(string フィールド名, string エラーの種類, string 詳細) => $"{TKind.文言(フィールド名)}フィールドで{TKind.文言(エラーの種類)}エラーが発生しました。詳細: {TKind.文言(詳細)}";
             /// <summary>
             /// メンテナンスメッセージ
+            /// <para>値: <c>システムメンテナンス中です。しばらくお待ちください。</c></para>
             /// </summary>
             public static string SystemMaintenance() => $"システムメンテナンス中です。しばらくお待ちください。";
         }
         public static class API {
             /// <summary>
             /// 認証ヘッダー
+            /// <para>値: <c>Bearer {トークン}</c></para>
             /// </summary>
             public static string AuthHeader(string トークン) => $"Bearer {TKind.文言(トークン)}";
             /// <summary>
@@ -75,6 +80,7 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
             /// <para>
             /// 引用符と波括弧そのものを含む文字列、外側のグループのテンプレートの種類の上書きのテスト
             /// </para>
+            /// <para>値: <c>{{"message": "{メッセージ}", "timestamp": "{時刻}"}}</c></para>
             /// </summary>
             public static string JsonFormat(string メッセージ, string 時刻) => $"{{\"message\": \"{TKind.JSON(メッセージ)}\", \"timestamp\": \"{TKind.JSON(時刻)}\"}}";
         }
@@ -91,10 +97,12 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// <para>
         /// 患者管理関連
         /// </para>
+        /// <para>値: <c>患者ID「{患者ID}」が見つかりません</c></para>
         /// </summary>
         public static string PatientNotFound(string 患者ID) => $"患者ID「{TKind.文言(患者ID)}」が見つかりません";
         /// <summary>
         /// 患者登録完了
+        /// <para>値: <c>患者「{患者名}」を正常に登録しました</c></para>
         /// </summary>
         public static string PatientRegistered(string 患者名) => $"患者「{TKind.文言(患者名)}」を正常に登録しました";
         /// <summary>
@@ -102,10 +110,12 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// <para>
         /// 機器管理関連
         /// </para>
+        /// <para>値: <c>機器「{機器名}」のメンテナンスが必要です。最終点検日: {最終点検日}</c></para>
         /// </summary>
         public static string EquipmentMaintenance(string 機器名, string 最終点検日) => $"機器「{TKind.文言(機器名)}」のメンテナンスが必要です。最終点検日: {TKind.文言(最終点検日)}";
         /// <summary>
         /// 在庫アラート
+        /// <para>値: <c>在庫不足: {品目名}の残り数量が{残数}個です</c></para>
         /// </summary>
         public static string StockAlert(string 品目名, string 残数) => $"在庫不足: {TKind.文言(品目名)}の残り数量が{TKind.文言(残数)}個です";
         /// <summary>
@@ -113,14 +123,17 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// <para>
         /// 予約関連。同じ引数を2回使う場合のテスト
         /// </para>
+        /// <para>値: <c>予約を確定しました。予約番号: {予約番号}、日時: {日時}（予約番号 {予約番号} は控えておいてください）</c></para>
         /// </summary>
         public static string ReservationConfirmed(string 予約番号, string 日時) => $"予約を確定しました。予約番号: {TKind.文言(予約番号)}、日時: {TKind.文言(日時)}（予約番号 {TKind.文言(予約番号)} は控えておいてください）";
         /// <summary>
         /// 予約キャンセル
+        /// <para>値: <c>予約がキャンセルされました</c></para>
         /// </summary>
         public static string ReservationCancelled() => $"予約がキャンセルされました";
         /// <summary>
         /// 支払受付
+        /// <para>値: <c>{支払方法}での支払いを受け付けました（担当: {担当者}）</c></para>
         /// </summary>
         public static string PaymentAccepted(string 支払方法, string 担当者) => $"{TKind.文言(支払方法)}での支払いを受け付けました（担当: {TKind.文言(担当者)}）";
         /// <summary>
@@ -128,6 +141,7 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// <para>
         /// バックティック（`）と、波括弧そのものを含むテンプレート文字列のテスト
         /// </para>
+        /// <para>値: <c>console.log(`患者ID: ${{patientId}}, 名前: {名前}`);</c></para>
         /// </summary>
         public static string ScriptTemplate(string 名前) => $"console.log(`患者ID: ${{patientId}}, 名前: {TKind.文言(名前)}`);";
         /// <summary>
@@ -135,6 +149,7 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// <para>
         /// ダブルクォート（"）を含むテンプレート文字列のテスト
         /// </para>
+        /// <para>値: <c>{{"patientName": "{患者名}", "status": "active"}}</c></para>
         /// </summary>
         public static string JsonTemplate(string 患者名) => $"{{\"patientName\": \"{TKind.JSON(患者名)}\", \"status\": \"active\"}}";
     }
@@ -148,18 +163,22 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
     public static class MSG {
         /// <summary>
         /// 必須入力エラー
+        /// <para>値: <c>{項目名} を入力してください。</c></para>
         /// </summary>
         public static string RequiredError(string 項目名) => $"{TKind.文言(項目名)} を入力してください。";
         /// <summary>
         /// 文字数超過エラー
+        /// <para>値: <c>{項目名} は {最大文字数} 文字以内で入力してください。</c></para>
         /// </summary>
         public static string MaxLengthError(string 項目名, string 最大文字数) => $"{TKind.文言(項目名)} は {TKind.文言(最大文字数)} 文字以内で入力してください。";
         /// <summary>
         /// 桁数超過エラー
+        /// <para>値: <c>{項目名} は整数部 {整数部の桁数} 桁、小数部 {小数部の桁数} 桁以内で入力してください。</c></para>
         /// </summary>
         public static string DigitsError(string 項目名, string 整数部の桁数, string 小数部の桁数) => $"{TKind.文言(項目名)} は整数部 {TKind.文言(整数部の桁数)} 桁、小数部 {TKind.文言(小数部の桁数)} 桁以内で入力してください。";
         /// <summary>
         /// 区分値不在エラー
+        /// <para>値: <c>{項目名} に指定された区分値が存在しません。</c></para>
         /// </summary>
         public static string GenericLookupValueNotFound(string 項目名) => $"{TKind.文言(項目名)} に指定された区分値が存在しません。";
         /// <summary>
@@ -167,6 +186,7 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// <para>
         /// データを読み込んだ後に、ほかのユーザーが同じデータを更新していたとき
         /// </para>
+        /// <para>値: <c>ほかのユーザーが更新しました。</c></para>
         /// </summary>
         public static string ConcurrencyError() => $"ほかのユーザーが更新しました。";
         /// <summary>
@@ -174,10 +194,12 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// <para>
         /// 更新対象・削除対象のデータがデータベース上で見つからなかったとき
         /// </para>
+        /// <para>値: <c>更新対象のデータが見つかりません。</c></para>
         /// </summary>
         public static string DataNotFoundError() => $"更新対象のデータが見つかりません。";
         /// <summary>
         /// 一意制約違反エラー
+        /// <para>値: <c>同じ値のデータが既に存在します。</c></para>
         /// </summary>
         public static string UniqueConstraintError() => $"同じ値のデータが既に存在します。";
         /// <summary>
@@ -185,6 +207,7 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// <para>
         /// 登録・更新・削除のときに、データベースで何らかのエラーが起きたとき。エラーの内容は利用者に見せない
         /// </para>
+        /// <para>値: <c>登録処理でエラーが発生しました。</c></para>
         /// </summary>
         public static string UnknownUpdateError() => $"登録処理でエラーが発生しました。";
     }
@@ -213,6 +236,7 @@ public static class TemplatePattern {
             /// <para>
             /// 引数が0個の場合のテスト
             /// </para>
+            /// <para>値: <c>正常に処理されました</c></para>
             /// </summary>
             public static string Success() => $"正常に処理されました";
             /// <summary>
@@ -220,6 +244,7 @@ public static class TemplatePattern {
             /// <para>
             /// コロンの後ろには開発者向けの情報ではなくアプリケーションのユーザーに向けた文字にすること。
             /// </para>
+            /// <para>値: <c>エラーが発生しました: {詳細}</c></para>
             /// </summary>
             public static string Error(string 詳細) => $"エラーが発生しました: {詳細}";
             /// <summary>
@@ -227,16 +252,19 @@ public static class TemplatePattern {
             /// <para>
             /// 引数が複数ある場合のテスト
             /// </para>
+            /// <para>値: <c>{フィールド名}フィールドで{エラーの種類}エラーが発生しました。詳細: {詳細}</c></para>
             /// </summary>
             public static string ValidationError(string フィールド名, string エラーの種類, string 詳細) => $"{フィールド名}フィールドで{エラーの種類}エラーが発生しました。詳細: {詳細}";
             /// <summary>
             /// メンテナンスメッセージ
+            /// <para>値: <c>システムメンテナンス中です。しばらくお待ちください。</c></para>
             /// </summary>
             public static string SystemMaintenance() => $"システムメンテナンス中です。しばらくお待ちください。";
         }
         public static class API {
             /// <summary>
             /// 認証ヘッダー
+            /// <para>値: <c>Bearer {トークン}</c></para>
             /// </summary>
             public static string AuthHeader(string トークン) => $"Bearer {トークン}";
             /// <summary>
@@ -244,6 +272,7 @@ public static class TemplatePattern {
             /// <para>
             /// 引用符と波括弧そのものを含む文字列、外側のグループのテンプレートの種類の上書きのテスト
             /// </para>
+            /// <para>値: <c>{{"message": "{メッセージ}", "timestamp": "{時刻}"}}</c></para>
             /// </summary>
             public static string JsonFormat(string メッセージ, string 時刻) => $"{{\"message\": \"{メッセージ}\", \"timestamp\": \"{時刻}\"}}";
         }
@@ -260,10 +289,12 @@ public static class TemplatePattern {
         /// <para>
         /// 患者管理関連
         /// </para>
+        /// <para>値: <c>患者ID「{患者ID}」が見つかりません</c></para>
         /// </summary>
         public static string PatientNotFound(string 患者ID) => $"患者ID「{患者ID}」が見つかりません";
         /// <summary>
         /// 患者登録完了
+        /// <para>値: <c>患者「{患者名}」を正常に登録しました</c></para>
         /// </summary>
         public static string PatientRegistered(string 患者名) => $"患者「{患者名}」を正常に登録しました";
         /// <summary>
@@ -271,10 +302,12 @@ public static class TemplatePattern {
         /// <para>
         /// 機器管理関連
         /// </para>
+        /// <para>値: <c>機器「{機器名}」のメンテナンスが必要です。最終点検日: {最終点検日}</c></para>
         /// </summary>
         public static string EquipmentMaintenance(string 機器名, string 最終点検日) => $"機器「{機器名}」のメンテナンスが必要です。最終点検日: {最終点検日}";
         /// <summary>
         /// 在庫アラート
+        /// <para>値: <c>在庫不足: {品目名}の残り数量が{残数}個です</c></para>
         /// </summary>
         public static string StockAlert(string 品目名, string 残数) => $"在庫不足: {品目名}の残り数量が{残数}個です";
         /// <summary>
@@ -282,14 +315,17 @@ public static class TemplatePattern {
         /// <para>
         /// 予約関連。同じ引数を2回使う場合のテスト
         /// </para>
+        /// <para>値: <c>予約を確定しました。予約番号: {予約番号}、日時: {日時}（予約番号 {予約番号} は控えておいてください）</c></para>
         /// </summary>
         public static string ReservationConfirmed(string 予約番号, string 日時) => $"予約を確定しました。予約番号: {予約番号}、日時: {日時}（予約番号 {予約番号} は控えておいてください）";
         /// <summary>
         /// 予約キャンセル
+        /// <para>値: <c>予約がキャンセルされました</c></para>
         /// </summary>
         public static string ReservationCancelled() => $"予約がキャンセルされました";
         /// <summary>
         /// 支払受付
+        /// <para>値: <c>{支払方法}での支払いを受け付けました（担当: {担当者}）</c></para>
         /// </summary>
         public static string PaymentAccepted(string 支払方法, string 担当者) => $"{支払方法}での支払いを受け付けました（担当: {担当者}）";
         /// <summary>
@@ -297,6 +333,7 @@ public static class TemplatePattern {
         /// <para>
         /// バックティック（`）と、波括弧そのものを含むテンプレート文字列のテスト
         /// </para>
+        /// <para>値: <c>console.log(`患者ID: ${{patientId}}, 名前: {名前}`);</c></para>
         /// </summary>
         public static string ScriptTemplate(string 名前) => $"console.log(`患者ID: ${{patientId}}, 名前: {名前}`);";
         /// <summary>
@@ -304,6 +341,7 @@ public static class TemplatePattern {
         /// <para>
         /// ダブルクォート（"）を含むテンプレート文字列のテスト
         /// </para>
+        /// <para>値: <c>{{"patientName": "{患者名}", "status": "active"}}</c></para>
         /// </summary>
         public static string JsonTemplate(string 患者名) => $"{{\"patientName\": \"{患者名}\", \"status\": \"active\"}}";
     }
@@ -317,18 +355,22 @@ public static class TemplatePattern {
     public static class MSG {
         /// <summary>
         /// 必須入力エラー
+        /// <para>値: <c>{項目名} を入力してください。</c></para>
         /// </summary>
         public static string RequiredError(string 項目名) => $"{項目名} を入力してください。";
         /// <summary>
         /// 文字数超過エラー
+        /// <para>値: <c>{項目名} は {最大文字数} 文字以内で入力してください。</c></para>
         /// </summary>
         public static string MaxLengthError(string 項目名, string 最大文字数) => $"{項目名} は {最大文字数} 文字以内で入力してください。";
         /// <summary>
         /// 桁数超過エラー
+        /// <para>値: <c>{項目名} は整数部 {整数部の桁数} 桁、小数部 {小数部の桁数} 桁以内で入力してください。</c></para>
         /// </summary>
         public static string DigitsError(string 項目名, string 整数部の桁数, string 小数部の桁数) => $"{項目名} は整数部 {整数部の桁数} 桁、小数部 {小数部の桁数} 桁以内で入力してください。";
         /// <summary>
         /// 区分値不在エラー
+        /// <para>値: <c>{項目名} に指定された区分値が存在しません。</c></para>
         /// </summary>
         public static string GenericLookupValueNotFound(string 項目名) => $"{項目名} に指定された区分値が存在しません。";
         /// <summary>
@@ -336,6 +378,7 @@ public static class TemplatePattern {
         /// <para>
         /// データを読み込んだ後に、ほかのユーザーが同じデータを更新していたとき
         /// </para>
+        /// <para>値: <c>ほかのユーザーが更新しました。</c></para>
         /// </summary>
         public static string ConcurrencyError() => $"ほかのユーザーが更新しました。";
         /// <summary>
@@ -343,10 +386,12 @@ public static class TemplatePattern {
         /// <para>
         /// 更新対象・削除対象のデータがデータベース上で見つからなかったとき
         /// </para>
+        /// <para>値: <c>更新対象のデータが見つかりません。</c></para>
         /// </summary>
         public static string DataNotFoundError() => $"更新対象のデータが見つかりません。";
         /// <summary>
         /// 一意制約違反エラー
+        /// <para>値: <c>同じ値のデータが既に存在します。</c></para>
         /// </summary>
         public static string UniqueConstraintError() => $"同じ値のデータが既に存在します。";
         /// <summary>
@@ -354,6 +399,7 @@ public static class TemplatePattern {
         /// <para>
         /// 登録・更新・削除のときに、データベースで何らかのエラーが起きたとき。エラーの内容は利用者に見せない
         /// </para>
+        /// <para>値: <c>登録処理でエラーが発生しました。</c></para>
         /// </summary>
         public static string UnknownUpdateError() => $"登録処理でエラーが発生しました。";
     }

@@ -33,10 +33,14 @@ export const createTemplates = <TKind extends TemplateKind>(templateKind: TKind)
   PAGES_URL: {
     /**
      * P400 従業員
+     *
+     * 値: `/jugyoin`
      */
     P400: (): string => `/jugyoin`,
     /**
      * P004 ジョブ一覧
+     *
+     * 値: `/job`
      */
     P004: (): string => `/job`,
   },
@@ -49,14 +53,20 @@ export const createTemplates = <TKind extends TemplateKind>(templateKind: TKind)
   API_URL: {
     /**
      * ジョブのスプールのファイルのダウンロード
+     *
+     * 値: `/api/job/{ジョブID}/spool/{ファイル名}`
      */
     JobSpoolFile: ({ ジョブID, ファイル名 }: { ジョブID: string, ファイル名: string }): string => `/api/job/${templateKind.URL(ジョブID)}/spool/${templateKind.URL(ファイル名)}`,
     /**
      * 添付ファイルの一時保存
+     *
+     * 値: `/api/attachment`
      */
     AttachmentUpload: (): string => `/api/attachment`,
     /**
      * 添付ファイルのダウンロード
+     *
+     * 値: `/api/attachment/{識別子}`
      */
     AttachmentDownload: ({ 識別子 }: { 識別子: string }): string => `/api/attachment/${templateKind.URL(識別子)}`,
   },
@@ -68,10 +78,14 @@ export const createTemplates = <TKind extends TemplateKind>(templateKind: TKind)
   PAGES_URL_DEMO101: {
     /**
      * P101 売上詳細
+     *
+     * 値: `/uriage/edit/{売上SEQ}`
      */
     P101: ({ 売上SEQ }: { 売上SEQ: string }): string => `/uriage/edit/${templateKind.URL(売上SEQ)}`,
     /**
      * P301 商品詳細
+     *
+     * 値: `/shohin/{商品SEQ}`
      */
     P301: ({ 商品SEQ }: { 商品SEQ: string }): string => `/shohin/${templateKind.URL(商品SEQ)}`,
   },
@@ -84,148 +98,214 @@ export const createTemplates = <TKind extends TemplateKind>(templateKind: TKind)
   MSG: {
     /**
      * 必須入力エラー
+     *
+     * 値: `{項目名} を入力してください。`
      */
     RequiredError: ({ 項目名 }: { 項目名: string }): string => `${templateKind.文言(項目名)} を入力してください。`,
     /**
      * 文字数超過エラー
+     *
+     * 値: `{項目名} は {最大文字数} 文字以内で入力してください。`
      */
     MaxLengthError: ({ 項目名, 最大文字数 }: { 項目名: string, 最大文字数: string }): string => `${templateKind.文言(項目名)} は ${templateKind.文言(最大文字数)} 文字以内で入力してください。`,
     /**
      * 桁数超過エラー
+     *
+     * 値: `{項目名} は整数部 {整数部の桁数} 桁、小数部 {小数部の桁数} 桁以内で入力してください。`
      */
     DigitsError: ({ 項目名, 整数部の桁数, 小数部の桁数 }: { 項目名: string, 整数部の桁数: string, 小数部の桁数: string }): string => `${templateKind.文言(項目名)} は整数部 ${templateKind.文言(整数部の桁数)} 桁、小数部 ${templateKind.文言(小数部の桁数)} 桁以内で入力してください。`,
     /**
      * 区分値不在エラー
+     *
+     * 値: `{項目名} に指定された区分値が存在しません。`
      */
     GenericLookupValueNotFound: ({ 項目名 }: { 項目名: string }): string => `${templateKind.文言(項目名)} に指定された区分値が存在しません。`,
     /**
      * 楽観排他エラー
      *
      * データを読み込んだ後に、ほかのユーザーが同じデータを更新していたとき
+     *
+     * 値: `ほかのユーザーが更新しました。`
      */
     ConcurrencyError: (): string => `ほかのユーザーが更新しました。`,
     /**
      * データ不在エラー
      *
      * 更新対象・削除対象のデータがデータベース上で見つからなかったとき
+     *
+     * 値: `更新対象のデータが見つかりません。`
      */
     DataNotFoundError: (): string => `更新対象のデータが見つかりません。`,
     /**
      * 一意制約違反エラー
+     *
+     * 値: `同じ値のデータが既に存在します。`
      */
     UniqueConstraintError: (): string => `同じ値のデータが既に存在します。`,
     /**
      * 保存時エラー
      *
      * 登録・更新・削除のときに、データベースで何らかのエラーが起きたとき。エラーの内容は利用者に見せない
+     *
+     * 値: `登録処理でエラーが発生しました。`
      */
     UnknownUpdateError: (): string => `登録処理でエラーが発生しました。`,
     /**
      * 未選択エラー
+     *
+     * 値: `{項目名} を選択してください。`
      */
     SelectRequiredError: ({ 項目名 }: { 項目名: string }): string => `${templateKind.文言(項目名)} を選択してください。`,
     /**
      * 未ログインエラー
+     *
+     * 値: `ログインしていません。`
      */
     NotLoggedInError: (): string => `ログインしていません。`,
     /**
      * ログイン一時停止
+     *
+     * 値: `ログインの失敗が続いたため、しばらくの間ログインできません。時間をおいてから、もう一度お試しください。`
      */
     LoginLockedError: (): string => `ログインの失敗が続いたため、しばらくの間ログインできません。時間をおいてから、もう一度お試しください。`,
     /**
      * ログイン失敗
      *
      * 従業員番号とパスワードのどちらが間違っているかは伝えない
+     *
+     * 値: `従業員番号またはパスワードが間違っています。`
      */
     LoginFailedError: (): string => `従業員番号またはパスワードが間違っています。`,
     /**
      * パスワード未設定
+     *
+     * 値: `パスワードが設定されていません。`
      */
     PasswordNotSetError: (): string => `パスワードが設定されていません。`,
     /**
      * パスワード不一致
+     *
+     * 値: `パスワードが一致しません。`
      */
     PasswordConfirmationMismatchError: (): string => `パスワードが一致しません。`,
     /**
      * 現在のパスワード誤り
+     *
+     * 値: `現在のパスワードが正しくありません。`
      */
     CurrentPasswordIncorrectError: (): string => `現在のパスワードが正しくありません。`,
     /**
      * 従業員番号重複
+     *
+     * 値: `従業員番号 '{従業員番号}' は既に存在します。`
      */
     DuplicateEmployeeNumberError: ({ 従業員番号 }: { 従業員番号: string }): string => `従業員番号 '${templateKind.文言(従業員番号)}' は既に存在します。`,
     /**
      * 自分自身の削除
+     *
+     * 値: `自分自身は削除できません。`
      */
     CannotDeleteSelfError: (): string => `自分自身は削除できません。`,
     /**
      * 自分自身の管理者権限の削除
+     *
+     * 値: `自分自身のシステム管理者の権限は外せません。`
      */
     CannotRemoveOwnAdminPermissionError: (): string => `自分自身のシステム管理者の権限は外せません。`,
     /**
      * 従業員一括更新の確認
+     *
+     * 値: `更新しますか？`
      */
     EmployeeUpdateConfirm: (): string => `更新しますか？`,
     /**
      * 変更なし
+     *
+     * 値: `更新された内容はありません。`
      */
     NothingChangedInfo: (): string => `更新された内容はありません。`,
     /**
      * 保存完了
+     *
+     * 値: `保存しました。`
      */
     SavedInfo: (): string => `保存しました。`,
     /**
      * 既読・未読の未指定
+     *
+     * 値: `既読にするか未読にするかを指定してください。`
      */
     ReadStatusRequiredError: (): string => `既読にするか未読にするかを指定してください。`,
     /**
      * 通知不在
+     *
+     * 値: `通知が見つかりません。`
      */
     NotificationNotFoundError: (): string => `通知が見つかりません。`,
     /**
      * スプールのファイル名での絞り込み
+     *
+     * 値: `スプールのファイルの名前では絞り込めません。`
      */
     SpoolFileNameFilterError: (): string => `スプールのファイルの名前では絞り込めません。`,
     /**
      * ジョブ正常終了の通知
+     *
+     * 値: `ジョブ「{ジョブの種類}」が正常終了しました。`
      */
     JobSucceededNotification: ({ ジョブの種類 }: { ジョブの種類: string }): string => `ジョブ「${templateKind.文言(ジョブの種類)}」が正常終了しました。`,
     /**
      * ジョブ異常終了の通知
+     *
+     * 値: `ジョブ「{ジョブの種類}」が異常終了しました。`
      */
     JobFailedNotification: ({ ジョブの種類 }: { ジョブの種類: string }): string => `ジョブ「${templateKind.文言(ジョブの種類)}」が異常終了しました。`,
     /**
      * 添付できないファイルのエラー
      *
      * データに添付しようとしたファイルが、存在しないか、他のユーザーが一時保存したものだったとき
+     *
+     * 値: `添付できないファイルが指定されています。ファイルを選び直してください。`
      */
     AttachmentNotAvailableError: (): string => `添付できないファイルが指定されています。ファイルを選び直してください。`,
     /**
      * 添付ファイルのサイズ超過エラー
+     *
+     * 値: `ファイルのサイズが上限（{上限}）を超えています。`
      */
     AttachmentTooLargeError: ({ 上限 }: { 上限: string }): string => `ファイルのサイズが上限（${templateKind.文言(上限)}）を超えています。`,
     /**
      * ジョブ異常終了の結果
+     *
+     * 値: `エラーが発生したため、異常終了しました。`
      */
     JobFailedResult: (): string => `エラーが発生したため、異常終了しました。`,
     /**
      * ジョブ中断の結果
      *
      * ジョブの実行中に、サーバーの停止でキャンセルされたとき
+     *
+     * 値: `サーバーの停止により、中断しました。`
      */
     JobInterruptedResult: (): string => `サーバーの停止により、中断しました。`,
     /**
      * 停止前に実行中だったジョブの結果
      *
      * サーバーの起動時に、前回の停止のときに実行中だったジョブを見つけたとき
+     *
+     * 値: `サーバーが停止したため、中断しました。`
      */
     JobInterruptedBeforeRestartResult: (): string => `サーバーが停止したため、中断しました。`,
     /**
      * 未定義の種類のジョブの結果
+     *
+     * 値: `ジョブの種類が定義されていないため、実行できませんでした。`
      */
     JobKindUndefinedResult: (): string => `ジョブの種類が定義されていないため、実行できませんでした。`,
     /**
      * クリーンナップの結果
+     *
+     * 値: `セッション {セッション} 件、冪等キー {冪等キー} 件、通知 {通知} 件、ジョブ {ジョブ} 件、添付ファイル {添付ファイル} 件を削除しました。`
      */
     CleanUpResult: ({ セッション, 冪等キー, 通知, ジョブ, 添付ファイル }: { セッション: string, 冪等キー: string, 通知: string, ジョブ: string, 添付ファイル: string }): string => `セッション ${templateKind.文言(セッション)} 件、冪等キー ${templateKind.文言(冪等キー)} 件、通知 ${templateKind.文言(通知)} 件、ジョブ ${templateKind.文言(ジョブ)} 件、添付ファイル ${templateKind.文言(添付ファイル)} 件を削除しました。`,
   },
@@ -237,140 +317,206 @@ export const createTemplates = <TKind extends TemplateKind>(templateKind: TKind)
   MSG_DEMO101: {
     /**
      * 未指定エラー
+     *
+     * 値: `{項目名}が指定されていません。`
      */
     NotSpecifiedError: ({ 項目名 }: { 項目名: string }): string => `${templateKind.文言(項目名)}が指定されていません。`,
     /**
      * 売上不在
+     *
+     * 値: `指定された売上データが見つかりません。`
      */
     SalesNotFoundError: (): string => `指定された売上データが見つかりません。`,
     /**
      * 売上明細なし（登録）
+     *
+     * 値: `売上明細を1件以上登録してください。`
      */
     SalesDetailRequiredError: (): string => `売上明細を1件以上登録してください。`,
     /**
      * 既存の売上明細の編集
+     *
+     * 値: `既存の売上明細の編集・削除はできません。新規追加のみ可能です。`
      */
     ExistingSalesDetailNotEditableError: (): string => `既存の売上明細の編集・削除はできません。新規追加のみ可能です。`,
     /**
      * 売上数量が1未満
+     *
+     * 値: `売上数量は1以上の整数を入力してください。`
      */
     SalesQuantityPositiveError: (): string => `売上数量は1以上の整数を入力してください。`,
     /**
      * 取消の売上数量が-1より大きい
+     *
+     * 値: `取消明細の売上数量は-1以下の整数を入力してください。`
      */
     CancelQuantityNegativeError: (): string => `取消明細の売上数量は-1以下の整数を入力してください。`,
     /**
      * 売上明細の金額が負
+     *
+     * 値: `売上明細の金額は0以上でなければなりません。`
      */
     SalesAmountNegativeError: (): string => `売上明細の金額は0以上でなければなりません。`,
     /**
      * 取消明細の金額が正
+     *
+     * 値: `取消明細の金額は0以下でなければなりません。`
      */
     CancelAmountPositiveError: (): string => `取消明細の金額は0以下でなければなりません。`,
     /**
      * 在庫不足
+     *
+     * 値: `在庫不足です。（現在在庫: {現在在庫}）`
      */
     InsufficientStockError: ({ 現在在庫 }: { 現在在庫: string }): string => `在庫不足です。（現在在庫: ${templateKind.文言(現在在庫)}）`,
     /**
      * 取消可能な在庫引当の不足
+     *
+     * 値: `取消可能な在庫引当履歴が不足しています。（取消可能数: {取消可能数}）`
      */
     InsufficientReturnableStockError: ({ 取消可能数 }: { 取消可能数: string }): string => `取消可能な在庫引当履歴が不足しています。（取消可能数: ${templateKind.文言(取消可能数)}）`,
     /**
      * 売上登録の確認
+     *
+     * 値: `登録を確定します。よろしいですか？`
      */
     SalesRegisterConfirm: (): string => `登録を確定します。よろしいですか？`,
     /**
      * 売上登録完了
+     *
+     * 値: `売上登録が完了しました。`
      */
     SalesRegisteredInfo: (): string => `売上登録が完了しました。`,
     /**
      * 売上修正の確認
+     *
+     * 値: `修正を確定します。よろしいですか？`
      */
     SalesUpdateConfirm: (): string => `修正を確定します。よろしいですか？`,
     /**
      * 売上修正完了
+     *
+     * 値: `売上修正が完了しました。`
      */
     SalesUpdatedInfo: (): string => `売上修正が完了しました。`,
     /**
      * 担当の売上の修正の通知
+     *
+     * 値: `担当の売上 {売上SEQ} が {修正者} さんにより修正されました。`
      */
     SalesUpdatedNotification: ({ 売上SEQ, 修正者 }: { 売上SEQ: string, 修正者: string }): string => `担当の売上 ${templateKind.文言(売上SEQ)} が ${templateKind.文言(修正者)} さんにより修正されました。`,
     /**
      * 在庫調整の数量未指定
+     *
+     * 値: `増減数または絶対数のいずれかを指定してください。`
      */
     StockAdjustmentAmountRequiredError: (): string => `増減数または絶対数のいずれかを指定してください。`,
     /**
      * 在庫調整の数量の重複指定
+     *
+     * 値: `増減数と絶対数の両方を指定することはできません。`
      */
     StockAdjustmentAmountConflictError: (): string => `増減数と絶対数の両方を指定することはできません。`,
     /**
      * 在庫数の変更なし
+     *
+     * 値: `在庫数に変更がありません。`
      */
     StockNotChangedError: (): string => `在庫数に変更がありません。`,
     /**
      * 減算時の在庫不足
+     *
+     * 値: `在庫不足のため減算できません。（現在在庫: {現在在庫}, 減算指定: {減算指定}）`
      */
     InsufficientStockForSubtractionError: ({ 現在在庫, 減算指定 }: { 現在在庫: string, 減算指定: string }): string => `在庫不足のため減算できません。（現在在庫: ${templateKind.文言(現在在庫)}, 減算指定: ${templateKind.文言(減算指定)}）`,
     /**
      * 在庫調整の通知
      *
      * 増減数は、符号を付けて渡す（+3、-2 など）
+     *
+     * 値: `商品「{商品名}」の在庫が {調整者} さんにより調整されました（{増減数}個）。`
      */
     StockAdjustedNotification: ({ 商品名, 調整者, 増減数 }: { 商品名: string, 調整者: string, 増減数: string }): string => `商品「${templateKind.文言(商品名)}」の在庫が ${templateKind.文言(調整者)} さんにより調整されました（${templateKind.文言(増減数)}個）。`,
     /**
      * 入荷商品なし
+     *
+     * 値: `入荷商品を1件以上登録してください。`
      */
     ArrivalItemRequiredError: (): string => `入荷商品を1件以上登録してください。`,
     /**
      * 入荷不在
+     *
+     * 値: `入荷データが見つかりません。(ID: {入荷ID})`
      */
     ArrivalNotFoundError: ({ 入荷ID }: { 入荷ID: string }): string => `入荷データが見つかりません。(ID: ${templateKind.文言(入荷ID)})`,
     /**
      * 入荷明細不在
+     *
+     * 値: `指定された入荷明細が存在しません。(ID: {入荷明細ID})`
      */
     ArrivalDetailNotFoundError: ({ 入荷明細ID }: { 入荷明細ID: string }): string => `指定された入荷明細が存在しません。(ID: ${templateKind.文言(入荷明細ID)})`,
     /**
      * 出荷引当済みの入荷の商品の変更
+     *
+     * 値: `既に出荷引当が行われているため、商品は変更できません。`
      */
     AllocatedArrivalProductChangeError: (): string => `既に出荷引当が行われているため、商品は変更できません。`,
     /**
      * 出荷引当済みの入荷の削除
+     *
+     * 値: `既に出荷引当が行われているため、削除できません。(商品: {商品名})`
      */
     AllocatedArrivalDeleteError: ({ 商品名 }: { 商品名: string }): string => `既に出荷引当が行われているため、削除できません。(商品: ${templateKind.文言(商品名)})`,
     /**
      * 使用済みの数量を下回る入荷数量
+     *
+     * 値: `入荷数量を既に使用されている数量({使用済みの数量})未満にすることはできません。`
      */
     ArrivalQuantityBelowUsedError: ({ 使用済みの数量 }: { 使用済みの数量: string }): string => `入荷数量を既に使用されている数量(${templateKind.文言(使用済みの数量)})未満にすることはできません。`,
     /**
      * 入荷修正の確認
+     *
+     * 値: `入荷データを修正します。よろしいですか？`
      */
     ArrivalUpdateConfirm: (): string => `入荷データを修正します。よろしいですか？`,
     /**
      * 入荷登録完了
+     *
+     * 値: `入荷登録が完了しました。`
      */
     ArrivalRegisteredInfo: (): string => `入荷登録が完了しました。`,
     /**
      * 商品データ取込の確認
+     *
+     * 値: `商品データの取込を開始します。終わったら通知でお知らせします。よろしいですか？`
      */
     ProductImportConfirm: (): string => `商品データの取込を開始します。終わったら通知でお知らせします。よろしいですか？`,
     /**
      * 商品データ取込の結果
+     *
+     * 値: `{件数} 件のうち、{取込件数} 件を取り込みました。`
      */
     ProductImportResult: ({ 件数, 取込件数 }: { 件数: string, 取込件数: string }): string => `${templateKind.文言(件数)} 件のうち、${templateKind.文言(取込件数)} 件を取り込みました。`,
     /**
      * 商品データ取込の結果（失敗あり）
+     *
+     * 値: `{件数} 件のうち、{取込件数} 件を取り込みました。{失敗件数} 件は取り込めませんでした。理由は取込結果のファイルを参照してください。`
      */
     ProductImportPartiallyFailedResult: ({ 件数, 取込件数, 失敗件数 }: { 件数: string, 取込件数: string, 失敗件数: string }): string => `${templateKind.文言(件数)} 件のうち、${templateKind.文言(取込件数)} 件を取り込みました。${templateKind.文言(失敗件数)} 件は取り込めませんでした。理由は取込結果のファイルを参照してください。`,
     /**
      * 不正な消費税区分
      *
      * 商品データ取込の取込結果のファイルに出す、取り込めなかった理由
+     *
+     * 値: `不正な消費税区分です: {消費税区分}`
      */
     InvalidTaxTypeReason: ({ 消費税区分 }: { 消費税区分: string }): string => `不正な消費税区分です: ${templateKind.文言(消費税区分)}`,
     /**
      * 負の値
      *
      * カスタム属性「0以上のみ」の入力チェック
+     *
+     * 値: `負の値は許可されていません。`
      */
     NegativeValueError: (): string => `負の値は許可されていません。`,
   },
@@ -391,10 +537,14 @@ export const TemplatePattern = {
   PAGES_URL: {
     /**
      * P400 従業員
+     *
+     * 値: `/jugyoin`
      */
     P400: (): string => `/jugyoin`,
     /**
      * P004 ジョブ一覧
+     *
+     * 値: `/job`
      */
     P004: (): string => `/job`,
   },
@@ -407,14 +557,20 @@ export const TemplatePattern = {
   API_URL: {
     /**
      * ジョブのスプールのファイルのダウンロード
+     *
+     * 値: `/api/job/{ジョブID}/spool/{ファイル名}`
      */
     JobSpoolFile: ({ ジョブID, ファイル名 }: { ジョブID: string, ファイル名: string }): string => `/api/job/${ジョブID}/spool/${ファイル名}`,
     /**
      * 添付ファイルの一時保存
+     *
+     * 値: `/api/attachment`
      */
     AttachmentUpload: (): string => `/api/attachment`,
     /**
      * 添付ファイルのダウンロード
+     *
+     * 値: `/api/attachment/{識別子}`
      */
     AttachmentDownload: ({ 識別子 }: { 識別子: string }): string => `/api/attachment/${識別子}`,
   },
@@ -426,10 +582,14 @@ export const TemplatePattern = {
   PAGES_URL_DEMO101: {
     /**
      * P101 売上詳細
+     *
+     * 値: `/uriage/edit/{売上SEQ}`
      */
     P101: ({ 売上SEQ }: { 売上SEQ: string }): string => `/uriage/edit/${売上SEQ}`,
     /**
      * P301 商品詳細
+     *
+     * 値: `/shohin/{商品SEQ}`
      */
     P301: ({ 商品SEQ }: { 商品SEQ: string }): string => `/shohin/${商品SEQ}`,
   },
@@ -442,148 +602,214 @@ export const TemplatePattern = {
   MSG: {
     /**
      * 必須入力エラー
+     *
+     * 値: `{項目名} を入力してください。`
      */
     RequiredError: ({ 項目名 }: { 項目名: string }): string => `${項目名} を入力してください。`,
     /**
      * 文字数超過エラー
+     *
+     * 値: `{項目名} は {最大文字数} 文字以内で入力してください。`
      */
     MaxLengthError: ({ 項目名, 最大文字数 }: { 項目名: string, 最大文字数: string }): string => `${項目名} は ${最大文字数} 文字以内で入力してください。`,
     /**
      * 桁数超過エラー
+     *
+     * 値: `{項目名} は整数部 {整数部の桁数} 桁、小数部 {小数部の桁数} 桁以内で入力してください。`
      */
     DigitsError: ({ 項目名, 整数部の桁数, 小数部の桁数 }: { 項目名: string, 整数部の桁数: string, 小数部の桁数: string }): string => `${項目名} は整数部 ${整数部の桁数} 桁、小数部 ${小数部の桁数} 桁以内で入力してください。`,
     /**
      * 区分値不在エラー
+     *
+     * 値: `{項目名} に指定された区分値が存在しません。`
      */
     GenericLookupValueNotFound: ({ 項目名 }: { 項目名: string }): string => `${項目名} に指定された区分値が存在しません。`,
     /**
      * 楽観排他エラー
      *
      * データを読み込んだ後に、ほかのユーザーが同じデータを更新していたとき
+     *
+     * 値: `ほかのユーザーが更新しました。`
      */
     ConcurrencyError: (): string => `ほかのユーザーが更新しました。`,
     /**
      * データ不在エラー
      *
      * 更新対象・削除対象のデータがデータベース上で見つからなかったとき
+     *
+     * 値: `更新対象のデータが見つかりません。`
      */
     DataNotFoundError: (): string => `更新対象のデータが見つかりません。`,
     /**
      * 一意制約違反エラー
+     *
+     * 値: `同じ値のデータが既に存在します。`
      */
     UniqueConstraintError: (): string => `同じ値のデータが既に存在します。`,
     /**
      * 保存時エラー
      *
      * 登録・更新・削除のときに、データベースで何らかのエラーが起きたとき。エラーの内容は利用者に見せない
+     *
+     * 値: `登録処理でエラーが発生しました。`
      */
     UnknownUpdateError: (): string => `登録処理でエラーが発生しました。`,
     /**
      * 未選択エラー
+     *
+     * 値: `{項目名} を選択してください。`
      */
     SelectRequiredError: ({ 項目名 }: { 項目名: string }): string => `${項目名} を選択してください。`,
     /**
      * 未ログインエラー
+     *
+     * 値: `ログインしていません。`
      */
     NotLoggedInError: (): string => `ログインしていません。`,
     /**
      * ログイン一時停止
+     *
+     * 値: `ログインの失敗が続いたため、しばらくの間ログインできません。時間をおいてから、もう一度お試しください。`
      */
     LoginLockedError: (): string => `ログインの失敗が続いたため、しばらくの間ログインできません。時間をおいてから、もう一度お試しください。`,
     /**
      * ログイン失敗
      *
      * 従業員番号とパスワードのどちらが間違っているかは伝えない
+     *
+     * 値: `従業員番号またはパスワードが間違っています。`
      */
     LoginFailedError: (): string => `従業員番号またはパスワードが間違っています。`,
     /**
      * パスワード未設定
+     *
+     * 値: `パスワードが設定されていません。`
      */
     PasswordNotSetError: (): string => `パスワードが設定されていません。`,
     /**
      * パスワード不一致
+     *
+     * 値: `パスワードが一致しません。`
      */
     PasswordConfirmationMismatchError: (): string => `パスワードが一致しません。`,
     /**
      * 現在のパスワード誤り
+     *
+     * 値: `現在のパスワードが正しくありません。`
      */
     CurrentPasswordIncorrectError: (): string => `現在のパスワードが正しくありません。`,
     /**
      * 従業員番号重複
+     *
+     * 値: `従業員番号 '{従業員番号}' は既に存在します。`
      */
     DuplicateEmployeeNumberError: ({ 従業員番号 }: { 従業員番号: string }): string => `従業員番号 '${従業員番号}' は既に存在します。`,
     /**
      * 自分自身の削除
+     *
+     * 値: `自分自身は削除できません。`
      */
     CannotDeleteSelfError: (): string => `自分自身は削除できません。`,
     /**
      * 自分自身の管理者権限の削除
+     *
+     * 値: `自分自身のシステム管理者の権限は外せません。`
      */
     CannotRemoveOwnAdminPermissionError: (): string => `自分自身のシステム管理者の権限は外せません。`,
     /**
      * 従業員一括更新の確認
+     *
+     * 値: `更新しますか？`
      */
     EmployeeUpdateConfirm: (): string => `更新しますか？`,
     /**
      * 変更なし
+     *
+     * 値: `更新された内容はありません。`
      */
     NothingChangedInfo: (): string => `更新された内容はありません。`,
     /**
      * 保存完了
+     *
+     * 値: `保存しました。`
      */
     SavedInfo: (): string => `保存しました。`,
     /**
      * 既読・未読の未指定
+     *
+     * 値: `既読にするか未読にするかを指定してください。`
      */
     ReadStatusRequiredError: (): string => `既読にするか未読にするかを指定してください。`,
     /**
      * 通知不在
+     *
+     * 値: `通知が見つかりません。`
      */
     NotificationNotFoundError: (): string => `通知が見つかりません。`,
     /**
      * スプールのファイル名での絞り込み
+     *
+     * 値: `スプールのファイルの名前では絞り込めません。`
      */
     SpoolFileNameFilterError: (): string => `スプールのファイルの名前では絞り込めません。`,
     /**
      * ジョブ正常終了の通知
+     *
+     * 値: `ジョブ「{ジョブの種類}」が正常終了しました。`
      */
     JobSucceededNotification: ({ ジョブの種類 }: { ジョブの種類: string }): string => `ジョブ「${ジョブの種類}」が正常終了しました。`,
     /**
      * ジョブ異常終了の通知
+     *
+     * 値: `ジョブ「{ジョブの種類}」が異常終了しました。`
      */
     JobFailedNotification: ({ ジョブの種類 }: { ジョブの種類: string }): string => `ジョブ「${ジョブの種類}」が異常終了しました。`,
     /**
      * 添付できないファイルのエラー
      *
      * データに添付しようとしたファイルが、存在しないか、他のユーザーが一時保存したものだったとき
+     *
+     * 値: `添付できないファイルが指定されています。ファイルを選び直してください。`
      */
     AttachmentNotAvailableError: (): string => `添付できないファイルが指定されています。ファイルを選び直してください。`,
     /**
      * 添付ファイルのサイズ超過エラー
+     *
+     * 値: `ファイルのサイズが上限（{上限}）を超えています。`
      */
     AttachmentTooLargeError: ({ 上限 }: { 上限: string }): string => `ファイルのサイズが上限（${上限}）を超えています。`,
     /**
      * ジョブ異常終了の結果
+     *
+     * 値: `エラーが発生したため、異常終了しました。`
      */
     JobFailedResult: (): string => `エラーが発生したため、異常終了しました。`,
     /**
      * ジョブ中断の結果
      *
      * ジョブの実行中に、サーバーの停止でキャンセルされたとき
+     *
+     * 値: `サーバーの停止により、中断しました。`
      */
     JobInterruptedResult: (): string => `サーバーの停止により、中断しました。`,
     /**
      * 停止前に実行中だったジョブの結果
      *
      * サーバーの起動時に、前回の停止のときに実行中だったジョブを見つけたとき
+     *
+     * 値: `サーバーが停止したため、中断しました。`
      */
     JobInterruptedBeforeRestartResult: (): string => `サーバーが停止したため、中断しました。`,
     /**
      * 未定義の種類のジョブの結果
+     *
+     * 値: `ジョブの種類が定義されていないため、実行できませんでした。`
      */
     JobKindUndefinedResult: (): string => `ジョブの種類が定義されていないため、実行できませんでした。`,
     /**
      * クリーンナップの結果
+     *
+     * 値: `セッション {セッション} 件、冪等キー {冪等キー} 件、通知 {通知} 件、ジョブ {ジョブ} 件、添付ファイル {添付ファイル} 件を削除しました。`
      */
     CleanUpResult: ({ セッション, 冪等キー, 通知, ジョブ, 添付ファイル }: { セッション: string, 冪等キー: string, 通知: string, ジョブ: string, 添付ファイル: string }): string => `セッション ${セッション} 件、冪等キー ${冪等キー} 件、通知 ${通知} 件、ジョブ ${ジョブ} 件、添付ファイル ${添付ファイル} 件を削除しました。`,
   },
@@ -595,140 +821,206 @@ export const TemplatePattern = {
   MSG_DEMO101: {
     /**
      * 未指定エラー
+     *
+     * 値: `{項目名}が指定されていません。`
      */
     NotSpecifiedError: ({ 項目名 }: { 項目名: string }): string => `${項目名}が指定されていません。`,
     /**
      * 売上不在
+     *
+     * 値: `指定された売上データが見つかりません。`
      */
     SalesNotFoundError: (): string => `指定された売上データが見つかりません。`,
     /**
      * 売上明細なし（登録）
+     *
+     * 値: `売上明細を1件以上登録してください。`
      */
     SalesDetailRequiredError: (): string => `売上明細を1件以上登録してください。`,
     /**
      * 既存の売上明細の編集
+     *
+     * 値: `既存の売上明細の編集・削除はできません。新規追加のみ可能です。`
      */
     ExistingSalesDetailNotEditableError: (): string => `既存の売上明細の編集・削除はできません。新規追加のみ可能です。`,
     /**
      * 売上数量が1未満
+     *
+     * 値: `売上数量は1以上の整数を入力してください。`
      */
     SalesQuantityPositiveError: (): string => `売上数量は1以上の整数を入力してください。`,
     /**
      * 取消の売上数量が-1より大きい
+     *
+     * 値: `取消明細の売上数量は-1以下の整数を入力してください。`
      */
     CancelQuantityNegativeError: (): string => `取消明細の売上数量は-1以下の整数を入力してください。`,
     /**
      * 売上明細の金額が負
+     *
+     * 値: `売上明細の金額は0以上でなければなりません。`
      */
     SalesAmountNegativeError: (): string => `売上明細の金額は0以上でなければなりません。`,
     /**
      * 取消明細の金額が正
+     *
+     * 値: `取消明細の金額は0以下でなければなりません。`
      */
     CancelAmountPositiveError: (): string => `取消明細の金額は0以下でなければなりません。`,
     /**
      * 在庫不足
+     *
+     * 値: `在庫不足です。（現在在庫: {現在在庫}）`
      */
     InsufficientStockError: ({ 現在在庫 }: { 現在在庫: string }): string => `在庫不足です。（現在在庫: ${現在在庫}）`,
     /**
      * 取消可能な在庫引当の不足
+     *
+     * 値: `取消可能な在庫引当履歴が不足しています。（取消可能数: {取消可能数}）`
      */
     InsufficientReturnableStockError: ({ 取消可能数 }: { 取消可能数: string }): string => `取消可能な在庫引当履歴が不足しています。（取消可能数: ${取消可能数}）`,
     /**
      * 売上登録の確認
+     *
+     * 値: `登録を確定します。よろしいですか？`
      */
     SalesRegisterConfirm: (): string => `登録を確定します。よろしいですか？`,
     /**
      * 売上登録完了
+     *
+     * 値: `売上登録が完了しました。`
      */
     SalesRegisteredInfo: (): string => `売上登録が完了しました。`,
     /**
      * 売上修正の確認
+     *
+     * 値: `修正を確定します。よろしいですか？`
      */
     SalesUpdateConfirm: (): string => `修正を確定します。よろしいですか？`,
     /**
      * 売上修正完了
+     *
+     * 値: `売上修正が完了しました。`
      */
     SalesUpdatedInfo: (): string => `売上修正が完了しました。`,
     /**
      * 担当の売上の修正の通知
+     *
+     * 値: `担当の売上 {売上SEQ} が {修正者} さんにより修正されました。`
      */
     SalesUpdatedNotification: ({ 売上SEQ, 修正者 }: { 売上SEQ: string, 修正者: string }): string => `担当の売上 ${売上SEQ} が ${修正者} さんにより修正されました。`,
     /**
      * 在庫調整の数量未指定
+     *
+     * 値: `増減数または絶対数のいずれかを指定してください。`
      */
     StockAdjustmentAmountRequiredError: (): string => `増減数または絶対数のいずれかを指定してください。`,
     /**
      * 在庫調整の数量の重複指定
+     *
+     * 値: `増減数と絶対数の両方を指定することはできません。`
      */
     StockAdjustmentAmountConflictError: (): string => `増減数と絶対数の両方を指定することはできません。`,
     /**
      * 在庫数の変更なし
+     *
+     * 値: `在庫数に変更がありません。`
      */
     StockNotChangedError: (): string => `在庫数に変更がありません。`,
     /**
      * 減算時の在庫不足
+     *
+     * 値: `在庫不足のため減算できません。（現在在庫: {現在在庫}, 減算指定: {減算指定}）`
      */
     InsufficientStockForSubtractionError: ({ 現在在庫, 減算指定 }: { 現在在庫: string, 減算指定: string }): string => `在庫不足のため減算できません。（現在在庫: ${現在在庫}, 減算指定: ${減算指定}）`,
     /**
      * 在庫調整の通知
      *
      * 増減数は、符号を付けて渡す（+3、-2 など）
+     *
+     * 値: `商品「{商品名}」の在庫が {調整者} さんにより調整されました（{増減数}個）。`
      */
     StockAdjustedNotification: ({ 商品名, 調整者, 増減数 }: { 商品名: string, 調整者: string, 増減数: string }): string => `商品「${商品名}」の在庫が ${調整者} さんにより調整されました（${増減数}個）。`,
     /**
      * 入荷商品なし
+     *
+     * 値: `入荷商品を1件以上登録してください。`
      */
     ArrivalItemRequiredError: (): string => `入荷商品を1件以上登録してください。`,
     /**
      * 入荷不在
+     *
+     * 値: `入荷データが見つかりません。(ID: {入荷ID})`
      */
     ArrivalNotFoundError: ({ 入荷ID }: { 入荷ID: string }): string => `入荷データが見つかりません。(ID: ${入荷ID})`,
     /**
      * 入荷明細不在
+     *
+     * 値: `指定された入荷明細が存在しません。(ID: {入荷明細ID})`
      */
     ArrivalDetailNotFoundError: ({ 入荷明細ID }: { 入荷明細ID: string }): string => `指定された入荷明細が存在しません。(ID: ${入荷明細ID})`,
     /**
      * 出荷引当済みの入荷の商品の変更
+     *
+     * 値: `既に出荷引当が行われているため、商品は変更できません。`
      */
     AllocatedArrivalProductChangeError: (): string => `既に出荷引当が行われているため、商品は変更できません。`,
     /**
      * 出荷引当済みの入荷の削除
+     *
+     * 値: `既に出荷引当が行われているため、削除できません。(商品: {商品名})`
      */
     AllocatedArrivalDeleteError: ({ 商品名 }: { 商品名: string }): string => `既に出荷引当が行われているため、削除できません。(商品: ${商品名})`,
     /**
      * 使用済みの数量を下回る入荷数量
+     *
+     * 値: `入荷数量を既に使用されている数量({使用済みの数量})未満にすることはできません。`
      */
     ArrivalQuantityBelowUsedError: ({ 使用済みの数量 }: { 使用済みの数量: string }): string => `入荷数量を既に使用されている数量(${使用済みの数量})未満にすることはできません。`,
     /**
      * 入荷修正の確認
+     *
+     * 値: `入荷データを修正します。よろしいですか？`
      */
     ArrivalUpdateConfirm: (): string => `入荷データを修正します。よろしいですか？`,
     /**
      * 入荷登録完了
+     *
+     * 値: `入荷登録が完了しました。`
      */
     ArrivalRegisteredInfo: (): string => `入荷登録が完了しました。`,
     /**
      * 商品データ取込の確認
+     *
+     * 値: `商品データの取込を開始します。終わったら通知でお知らせします。よろしいですか？`
      */
     ProductImportConfirm: (): string => `商品データの取込を開始します。終わったら通知でお知らせします。よろしいですか？`,
     /**
      * 商品データ取込の結果
+     *
+     * 値: `{件数} 件のうち、{取込件数} 件を取り込みました。`
      */
     ProductImportResult: ({ 件数, 取込件数 }: { 件数: string, 取込件数: string }): string => `${件数} 件のうち、${取込件数} 件を取り込みました。`,
     /**
      * 商品データ取込の結果（失敗あり）
+     *
+     * 値: `{件数} 件のうち、{取込件数} 件を取り込みました。{失敗件数} 件は取り込めませんでした。理由は取込結果のファイルを参照してください。`
      */
     ProductImportPartiallyFailedResult: ({ 件数, 取込件数, 失敗件数 }: { 件数: string, 取込件数: string, 失敗件数: string }): string => `${件数} 件のうち、${取込件数} 件を取り込みました。${失敗件数} 件は取り込めませんでした。理由は取込結果のファイルを参照してください。`,
     /**
      * 不正な消費税区分
      *
      * 商品データ取込の取込結果のファイルに出す、取り込めなかった理由
+     *
+     * 値: `不正な消費税区分です: {消費税区分}`
      */
     InvalidTaxTypeReason: ({ 消費税区分 }: { 消費税区分: string }): string => `不正な消費税区分です: ${消費税区分}`,
     /**
      * 負の値
      *
      * カスタム属性「0以上のみ」の入力チェック
+     *
+     * 値: `負の値は許可されていません。`
      */
     NegativeValueError: (): string => `負の値は許可されていません。`,
   },

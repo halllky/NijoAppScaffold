@@ -22,8 +22,8 @@ internal sealed class TemplateDef {
         Element = element;
         Name = element.Name.LocalName;
         Kind = TemplateKindOption.Resolve(element);
-        var value = element.Attribute(TemplateOption.ATTRIBUTE_NAME)?.Value ?? string.Empty;
-        (_parts, _hasInvalidBrace) = Parse(value);
+        _value = element.Attribute(TemplateOption.ATTRIBUTE_NAME)?.Value ?? string.Empty;
+        (_parts, _hasInvalidBrace) = Parse(_value);
     }
 
     internal XElement Element { get; }
@@ -32,6 +32,8 @@ internal sealed class TemplateDef {
     /// <summary>テンプレートの種類。自身にも祖先のグループにも指定が無ければ null</summary>
     internal string? Kind { get; }
 
+    /// <summary>nijo.xml に書かれたままのテンプレート文字列</summary>
+    private readonly string _value;
     private readonly IReadOnlyList<Part> _parts;
     private readonly bool _hasInvalidBrace;
 
@@ -89,7 +91,7 @@ internal sealed class TemplateDef {
         });
 
         return $$"""
-            {{Element.RenderXmlCommentOrJsDoc(E_CsTs.CSharp)}}
+            {{Element.RenderXmlCommentOrJsDoc(E_CsTs.CSharp, _value)}}
             public static string {{Name}}({{string.Join(", ", Parameters.Select(name => $"string {name}"))}}) => $"{{string.Concat(body)}}";
             """;
     }
@@ -125,7 +127,7 @@ internal sealed class TemplateDef {
         });
 
         return $$"""
-            {{Element.RenderXmlCommentOrJsDoc(E_CsTs.TypeScript)}}
+            {{Element.RenderXmlCommentOrJsDoc(E_CsTs.TypeScript, _value)}}
             {{Name}}: ({{args}}): string => `{{string.Concat(body)}}`,
             """;
     }

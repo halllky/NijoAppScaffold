@@ -35,7 +35,7 @@ internal class ConstantValueDef {
             _ => ("string", $"\"{Value.Replace("\"", "\\\"")}\""),
         };
         return $$"""
-            {{Element.RenderXmlCommentOrJsDoc(E_CsTs.CSharp)}}
+            {{Element.RenderXmlCommentOrJsDoc(E_CsTs.CSharp, Value)}}
             public const {{csType}} {{Name}} = {{csValue}};
             """;
     }
@@ -49,7 +49,7 @@ internal class ConstantValueDef {
             _ => $"'{Value.Replace("'", "\\'")}'",
         };
         return $$"""
-            {{Element.RenderXmlCommentOrJsDoc(E_CsTs.TypeScript)}}
+            {{Element.RenderXmlCommentOrJsDoc(E_CsTs.TypeScript, Value)}}
             {{Name}}: {{tsValue}},
             """;
     }
