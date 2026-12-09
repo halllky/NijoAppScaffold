@@ -35,10 +35,7 @@ partial class OverridedApplicationService {
         employee.パスワード = passwordHash.Hash;
         employee.SALT = passwordHash.Salt;
 
-        if (!employee.TryValidate(out var validated, out var errors)) {
-            errors.CopyTo(messages);
-            return;
-        }
+        if (!employee.TryValidate(messages, out var validated)) return;
         if (context.ValidationOnly) return;
 
         await using var tran = await BeginTransactionAsync();

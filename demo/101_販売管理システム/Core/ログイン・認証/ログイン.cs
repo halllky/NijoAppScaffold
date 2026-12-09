@@ -62,10 +62,7 @@ partial class OverridedApplicationService {
         session.ユーザ = new() { 従業員番号 = employee.従業員番号 };
         session.最終操作日時 = CurrentTime;
 
-        if (!session.TryValidate(out var validated, out var errors)) {
-            errors.CopyTo(messages);
-            return null;
-        }
+        if (!session.TryValidate(messages, out var validated)) return null;
 
         // ValidationOnly を無視しているのは意図的。
         // 「ログインしますか？」は普通は確認しないため。

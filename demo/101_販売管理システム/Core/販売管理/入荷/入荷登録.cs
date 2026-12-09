@@ -16,8 +16,7 @@ partial class OverridedApplicationService {
             ファイル = new() { 識別子 = x.ファイル.識別子 },
             備考 = x.備考,
         }).ToList();
-        header.TryValidate(out var validatedHeader, out var headerErrors);
-        headerErrors.CopyTo(messages);
+        header.TryValidate(messages, out var validatedHeader);
 
         // 明細は1件以上必須
         if (param.入荷商品一覧.Count == 0) {

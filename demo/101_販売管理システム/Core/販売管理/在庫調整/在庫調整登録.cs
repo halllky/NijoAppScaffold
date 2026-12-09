@@ -94,8 +94,7 @@ partial class OverridedApplicationService {
         adjustment.絶対数 = param.絶対数;
         adjustment.在庫調整理由 = param.在庫調整理由;
         adjustment.在庫調整引当明細 = adjustmentDetails;
-        adjustment.TryValidate(out var validatedAdjustment, out var adjustmentErrors);
-        adjustmentErrors.CopyTo(messages);
+        adjustment.TryValidate(messages, out var validatedAdjustment);
 
         // 増加：新しい入荷明細を作成
         ValidatedCommand<入荷明細UpdateCommand>? validatedNewStock = null;
@@ -110,8 +109,7 @@ partial class OverridedApplicationService {
             newStock.入荷数量 = delta;
             newStock.残数量 = delta;
             newStock.備考 = $"在庫調整（増加）: {param.在庫調整理由}";
-            newStock.TryValidate(out validatedNewStock, out var newStockErrors);
-            newStockErrors.CopyTo(messages);
+            newStock.TryValidate(messages, out validatedNewStock);
         }
 
         // 減少：既存の入荷明細の更新

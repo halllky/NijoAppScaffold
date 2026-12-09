@@ -37,10 +37,9 @@ partial class OverridedApplicationService {
                 continue;
             }
             command.残数量 -= deducts[key.入荷明細ID!];
-            if (command.TryValidate(out var validated, out var errors)) {
+            if (command.TryValidate(messages, out var validated)) {
                 commands.Add(validated);
             }
-            errors.CopyTo(messages);
         }
         return commands;
     }

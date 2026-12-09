@@ -28,8 +28,7 @@ partial class OverridedApplicationService {
             ファイル = new() { 識別子 = x.ファイル.識別子 },
             備考 = x.備考,
         }).ToList();
-        header.TryValidate(out var validatedHeader, out var headerErrors);
-        headerErrors.CopyTo(messages);
+        header.TryValidate(messages, out var validatedHeader);
 
         // 既存明細の読み込み
         var existingDetails = await DbContext.入荷明細DbSet
@@ -132,10 +131,9 @@ partial class OverridedApplicationService {
                     continue;
                 }
 
-                if (detail.ToDeleteCommand().TryValidate(out var validated, out var errors)) {
+                if (detail.ToDeleteCommand().TryValidate(messages, out var validated)) {
                     saveCommands.Add(validated);
                 }
-                errors.CopyTo(messages);
             }
         }
 

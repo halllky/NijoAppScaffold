@@ -43,10 +43,9 @@ partial class OverridedApplicationService {
                 createCommand.パスワード = initPassword.Hash;
                 createCommand.SALT = initPassword.Salt;
 
-                if (createCommand.TryValidate(out var validatedCreate, out var createErrors)) {
+                if (createCommand.TryValidate(message.従業員, out var validatedCreate)) {
                     saveCommands.Add(validatedCreate);
                 }
-                createErrors.CopyTo(message.従業員);
                 continue;
             }
 
@@ -74,10 +73,9 @@ partial class OverridedApplicationService {
 
             // 削除
             if (item.WillBeDeleted) {
-                if (updateCommand.ToDeleteCommand().TryValidate(out var validatedDelete, out var deleteErrors)) {
+                if (updateCommand.ToDeleteCommand().TryValidate(message.従業員, out var validatedDelete)) {
                     saveCommands.Add(validatedDelete);
                 }
-                deleteErrors.CopyTo(message.従業員);
                 continue;
             }
 
@@ -87,10 +85,9 @@ partial class OverridedApplicationService {
                 .Select(x => new 従業員の権限UpdateCommand { 権限区分 = x.権限区分 })
                 .ToList();
 
-            if (updateCommand.TryValidate(out var validatedUpdate, out var updateErrors)) {
+            if (updateCommand.TryValidate(message.従業員, out var validatedUpdate)) {
                 saveCommands.Add(validatedUpdate);
             }
-            updateErrors.CopyTo(message.従業員);
         }
 
         // いずれか1件でもエラーなら中断

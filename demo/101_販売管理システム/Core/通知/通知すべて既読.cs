@@ -9,10 +9,7 @@ partial class OverridedApplicationService {
         var commands = new List<ValidatedCommand<通知UpdateCommand>>();
         foreach (var notification in unread) {
             notification.既読日時 = CurrentTime;
-            if (!notification.TryValidate(out var validated, out var errors)) {
-                errors.CopyTo(messages);
-                return;
-            }
+            if (!notification.TryValidate(messages, out var validated)) return;
             commands.Add(validated);
         }
         if (commands.Count == 0 || context.ValidationOnly) return;

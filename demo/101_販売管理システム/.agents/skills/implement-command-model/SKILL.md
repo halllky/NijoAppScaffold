@@ -56,7 +56,8 @@ description: nijo.xml で として定義した処理を C# で実装・修正�
 
 決まりは標準仕様書「更新」の「保存の処理」に従う。
 
-- `TryValidate` が返すエラーは `errors.CopyTo(messages)` で画面側のメッセージへ移す。`CopyTo` は同名のパスにそのままコピーするので、階層や名前が違うときは対応する階層（例: `messages.明細名[i]`）を渡す。
+- 検証は `command.TryValidate(messages, out var validated)` と書き、エラーを画面側のメッセージへ直接書き込む（`Core/SaveCommandExtension.cs` の拡張メソッド）。エラーは同名のパスにそのまま書き込まれるので、階層が違うときは対応する階層（例: `messages.明細名[i]`）を渡す。
+- 項目名を読み替えて書き込みたいときや、画面に返さずにエラーの内容を見たいときだけ、自動生成された `TryValidate(out var validated, out var errors)` を使う。この場合は `errors.CopyTo(...)` などでエラーを渡し忘れないこと。
 - 保存の結果は `result.Success` で確かめ、失敗していれば `result.Errors.CopyTo(messages)` を呼んで抜ける。
 - 複数件はループの後でまとめて `TrySaveAsync` に渡す。
 - 更新・削除では、画面が読み込んだ時点のバージョンを引数から受け取って `{データモデル名}KeyWithVersion` に渡す。更新の開始時点でキーが分からない場合は `LoadForEdit{データモデル名}Async(query => ...)` で任意の条件で読み込み、読み込んだ時点のバージョンで排他をかける。

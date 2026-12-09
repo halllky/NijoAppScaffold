@@ -21,10 +21,7 @@ partial class OverridedApplicationService {
         if ((notification.既読日時 != null) == param.既読) return;
         notification.既読日時 = param.既読.Value ? CurrentTime : null;
 
-        if (!notification.TryValidate(out var validated, out var errors)) {
-            errors.CopyTo(messages);
-            return;
-        }
+        if (!notification.TryValidate(messages, out var validated)) return;
         if (context.ValidationOnly) return;
 
         await using var tran = await BeginTransactionAsync();
