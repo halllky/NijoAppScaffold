@@ -59,7 +59,7 @@ public partial class 保管庫マスタCreateCommand : 保管庫マスタSaveCom
     public string? 保管庫名 { get; set; }
     /// <summary>住所</summary>
     [NijoAttr.DbName("WAREHOUSE_ADDRESS")]
-    public 保管庫マスタの住所CreateCommand? 保管庫マスタの住所 { get; set; }
+    public 保管庫マスタの住所CreateCommand? 住所 { get; set; }
     /// <summary>管理責任者</summary>
     [NijoAttr.DbName("MANAGER_ID")]
     public 医療従事者マスタKey? 管理責任者 { get; set; }
@@ -72,12 +72,12 @@ public partial class 保管庫マスタCreateCommand : 保管庫マスタSaveCom
             保管庫ID = this.保管庫ID,
             保管庫名 = this.保管庫名,
             管理責任者_医療従事者ID = (string?)this.管理責任者?.医療従事者ID,
-            保管庫マスタの住所 = this.保管庫マスタの住所 == null ? null : new() {
+            住所 = this.住所 == null ? null : new() {
                 Parent_保管庫ID = this.保管庫ID,
-                郵便番号 = this.保管庫マスタの住所?.郵便番号,
-                都道府県 = this.保管庫マスタの住所?.都道府県,
-                市区町村 = this.保管庫マスタの住所?.市区町村,
-                番地建物名 = this.保管庫マスタの住所?.番地建物名,
+                郵便番号 = this.住所?.郵便番号,
+                都道府県 = this.住所?.都道府県,
+                市区町村 = this.住所?.市区町村,
+                番地建物名 = this.住所?.番地建物名,
             },
             Version = 0,
         };
@@ -129,22 +129,22 @@ public partial class 保管庫マスタCreateCommand : 保管庫マスタSaveCom
         if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫名, 50, "保管庫名")) is not null) {
             messages.保管庫名.AddError(errorMessage);
         }
-        if (this.保管庫マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫マスタの住所.郵便番号, 8, "郵便番号")) is not null) {
-                messages.保管庫マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.郵便番号, 8, "郵便番号")) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
             // 都道府県
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫マスタの住所.都道府県, 10, "都道府県")) is not null) {
-                messages.保管庫マスタの住所.都道府県.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.都道府県, 10, "都道府県")) is not null) {
+                messages.住所.都道府県.AddError(errorMessage);
             }
             // 市区町村
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫マスタの住所.市区町村, 20, "市区町村")) is not null) {
-                messages.保管庫マスタの住所.市区町村.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.市区町村, 20, "市区町村")) is not null) {
+                messages.住所.市区町村.AddError(errorMessage);
             }
             // 番地建物名
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫マスタの住所.番地建物名, 100, "番地建物名")) is not null) {
-                messages.保管庫マスタの住所.番地建物名.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.番地建物名, 100, "番地建物名")) is not null) {
+                messages.住所.番地建物名.AddError(errorMessage);
             }
         }
     }
@@ -159,10 +159,10 @@ public partial class 保管庫マスタCreateCommand : 保管庫マスタSaveCom
     /// </summary>
     private void ValidateAvailableCharacter(保管庫マスタSaveCommandMessages messages) {
         string? errorMessage;
-        if (this.保管庫マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateAvailableCharacter(this.保管庫マスタの住所.郵便番号, "半角数字および半角ハイフンのみ", typeof(保管庫マスタの住所DbEntity).GetProperty("郵便番号")!)) is not null) {
-                messages.保管庫マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateAvailableCharacter(this.住所.郵便番号, "半角数字および半角ハイフンのみ", typeof(保管庫マスタの住所DbEntity).GetProperty("郵便番号")!)) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
         }
     }
@@ -190,7 +190,7 @@ public partial class 保管庫マスタCreateCommand : 保管庫マスタSaveCom
             dbEntity.CreateUser = _command._dbContext.CurrentUser.Name;
             dbEntity.UpdateUser = _command._dbContext.CurrentUser.Name;
             tracked.Add(dbEntity);
-            var new保管庫マスタの住所_0 = dbEntity.保管庫マスタの住所;
+            var new保管庫マスタの住所_0 = dbEntity.住所;
             if (new保管庫マスタの住所_0 != null) {
                 new保管庫マスタの住所_0.CreatedAt = _command._dbContext.CurrentTime.Value;
                 new保管庫マスタの住所_0.UpdatedAt = _command._dbContext.CurrentTime.Value;
@@ -247,7 +247,7 @@ public partial class 保管庫マスタUpdateCommand : 保管庫マスタSaveCom
     public string? 保管庫名 { get; set; }
     /// <summary>住所</summary>
     [NijoAttr.DbName("WAREHOUSE_ADDRESS")]
-    public 保管庫マスタの住所UpdateCommand? 保管庫マスタの住所 { get; set; }
+    public 保管庫マスタの住所UpdateCommand? 住所 { get; set; }
     /// <summary>管理責任者</summary>
     [NijoAttr.DbName("MANAGER_ID")]
     public 医療従事者マスタKey? 管理責任者 { get; set; }
@@ -266,12 +266,12 @@ public partial class 保管庫マスタUpdateCommand : 保管庫マスタSaveCom
             保管庫ID = this.保管庫ID,
             保管庫名 = this.保管庫名,
             管理責任者_医療従事者ID = (string?)this.管理責任者?.医療従事者ID,
-            保管庫マスタの住所 = this.保管庫マスタの住所 == null ? null : new() {
+            住所 = this.住所 == null ? null : new() {
                 Parent_保管庫ID = this.保管庫ID,
-                郵便番号 = this.保管庫マスタの住所?.郵便番号,
-                都道府県 = this.保管庫マスタの住所?.都道府県,
-                市区町村 = this.保管庫マスタの住所?.市区町村,
-                番地建物名 = this.保管庫マスタの住所?.番地建物名,
+                郵便番号 = this.住所?.郵便番号,
+                都道府県 = this.住所?.都道府県,
+                市区町村 = this.住所?.市区町村,
+                番地建物名 = this.住所?.番地建物名,
             },
         };
     }
@@ -283,11 +283,11 @@ public partial class 保管庫マスタUpdateCommand : 保管庫マスタSaveCom
         return new(dbContext, dbEntity, expectedVersion) {
             保管庫ID = dbEntity.保管庫ID,
             保管庫名 = dbEntity.保管庫名,
-            保管庫マスタの住所 = dbEntity.保管庫マスタの住所 == null ? null : new() {
-                郵便番号 = dbEntity.保管庫マスタの住所?.郵便番号,
-                都道府県 = dbEntity.保管庫マスタの住所?.都道府県,
-                市区町村 = dbEntity.保管庫マスタの住所?.市区町村,
-                番地建物名 = dbEntity.保管庫マスタの住所?.番地建物名,
+            住所 = dbEntity.住所 == null ? null : new() {
+                郵便番号 = dbEntity.住所?.郵便番号,
+                都道府県 = dbEntity.住所?.都道府県,
+                市区町村 = dbEntity.住所?.市区町村,
+                番地建物名 = dbEntity.住所?.番地建物名,
             },
             管理責任者 = new() {
                 医療従事者ID = (医療従事者ID型?)dbEntity.管理責任者_医療従事者ID,
@@ -344,22 +344,22 @@ public partial class 保管庫マスタUpdateCommand : 保管庫マスタSaveCom
         if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫名, 50, "保管庫名")) is not null) {
             messages.保管庫名.AddError(errorMessage);
         }
-        if (this.保管庫マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫マスタの住所.郵便番号, 8, "郵便番号")) is not null) {
-                messages.保管庫マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.郵便番号, 8, "郵便番号")) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
             // 都道府県
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫マスタの住所.都道府県, 10, "都道府県")) is not null) {
-                messages.保管庫マスタの住所.都道府県.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.都道府県, 10, "都道府県")) is not null) {
+                messages.住所.都道府県.AddError(errorMessage);
             }
             // 市区町村
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫マスタの住所.市区町村, 20, "市区町村")) is not null) {
-                messages.保管庫マスタの住所.市区町村.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.市区町村, 20, "市区町村")) is not null) {
+                messages.住所.市区町村.AddError(errorMessage);
             }
             // 番地建物名
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.保管庫マスタの住所.番地建物名, 100, "番地建物名")) is not null) {
-                messages.保管庫マスタの住所.番地建物名.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.番地建物名, 100, "番地建物名")) is not null) {
+                messages.住所.番地建物名.AddError(errorMessage);
             }
         }
     }
@@ -374,10 +374,10 @@ public partial class 保管庫マスタUpdateCommand : 保管庫マスタSaveCom
     /// </summary>
     private void ValidateAvailableCharacter(保管庫マスタSaveCommandMessages messages) {
         string? errorMessage;
-        if (this.保管庫マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateAvailableCharacter(this.保管庫マスタの住所.郵便番号, "半角数字および半角ハイフンのみ", typeof(保管庫マスタの住所DbEntity).GetProperty("郵便番号")!)) is not null) {
-                messages.保管庫マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateAvailableCharacter(this.住所.郵便番号, "半角数字および半角ハイフンのみ", typeof(保管庫マスタの住所DbEntity).GetProperty("郵便番号")!)) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
         }
     }
@@ -411,8 +411,8 @@ public partial class 保管庫マスタUpdateCommand : 保管庫マスタSaveCom
             entry.State = EntityState.Modified;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
         
-            var before保管庫マスタの住所_0 = beforeDbEntity.保管庫マスタの住所;
-            var after保管庫マスタの住所_0 = afterDbEntity.保管庫マスタの住所;
+            var before保管庫マスタの住所_0 = beforeDbEntity.住所;
+            var after保管庫マスタの住所_0 = afterDbEntity.住所;
             if (after保管庫マスタの住所_0 != null) {
                 tracked.Add(after保管庫マスタの住所_0);
                 if (before保管庫マスタの住所_0 != null) {
@@ -501,7 +501,7 @@ public partial class 保管庫マスタDeleteCommand : 保管庫マスタSaveCom
             entry.State = EntityState.Deleted;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
             entry.Property(e => e.Version).CurrentValue = _command._expectedVersion;
-            var deleting保管庫マスタの住所_0 = dbEntity.保管庫マスタの住所;
+            var deleting保管庫マスタの住所_0 = dbEntity.住所;
             if (deleting保管庫マスタの住所_0 != null) {
                 tracked.Add(deleting保管庫マスタの住所_0);
                 _command._dbContext.Entry(deleting保管庫マスタの住所_0).State = EntityState.Deleted;

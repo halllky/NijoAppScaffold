@@ -114,8 +114,8 @@ internal static class SaveCommandTracking {
         for (int i = 0; i < descendantDbEntities.Length; i++) {
             var descAggregate = descendantDbEntities[i];
             var descDbEntity = new EFCoreEntity(descAggregate);
-            var tempBefore = $"before{descAggregate.PhysicalName}_{i}";
-            var tempAfter = $"after{descAggregate.PhysicalName}_{i}";
+            var tempBefore = $"before{descAggregate.TypePhysicalName}_{i}";
+            var tempAfter = $"after{descAggregate.TypePhysicalName}_{i}";
 
             // ChangeState変更。Child型の場合は、オプショナル（親テーブル1に対しChildは0または1）の考慮を行う。
             // 1. 子テーブルが元々存在し、更新後も存在する場合 → UPDATE
@@ -192,7 +192,7 @@ internal static class SaveCommandTracking {
         for (int i = 0; i < descendantDbEntities.Length; i++) {
             var descAggregate = descendantDbEntities[i];
             var descDbEntity = new EFCoreEntity(descAggregate);
-            var temp = $"{tempVarPrefix}{descAggregate.PhysicalName}_{i}";
+            var temp = $"{tempVarPrefix}{descAggregate.TypePhysicalName}_{i}";
             var arrayPath = variablePathInfo[descAggregate.ToMappingKey()].GetFlattenArrayPath(E_CsTs.CSharp, out var isMany);
             if (isMany) {
                 yield return $$"""

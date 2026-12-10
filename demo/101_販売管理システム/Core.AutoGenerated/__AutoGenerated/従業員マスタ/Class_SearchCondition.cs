@@ -47,7 +47,7 @@ public partial class 従業員マスタSearchConditionFilter {
     [NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact), NijoAttr.StringNormalization(NijoAttr.StringNormalizationAttribute.E_Value.NFKC)]
     public string? 従業員番号 { get; set; }
     public string? 氏名 { get; set; }
-    public 従業員マスタの権限SearchConditionFilter 従業員マスタの権限 { get; set; } = new();
+    public 従業員マスタの権限SearchConditionFilter 権限 { get; set; } = new();
     public FromTo<int?>? Version { get; set; }
 }
 public partial class 従業員マスタの権限SearchConditionFilter {

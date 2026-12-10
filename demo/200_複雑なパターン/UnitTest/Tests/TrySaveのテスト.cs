@@ -175,18 +175,18 @@ partial class DB接続あり_更新あり {
         var warehouse = db.StartCreating保管庫マスタ();
         warehouse.保管庫ID = "W1";
         warehouse.保管庫名 = "倉庫";
-        warehouse.保管庫マスタの住所 = new() { 郵便番号 = "ABC", 都道府県 = null, 市区町村 = null, 番地建物名 = null };
+        warehouse.住所 = new() { 郵便番号 = "ABC", 都道府県 = null, 市区町村 = null, 番地建物名 = null };
 
         var department = db.StartCreating診療科マスタ();
         department.診療科ID = "D1";
         department.診療科名 = "内科";
-        department.診療科マスタの住所 = new() { 郵便番号 = "XYZ", 都道府県 = null, 市区町村 = null, 番地建物名 = null };
+        department.住所 = new() { 郵便番号 = "XYZ", 都道府県 = null, 市区町村 = null, 番地建物名 = null };
 
         warehouse.TryValidate(out _, out var warehouseErrors);
         department.TryValidate(out _, out var departmentErrors);
         Assert.Multiple(() => {
-            Assert.That(warehouseErrors.保管庫マスタの住所.郵便番号.HasError(), Is.True);
-            Assert.That(departmentErrors.診療科マスタの住所.郵便番号.HasError(), Is.True);
+            Assert.That(warehouseErrors.住所.郵便番号.HasError(), Is.True);
+            Assert.That(departmentErrors.住所.郵便番号.HasError(), Is.True);
         });
     }
 

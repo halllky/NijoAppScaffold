@@ -976,7 +976,7 @@ namespace MyApp.Migrations {
 
             modelBuilder.Entity("MyApp.入荷の添付書類DbEntity", b => {
                 b.HasOne("MyApp.入荷DbEntity", "Parent")
-                    .WithMany("入荷の添付書類")
+                    .WithMany("添付書類")
                     .HasForeignKey("Parent_入荷ID")
                     .OnDelete(DeleteBehavior.Cascade)
                     .HasConstraintName("FK_入荷_添付書類");
@@ -1063,7 +1063,7 @@ namespace MyApp.Migrations {
 
             modelBuilder.Entity("MyApp.売上の売上明細DbEntity", b => {
                 b.HasOne("MyApp.売上DbEntity", "Parent")
-                    .WithMany("売上の売上明細")
+                    .WithMany("売上明細")
                     .HasForeignKey("Parent_売上SEQ")
                     .OnDelete(DeleteBehavior.Cascade)
                     .HasConstraintName("FK_売上_売上明細");
@@ -1101,7 +1101,7 @@ namespace MyApp.Migrations {
 
             modelBuilder.Entity("MyApp.従業員の権限DbEntity", b => {
                 b.HasOne("MyApp.従業員DbEntity", "Parent")
-                    .WithMany("従業員の権限")
+                    .WithMany("権限")
                     .HasForeignKey("Parent_従業員番号")
                     .OnDelete(DeleteBehavior.Cascade)
                     .HasConstraintName("FK_従業員_権限");
@@ -1112,7 +1112,7 @@ namespace MyApp.Migrations {
             modelBuilder.Entity("MyApp.入荷DbEntity", b => {
                 b.Navigation("RefFrom入荷明細_入荷");
 
-                b.Navigation("入荷の添付書類");
+                b.Navigation("添付書類");
             });
 
             modelBuilder.Entity("MyApp.入荷明細DbEntity", b => {
@@ -1134,7 +1134,7 @@ namespace MyApp.Migrations {
             });
 
             modelBuilder.Entity("MyApp.売上DbEntity", b => {
-                b.Navigation("売上の売上明細");
+                b.Navigation("売上明細");
             });
 
             modelBuilder.Entity("MyApp.売上の売上明細DbEntity", b => {
@@ -1150,7 +1150,7 @@ namespace MyApp.Migrations {
 
                 b.Navigation("RefFrom売上_担当者");
 
-                b.Navigation("従業員の権限");
+                b.Navigation("権限");
             });
 
             modelBuilder.Entity("MyApp.添付ファイルDbEntity", b => {

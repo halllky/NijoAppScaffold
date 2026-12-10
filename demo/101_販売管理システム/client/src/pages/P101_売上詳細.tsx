@@ -83,9 +83,9 @@ function P101_売上詳細(props: {
 
   // 明細の行の追加・削除。グリッドはこれらの手段を持たないので useFieldArray を併用する。
   // DBに保存済みの明細は読み取り専用で削除もできない。取り消す場合は取消の明細を追加する
-  const { append: appendDetailRow, remove: removeDetailRow } = RHF.useFieldArray({ control, name: '売上詳細の売上明細' })
+  const { append: appendDetailRow, remove: removeDetailRow } = RHF.useFieldArray({ control, name: '売上明細' })
   const handleAddDetailRow = () => {
-    const newDetail = 売上詳細.createNewDisplayData_売上詳細の売上明細()
+    const newDetail = 売上詳細.createNewDisplayData_売上明細()
     newDetail.明細ID = UUID.generate()
     newDetail.区分 = '売上'
     newDetail.売上数量 = '1'
@@ -93,12 +93,12 @@ function P101_売上詳細(props: {
   }
   // グリッドが渡す行の位置は画面上の位置なので、配列インデックスは instanceId から求める
   const handleRemoveDetailRow = useEvent((instanceId: string) => {
-    const index = getValues('売上詳細の売上明細').findIndex(row => row.instanceId === instanceId)
+    const index = getValues('売上明細').findIndex(row => row.instanceId === instanceId)
     if (index !== -1) removeDetailRow(index)
   })
 
   // 明細のグリッド
-  const [detailGridProps, detailRowMessages] = useEditableGrid('売上詳細の売上明細', {
+  const [detailGridProps, detailRowMessages] = useEditableGrid('売上明細', {
     columns: col => [
       col.enumeration('区分', { defaultWidth: 80 }),
       col.refTo('商品', { defaultWidth: 360 }),
@@ -134,16 +134,16 @@ function P101_売上詳細(props: {
 
     setValue('合計金額', result.returnValue.合計金額)
 
-    const currentArray = getValues().売上詳細の売上明細
-    for (const detail of result.returnValue.売上詳細の売上明細) {
+    const currentArray = getValues().売上明細
+    for (const detail of result.returnValue.売上明細) {
       const index = currentArray.findIndex(d => d.明細ID === detail.明細ID)
       if (index === -1) continue
-      setValue(`売上詳細の売上明細.${index}.売上総額_税込_自動計算`, detail.売上総額_税込_自動計算)
+      setValue(`売上明細.${index}.売上総額_税込_自動計算`, detail.売上総額_税込_自動計算)
     }
   }, [getValues, setValue])
 
   // 自動計算のトリガーとなる項目が何かしら変更されたら、サーバー側の計算処理と同期する
-  const watchedDetails = RHF.useWatch({ name: "売上詳細の売上明細", control })
+  const watchedDetails = RHF.useWatch({ name: "売上明細", control })
   const recalculateTrigger = JSON.stringify((watchedDetails ?? []).flatMap(detail => [
     detail.明細ID,
     detail.区分,
@@ -238,7 +238,7 @@ function P101_売上詳細(props: {
 
           {/* 明細部。明細全体に対するメッセージはラベルの下に、各行に対するメッセージはグリッドの下の一覧とセルに表示される */}
           <FieldLabel
-            name="売上詳細の売上明細"
+            name="売上明細"
             vertical
             afterLabel={(
               <Button mini outline onClick={handleAddDetailRow}>行追加</Button>

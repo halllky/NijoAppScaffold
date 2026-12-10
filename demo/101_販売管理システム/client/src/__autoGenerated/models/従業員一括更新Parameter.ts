@@ -236,7 +236,7 @@ export const metadata = {
       refTo: 'ref-to:従業員マスタ',
       displayName: '従業員',
       refToObject: 'DisplayData',
-      members: ['更新対象従業員一覧.従業員.従業員番号', '更新対象従業員一覧.従業員.氏名', '更新対象従業員一覧.従業員.Version', '更新対象従業員一覧.従業員.従業員マスタの権限'],
+      members: ['更新対象従業員一覧.従業員.従業員番号', '更新対象従業員一覧.従業員.氏名', '更新対象従業員一覧.従業員.Version', '更新対象従業員一覧.従業員.権限'],
     },
     '更新対象従業員一覧.従業員.従業員番号': {
       kind: 'value',
@@ -265,17 +265,17 @@ export const metadata = {
       displayName: 'Version',
       comment: '楽観排他制御用',
     },
-    '更新対象従業員一覧.従業員.従業員マスタの権限': {
+    '更新対象従業員一覧.従業員.権限': {
       kind: 'children',
       parent: '更新対象従業員一覧.従業員',
       isOutsideTree: true,
       uniqueId: 'ac564251-087c-4545-8800-032fdd129fef',
-      displayName: '従業員マスタの権限',
-      members: ['更新対象従業員一覧.従業員.従業員マスタの権限.権限区分'],
+      displayName: '権限',
+      members: ['更新対象従業員一覧.従業員.権限.権限区分'],
     },
-    '更新対象従業員一覧.従業員.従業員マスタの権限.権限区分': {
+    '更新対象従業員一覧.従業員.権限.権限区分': {
       kind: 'value',
-      parent: '更新対象従業員一覧.従業員.従業員マスタの権限',
+      parent: '更新対象従業員一覧.従業員.権限',
       isOutsideTree: true,
       uniqueId: 'e999e4e8-b28c-47f5-89f8-d68d08aad589',
       enumType: '権限区分',

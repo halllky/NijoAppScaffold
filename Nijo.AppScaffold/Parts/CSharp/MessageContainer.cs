@@ -30,8 +30,8 @@ namespace Nijo.Parts.CSharp {
             }
             protected readonly AggregateBase _aggregate;
 
-            internal virtual string CsClassName => $"{_aggregate.PhysicalName}Messages";
-            internal virtual string TsTypeName => $"{_aggregate.PhysicalName}Messages";
+            internal virtual string CsClassName => $"{_aggregate.TypePhysicalName}Messages";
+            internal virtual string TsTypeName => $"{_aggregate.TypePhysicalName}Messages";
 
             /// <summary>
             /// C#クラスが何らかの基底クラスやインターフェースを実装するなら使う

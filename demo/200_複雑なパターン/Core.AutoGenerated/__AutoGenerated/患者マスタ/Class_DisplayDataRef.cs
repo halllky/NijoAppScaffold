@@ -41,7 +41,7 @@ public partial class 患者マスタRefTarget {
     [NijoAttr.DbName("PHONE"), NijoAttr.MaxLength(20)]
     public string? 電話番号 { get; set; }
     [NijoAttr.DbName("CUSTOMER_ADDRESS")]
-    public 患者マスタの住所RefTargetVia患者マスタ 患者マスタの住所 { get; set; } = new();
+    public 患者マスタの住所RefTargetVia患者マスタ 住所 { get; set; } = new();
     [NijoAttr.DbName("MEMBERSHIP")]
     public 患者情報RefTargetVia患者マスタ 患者情報 { get; set; } = new();
 }

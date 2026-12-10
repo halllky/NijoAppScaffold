@@ -42,7 +42,7 @@ partial class DB接続あり_更新あり {
         // 新規追加
         await Execute従業員一括更新Async(scope.App, new 更新対象従業員一覧DisplayData {
             ExistsInDatabase = false,
-            従業員 = new() { 従業員番号 = "E1", 氏名 = "氏名", 従業員マスタの権限 = [new() { 権限区分 = 権限区分.システム管理者 }] },
+            従業員 = new() { 従業員番号 = "E1", 氏名 = "氏名", 権限 = [new() { 権限区分 = 権限区分.システム管理者 }] },
         });
         Assert.That(await Load権限Async(scope.App.DbContext, "E1"), Is.EqualTo(new[] { 権限区分.システム管理者 }));
 
@@ -51,7 +51,7 @@ partial class DB接続あり_更新あり {
         await Execute従業員一括更新Async(scope.App, new 更新対象従業員一覧DisplayData {
             ExistsInDatabase = true,
             WillBeChanged = true,
-            従業員 = new() { 従業員番号 = "E1", 氏名 = "氏名", Version = saved.Version, 従業員マスタの権限 = [] },
+            従業員 = new() { 従業員番号 = "E1", 氏名 = "氏名", Version = saved.Version, 権限 = [] },
         });
         Assert.That(await Load権限Async(scope.App.DbContext, "E1"), Is.Empty);
     }
@@ -66,8 +66,8 @@ partial class DB接続あり_更新あり {
     private static async Task<権限区分?[]> Load権限Async(OverridedDbContext db, string 従業員番号) {
         var employee = await db.従業員DbSet
             .AsNoTracking()
-            .Include(e => e.従業員の権限)
+            .Include(e => e.権限)
             .SingleAsync(e => e.従業員番号 == 従業員番号);
-        return employee.従業員の権限.Select(x => x.権限区分).ToArray();
+        return employee.権限.Select(x => x.権限区分).ToArray();
     }
 }

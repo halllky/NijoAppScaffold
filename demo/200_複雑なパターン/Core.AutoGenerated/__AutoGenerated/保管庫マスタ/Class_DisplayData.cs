@@ -40,8 +40,8 @@ public partial class 保管庫マスタDisplayData {
     public string? 保管庫名 { get; set; }
     [NijoAttr.DbName("MANAGER_ID")]
     public 医療従事者マスタRefTarget 管理責任者 { get; set; } = new();
-    [JsonPropertyName("保管庫マスタの住所")]
-    public 保管庫マスタの住所DisplayData 保管庫マスタの住所 { get; set; } = new();
+    [JsonPropertyName("住所")]
+    public 保管庫マスタの住所DisplayData 住所 { get; set; } = new();
 
     /// <summary>このデータがDBに保存済みかどうか</summary>
     [JsonPropertyName("existsInDatabase")]

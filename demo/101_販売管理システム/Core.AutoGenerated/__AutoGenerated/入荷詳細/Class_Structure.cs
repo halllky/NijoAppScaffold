@@ -33,7 +33,7 @@ public partial class 入荷詳細 {
     public int? Version { get; set; }
     public List<入荷詳細_入荷商品一覧> 入荷商品一覧 { get; set; } = new();
     [NijoAttr.DisplayName("添付書類")]
-    public List<入荷詳細_入荷詳細の添付書類> 入荷詳細の添付書類 { get; set; } = new();
+    public List<入荷詳細_入荷詳細の添付書類> 添付書類 { get; set; } = new();
 }
 /// <summary>
 /// 入荷商品一覧の構造体。

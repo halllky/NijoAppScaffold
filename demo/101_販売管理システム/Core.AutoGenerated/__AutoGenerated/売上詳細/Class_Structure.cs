@@ -33,7 +33,7 @@ public partial class 売上詳細 {
     public string? 備考 { get; set; }
     [NijoAttr.IsCurrency]
     public int? 合計金額 { get; set; }
-    public List<売上詳細_売上詳細の売上明細> 売上詳細の売上明細 { get; set; } = new();
+    public List<売上詳細_売上詳細の売上明細> 売上明細 { get; set; } = new();
 }
 /// <summary>
 /// 売上明細の構造体。

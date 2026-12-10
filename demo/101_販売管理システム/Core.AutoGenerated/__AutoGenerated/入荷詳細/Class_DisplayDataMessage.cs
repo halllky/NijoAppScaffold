@@ -34,8 +34,8 @@ public class 入荷詳細Messages : MessageSetter {
         this.入荷商品一覧 = new MessageSetterList<入荷商品一覧Messages>([.. path, "入荷商品一覧"], rowIndex => {
             return new 入荷商品一覧Messages([.. path, "入荷商品一覧", rowIndex.ToString()], context);
         }, context);
-        this.入荷詳細の添付書類 = new MessageSetterList<入荷詳細の添付書類Messages>([.. path, "入荷詳細の添付書類"], rowIndex => {
-            return new 入荷詳細の添付書類Messages([.. path, "入荷詳細の添付書類", rowIndex.ToString()], context);
+        this.添付書類 = new MessageSetterList<入荷詳細の添付書類Messages>([.. path, "添付書類"], rowIndex => {
+            return new 入荷詳細の添付書類Messages([.. path, "添付書類", rowIndex.ToString()], context);
         }, context);
     }
 
@@ -51,8 +51,8 @@ public class 入荷詳細Messages : MessageSetter {
     public IMessageSetter Version { get; }
     /// <summary>入荷商品一覧に対して発生したメッセージの入れ物</summary>
     public IMessageSetterList<入荷商品一覧Messages> 入荷商品一覧 { get; }
-    /// <summary>入荷詳細の添付書類に対して発生したメッセージの入れ物</summary>
-    public IMessageSetterList<入荷詳細の添付書類Messages> 入荷詳細の添付書類 { get; }
+    /// <summary>添付書類に対して発生したメッセージの入れ物</summary>
+    public IMessageSetterList<入荷詳細の添付書類Messages> 添付書類 { get; }
 }
 /// <summary>
 /// 入荷商品一覧 のデータ構造と対応したメッセージの入れ物

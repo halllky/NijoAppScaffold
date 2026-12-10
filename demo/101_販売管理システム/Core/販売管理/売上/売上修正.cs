@@ -26,9 +26,9 @@ partial class OverridedApplicationService {
         var currentStockMap = new Dictionary<string, int>();
 
         // 新規追加明細の特定と在庫計算
-        for (var i = 0; i < param.売上詳細の売上明細.Count; i++) {
-            var detail = param.売上詳細の売上明細[i];
-            var message = messages.売上詳細の売上明細[i];
+        for (var i = 0; i < param.売上明細.Count; i++) {
+            var detail = param.売上明細[i];
+            var message = messages.売上明細[i];
 
             // 既存明細はスキップ
             if (detail.ExistsInDatabase) {
@@ -189,8 +189,8 @@ partial class OverridedApplicationService {
         // 新規明細の追加
         var addedRows = new List<(int CommandIndex, int RowIndex)>();
         foreach (var (detail, rowIndex, plan) in allocationPlans) {
-            addedRows.Add((command.売上の売上明細.Count, rowIndex));
-            command.売上の売上明細.Add(new() {
+            addedRows.Add((command.売上明細.Count, rowIndex));
+            command.売上明細.Add(new() {
                 明細ID = Guid.NewGuid().ToString(),
                 商品 = new() { 商品SEQ = detail.商品.商品SEQ },
                 区分 = detail.区分,
@@ -208,8 +208,8 @@ partial class OverridedApplicationService {
 
         command.TryValidate(out var validated, out var errors);
         foreach (var (commandIndex, _) in addedRows) {
-            var detail = command.売上の売上明細[commandIndex];
-            var error = errors.売上の売上明細[commandIndex];
+            var detail = command.売上明細[commandIndex];
+            var error = errors.売上明細[commandIndex];
 
             // 金額は、売上なら0以上、取消なら0以下
             if (detail.区分 == 売上明細区分.売上 && detail.売上総額_税込 < 0) {
@@ -222,7 +222,7 @@ partial class OverridedApplicationService {
 
         errors.CopyTo(messages);
         foreach (var (commandIndex, rowIndex) in addedRows) {
-            errors.売上の売上明細[commandIndex].CopyTo(messages.売上詳細の売上明細[rowIndex]);
+            errors.売上明細[commandIndex].CopyTo(messages.売上明細[rowIndex]);
         }
 
         // 入荷明細の残数量更新

@@ -42,8 +42,8 @@ public partial class 診療科マスタDisplayData {
     public string? 電話番号 { get; set; }
     [NijoAttr.DbName("MANAGER_ID")]
     public 医療従事者マスタRefTarget 科長 { get; set; } = new();
-    [JsonPropertyName("診療科マスタの住所")]
-    public 診療科マスタの住所DisplayData 診療科マスタの住所 { get; set; } = new();
+    [JsonPropertyName("住所")]
+    public 診療科マスタの住所DisplayData 住所 { get; set; } = new();
     [JsonPropertyName("診療時間")]
     public 診療時間DisplayData 診療時間 { get; set; } = new();
 

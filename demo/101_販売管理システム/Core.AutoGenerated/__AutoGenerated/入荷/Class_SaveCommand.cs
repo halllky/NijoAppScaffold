@@ -64,7 +64,7 @@ public partial class 入荷CreateCommand : 入荷SaveCommand, ISaveCommand<Valid
     public string? 備考 { get; set; }
     /// <summary>添付書類</summary>
     [NijoAttr.DisplayName("添付書類")]
-    public List<入荷の添付書類CreateCommand> 入荷の添付書類 { get; set; } = [];
+    public List<入荷の添付書類CreateCommand> 添付書類 { get; set; } = [];
 
     /// <summary>
     /// このインスタンスの現時点の値を、このインスタンスと参照を共有しない Entity Framework Core のエンティティに変換します。
@@ -75,7 +75,7 @@ public partial class 入荷CreateCommand : 入荷SaveCommand, ISaveCommand<Valid
             入荷日時 = this.入荷日時,
             担当者_従業員番号 = this.担当者?.従業員番号,
             備考 = this.備考,
-            入荷の添付書類 = this.入荷の添付書類?.Select(x => new 入荷の添付書類DbEntity {
+            添付書類 = this.添付書類?.Select(x => new 入荷の添付書類DbEntity {
                 Parent_入荷ID = this.入荷ID,
                 添付書類ID = x.添付書類ID,
                 ファイル_識別子 = x.ファイル?.識別子,
@@ -119,16 +119,16 @@ public partial class 入荷CreateCommand : 入荷SaveCommand, ISaveCommand<Valid
         if ((errorMessage = _dbContext.ValidateRequired(this.担当者?.従業員番号, "担当者")) is not null) {
             messages.担当者.AddError(errorMessage);
         }
-        for (var i = 0; i < this.入荷の添付書類.Count; i++) {
-            var item = this.入荷の添付書類[i];
+        for (var i = 0; i < this.添付書類.Count; i++) {
+            var item = this.添付書類[i];
         
             // 添付書類ID
             if ((errorMessage = _dbContext.ValidateRequired(item.添付書類ID, "添付書類ID")) is not null) {
-                messages.入荷の添付書類[i].添付書類ID.AddError(errorMessage);
+                messages.添付書類[i].添付書類ID.AddError(errorMessage);
             }
             // ファイル
             if ((errorMessage = _dbContext.ValidateRequired(item.ファイル?.識別子, "ファイル")) is not null) {
-                messages.入荷の添付書類[i].ファイル.AddError(errorMessage);
+                messages.添付書類[i].ファイル.AddError(errorMessage);
             }
         }
     }
@@ -180,7 +180,7 @@ public partial class 入荷CreateCommand : 入荷SaveCommand, ISaveCommand<Valid
             dbEntity.CreateUser = _command._dbContext.CurrentUser.Name;
             dbEntity.UpdateUser = _command._dbContext.CurrentUser.Name;
             tracked.Add(dbEntity);
-            var new入荷の添付書類_0 = dbEntity.入荷の添付書類?.OfType<入荷の添付書類DbEntity>() ?? [];
+            var new入荷の添付書類_0 = dbEntity.添付書類?.OfType<入荷の添付書類DbEntity>() ?? [];
             foreach (var a in new入荷の添付書類_0) {
                 a.CreatedAt = _command._dbContext.CurrentTime.Value;
                 a.UpdatedAt = _command._dbContext.CurrentTime.Value;
@@ -238,7 +238,7 @@ public partial class 入荷UpdateCommand : 入荷SaveCommand, ISaveCommand<Valid
     public string? 備考 { get; set; }
     /// <summary>添付書類</summary>
     [NijoAttr.DisplayName("添付書類")]
-    public List<入荷の添付書類UpdateCommand> 入荷の添付書類 { get; set; } = [];
+    public List<入荷の添付書類UpdateCommand> 添付書類 { get; set; } = [];
 
     /// <summary>
     /// このコマンドと同じデータの削除コマンドを返します。
@@ -255,7 +255,7 @@ public partial class 入荷UpdateCommand : 入荷SaveCommand, ISaveCommand<Valid
             入荷日時 = this.入荷日時,
             担当者_従業員番号 = this.担当者?.従業員番号,
             備考 = this.備考,
-            入荷の添付書類 = this.入荷の添付書類?.Select(x => new 入荷の添付書類DbEntity {
+            添付書類 = this.添付書類?.Select(x => new 入荷の添付書類DbEntity {
                 Parent_入荷ID = this.入荷ID,
                 添付書類ID = x.添付書類ID,
                 ファイル_識別子 = x.ファイル?.識別子,
@@ -275,7 +275,7 @@ public partial class 入荷UpdateCommand : 入荷SaveCommand, ISaveCommand<Valid
                 従業員番号 = dbEntity.担当者_従業員番号,
             },
             備考 = dbEntity.備考,
-            入荷の添付書類 = dbEntity.入荷の添付書類?.Select(x => new 入荷の添付書類UpdateCommand() {
+            添付書類 = dbEntity.添付書類?.Select(x => new 入荷の添付書類UpdateCommand() {
                 添付書類ID = x.添付書類ID,
                 ファイル = new() {
                     識別子 = x.ファイル_識別子,
@@ -322,16 +322,16 @@ public partial class 入荷UpdateCommand : 入荷SaveCommand, ISaveCommand<Valid
         if ((errorMessage = _dbContext.ValidateRequired(this.担当者?.従業員番号, "担当者")) is not null) {
             messages.担当者.AddError(errorMessage);
         }
-        for (var i = 0; i < this.入荷の添付書類.Count; i++) {
-            var item = this.入荷の添付書類[i];
+        for (var i = 0; i < this.添付書類.Count; i++) {
+            var item = this.添付書類[i];
         
             // 添付書類ID
             if ((errorMessage = _dbContext.ValidateRequired(item.添付書類ID, "添付書類ID")) is not null) {
-                messages.入荷の添付書類[i].添付書類ID.AddError(errorMessage);
+                messages.添付書類[i].添付書類ID.AddError(errorMessage);
             }
             // ファイル
             if ((errorMessage = _dbContext.ValidateRequired(item.ファイル?.識別子, "ファイル")) is not null) {
-                messages.入荷の添付書類[i].ファイル.AddError(errorMessage);
+                messages.添付書類[i].ファイル.AddError(errorMessage);
             }
         }
     }
@@ -389,8 +389,8 @@ public partial class 入荷UpdateCommand : 入荷SaveCommand, ISaveCommand<Valid
             entry.State = EntityState.Modified;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
         
-            var before入荷の添付書類_0 = beforeDbEntity.入荷の添付書類?.OfType<入荷の添付書類DbEntity>() ?? [];
-            var after入荷の添付書類_0 = afterDbEntity.入荷の添付書類?.OfType<入荷の添付書類DbEntity>() ?? [];
+            var before入荷の添付書類_0 = beforeDbEntity.添付書類?.OfType<入荷の添付書類DbEntity>() ?? [];
+            var after入荷の添付書類_0 = afterDbEntity.添付書類?.OfType<入荷の添付書類DbEntity>() ?? [];
             foreach (var a in after入荷の添付書類_0) {
                 var b = before入荷の添付書類_0.SingleOrDefault(b => b.KeyEquals(a));
                 tracked.Add(a);
@@ -480,7 +480,7 @@ public partial class 入荷DeleteCommand : 入荷SaveCommand, ISaveCommand<Valid
             entry.State = EntityState.Deleted;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
             entry.Property(e => e.Version).CurrentValue = _command._expectedVersion;
-            var deleting入荷の添付書類_0 = dbEntity.入荷の添付書類?.OfType<入荷の添付書類DbEntity>() ?? [];
+            var deleting入荷の添付書類_0 = dbEntity.添付書類?.OfType<入荷の添付書類DbEntity>() ?? [];
             foreach (var a in deleting入荷の添付書類_0) {
                 tracked.Add(a);
                 _command._dbContext.Entry(a).State = EntityState.Deleted;

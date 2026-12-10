@@ -356,7 +356,7 @@ internal class AggregateMetadata : ISharedSourceFile<CodeRenderingContext> {
 
         var options = ctx.Schema.GetOptions(xElement).Where(IsRenderedAsNodeOption);
 
-        // DisplayName だけは未定義の場合は物理名を採用する。
+        // DisplayName だけは未定義の場合もサーバー側と同じ規則で補ってレンダリングする。
         // メタデータを用いたカスタマイズ処理でDisplayNameの使用頻度が高いため。
         if (options.Any(o => o.AttributeName == DisplayNameIsEmptyOption.ATTRIBUTE_NAME)) {
             yield return $$"""
@@ -364,7 +364,7 @@ internal class AggregateMetadata : ISharedSourceFile<CodeRenderingContext> {
                 """;
         } else if (!options.Any(o => o.AttributeName == DisplayNameOption.ATTRIBUTE_NAME)) {
             yield return $$"""
-                {{DisplayNameOption.ATTRIBUTE_NAME.ToCamelCase()}}: '{{ctx.Schema.GetPhysicalName(xElement)}}',
+                {{DisplayNameOption.ATTRIBUTE_NAME.ToCamelCase()}}: '{{xElement.GetDisplayName()}}',
                 """;
         }
 

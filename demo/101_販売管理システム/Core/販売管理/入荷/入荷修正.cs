@@ -23,7 +23,7 @@ partial class OverridedApplicationService {
         header.備考 = param.備考;
         // 添付書類。画面に残っている行で置き換える。新しく添付した行には ID を振る。
         // 新しいファイルは画面で選んだ時点で一時保存されており、ここで保存すると確定する
-        header.入荷の添付書類 = param.入荷詳細の添付書類.Select(x => new 入荷の添付書類UpdateCommand {
+        header.添付書類 = param.添付書類.Select(x => new 入荷の添付書類UpdateCommand {
             添付書類ID = string.IsNullOrEmpty(x.添付書類ID) ? Guid.NewGuid().ToString() : x.添付書類ID,
             ファイル = new() { 識別子 = x.ファイル.識別子 },
             備考 = x.備考,

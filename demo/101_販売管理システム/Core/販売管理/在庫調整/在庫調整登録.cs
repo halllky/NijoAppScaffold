@@ -159,7 +159,7 @@ partial class OverridedApplicationService {
 
         var 宛先一覧 = await DbContext.従業員DbSet
             .Where(e => e.従業員番号 != 調整した人
-                     && e.従業員の権限.Any(p => p.権限区分 == 権限区分.入荷担当))
+                     && e.権限.Any(p => p.権限区分 == 権限区分.入荷担当))
             .Select(e => e.従業員番号!)
             .ToListAsync();
         var 商品名 = await DbContext.商品DbSet

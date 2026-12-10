@@ -101,11 +101,11 @@ function P400_従業員() {
   const handleToggle権限 = useEvent((instanceId: string, 権限: 権限区分) => {
     const index = getValues('更新対象従業員一覧').findIndex(row => row.instanceId === instanceId)
     if (index === -1) return
-    const path = `更新対象従業員一覧.${index}.従業員.従業員マスタの権限` as const
+    const path = `更新対象従業員一覧.${index}.従業員.権限` as const
     const current = getValues(path)
     setValue(path, current.some(x => x.権限区分 === 権限)
       ? current.filter(x => x.権限区分 !== 権限)
-      : [...current, { ...従業員マスタ.createNewDisplayData_従業員マスタの権限(), 権限区分: 権限 }], { shouldDirty: true })
+      : [...current, { ...従業員マスタ.createNewDisplayData_権限(), 権限区分: 権限 }], { shouldDirty: true })
   })
 
   // 一覧のグリッド。削除フラグの立った行は、復元ボタン以外を読み取り専用にする
@@ -201,13 +201,13 @@ function create権限Column(
     defaultWidth: 112,
     isReadOnly: row => row.willBeDeleted,
     renderHeader: () => <div className="px-1 text-sm truncate select-none" title={権限}>{権限}</div>,
-    getValuesForRender: row => [row.従業員.従業員マスタの権限.some(x => x.権限区分 === 権限)] as const,
+    getValuesForRender: row => [row.従業員.権限.some(x => x.権限区分 === 権限)] as const,
     renderBody: ({ deps: [checked], rowKey, isReadOnly }) => (
       <label className={`flex-1 px-1 border border-transparent ${isReadOnly ? '' : 'bg-white cursor-pointer'}`}>
         <input type="checkbox" tabIndex={-1} checked={checked} onChange={() => onToggle(rowKey, 権限)} disabled={isReadOnly} />
       </label>
     ),
-    cellToText: row => row.従業員.従業員マスタの権限.some(x => x.権限区分 === 権限) ? 'true' : 'false',
+    cellToText: row => row.従業員.権限.some(x => x.権限区分 === 権限) ? 'true' : 'false',
     onCellKeyDown: ({ row, rowKey, event }) => {
       if (event.key !== ' ' && event.code !== 'Space') return
       // スペースキーをそのままにするとキー入力による編集開始になるので止める
@@ -223,7 +223,7 @@ function create権限Column(
  */
 function mark権限ChangedRows(searched: 従業員一括更新Parameter.DisplayData, current: 従業員一括更新Parameter.DisplayData) {
   const to権限Set = (row: 従業員一括更新Parameter.DisplayData['更新対象従業員一覧'][number]) =>
-    new Set(row.従業員.従業員マスタの権限.map(x => x.権限区分))
+    new Set(row.従業員.権限.map(x => x.権限区分))
   const searchedRows = new Map(searched.更新対象従業員一覧.map(row => [row.instanceId, row]))
 
   for (const row of current.更新対象従業員一覧) {

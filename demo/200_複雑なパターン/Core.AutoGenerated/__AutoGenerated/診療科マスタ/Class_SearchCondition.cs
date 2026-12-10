@@ -51,7 +51,7 @@ public partial class 診療科マスタSearchConditionFilter {
     [NijoAttr.DbName("PHONE"), NijoAttr.MaxLength(20)]
     public string? 電話番号 { get; set; }
     [NijoAttr.DbName("STORE_ADDRESS")]
-    public 診療科マスタの住所SearchConditionFilter 診療科マスタの住所 { get; set; } = new();
+    public 診療科マスタの住所SearchConditionFilter 住所 { get; set; } = new();
     [NijoAttr.DbName("BUSINESS_HOURS")]
     public 診療時間SearchConditionFilter 診療時間 { get; set; } = new();
     [NijoAttr.DbName("MANAGER_ID")]

@@ -286,8 +286,8 @@ return new() { 売上SEQ = result.Updated.売上SEQ };
 
 ```csharp
 command.TryValidate(out var validated, out var errors);
-if (command.売上の売上明細.Count == 0) {
-    errors.売上の売上明細.AddError("売上明細は1件以上必要です。");
+if (command.売上明細.Count == 0) {
+    errors.売上明細.AddError("売上明細は1件以上必要です。");
 }
 errors.CopyTo(messages);
 

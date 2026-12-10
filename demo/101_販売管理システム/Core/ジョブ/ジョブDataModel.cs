@@ -72,7 +72,7 @@ partial class OverridedApplicationService {
         LoginUser? loginUser = null;
         if (起動したユーザー != null) {
             var employee = await DbContext.従業員DbSet
-                .Include(e => e.従業員の権限)
+                .Include(e => e.権限)
                 .SingleOrDefaultAsync(e => e.従業員番号 == 起動したユーザー);
             if (employee != null) loginUser = LoginUser.From(employee);
         }

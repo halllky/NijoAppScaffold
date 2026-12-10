@@ -75,7 +75,7 @@ internal sealed class DataStructuresSection : Section {
     private static void ValidateMemberNames(XElement aggregate, SchemaParseContext context, SchemaValidationErrors errors) {
         var appeared = new HashSet<string>();
         foreach (var member in aggregate.Elements()) {
-            var physicalName = context.GetPhysicalName(member);
+            var physicalName = member.Name.LocalName;
             if (!appeared.Add(physicalName)) {
                 errors.Add(member, $"同じ親の下で物理名'{physicalName}'が重複しています。");
             }

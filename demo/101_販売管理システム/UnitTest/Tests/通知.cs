@@ -189,7 +189,7 @@ partial class DB接続あり_更新あり {
             パスワード = [1],
             SALT = [1],
             Version = 0,
-            従業員の権限 = 権限.Select(x => new 従業員の権限DbEntity { 権限区分 = x }).ToList(),
+            権限 = 権限.Select(x => new 従業員の権限DbEntity { 権限区分 = x }).ToList(),
         });
         await db.SaveChangesAsync();
         db.ChangeTracker.Clear();

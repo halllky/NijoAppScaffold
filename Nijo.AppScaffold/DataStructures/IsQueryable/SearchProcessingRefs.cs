@@ -20,11 +20,11 @@ namespace Nijo.DataStructures.IsQueryable {
 
         private string ActionLoad => $"load-refs-{_entryAggregate.LatinName.ToKebabCase()}";
 
-        private string ValidateMethod => $"ValidateRefSearchCondition{_entryAggregate.PhysicalName}";
-        private string LoadMethod => $"LoadRefs{_entryAggregate.PhysicalName}Async";
-        private string OnAfterLoadMethod => $"OnAfterLoadedRef{_entryAggregate.PhysicalName}";
-        private string CsInstanceName => OperationCatalog.GetCsInstanceName($"RefTo{_entryAggregate.PhysicalName}");
-        private string ToRefTarget => $"To{_entryAggregate.PhysicalName}RefTarget";
+        private string ValidateMethod => $"ValidateRefSearchCondition{_entryAggregate.TypePhysicalName}";
+        private string LoadMethod => $"LoadRefs{_entryAggregate.TypePhysicalName}Async";
+        private string OnAfterLoadMethod => $"OnAfterLoadedRef{_entryAggregate.TypePhysicalName}";
+        private string CsInstanceName => OperationCatalog.GetCsInstanceName($"RefTo{_entryAggregate.TypePhysicalName}");
+        private string ToRefTarget => $"To{_entryAggregate.TypePhysicalName}RefTarget";
 
 
         /// <summary>

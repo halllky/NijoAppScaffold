@@ -15,7 +15,7 @@ export type SearchCondition = Util.SearchConditionBaseType<SearchConditionFilter
 export type SearchConditionFilter = {
   従業員番号?: string | null
   氏名?: string | null
-  従業員マスタの権限: {
+  権限: {
     権限区分?: { 'システム管理者'?: boolean | null, '入荷担当'?: boolean | null, '販売担当'?: boolean | null }
   }
   Version?: { from?: string | null; to?: string | null }
@@ -52,7 +52,7 @@ export type DisplayData = {
    */
   Version?: string | null
   /** 権限 */
-  従業員マスタの権限: DisplayData_従業員マスタの権限[]
+  権限: DisplayData_権限[]
 
   /** このデータがDBに保存済みかどうか */
   existsInDatabase: boolean
@@ -62,7 +62,7 @@ export type DisplayData = {
   willBeDeleted: boolean
 }
 /** 権限の画面表示用データ。 */
-export type DisplayData_従業員マスタの権限 = {
+export type DisplayData_権限 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -102,7 +102,7 @@ export function createNewSearchCondition(): SearchCondition {
     filter: {
       従業員番号: '',
       氏名: '',
-      従業員マスタの権限: {
+      権限: {
         権限区分: { 'システム管理者': false, '入荷担当': false, '販売担当': false },
       },
       Version: { from: '', to: '' },
@@ -135,11 +135,11 @@ export function createNewDisplayData(): DisplayData {
     existsInDatabase: false,
     willBeChanged: true,
     willBeDeleted: false,
-    従業員マスタの権限: [],
+    権限: [],
   }
 }
 /** 権限の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData_従業員マスタの権限(): DisplayData_従業員マスタの権限 {
+export function createNewDisplayData_権限(): DisplayData_権限 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -198,8 +198,8 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
   // * 配列の長さが変わっている
   // * 要素の並び替えが発生している（instanceId 基準）
   // * 配列の要素を instanceId で突合しそれぞれの値を比較
-  const leftIds = left.従業員マスタの権限?.map(x => x.instanceId) ?? [];
-  const rightIds = right.従業員マスタの権限?.map(x => x.instanceId) ?? [];
+  const leftIds = left.権限?.map(x => x.instanceId) ?? [];
+  const rightIds = right.権限?.map(x => x.instanceId) ?? [];
   if (leftIds.length !== rightIds.length) {
     areEqual = false;
   } else {
@@ -211,14 +211,14 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     }
   }
   
-  const leftDict = new Map(left.従業員マスタの権限?.map(x => [x.instanceId, x]) ?? []);
-  const rightDict = new Map(right.従業員マスタの権限?.map(x => [x.instanceId, x]) ?? []);
+  const leftDict = new Map(left.権限?.map(x => [x.instanceId, x]) ?? []);
+  const rightDict = new Map(right.権限?.map(x => [x.instanceId, x]) ?? []);
   for (const instanceId of Array.from(new Set([...leftIds, ...rightIds]))) {
     const x = leftDict.get(instanceId);
     const y = rightDict.get(instanceId);
     if (!x && y && option?.setRightObjectWillBeChanged) y.willBeChanged = true;
     if (!x || !y) continue;
-    if (areEqual従業員マスタの権限(x, y, compareFunction)) {
+    if (areEqual権限(x, y, compareFunction)) {
       if (option?.setRightObjectWillBeChanged) y.willBeChanged = false;
     } else {
       if (option?.setRightObjectWillBeChanged) y.willBeChanged = true;
@@ -238,7 +238,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     return true;
   }
 
-  function areEqual従業員マスタの権限(left: DisplayData_従業員マスタの権限, right: DisplayData_従業員マスタの権限, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual権限(left: DisplayData_権限, right: DisplayData_権限, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Enum', left.権限区分, right.権限区分, '権限区分')) return false;
     if ((left.willBeDeleted ?? false) !== (right.willBeDeleted ?? false)) return false;
     return true;
@@ -271,7 +271,7 @@ export const metadata = {
     comment: '@[従業員](659bf33a-c624-4e67-96a9-460809d70995) のマスタ画面表示用データ。',
     operationAccessLevel: '権限で指定',
     operationAccessRole: ['システム管理者'],
-    members: ['従業員番号', '氏名', '従業員マスタの権限', 'Version'],
+    members: ['従業員番号', '氏名', '権限', 'Version'],
   },
   displayData: {
     '従業員番号': {
@@ -301,17 +301,17 @@ export const metadata = {
       displayName: 'Version',
       comment: '楽観排他制御用',
     },
-    '従業員マスタの権限': {
+    '権限': {
       kind: 'children',
       parent: null,
       isOutsideTree: false,
       uniqueId: 'ac564251-087c-4545-8800-032fdd129fef',
-      displayName: '従業員マスタの権限',
-      members: ['従業員マスタの権限.権限区分'],
+      displayName: '権限',
+      members: ['権限.権限区分'],
     },
-    '従業員マスタの権限.権限区分': {
+    '権限.権限区分': {
       kind: 'value',
-      parent: '従業員マスタの権限',
+      parent: '権限',
       isOutsideTree: false,
       uniqueId: 'e999e4e8-b28c-47f5-89f8-d68d08aad589',
       enumType: '権限区分',
@@ -337,17 +337,17 @@ export const metadata = {
       type: 'word',
       displayName: '氏名',
     },
-    '従業員マスタの権限': {
+    '権限': {
       kind: 'child',
       parent: null,
       isOutsideTree: false,
       uniqueId: 'ac564251-087c-4545-8800-032fdd129fef',
-      displayName: '従業員マスタの権限',
-      members: ['従業員マスタの権限.権限区分'],
+      displayName: '権限',
+      members: ['権限.権限区分'],
     },
-    '従業員マスタの権限.権限区分': {
+    '権限.権限区分': {
       kind: 'value',
-      parent: '従業員マスタの権限',
+      parent: '権限',
       isOutsideTree: false,
       uniqueId: 'e999e4e8-b28c-47f5-89f8-d68d08aad589',
       enumType: '権限区分',

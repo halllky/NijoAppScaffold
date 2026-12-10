@@ -18,8 +18,8 @@ namespace Nijo.DataStructures.Structure {
         public StructureDisplayDataMessageContainer(AggregateBase aggregate) : base(aggregate) {
         }
 
-        internal override string CsClassName => $"{_aggregate.PhysicalName}Messages";
-        internal override string TsTypeName => $"{_aggregate.PhysicalName}Messages";
+        internal override string CsClassName => $"{_aggregate.TypePhysicalName}Messages";
+        internal override string TsTypeName => $"{_aggregate.TypePhysicalName}Messages";
 
         protected override IEnumerable<MessageContainer.IMember> GetMembers() {
             var plainStructure = _aggregate is RootAggregate root

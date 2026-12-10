@@ -59,7 +59,7 @@ public partial class 患者マスタSearchConditionFilter {
     [NijoAttr.DbName("PHONE"), NijoAttr.MaxLength(20)]
     public string? 電話番号 { get; set; }
     [NijoAttr.DbName("CUSTOMER_ADDRESS")]
-    public 患者マスタの住所SearchConditionFilter 患者マスタの住所 { get; set; } = new();
+    public 患者マスタの住所SearchConditionFilter 住所 { get; set; } = new();
     [NijoAttr.DbName("MEMBERSHIP")]
     public 患者情報SearchConditionFilter 患者情報 { get; set; } = new();
 }
@@ -83,7 +83,7 @@ public partial class 患者情報SearchConditionFilter {
     [NijoAttr.DbName("LAST_VISIT")]
     public FromTo<DateOnly?>? 最終受診日 { get; set; }
     [NijoAttr.DbName("POINT_HISTORY")]
-    public 患者情報の診療履歴SearchConditionFilter 患者情報の診療履歴 { get; set; } = new();
+    public 患者情報の診療履歴SearchConditionFilter 診療履歴 { get; set; } = new();
 }
 [NijoAttr.DbName("POINT_HISTORY")]
 public partial class 患者情報の診療履歴SearchConditionFilter {

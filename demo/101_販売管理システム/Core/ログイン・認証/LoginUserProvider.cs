@@ -69,7 +69,7 @@ public class LoginUserProvider : ICurrentUser {
         var dbContext = _serviceProvider.GetRequiredService<OverridedDbContext>();
         var dbEntity = dbContext.セッションDbSet
             .Include(e => e.ユーザ!)
-            .ThenInclude(e => e.従業員の権限)
+            .ThenInclude(e => e.権限)
             .SingleOrDefault(e => e.セッションキー == storedKey);
 
         // ログアウトした場合や、DBの古いデータが掃除された場合など

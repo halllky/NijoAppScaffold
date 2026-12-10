@@ -31,7 +31,7 @@ namespace Nijo.DataStructures.Aggregates {
         XElement ISchemaPathNode.XElement => XElement;
         public ISchemaPathNode? PreviousNode { get; }
 
-        public string PhysicalName => _ctx.GetPhysicalName(XElement);
+        public string PhysicalName => XElement.Name.LocalName;
         public string DisplayName => XElement.GetDisplayName();
         public string DbName => DbNameOption.GetDbName(XElement);
         public decimal Order => XElement.ElementsBeforeSelf().Count();

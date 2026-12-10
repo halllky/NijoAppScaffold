@@ -132,21 +132,21 @@ function P201_入荷詳細(props: {
   // 添付書類。ファイルを選ぶと一時保存の API に送り、送り終わったファイルを行として足す。
   // 送っている間に保存すると、そのファイルが添付されないまま保存されるので、保存のボタンを押せないようにする
   const [uploading, setUploading] = React.useState(false)
-  const { append: appendAttachmentRow, remove: removeAttachmentRow } = RHF.useFieldArray({ control, name: '入荷詳細の添付書類' })
-  const handleUploaded = useEvent((file: 入荷詳細.DisplayData_入荷詳細の添付書類['ファイル']) => {
-    const newRow = 入荷詳細.createNewDisplayData_入荷詳細の添付書類()
+  const { append: appendAttachmentRow, remove: removeAttachmentRow } = RHF.useFieldArray({ control, name: '添付書類' })
+  const handleUploaded = useEvent((file: 入荷詳細.DisplayData_添付書類['ファイル']) => {
+    const newRow = 入荷詳細.createNewDisplayData_添付書類()
     newRow.ファイル = file
     appendAttachmentRow(newRow, { shouldFocus: false })
   })
   const handleRemoveAttachmentRow = useEvent((instanceId: string) => {
-    const index = getValues('入荷詳細の添付書類').findIndex(row => row.instanceId === instanceId)
+    const index = getValues('添付書類').findIndex(row => row.instanceId === instanceId)
     if (index !== -1) removeAttachmentRow(index)
   })
 
   // 添付書類のグリッド
-  const [attachmentGridProps, attachmentRowMessages] = useEditableGrid('入荷詳細の添付書類', {
+  const [attachmentGridProps, attachmentRowMessages] = useEditableGrid('添付書類', {
     columns: col => [
-      ReadOnlyColumn.link<入荷詳細.DisplayData_入荷詳細の添付書類>(row => toAttachmentGridLinks(row.ファイル), { columnId: 'ファイル', header: 'ファイル', defaultWidth: 320 }),
+      ReadOnlyColumn.link<入荷詳細.DisplayData_添付書類>(row => toAttachmentGridLinks(row.ファイル), { columnId: 'ファイル', header: 'ファイル', defaultWidth: 320 }),
       col.text('備考', { defaultWidth: 360 }),
       col.button('削除', (_, rowKey) => handleRemoveAttachmentRow(rowKey), { defaultWidth: 64, disableResizing: true }),
     ],
@@ -243,7 +243,7 @@ function P201_入荷詳細(props: {
 
           {/* 添付書類。何の書類かは備考に書く */}
           <FieldLabel
-            name="入荷詳細の添付書類"
+            name="添付書類"
             vertical
             afterLabel={(
               <AttachmentUploadButton

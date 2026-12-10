@@ -40,8 +40,8 @@ namespace Nijo.DataStructures.IsStored {
             private readonly GenericLookupRefToInfo.Info? _genericLookupInfo;
 
             public string ClassName => _genericLookupInfo == null
-                ? $"{_aggregate.PhysicalName}Key"
-                : $"{_aggregate.PhysicalName}PartialKey";
+                ? $"{_aggregate.TypePhysicalName}Key"
+                : $"{_aggregate.TypePhysicalName}PartialKey";
             /// <summary>このキーと楽観排他制御で期待するバージョンをセットで表すクラスの名前</summary>
             internal string ClassNameWithVersion => $"{ClassName}WithVersion";
             string IKeyClassMember.GetTypeName(E_CsTs csts) => ClassName;

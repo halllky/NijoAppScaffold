@@ -161,7 +161,7 @@ namespace Nijo.DataStructures.IsQueryable {
         internal class Entry : DisplayDataRefBase, ICreatablePresentationLayerStructure {
             internal Entry(AggregateBase aggregate) : base(aggregate) { }
 
-            public override string CsClassName => $"{base.Aggregate.PhysicalName}RefTarget";
+            public override string CsClassName => $"{base.Aggregate.TypePhysicalName}RefTarget";
             public override string TsTypeName => TypeScriptSectionRootModule.GetExportName(base.Aggregate, "RefTarget");
             string IPresentationLayerStructure.CsClassName => CsClassName;
             AggregateBase ICreatablePresentationLayerStructure.Aggregate => base.Aggregate;
@@ -303,8 +303,8 @@ namespace Nijo.DataStructures.IsQueryable {
             public string PhysicalName => _member.PhysicalName;
             public string DisplayName => _member.DisplayName;
             public string GetTypeName(E_CsTs csts) => csts == E_CsTs.CSharp
-                ? $"{_member.PhysicalName}RefTargetVia{_member.PreviousNode!.XElement.Name.LocalName.ToCSharpSafe()}"
-                : $"{_member.PhysicalName}RefTargetVia{_member.PreviousNode!.XElement.Name.LocalName.ToCSharpSafe()}";
+                ? $"{_member.TypePhysicalName}RefTargetVia{_member.PreviousNode!.XElement.Name.LocalName.ToCSharpSafe()}"
+                : $"{_member.TypePhysicalName}RefTargetVia{_member.PreviousNode!.XElement.Name.LocalName.ToCSharpSafe()}";
             public override string CsClassName => GetTypeName(E_CsTs.CSharp);
             public override string TsTypeName => throw new InvalidOperationException("このオブジェクトはTSの名前つきの型ではない");
 
@@ -343,7 +343,7 @@ namespace Nijo.DataStructures.IsQueryable {
 
             public string PhysicalName => ChildrenAggregate.PhysicalName;
             public string DisplayName => ChildrenAggregate.DisplayName;
-            public string GetTypeName(E_CsTs csts) => $"{ChildrenAggregate.PhysicalName}RefTargetVia{ChildrenAggregate.PreviousNode!.XElement.Name.LocalName.ToCSharpSafe()}";
+            public string GetTypeName(E_CsTs csts) => $"{ChildrenAggregate.TypePhysicalName}RefTargetVia{ChildrenAggregate.PreviousNode!.XElement.Name.LocalName.ToCSharpSafe()}";
             public override string CsClassName => GetTypeName(E_CsTs.CSharp);
             public override string TsTypeName => throw new InvalidOperationException("このオブジェクトはTSの名前つきの型ではない");
 
@@ -380,7 +380,7 @@ namespace Nijo.DataStructures.IsQueryable {
 
             public string PhysicalName => "Parent";
             public string DisplayName => _parent.DisplayName;
-            public string GetTypeName(E_CsTs csts) => $"{_parent.PhysicalName}RefTargetVia{_parent.PreviousNode!.XElement.Name.LocalName.ToCSharpSafe()}";
+            public string GetTypeName(E_CsTs csts) => $"{_parent.TypePhysicalName}RefTargetVia{_parent.PreviousNode!.XElement.Name.LocalName.ToCSharpSafe()}";
             public override string CsClassName => GetTypeName(E_CsTs.CSharp);
             public override string TsTypeName => throw new InvalidOperationException("このオブジェクトはTSの名前つきの型ではない");
 

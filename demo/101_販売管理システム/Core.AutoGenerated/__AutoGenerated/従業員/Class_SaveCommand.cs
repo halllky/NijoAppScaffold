@@ -64,7 +64,7 @@ public partial class 従業員CreateCommand : 従業員SaveCommand, ISaveCommand
     [NijoAttr.IsNotNull, NijoAttr.Masking]
     public byte[]? SALT { get; set; }
     /// <summary>権限</summary>
-    public List<従業員の権限CreateCommand> 従業員の権限 { get; set; } = [];
+    public List<従業員の権限CreateCommand> 権限 { get; set; } = [];
 
     /// <summary>
     /// このインスタンスの現時点の値を、このインスタンスと参照を共有しない Entity Framework Core のエンティティに変換します。
@@ -75,7 +75,7 @@ public partial class 従業員CreateCommand : 従業員SaveCommand, ISaveCommand
             氏名 = this.氏名,
             パスワード = this.パスワード?.ToArray(),
             SALT = this.SALT?.ToArray(),
-            従業員の権限 = this.従業員の権限?.Select(x => new 従業員の権限DbEntity {
+            権限 = this.権限?.Select(x => new 従業員の権限DbEntity {
                 Parent_従業員番号 = this.従業員番号,
                 権限区分 = x.権限区分,
             }).ToHashSet() ?? [],
@@ -121,12 +121,12 @@ public partial class 従業員CreateCommand : 従業員SaveCommand, ISaveCommand
         if ((errorMessage = _dbContext.ValidateRequired(this.SALT, "SALT")) is not null) {
             messages.SALT.AddError(errorMessage);
         }
-        for (var i = 0; i < this.従業員の権限.Count; i++) {
-            var item = this.従業員の権限[i];
+        for (var i = 0; i < this.権限.Count; i++) {
+            var item = this.権限[i];
         
             // 権限区分
             if ((errorMessage = _dbContext.ValidateRequired(item.権限区分, "権限区分")) is not null) {
-                messages.従業員の権限[i].権限区分.AddError(errorMessage);
+                messages.権限[i].権限区分.AddError(errorMessage);
             }
         }
     }
@@ -182,7 +182,7 @@ public partial class 従業員CreateCommand : 従業員SaveCommand, ISaveCommand
             dbEntity.CreateUser = _command._dbContext.CurrentUser.Name;
             dbEntity.UpdateUser = _command._dbContext.CurrentUser.Name;
             tracked.Add(dbEntity);
-            var new従業員の権限_0 = dbEntity.従業員の権限?.OfType<従業員の権限DbEntity>() ?? [];
+            var new従業員の権限_0 = dbEntity.権限?.OfType<従業員の権限DbEntity>() ?? [];
             foreach (var a in new従業員の権限_0) {
                 a.CreatedAt = _command._dbContext.CurrentTime.Value;
                 a.UpdatedAt = _command._dbContext.CurrentTime.Value;
@@ -234,7 +234,7 @@ public partial class 従業員UpdateCommand : 従業員SaveCommand, ISaveCommand
     [NijoAttr.IsNotNull, NijoAttr.Masking]
     public byte[]? SALT { get; set; }
     /// <summary>権限</summary>
-    public List<従業員の権限UpdateCommand> 従業員の権限 { get; set; } = [];
+    public List<従業員の権限UpdateCommand> 権限 { get; set; } = [];
 
     /// <summary>
     /// このコマンドと同じデータの削除コマンドを返します。
@@ -251,7 +251,7 @@ public partial class 従業員UpdateCommand : 従業員SaveCommand, ISaveCommand
             氏名 = this.氏名,
             パスワード = this.パスワード?.ToArray(),
             SALT = this.SALT?.ToArray(),
-            従業員の権限 = this.従業員の権限?.Select(x => new 従業員の権限DbEntity {
+            権限 = this.権限?.Select(x => new 従業員の権限DbEntity {
                 Parent_従業員番号 = this.従業員番号,
                 権限区分 = x.権限区分,
             }).ToHashSet() ?? [],
@@ -267,7 +267,7 @@ public partial class 従業員UpdateCommand : 従業員SaveCommand, ISaveCommand
             氏名 = dbEntity.氏名,
             パスワード = dbEntity.パスワード,
             SALT = dbEntity.SALT,
-            従業員の権限 = dbEntity.従業員の権限?.Select(x => new 従業員の権限UpdateCommand() {
+            権限 = dbEntity.権限?.Select(x => new 従業員の権限UpdateCommand() {
                 権限区分 = x.権限区分,
             }).ToList() ?? [],
         };
@@ -314,12 +314,12 @@ public partial class 従業員UpdateCommand : 従業員SaveCommand, ISaveCommand
         if ((errorMessage = _dbContext.ValidateRequired(this.SALT, "SALT")) is not null) {
             messages.SALT.AddError(errorMessage);
         }
-        for (var i = 0; i < this.従業員の権限.Count; i++) {
-            var item = this.従業員の権限[i];
+        for (var i = 0; i < this.権限.Count; i++) {
+            var item = this.権限[i];
         
             // 権限区分
             if ((errorMessage = _dbContext.ValidateRequired(item.権限区分, "権限区分")) is not null) {
-                messages.従業員の権限[i].権限区分.AddError(errorMessage);
+                messages.権限[i].権限区分.AddError(errorMessage);
             }
         }
     }
@@ -381,8 +381,8 @@ public partial class 従業員UpdateCommand : 従業員SaveCommand, ISaveCommand
             entry.State = EntityState.Modified;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
         
-            var before従業員の権限_0 = beforeDbEntity.従業員の権限?.OfType<従業員の権限DbEntity>() ?? [];
-            var after従業員の権限_0 = afterDbEntity.従業員の権限?.OfType<従業員の権限DbEntity>() ?? [];
+            var before従業員の権限_0 = beforeDbEntity.権限?.OfType<従業員の権限DbEntity>() ?? [];
+            var after従業員の権限_0 = afterDbEntity.権限?.OfType<従業員の権限DbEntity>() ?? [];
             foreach (var a in after従業員の権限_0) {
                 var b = before従業員の権限_0.SingleOrDefault(b => b.KeyEquals(a));
                 tracked.Add(a);
@@ -466,7 +466,7 @@ public partial class 従業員DeleteCommand : 従業員SaveCommand, ISaveCommand
             entry.State = EntityState.Deleted;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
             entry.Property(e => e.Version).CurrentValue = _command._expectedVersion;
-            var deleting従業員の権限_0 = dbEntity.従業員の権限?.OfType<従業員の権限DbEntity>() ?? [];
+            var deleting従業員の権限_0 = dbEntity.権限?.OfType<従業員の権限DbEntity>() ?? [];
             foreach (var a in deleting従業員の権限_0) {
                 tracked.Add(a);
                 _command._dbContext.Entry(a).State = EntityState.Deleted;

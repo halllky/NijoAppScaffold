@@ -74,7 +74,7 @@ public partial class 患者マスタCreateCommand : 患者マスタSaveCommand, 
     public string? 電話番号 { get; set; }
     /// <summary>住所</summary>
     [NijoAttr.DbName("CUSTOMER_ADDRESS")]
-    public 患者マスタの住所CreateCommand? 患者マスタの住所 { get; set; }
+    public 患者マスタの住所CreateCommand? 住所 { get; set; }
     /// <summary>患者情報</summary>
     [NijoAttr.DbName("MEMBERSHIP")]
     public 患者情報CreateCommand? 患者情報 { get; set; }
@@ -91,19 +91,19 @@ public partial class 患者マスタCreateCommand : 患者マスタSaveCommand, 
             性別 = this.性別,
             メールアドレス = this.メールアドレス,
             電話番号 = this.電話番号,
-            患者マスタの住所 = this.患者マスタの住所 == null ? null : new() {
+            住所 = this.住所 == null ? null : new() {
                 Parent_患者ID = this.患者ID,
-                郵便番号 = this.患者マスタの住所?.郵便番号,
-                都道府県 = this.患者マスタの住所?.都道府県,
-                市区町村 = this.患者マスタの住所?.市区町村,
-                番地建物名 = this.患者マスタの住所?.番地建物名,
+                郵便番号 = this.住所?.郵便番号,
+                都道府県 = this.住所?.都道府県,
+                市区町村 = this.住所?.市区町村,
+                番地建物名 = this.住所?.番地建物名,
             },
             患者情報 = this.患者情報 == null ? null : new() {
                 Parent_患者ID = this.患者ID,
                 患者分類 = this.患者情報?.患者分類,
                 初診日 = this.患者情報?.初診日,
                 最終受診日 = this.患者情報?.最終受診日,
-                患者情報の診療履歴 = this.患者情報?.患者情報の診療履歴?.Select(x1 => new 患者情報の診療履歴DbEntity {
+                診療履歴 = this.患者情報?.診療履歴?.Select(x1 => new 患者情報の診療履歴DbEntity {
                     Parent_Parent_患者ID = this.患者ID,
                     履歴ID = x1.履歴ID,
                     日付 = x1.日付,
@@ -146,12 +146,12 @@ public partial class 患者マスタCreateCommand : 患者マスタSaveCommand, 
             messages.氏名.AddError(errorMessage);
         }
         if (this.患者情報 != null) {
-            for (var j = 0; j < this.患者情報.患者情報の診療履歴.Count; j++) {
-                var item1 = this.患者情報.患者情報の診療履歴[j];
+            for (var j = 0; j < this.患者情報.診療履歴.Count; j++) {
+                var item1 = this.患者情報.診療履歴[j];
             
                 // 履歴ID
                 if ((errorMessage = _dbContext.ValidateRequired(item1.履歴ID, "履歴ID")) is not null) {
-                    messages.患者情報.患者情報の診療履歴[j].履歴ID.AddError(errorMessage);
+                    messages.患者情報.診療履歴[j].履歴ID.AddError(errorMessage);
                 }
             }
         }
@@ -187,35 +187,35 @@ public partial class 患者マスタCreateCommand : 患者マスタSaveCommand, 
         if ((errorMessage = _dbContext.ValidateMaxLength(this.電話番号, 20, "電話番号")) is not null) {
             messages.電話番号.AddError(errorMessage);
         }
-        if (this.患者マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.患者マスタの住所.郵便番号, 8, "郵便番号")) is not null) {
-                messages.患者マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.郵便番号, 8, "郵便番号")) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
             // 都道府県
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.患者マスタの住所.都道府県, 10, "都道府県")) is not null) {
-                messages.患者マスタの住所.都道府県.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.都道府県, 10, "都道府県")) is not null) {
+                messages.住所.都道府県.AddError(errorMessage);
             }
             // 市区町村
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.患者マスタの住所.市区町村, 20, "市区町村")) is not null) {
-                messages.患者マスタの住所.市区町村.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.市区町村, 20, "市区町村")) is not null) {
+                messages.住所.市区町村.AddError(errorMessage);
             }
             // 番地建物名
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.患者マスタの住所.番地建物名, 100, "番地建物名")) is not null) {
-                messages.患者マスタの住所.番地建物名.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.番地建物名, 100, "番地建物名")) is not null) {
+                messages.住所.番地建物名.AddError(errorMessage);
             }
         }
         if (this.患者情報 != null) {
-            for (var j = 0; j < this.患者情報.患者情報の診療履歴.Count; j++) {
-                var item1 = this.患者情報.患者情報の診療履歴[j];
+            for (var j = 0; j < this.患者情報.診療履歴.Count; j++) {
+                var item1 = this.患者情報.診療履歴[j];
             
                 // 履歴ID
                 if ((errorMessage = _dbContext.ValidateMaxLength(item1.履歴ID, 36, "履歴ID")) is not null) {
-                    messages.患者情報.患者情報の診療履歴[j].履歴ID.AddError(errorMessage);
+                    messages.患者情報.診療履歴[j].履歴ID.AddError(errorMessage);
                 }
                 // 診療内容
                 if ((errorMessage = _dbContext.ValidateMaxLength(item1.診療内容, 100, "診療内容")) is not null) {
-                    messages.患者情報.患者情報の診療履歴[j].診療内容.AddError(errorMessage);
+                    messages.患者情報.診療履歴[j].診療内容.AddError(errorMessage);
                 }
             }
         }
@@ -256,7 +256,7 @@ public partial class 患者マスタCreateCommand : 患者マスタSaveCommand, 
             dbEntity.CreateUser = _command._dbContext.CurrentUser.Name;
             dbEntity.UpdateUser = _command._dbContext.CurrentUser.Name;
             tracked.Add(dbEntity);
-            var new患者マスタの住所_0 = dbEntity.患者マスタの住所;
+            var new患者マスタの住所_0 = dbEntity.住所;
             if (new患者マスタの住所_0 != null) {
                 new患者マスタの住所_0.CreatedAt = _command._dbContext.CurrentTime.Value;
                 new患者マスタの住所_0.UpdatedAt = _command._dbContext.CurrentTime.Value;
@@ -272,7 +272,7 @@ public partial class 患者マスタCreateCommand : 患者マスタSaveCommand, 
                 new患者情報_1.UpdateUser = _command._dbContext.CurrentUser.Name;
                 tracked.Add(new患者情報_1);
             }
-            var new患者情報の診療履歴_2 = dbEntity.患者情報?.患者情報の診療履歴?.OfType<患者情報の診療履歴DbEntity>() ?? [];
+            var new患者情報の診療履歴_2 = dbEntity.患者情報?.診療履歴?.OfType<患者情報の診療履歴DbEntity>() ?? [];
             foreach (var a in new患者情報の診療履歴_2) {
                 a.CreatedAt = _command._dbContext.CurrentTime.Value;
                 a.UpdatedAt = _command._dbContext.CurrentTime.Value;
@@ -319,7 +319,7 @@ public partial class 患者情報CreateCommand {
     public required DateOnly? 最終受診日 { get; set; }
     /// <summary>診療履歴</summary>
     [NijoAttr.DbName("POINT_HISTORY")]
-    public required List<患者情報の診療履歴CreateCommand> 患者情報の診療履歴 { get; set; }
+    public required List<患者情報の診療履歴CreateCommand> 診療履歴 { get; set; }
 }
 /// <summary>
 /// 診療履歴 の新規登録コマンド
@@ -380,7 +380,7 @@ public partial class 患者マスタUpdateCommand : 患者マスタSaveCommand, 
     public string? 電話番号 { get; set; }
     /// <summary>住所</summary>
     [NijoAttr.DbName("CUSTOMER_ADDRESS")]
-    public 患者マスタの住所UpdateCommand? 患者マスタの住所 { get; set; }
+    public 患者マスタの住所UpdateCommand? 住所 { get; set; }
     /// <summary>患者情報</summary>
     [NijoAttr.DbName("MEMBERSHIP")]
     public 患者情報UpdateCommand? 患者情報 { get; set; }
@@ -403,19 +403,19 @@ public partial class 患者マスタUpdateCommand : 患者マスタSaveCommand, 
             性別 = this.性別,
             メールアドレス = this.メールアドレス,
             電話番号 = this.電話番号,
-            患者マスタの住所 = this.患者マスタの住所 == null ? null : new() {
+            住所 = this.住所 == null ? null : new() {
                 Parent_患者ID = this.患者ID,
-                郵便番号 = this.患者マスタの住所?.郵便番号,
-                都道府県 = this.患者マスタの住所?.都道府県,
-                市区町村 = this.患者マスタの住所?.市区町村,
-                番地建物名 = this.患者マスタの住所?.番地建物名,
+                郵便番号 = this.住所?.郵便番号,
+                都道府県 = this.住所?.都道府県,
+                市区町村 = this.住所?.市区町村,
+                番地建物名 = this.住所?.番地建物名,
             },
             患者情報 = this.患者情報 == null ? null : new() {
                 Parent_患者ID = this.患者ID,
                 患者分類 = this.患者情報?.患者分類,
                 初診日 = this.患者情報?.初診日,
                 最終受診日 = this.患者情報?.最終受診日,
-                患者情報の診療履歴 = this.患者情報?.患者情報の診療履歴?.Select(x1 => new 患者情報の診療履歴DbEntity {
+                診療履歴 = this.患者情報?.診療履歴?.Select(x1 => new 患者情報の診療履歴DbEntity {
                     Parent_Parent_患者ID = this.患者ID,
                     履歴ID = x1.履歴ID,
                     日付 = x1.日付,
@@ -438,17 +438,17 @@ public partial class 患者マスタUpdateCommand : 患者マスタSaveCommand, 
             性別 = dbEntity.性別,
             メールアドレス = dbEntity.メールアドレス,
             電話番号 = dbEntity.電話番号,
-            患者マスタの住所 = dbEntity.患者マスタの住所 == null ? null : new() {
-                郵便番号 = dbEntity.患者マスタの住所?.郵便番号,
-                都道府県 = dbEntity.患者マスタの住所?.都道府県,
-                市区町村 = dbEntity.患者マスタの住所?.市区町村,
-                番地建物名 = dbEntity.患者マスタの住所?.番地建物名,
+            住所 = dbEntity.住所 == null ? null : new() {
+                郵便番号 = dbEntity.住所?.郵便番号,
+                都道府県 = dbEntity.住所?.都道府県,
+                市区町村 = dbEntity.住所?.市区町村,
+                番地建物名 = dbEntity.住所?.番地建物名,
             },
             患者情報 = dbEntity.患者情報 == null ? null : new() {
                 患者分類 = dbEntity.患者情報?.患者分類,
                 初診日 = dbEntity.患者情報?.初診日,
                 最終受診日 = dbEntity.患者情報?.最終受診日,
-                患者情報の診療履歴 = dbEntity.患者情報?.患者情報の診療履歴?.Select(x1 => new 患者情報の診療履歴UpdateCommand() {
+                診療履歴 = dbEntity.患者情報?.診療履歴?.Select(x1 => new 患者情報の診療履歴UpdateCommand() {
                     履歴ID = x1.履歴ID,
                     日付 = x1.日付,
                     診療点数 = x1.診療点数,
@@ -492,12 +492,12 @@ public partial class 患者マスタUpdateCommand : 患者マスタSaveCommand, 
             messages.氏名.AddError(errorMessage);
         }
         if (this.患者情報 != null) {
-            for (var j = 0; j < this.患者情報.患者情報の診療履歴.Count; j++) {
-                var item1 = this.患者情報.患者情報の診療履歴[j];
+            for (var j = 0; j < this.患者情報.診療履歴.Count; j++) {
+                var item1 = this.患者情報.診療履歴[j];
             
                 // 履歴ID
                 if ((errorMessage = _dbContext.ValidateRequired(item1.履歴ID, "履歴ID")) is not null) {
-                    messages.患者情報.患者情報の診療履歴[j].履歴ID.AddError(errorMessage);
+                    messages.患者情報.診療履歴[j].履歴ID.AddError(errorMessage);
                 }
             }
         }
@@ -533,35 +533,35 @@ public partial class 患者マスタUpdateCommand : 患者マスタSaveCommand, 
         if ((errorMessage = _dbContext.ValidateMaxLength(this.電話番号, 20, "電話番号")) is not null) {
             messages.電話番号.AddError(errorMessage);
         }
-        if (this.患者マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.患者マスタの住所.郵便番号, 8, "郵便番号")) is not null) {
-                messages.患者マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.郵便番号, 8, "郵便番号")) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
             // 都道府県
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.患者マスタの住所.都道府県, 10, "都道府県")) is not null) {
-                messages.患者マスタの住所.都道府県.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.都道府県, 10, "都道府県")) is not null) {
+                messages.住所.都道府県.AddError(errorMessage);
             }
             // 市区町村
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.患者マスタの住所.市区町村, 20, "市区町村")) is not null) {
-                messages.患者マスタの住所.市区町村.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.市区町村, 20, "市区町村")) is not null) {
+                messages.住所.市区町村.AddError(errorMessage);
             }
             // 番地建物名
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.患者マスタの住所.番地建物名, 100, "番地建物名")) is not null) {
-                messages.患者マスタの住所.番地建物名.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.番地建物名, 100, "番地建物名")) is not null) {
+                messages.住所.番地建物名.AddError(errorMessage);
             }
         }
         if (this.患者情報 != null) {
-            for (var j = 0; j < this.患者情報.患者情報の診療履歴.Count; j++) {
-                var item1 = this.患者情報.患者情報の診療履歴[j];
+            for (var j = 0; j < this.患者情報.診療履歴.Count; j++) {
+                var item1 = this.患者情報.診療履歴[j];
             
                 // 履歴ID
                 if ((errorMessage = _dbContext.ValidateMaxLength(item1.履歴ID, 36, "履歴ID")) is not null) {
-                    messages.患者情報.患者情報の診療履歴[j].履歴ID.AddError(errorMessage);
+                    messages.患者情報.診療履歴[j].履歴ID.AddError(errorMessage);
                 }
                 // 診療内容
                 if ((errorMessage = _dbContext.ValidateMaxLength(item1.診療内容, 100, "診療内容")) is not null) {
-                    messages.患者情報.患者情報の診療履歴[j].診療内容.AddError(errorMessage);
+                    messages.患者情報.診療履歴[j].診療内容.AddError(errorMessage);
                 }
             }
         }
@@ -608,8 +608,8 @@ public partial class 患者マスタUpdateCommand : 患者マスタSaveCommand, 
             entry.State = EntityState.Modified;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
         
-            var before患者マスタの住所_0 = beforeDbEntity.患者マスタの住所;
-            var after患者マスタの住所_0 = afterDbEntity.患者マスタの住所;
+            var before患者マスタの住所_0 = beforeDbEntity.住所;
+            var after患者マスタの住所_0 = afterDbEntity.住所;
             if (after患者マスタの住所_0 != null) {
                 tracked.Add(after患者マスタの住所_0);
                 if (before患者マスタの住所_0 != null) {
@@ -652,8 +652,8 @@ public partial class 患者マスタUpdateCommand : 患者マスタSaveCommand, 
                 _command._dbContext.Entry(before患者情報_1).State = EntityState.Deleted; // 子テーブルが元々存在するが、更新後に存在しない場合 → DELETE
             }
         
-            var before患者情報の診療履歴_2 = beforeDbEntity.患者情報?.患者情報の診療履歴?.OfType<患者情報の診療履歴DbEntity>() ?? [];
-            var after患者情報の診療履歴_2 = afterDbEntity.患者情報?.患者情報の診療履歴?.OfType<患者情報の診療履歴DbEntity>() ?? [];
+            var before患者情報の診療履歴_2 = beforeDbEntity.患者情報?.診療履歴?.OfType<患者情報の診療履歴DbEntity>() ?? [];
+            var after患者情報の診療履歴_2 = afterDbEntity.患者情報?.診療履歴?.OfType<患者情報の診療履歴DbEntity>() ?? [];
             foreach (var a in after患者情報の診療履歴_2) {
                 var b = before患者情報の診療履歴_2.SingleOrDefault(b => b.KeyEquals(a));
                 tracked.Add(a);
@@ -716,7 +716,7 @@ public partial class 患者情報UpdateCommand {
     public required DateOnly? 最終受診日 { get; set; }
     /// <summary>診療履歴</summary>
     [NijoAttr.DbName("POINT_HISTORY")]
-    public required List<患者情報の診療履歴UpdateCommand> 患者情報の診療履歴 { get; set; }
+    public required List<患者情報の診療履歴UpdateCommand> 診療履歴 { get; set; }
 }
 /// <summary>
 /// 診療履歴 の更新コマンド
@@ -783,7 +783,7 @@ public partial class 患者マスタDeleteCommand : 患者マスタSaveCommand, 
             entry.State = EntityState.Deleted;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
             entry.Property(e => e.Version).CurrentValue = _command._expectedVersion;
-            var deleting患者マスタの住所_0 = dbEntity.患者マスタの住所;
+            var deleting患者マスタの住所_0 = dbEntity.住所;
             if (deleting患者マスタの住所_0 != null) {
                 tracked.Add(deleting患者マスタの住所_0);
                 _command._dbContext.Entry(deleting患者マスタの住所_0).State = EntityState.Deleted;
@@ -793,7 +793,7 @@ public partial class 患者マスタDeleteCommand : 患者マスタSaveCommand, 
                 tracked.Add(deleting患者情報_1);
                 _command._dbContext.Entry(deleting患者情報_1).State = EntityState.Deleted;
             }
-            var deleting患者情報の診療履歴_2 = dbEntity.患者情報?.患者情報の診療履歴?.OfType<患者情報の診療履歴DbEntity>() ?? [];
+            var deleting患者情報の診療履歴_2 = dbEntity.患者情報?.診療履歴?.OfType<患者情報の診療履歴DbEntity>() ?? [];
             foreach (var a in deleting患者情報の診療履歴_2) {
                 tracked.Add(a);
                 _command._dbContext.Entry(a).State = EntityState.Deleted;

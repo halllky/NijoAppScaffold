@@ -35,9 +35,15 @@ namespace Nijo.DataStructures.Aggregates {
         public SchemaParseContext SchemaParseContext => _ctx;
 
         /// <summary>
-        /// 物理名
+        /// 物理名。親集約から見たこの集約の項目名で、プロパティ名、JSONのキー、メッセージのパスなどに使う。
+        /// 親の中でだけ一意であり、スキーマ全体では他の集約と重複しうるので、型名には使わないこと。
         /// </summary>
-        public string PhysicalName => _ctx.GetPhysicalName(XElement);
+        public string PhysicalName => XElement.Name.LocalName;
+        /// <summary>
+        /// 型名に使う物理名。スキーマ全体で一意になる。
+        /// この集約から生成されるクラス名や、スキーマ全体で一意である必要がある識別子に使う。
+        /// </summary>
+        public string TypePhysicalName => _ctx.GetTypePhysicalName(XElement);
         /// <summary>
         /// 表示用名称
         /// </summary>

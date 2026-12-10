@@ -13,14 +13,12 @@ namespace Nijo.StaticEnums {
     /// </summary>
     internal class StaticEnumValueDef {
 
-        internal StaticEnumValueDef(XElement xElement, SchemaParseContext ctx) {
+        internal StaticEnumValueDef(XElement xElement) {
             _xElement = xElement;
-            _ctx = ctx;
         }
         private readonly XElement _xElement;
-        private readonly SchemaParseContext _ctx;
 
-        public string PhysicalName => _ctx.GetPhysicalName(_xElement);
+        public string PhysicalName => _xElement.Name.LocalName;
         public string DisplayName => _xElement.GetDisplayName();
         public int EnumValue => int.Parse(_xElement.Attribute(StaticEnumKeyOption.ATTRIBUTE_NAME)?.Value ?? throw new InvalidOperationException());
     }

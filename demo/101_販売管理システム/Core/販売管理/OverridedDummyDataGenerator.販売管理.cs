@@ -150,7 +150,7 @@ partial class OverridedDummyDataGenerator {
                 売上日時 = now.AddDays(-rand.Next(0, 10)),
                 担当者 = adminUserRef,
                 備考 = $"自動生成された売上 {i}",
-                売上詳細の売上明細 = details,
+                売上明細 = details,
             }, messages.As<売上詳細Messages>(), _context);
 
             if (messages.HasError()) {
@@ -164,13 +164,13 @@ partial class OverridedDummyDataGenerator {
 
             var lastSales = await db.売上DbSet
                 .OrderByDescending(s => s.売上SEQ)
-                .Include(s => s.売上の売上明細)
+                .Include(s => s.売上明細)
                 .ThenInclude(d => d.商品)
                 .FirstOrDefaultAsync();
 
             if (lastSales != null) {
                 var updateDetails = new List<売上詳細の売上明細DisplayData>();
-                foreach (var d in lastSales.売上の売上明細) {
+                foreach (var d in lastSales.売上明細) {
                     var dItem = d.商品;
                     updateDetails.Add(new 売上詳細の売上明細DisplayData {
                         明細ID = d.明細ID,
@@ -194,7 +194,7 @@ partial class OverridedDummyDataGenerator {
                     売上日時 = lastSales.売上日時,
                     担当者 = adminUserRef,
                     備考 = lastSales.備考 + " (修正済み)",
-                    売上詳細の売上明細 = updateDetails,
+                    売上明細 = updateDetails,
                     ExistsInDatabase = true,
                 }, messages.As<売上詳細Messages>(), _context);
 

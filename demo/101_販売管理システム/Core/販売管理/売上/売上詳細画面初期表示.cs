@@ -27,7 +27,7 @@ partial class OverridedApplicationService {
 
         var entity = await DbContext.売上DbSet
             .Include(x => x.担当者)
-            .Include(x => x.売上の売上明細)
+            .Include(x => x.売上明細)
             .ThenInclude(x => x.商品)
             .FirstOrDefaultAsync(x => x.売上SEQ == param.売上SEQ);
 
@@ -46,7 +46,7 @@ partial class OverridedApplicationService {
             },
             合計金額 = null, // このあとのシミュレート処理で設定する
             備考 = entity.備考,
-            売上詳細の売上明細 = entity.売上の売上明細.Select(x => new 売上詳細の売上明細DisplayData {
+            売上明細 = entity.売上明細.Select(x => new 売上詳細の売上明細DisplayData {
                 明細ID = x.明細ID,
                 商品 = new() {
                     商品SEQ = x.商品?.商品SEQ,
@@ -67,7 +67,7 @@ partial class OverridedApplicationService {
         Simulate(returnValue);
 
         // 自動計算された金額と手修正された金額が一致する場合は、手修正された金額をクリアする
-        foreach (var item in returnValue.売上詳細の売上明細) {
+        foreach (var item in returnValue.売上明細) {
             if (item.売上総額_税込_手修正 == item.売上総額_税込_自動計算) {
                 item.売上総額_税込_手修正 = null;
             }

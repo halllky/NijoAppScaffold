@@ -191,7 +191,7 @@ internal abstract class NavigationProperty {
                 ThisSide = relation.RefTo,
                 OtherSide = relation.Owner,
                 OtherSideIsMany = !isOneToOne,
-                OtherSidePhysicalName = $"RefFrom{relation.Owner.PhysicalName}_{relation.PhysicalName}",
+                OtherSidePhysicalName = $"RefFrom{relation.Owner.TypePhysicalName}_{relation.PhysicalName}",
                 OthersideConcreteClass = GetConcreteClass(relation.Owner, isDeletedTable: false),
             };
             Relevant = new() {

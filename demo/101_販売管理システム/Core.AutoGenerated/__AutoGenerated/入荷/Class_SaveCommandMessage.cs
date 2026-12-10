@@ -30,8 +30,8 @@ public class 入荷SaveCommandMessages : MessageSetter {
         this.入荷日時 = new MessageSetter([.. path, "入荷日時"], context);
         this.担当者 = new MessageSetter([.. path, "担当者"], context);
         this.備考 = new MessageSetter([.. path, "備考"], context);
-        this.入荷の添付書類 = new MessageSetterList<入荷の添付書類SaveCommandMessages>([.. path, "入荷の添付書類"], rowIndex => {
-            return new 入荷の添付書類SaveCommandMessages([.. path, "入荷の添付書類", rowIndex.ToString()], context);
+        this.添付書類 = new MessageSetterList<入荷の添付書類SaveCommandMessages>([.. path, "添付書類"], rowIndex => {
+            return new 入荷の添付書類SaveCommandMessages([.. path, "添付書類", rowIndex.ToString()], context);
         }, context);
     }
 
@@ -44,7 +44,7 @@ public class 入荷SaveCommandMessages : MessageSetter {
     /// <summary>備考に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 備考 { get; }
     /// <summary>添付書類に対して発生したメッセージの入れ物</summary>
-    public IMessageSetterList<入荷の添付書類SaveCommandMessages> 入荷の添付書類 { get; }
+    public IMessageSetterList<入荷の添付書類SaveCommandMessages> 添付書類 { get; }
 }
 /// <summary>
 /// 添付書類 のデータ構造と対応したメッセージの入れ物

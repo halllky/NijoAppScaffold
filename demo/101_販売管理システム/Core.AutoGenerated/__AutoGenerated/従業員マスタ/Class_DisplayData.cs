@@ -41,8 +41,8 @@ public partial class 従業員マスタDisplayData {
     /// 楽観排他制御用
     /// </summary>
     public int? Version { get; set; }
-    [JsonPropertyName("従業員マスタの権限")]
-    public List<従業員マスタの権限DisplayData> 従業員マスタの権限 { get; set; } = new();
+    [JsonPropertyName("権限")]
+    public List<従業員マスタの権限DisplayData> 権限 { get; set; } = new();
 
     /// <summary>このデータがDBに保存済みかどうか</summary>
     [JsonPropertyName("existsInDatabase")]

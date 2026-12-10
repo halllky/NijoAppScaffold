@@ -15,10 +15,10 @@ partial class DB接続あり_更新あり {
         await using (var request = await NewRequestAsAsync(scope, sales.担当者_従業員番号!)) {
             var context = new OperationContext { ValidationOnly = false };
             var detail = await Load売上詳細Async(request.Value, sales.売上SEQ!.Value, context);
-            var product = detail.売上詳細の売上明細[0].商品;
+            var product = detail.売上明細[0].商品;
             var stockBefore = await Sum残数量Async(db, product.商品SEQ!.Value);
 
-            detail.売上詳細の売上明細.Add(new() {
+            detail.売上明細.Add(new() {
                 商品 = product,
                 区分 = 売上明細区分.取消,
                 売上数量 = -1,
@@ -31,7 +31,7 @@ partial class DB接続あり_更新あり {
 
             // 読み直すと、登録した負の金額が自動計算の金額と一致するので、手修正の金額にはならない
             var reloaded = await Load売上詳細Async(request.Value, sales.売上SEQ!.Value, context);
-            var cancel = reloaded.売上詳細の売上明細.Single(d => d.区分 == 売上明細区分.取消);
+            var cancel = reloaded.売上明細.Single(d => d.区分 == 売上明細区分.取消);
             Assert.That(cancel.売上数量, Is.EqualTo(-1));
             Assert.That(cancel.売上総額_税込_自動計算, Is.LessThan(0));
             Assert.That(cancel.売上総額_税込_手修正, Is.Null);

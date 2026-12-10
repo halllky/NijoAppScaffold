@@ -24,7 +24,7 @@ public class LoginUser {
     public static LoginUser From(従業員DbEntity 従業員) => new() {
         従業員番号 = 従業員.従業員番号 ?? throw new InvalidOperationException(),
         氏名 = 従業員.氏名 ?? throw new InvalidOperationException(),
-        権限 = 従業員.従業員の権限.Select(x => x.権限区分 ?? throw new InvalidOperationException()).ToArray(),
+        権限 = 従業員.権限.Select(x => x.権限区分 ?? throw new InvalidOperationException()).ToArray(),
     };
 
     /// <summary>
@@ -33,6 +33,6 @@ public class LoginUser {
     public ログインユーザー情報DisplayData ToDisplayData() => new() {
         従業員番号 = 従業員番号,
         氏名 = 氏名,
-        ログインユーザー情報の権限 = 権限.Select(x => new ログインユーザー情報の権限DisplayData { 権限区分 = x }).ToList(),
+        権限 = 権限.Select(x => new ログインユーザー情報の権限DisplayData { 権限区分 = x }).ToList(),
     };
 }

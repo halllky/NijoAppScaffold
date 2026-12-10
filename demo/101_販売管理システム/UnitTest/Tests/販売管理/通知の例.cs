@@ -52,7 +52,7 @@ partial class DB接続あり_更新あり {
         }
 
         var 入荷担当 = await db.従業員DbSet
-            .Where(e => e.従業員番号 != "user002" && e.従業員の権限.Any(p => p.権限区分 == 権限区分.入荷担当))
+            .Where(e => e.従業員番号 != "user002" && e.権限.Any(p => p.権限区分 == 権限区分.入荷担当))
             .Select(e => e.従業員番号)
             .ToListAsync();
         var notifications = await db.通知DbSet.AsNoTracking().ToListAsync();

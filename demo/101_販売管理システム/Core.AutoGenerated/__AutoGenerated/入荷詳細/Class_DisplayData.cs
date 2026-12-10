@@ -47,8 +47,8 @@ public partial class 入荷詳細DisplayData {
     public int? Version { get; set; }
     [JsonPropertyName("入荷商品一覧")]
     public List<入荷商品一覧DisplayData> 入荷商品一覧 { get; set; } = new();
-    [JsonPropertyName("入荷詳細の添付書類")]
-    public List<入荷詳細の添付書類DisplayData> 入荷詳細の添付書類 { get; set; } = new();
+    [JsonPropertyName("添付書類")]
+    public List<入荷詳細の添付書類DisplayData> 添付書類 { get; set; } = new();
 
     /// <summary>このデータがDBに保存済みかどうか</summary>
     [JsonPropertyName("existsInDatabase")]

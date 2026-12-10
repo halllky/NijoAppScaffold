@@ -27,7 +27,7 @@ namespace MyApp;
 public partial class ログインユーザー情報 {
     public string? 従業員番号 { get; set; }
     public string? 氏名 { get; set; }
-    public List<ログインユーザー情報_ログインユーザー情報の権限> ログインユーザー情報の権限 { get; set; } = new();
+    public List<ログインユーザー情報_ログインユーザー情報の権限> 権限 { get; set; } = new();
 }
 /// <summary>
 /// 権限の構造体。

@@ -29,7 +29,7 @@ public class 診療科マスタSaveCommandMessages : MessageSetter {
         this.診療科ID = new MessageSetter([.. path, "診療科ID"], context);
         this.診療科名 = new MessageSetter([.. path, "診療科名"], context);
         this.電話番号 = new MessageSetter([.. path, "電話番号"], context);
-        this.診療科マスタの住所 = new 診療科マスタの住所SaveCommandMessages([.. path, "診療科マスタの住所"], context);
+        this.住所 = new 診療科マスタの住所SaveCommandMessages([.. path, "住所"], context);
         this.診療時間 = new 診療時間SaveCommandMessages([.. path, "診療時間"], context);
         this.科長 = new MessageSetter([.. path, "科長"], context);
     }
@@ -41,7 +41,7 @@ public class 診療科マスタSaveCommandMessages : MessageSetter {
     /// <summary>電話番号に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 電話番号 { get; }
     /// <summary>住所に対して発生したメッセージの入れ物</summary>
-    public 診療科マスタの住所SaveCommandMessages 診療科マスタの住所 { get; }
+    public 診療科マスタの住所SaveCommandMessages 住所 { get; }
     /// <summary>診療時間に対して発生したメッセージの入れ物</summary>
     public 診療時間SaveCommandMessages 診療時間 { get; }
     /// <summary>科長に対して発生したメッセージの入れ物</summary>

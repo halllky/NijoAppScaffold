@@ -128,7 +128,7 @@ partial class DB接続あり_更新あり {
         command.入荷ID = 入荷ID;
         command.入荷日時 = app.CurrentTime;
         command.担当者 = new() { 従業員番号 = "USER_A" };
-        command.入荷の添付書類 = 識別子一覧.Select(識別子 => new 入荷の添付書類CreateCommand {
+        command.添付書類 = 識別子一覧.Select(識別子 => new 入荷の添付書類CreateCommand {
             添付書類ID = Guid.NewGuid().ToString(),
             ファイル = new() { 識別子 = 識別子 },
             備考 = null,

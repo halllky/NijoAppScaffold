@@ -18,11 +18,11 @@ namespace Nijo.DataStructures.ValueMemberTypes;
 /// 値オブジェクトを表すC#のクラスを参照する型
 /// </summary>
 internal class ValueObjectMember : IValueMemberType {
-    public string TypePhysicalName => _ctx.GetPhysicalName(_xElement);
-    string IValueMemberType.SchemaTypeName => _ctx.GetPhysicalName(_xElement);
-    string IValueMemberType.CsDomainTypeName => _ctx.GetPhysicalName(_xElement);
+    public string TypePhysicalName => _ctx.GetTypePhysicalName(_xElement);
+    string IValueMemberType.SchemaTypeName => _ctx.GetTypePhysicalName(_xElement);
+    string IValueMemberType.CsDomainTypeName => _ctx.GetTypePhysicalName(_xElement);
     string IValueMemberType.CsPrimitiveTypeName => "string";
-    string IValueMemberType.TsTypeName => TsModule.Qualify(_ctx.GetPhysicalName(_xElement));
+    string IValueMemberType.TsTypeName => TsModule.Qualify(_ctx.GetTypePhysicalName(_xElement));
     string IValueMemberType.DisplayName => "値オブジェクト型";
 
     string IValueMemberType.RenderSpecificationMarkdown() {
@@ -111,7 +111,7 @@ internal class ValueObjectMember : IValueMemberType {
             var value = string
                 .Concat(Enumerable.Range(0, member.MaxLength ?? 12)
                 .Select(_ => "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}\\\"|;:,.<>?"[context.Random.Next(0, 63)]));
-            return new {{_ctx.GetPhysicalName(_xElement)}}(value);
+            return new {{_ctx.GetTypePhysicalName(_xElement)}}(value);
             """;
     }
 

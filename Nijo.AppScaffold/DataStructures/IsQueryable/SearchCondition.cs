@@ -41,7 +41,7 @@ namespace Nijo.DataStructures.IsQueryable {
             internal RootAggregate EntryAggregate => _entryAggregate;
             AggregateBase ICreatablePresentationLayerStructure.Aggregate => _entryAggregate;
 
-            internal virtual string CsClassName => $"{_entryAggregate.PhysicalName}SearchCondition";
+            internal virtual string CsClassName => $"{_entryAggregate.TypePhysicalName}SearchCondition";
             internal virtual string TsTypeName => "SearchCondition";
             string IPresentationLayerStructure.CsClassName => CsClassName;
             string IPresentationLayerStructure.TsTypeName => TsTypeName;
@@ -247,7 +247,7 @@ namespace Nijo.DataStructures.IsQueryable {
             }
             private readonly AggregateBase _aggregate;
 
-            internal virtual string CsClassName => $"{_aggregate.PhysicalName}SearchConditionFilter";
+            internal virtual string CsClassName => $"{_aggregate.TypePhysicalName}SearchConditionFilter";
             internal virtual string TsTypeName => TypeScriptSectionRootModule.GetExportName(_aggregate, "SearchConditionFilter");
 
             bool IInstanceStructurePropertyMetadata.IsArray => false;

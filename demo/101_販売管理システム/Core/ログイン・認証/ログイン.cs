@@ -29,7 +29,7 @@ partial class OverridedApplicationService {
         // 従業員検索
         var employee = await DbContext.従業員DbSet
             .AsNoTracking()
-            .Include(e => e.従業員の権限)
+            .Include(e => e.権限)
             .SingleOrDefaultAsync(e => e.従業員番号 == param.従業員番号);
 
         if (employee == null) {

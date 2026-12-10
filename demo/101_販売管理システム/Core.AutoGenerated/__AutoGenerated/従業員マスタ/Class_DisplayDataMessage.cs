@@ -29,8 +29,8 @@ public class 従業員マスタDisplayDataMessages : MessageSetter {
         this.従業員番号 = new MessageSetter([.. path, "従業員番号"], context);
         this.氏名 = new MessageSetter([.. path, "氏名"], context);
         this.Version = new MessageSetter([.. path, "Version"], context);
-        this.従業員マスタの権限 = new MessageSetterList<従業員マスタの権限DisplayDataMessages>([.. path, "従業員マスタの権限"], rowIndex => {
-            return new 従業員マスタの権限DisplayDataMessages([.. path, "従業員マスタの権限", rowIndex.ToString()], context);
+        this.権限 = new MessageSetterList<従業員マスタの権限DisplayDataMessages>([.. path, "権限"], rowIndex => {
+            return new 従業員マスタの権限DisplayDataMessages([.. path, "権限", rowIndex.ToString()], context);
         }, context);
     }
 
@@ -41,7 +41,7 @@ public class 従業員マスタDisplayDataMessages : MessageSetter {
     /// <summary>Versionに対して発生したメッセージの入れ物</summary>
     public IMessageSetter Version { get; }
     /// <summary>権限に対して発生したメッセージの入れ物</summary>
-    public IMessageSetterList<従業員マスタの権限DisplayDataMessages> 従業員マスタの権限 { get; }
+    public IMessageSetterList<従業員マスタの権限DisplayDataMessages> 権限 { get; }
 }
 /// <summary>
 /// 権限 のデータ構造と対応したメッセージの入れ物

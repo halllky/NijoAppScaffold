@@ -30,8 +30,8 @@ public class 売上SaveCommandMessages : MessageSetter {
         this.売上日時 = new MessageSetter([.. path, "売上日時"], context);
         this.担当者 = new MessageSetter([.. path, "担当者"], context);
         this.備考 = new MessageSetter([.. path, "備考"], context);
-        this.売上の売上明細 = new MessageSetterList<売上の売上明細SaveCommandMessages>([.. path, "売上の売上明細"], rowIndex => {
-            return new 売上の売上明細SaveCommandMessages([.. path, "売上の売上明細", rowIndex.ToString()], context);
+        this.売上明細 = new MessageSetterList<売上の売上明細SaveCommandMessages>([.. path, "売上明細"], rowIndex => {
+            return new 売上の売上明細SaveCommandMessages([.. path, "売上明細", rowIndex.ToString()], context);
         }, context);
     }
 
@@ -44,7 +44,7 @@ public class 売上SaveCommandMessages : MessageSetter {
     /// <summary>備考に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 備考 { get; }
     /// <summary>売上明細に対して発生したメッセージの入れ物</summary>
-    public IMessageSetterList<売上の売上明細SaveCommandMessages> 売上の売上明細 { get; }
+    public IMessageSetterList<売上の売上明細SaveCommandMessages> 売上明細 { get; }
 }
 /// <summary>
 /// 売上明細 のデータ構造と対応したメッセージの入れ物

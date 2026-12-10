@@ -48,8 +48,8 @@ public partial class 患者マスタDisplayData {
     public string? メールアドレス { get; set; }
     [NijoAttr.DbName("PHONE"), NijoAttr.MaxLength(20)]
     public string? 電話番号 { get; set; }
-    [JsonPropertyName("患者マスタの住所")]
-    public 患者マスタの住所DisplayData 患者マスタの住所 { get; set; } = new();
+    [JsonPropertyName("住所")]
+    public 患者マスタの住所DisplayData 住所 { get; set; } = new();
     [JsonPropertyName("患者情報")]
     public 患者情報DisplayData 患者情報 { get; set; } = new();
 
@@ -117,8 +117,8 @@ public partial class 患者情報DisplayData {
     public DateOnly? 初診日 { get; set; }
     [NijoAttr.DbName("LAST_VISIT")]
     public DateOnly? 最終受診日 { get; set; }
-    [JsonPropertyName("患者情報の診療履歴")]
-    public List<患者情報の診療履歴DisplayData> 患者情報の診療履歴 { get; set; } = new();
+    [JsonPropertyName("診療履歴")]
+    public List<患者情報の診療履歴DisplayData> 診療履歴 { get; set; } = new();
 
     /// <summary>このデータがDBに保存済みかどうか</summary>
     [JsonPropertyName("existsInDatabase")]

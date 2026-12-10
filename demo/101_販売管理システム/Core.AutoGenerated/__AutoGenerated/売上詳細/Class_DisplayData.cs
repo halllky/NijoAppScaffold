@@ -50,8 +50,8 @@ public partial class 売上詳細DisplayData {
     /// </summary>
     [NijoAttr.IsCurrency]
     public int? 合計金額 { get; set; }
-    [JsonPropertyName("売上詳細の売上明細")]
-    public List<売上詳細の売上明細DisplayData> 売上詳細の売上明細 { get; set; } = new();
+    [JsonPropertyName("売上明細")]
+    public List<売上詳細の売上明細DisplayData> 売上明細 { get; set; } = new();
 
     /// <summary>このデータがDBに保存済みかどうか</summary>
     [JsonPropertyName("existsInDatabase")]

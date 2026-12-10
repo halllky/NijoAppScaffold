@@ -31,7 +31,7 @@ public partial class 保管庫マスタRefTarget {
     [NijoAttr.DbName("WAREHOUSE_NAME"), NijoAttr.MaxLength(50)]
     public string? 保管庫名 { get; set; }
     [NijoAttr.DbName("WAREHOUSE_ADDRESS")]
-    public 保管庫マスタの住所RefTargetVia保管庫マスタ 保管庫マスタの住所 { get; set; } = new();
+    public 保管庫マスタの住所RefTargetVia保管庫マスタ 住所 { get; set; } = new();
     [NijoAttr.DbName("MANAGER_ID")]
     public 医療従事者マスタRefTarget 管理責任者 { get; set; } = new();
 }

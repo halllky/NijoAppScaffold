@@ -21,7 +21,7 @@ export interface TypeMap {
   '商品': 商品.DisplayData
   '従業員Ref': 従業員Ref.DisplayData
   '従業員マスタ': 従業員マスタ.DisplayData
-  '従業員マスタ/従業員マスタの権限': 従業員マスタ.DisplayData_従業員マスタの権限
+  '従業員マスタ/権限': 従業員マスタ.DisplayData_権限
   '売上一覧': 売上一覧.DisplayData
   '入荷一覧': 入荷一覧.DisplayData
   '商品一覧': 商品一覧.DisplayData
@@ -37,7 +37,7 @@ export const create: { [K in QueryModelTypeAll]: (() => TypeMap[K]) } = {
   '商品': 商品.createNewDisplayData,
   '従業員Ref': 従業員Ref.createNewDisplayData,
   '従業員マスタ': 従業員マスタ.createNewDisplayData,
-  '従業員マスタ/従業員マスタの権限': 従業員マスタ.createNewDisplayData_従業員マスタの権限,
+  '従業員マスタ/権限': 従業員マスタ.createNewDisplayData_権限,
   '売上一覧': 売上一覧.createNewDisplayData,
   '入荷一覧': 入荷一覧.createNewDisplayData,
   '商品一覧': 商品一覧.createNewDisplayData,

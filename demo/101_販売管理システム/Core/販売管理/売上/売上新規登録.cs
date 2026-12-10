@@ -6,8 +6,8 @@ namespace MyApp;
 partial class OverridedApplicationService {
     protected override async Task<売上新規登録ReturnValueDisplayData?> OnExecute売上新規登録Async(売上詳細DisplayData param, 売上詳細Messages messages, OperationContext context) {
         // 入力チェック
-        if (param.売上詳細の売上明細.Count == 0) {
-            messages.売上詳細の売上明細.AddError(MSG_DEMO101.SalesDetailRequiredError());
+        if (param.売上明細.Count == 0) {
+            messages.売上明細.AddError(MSG_DEMO101.SalesDetailRequiredError());
             return null;
         }
 
@@ -19,9 +19,9 @@ partial class OverridedApplicationService {
         // 計算用の残数量管理（入荷明細ID -> 残数量）
         var currentStockMap = new Dictionary<string, int>();
 
-        for (var i = 0; i < param.売上詳細の売上明細.Count; i++) {
-            var detail = param.売上詳細の売上明細[i];
-            var message = messages.売上詳細の売上明細[i];
+        for (var i = 0; i < param.売上明細.Count; i++) {
+            var detail = param.売上明細[i];
+            var message = messages.売上明細[i];
             var productId = detail.商品.商品SEQ;
             var quantity = detail.売上数量;
 
@@ -90,7 +90,7 @@ partial class OverridedApplicationService {
         command.売上日時 = param.売上日時 ?? CurrentTime;
         command.担当者 = new() { 従業員番号 = LoginUser.従業員番号 };
         command.備考 = param.備考;
-        command.売上の売上明細 = allocationPlans.Select(x => new 売上の売上明細CreateCommand {
+        command.売上明細 = allocationPlans.Select(x => new 売上の売上明細CreateCommand {
             明細ID = Guid.NewGuid().ToString(),
             商品 = new() { 商品SEQ = x.Detail.商品.商品SEQ },
             区分 = 売上明細区分.売上,
@@ -106,14 +106,14 @@ partial class OverridedApplicationService {
         }).ToList();
 
         command.TryValidate(out var validated, out var errors);
-        for (var i = 0; i < command.売上の売上明細.Count; i++) {
+        for (var i = 0; i < command.売上明細.Count; i++) {
             // 金額は手修正で負にできてしまうので、ここで弾く
-            if (command.売上の売上明細[i].売上総額_税込 < 0) {
-                errors.売上の売上明細[i].売上総額_税込.AddError(MSG_DEMO101.SalesAmountNegativeError());
+            if (command.売上明細[i].売上総額_税込 < 0) {
+                errors.売上明細[i].売上総額_税込.AddError(MSG_DEMO101.SalesAmountNegativeError());
             }
         }
         errors.CopyTo(messages);
-        errors.売上の売上明細.CopyTo(messages.売上詳細の売上明細);
+        errors.売上明細.CopyTo(messages.売上明細);
 
         // 入荷明細の残数量更新
         // 読込時点から他者による更新がないことを保証するため、stockCacheにあるVersionを使用する。

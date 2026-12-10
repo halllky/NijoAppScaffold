@@ -361,7 +361,7 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
 
         internal string PhysicalName => Aggregate.PhysicalName;
         internal string DisplayName => Aggregate.DisplayName;
-        internal override string CsClassName => $"{Aggregate.PhysicalName}DisplayData";
+        internal override string CsClassName => $"{Aggregate.TypePhysicalName}DisplayData";
         internal override string TsTypeName => TypeScriptSectionRootModule.GetExportName(Aggregate, "DisplayData");
         internal abstract string CsClassNameAsMember { get; }
         internal abstract string TsTypeNameAsMember { get; }

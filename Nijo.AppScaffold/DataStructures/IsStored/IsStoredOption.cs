@@ -176,7 +176,7 @@ internal sealed class IsStoredOption : FeatureOption {
             });
 
             if (hasMandatoryCycle) {
-                string cycleStr = string.Join(" -> ", cycle.Select(context.GetPhysicalName));
+                string cycleStr = string.Join(" -> ", cycle.Select(context.GetTypePhysicalName));
                 addError(rootAggregateElement, $"循環参照の中で全てのリンクが必須またはキーとなっており、データを登録できません。循環: {cycleStr}");
             }
         }

@@ -36,7 +36,7 @@ partial class OverridedApplicationService {
                 var createCommand = DbContext.StartCreating従業員();
                 createCommand.従業員番号 = item.従業員.従業員番号;
                 createCommand.氏名 = item.従業員.氏名;
-                createCommand.従業員の権限 = item.従業員.従業員マスタの権限
+                createCommand.権限 = item.従業員.権限
                     .Select(x => new 従業員の権限CreateCommand { 権限区分 = x.権限区分 })
                     .ToList();
                 var initPassword = PasswordHash.Create(INIT_PASSWORD);
@@ -65,7 +65,7 @@ partial class OverridedApplicationService {
                     message.AddError(MSG.CannotDeleteSelfError());
                     continue;
                 }
-                if (!item.従業員.従業員マスタの権限.Any(x => x.権限区分 == 権限区分.システム管理者)) {
+                if (!item.従業員.権限.Any(x => x.権限区分 == 権限区分.システム管理者)) {
                     message.AddError(MSG.CannotRemoveOwnAdminPermissionError());
                     continue;
                 }
@@ -81,7 +81,7 @@ partial class OverridedApplicationService {
 
             // 更新
             updateCommand.氏名 = item.従業員.氏名;
-            updateCommand.従業員の権限 = item.従業員.従業員マスタの権限
+            updateCommand.権限 = item.従業員.権限
                 .Select(x => new 従業員の権限UpdateCommand { 権限区分 = x.権限区分 })
                 .ToList();
 

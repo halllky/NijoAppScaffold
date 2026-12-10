@@ -60,7 +60,7 @@ public partial class 売上CreateCommand : 売上SaveCommand, ISaveCommand<Valid
     /// <summary>備考</summary>
     public string? 備考 { get; set; }
     /// <summary>売上明細</summary>
-    public List<売上の売上明細CreateCommand> 売上の売上明細 { get; set; } = [];
+    public List<売上の売上明細CreateCommand> 売上明細 { get; set; } = [];
 
     /// <summary>
     /// このインスタンスの現時点の値を、このインスタンスと参照を共有しない Entity Framework Core のエンティティに変換します。
@@ -71,7 +71,7 @@ public partial class 売上CreateCommand : 売上SaveCommand, ISaveCommand<Valid
             売上日時 = this.売上日時,
             担当者_従業員番号 = this.担当者?.従業員番号,
             備考 = this.備考,
-            売上の売上明細 = this.売上の売上明細?.Select(x => new 売上の売上明細DbEntity {
+            売上明細 = this.売上明細?.Select(x => new 売上の売上明細DbEntity {
                 Parent_売上SEQ = null,
                 明細ID = x.明細ID,
                 商品_商品SEQ = x.商品?.商品SEQ,
@@ -119,39 +119,39 @@ public partial class 売上CreateCommand : 売上SaveCommand, ISaveCommand<Valid
         if ((errorMessage = _dbContext.ValidateRequired(this.担当者?.従業員番号, "担当者")) is not null) {
             messages.担当者.AddError(errorMessage);
         }
-        for (var i = 0; i < this.売上の売上明細.Count; i++) {
-            var item = this.売上の売上明細[i];
+        for (var i = 0; i < this.売上明細.Count; i++) {
+            var item = this.売上明細[i];
         
             // 明細ID
             if ((errorMessage = _dbContext.ValidateRequired(item.明細ID, "明細ID")) is not null) {
-                messages.売上の売上明細[i].明細ID.AddError(errorMessage);
+                messages.売上明細[i].明細ID.AddError(errorMessage);
             }
             // 商品
             if ((errorMessage = _dbContext.ValidateRequired(item.商品?.商品SEQ, "商品")) is not null) {
-                messages.売上の売上明細[i].商品.AddError(errorMessage);
+                messages.売上明細[i].商品.AddError(errorMessage);
             }
             // 区分
             if ((errorMessage = _dbContext.ValidateRequired(item.区分, "区分")) is not null) {
-                messages.売上の売上明細[i].区分.AddError(errorMessage);
+                messages.売上明細[i].区分.AddError(errorMessage);
             }
             // 売上数量
             if ((errorMessage = _dbContext.ValidateRequired(item.売上数量, "売上数量")) is not null) {
-                messages.売上の売上明細[i].売上数量.AddError(errorMessage);
+                messages.売上明細[i].売上数量.AddError(errorMessage);
             }
             // 売上総額_税込
             if ((errorMessage = _dbContext.ValidateRequired(item.売上総額_税込, "売上総額_税込")) is not null) {
-                messages.売上の売上明細[i].売上総額_税込.AddError(errorMessage);
+                messages.売上明細[i].売上総額_税込.AddError(errorMessage);
             }
             for (var j = 0; j < item.引当明細.Count; j++) {
                 var item1 = item.引当明細[j];
             
                 // 入荷
                 if ((errorMessage = _dbContext.ValidateRequired(item1.入荷?.入荷明細ID, "入荷")) is not null) {
-                    messages.売上の売上明細[i].引当明細[j].入荷.AddError(errorMessage);
+                    messages.売上明細[i].引当明細[j].入荷.AddError(errorMessage);
                 }
                 // 引当数量
                 if ((errorMessage = _dbContext.ValidateRequired(item1.引当数量, "引当数量")) is not null) {
-                    messages.売上の売上明細[i].引当明細[j].引当数量.AddError(errorMessage);
+                    messages.売上明細[i].引当明細[j].引当数量.AddError(errorMessage);
                 }
             }
         }
@@ -204,7 +204,7 @@ public partial class 売上CreateCommand : 売上SaveCommand, ISaveCommand<Valid
             dbEntity.CreateUser = _command._dbContext.CurrentUser.Name;
             dbEntity.UpdateUser = _command._dbContext.CurrentUser.Name;
             tracked.Add(dbEntity);
-            var new売上の売上明細_0 = dbEntity.売上の売上明細?.OfType<売上の売上明細DbEntity>() ?? [];
+            var new売上の売上明細_0 = dbEntity.売上明細?.OfType<売上の売上明細DbEntity>() ?? [];
             foreach (var a in new売上の売上明細_0) {
                 a.CreatedAt = _command._dbContext.CurrentTime.Value;
                 a.UpdatedAt = _command._dbContext.CurrentTime.Value;
@@ -212,7 +212,7 @@ public partial class 売上CreateCommand : 売上SaveCommand, ISaveCommand<Valid
                 a.UpdateUser = _command._dbContext.CurrentUser.Name;
                 tracked.Add(a);
             }
-            var new引当明細_1 = dbEntity.売上の売上明細?.SelectMany(x => x.引当明細)?.OfType<引当明細DbEntity>() ?? [];
+            var new引当明細_1 = dbEntity.売上明細?.SelectMany(x => x.引当明細)?.OfType<引当明細DbEntity>() ?? [];
             foreach (var a in new引当明細_1) {
                 a.CreatedAt = _command._dbContext.CurrentTime.Value;
                 a.UpdatedAt = _command._dbContext.CurrentTime.Value;
@@ -288,7 +288,7 @@ public partial class 売上UpdateCommand : 売上SaveCommand, ISaveCommand<Valid
     /// <summary>備考</summary>
     public string? 備考 { get; set; }
     /// <summary>売上明細</summary>
-    public List<売上の売上明細UpdateCommand> 売上の売上明細 { get; set; } = [];
+    public List<売上の売上明細UpdateCommand> 売上明細 { get; set; } = [];
 
     /// <summary>
     /// このコマンドと同じデータの削除コマンドを返します。
@@ -305,7 +305,7 @@ public partial class 売上UpdateCommand : 売上SaveCommand, ISaveCommand<Valid
             売上日時 = this.売上日時,
             担当者_従業員番号 = this.担当者?.従業員番号,
             備考 = this.備考,
-            売上の売上明細 = this.売上の売上明細?.Select(x => new 売上の売上明細DbEntity {
+            売上明細 = this.売上明細?.Select(x => new 売上の売上明細DbEntity {
                 Parent_売上SEQ = this.売上SEQ,
                 明細ID = x.明細ID,
                 商品_商品SEQ = x.商品?.商品SEQ,
@@ -333,7 +333,7 @@ public partial class 売上UpdateCommand : 売上SaveCommand, ISaveCommand<Valid
                 従業員番号 = dbEntity.担当者_従業員番号,
             },
             備考 = dbEntity.備考,
-            売上の売上明細 = dbEntity.売上の売上明細?.Select(x => new 売上の売上明細UpdateCommand() {
+            売上明細 = dbEntity.売上明細?.Select(x => new 売上の売上明細UpdateCommand() {
                 明細ID = x.明細ID,
                 商品 = new() {
                     商品SEQ = x.商品_商品SEQ,
@@ -388,39 +388,39 @@ public partial class 売上UpdateCommand : 売上SaveCommand, ISaveCommand<Valid
         if ((errorMessage = _dbContext.ValidateRequired(this.担当者?.従業員番号, "担当者")) is not null) {
             messages.担当者.AddError(errorMessage);
         }
-        for (var i = 0; i < this.売上の売上明細.Count; i++) {
-            var item = this.売上の売上明細[i];
+        for (var i = 0; i < this.売上明細.Count; i++) {
+            var item = this.売上明細[i];
         
             // 明細ID
             if ((errorMessage = _dbContext.ValidateRequired(item.明細ID, "明細ID")) is not null) {
-                messages.売上の売上明細[i].明細ID.AddError(errorMessage);
+                messages.売上明細[i].明細ID.AddError(errorMessage);
             }
             // 商品
             if ((errorMessage = _dbContext.ValidateRequired(item.商品?.商品SEQ, "商品")) is not null) {
-                messages.売上の売上明細[i].商品.AddError(errorMessage);
+                messages.売上明細[i].商品.AddError(errorMessage);
             }
             // 区分
             if ((errorMessage = _dbContext.ValidateRequired(item.区分, "区分")) is not null) {
-                messages.売上の売上明細[i].区分.AddError(errorMessage);
+                messages.売上明細[i].区分.AddError(errorMessage);
             }
             // 売上数量
             if ((errorMessage = _dbContext.ValidateRequired(item.売上数量, "売上数量")) is not null) {
-                messages.売上の売上明細[i].売上数量.AddError(errorMessage);
+                messages.売上明細[i].売上数量.AddError(errorMessage);
             }
             // 売上総額_税込
             if ((errorMessage = _dbContext.ValidateRequired(item.売上総額_税込, "売上総額_税込")) is not null) {
-                messages.売上の売上明細[i].売上総額_税込.AddError(errorMessage);
+                messages.売上明細[i].売上総額_税込.AddError(errorMessage);
             }
             for (var j = 0; j < item.引当明細.Count; j++) {
                 var item1 = item.引当明細[j];
             
                 // 入荷
                 if ((errorMessage = _dbContext.ValidateRequired(item1.入荷?.入荷明細ID, "入荷")) is not null) {
-                    messages.売上の売上明細[i].引当明細[j].入荷.AddError(errorMessage);
+                    messages.売上明細[i].引当明細[j].入荷.AddError(errorMessage);
                 }
                 // 引当数量
                 if ((errorMessage = _dbContext.ValidateRequired(item1.引当数量, "引当数量")) is not null) {
-                    messages.売上の売上明細[i].引当明細[j].引当数量.AddError(errorMessage);
+                    messages.売上明細[i].引当明細[j].引当数量.AddError(errorMessage);
                 }
             }
         }
@@ -479,8 +479,8 @@ public partial class 売上UpdateCommand : 売上SaveCommand, ISaveCommand<Valid
             entry.State = EntityState.Modified;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
         
-            var before売上の売上明細_0 = beforeDbEntity.売上の売上明細?.OfType<売上の売上明細DbEntity>() ?? [];
-            var after売上の売上明細_0 = afterDbEntity.売上の売上明細?.OfType<売上の売上明細DbEntity>() ?? [];
+            var before売上の売上明細_0 = beforeDbEntity.売上明細?.OfType<売上の売上明細DbEntity>() ?? [];
+            var after売上の売上明細_0 = afterDbEntity.売上明細?.OfType<売上の売上明細DbEntity>() ?? [];
             foreach (var a in after売上の売上明細_0) {
                 var b = before売上の売上明細_0.SingleOrDefault(b => b.KeyEquals(a));
                 tracked.Add(a);
@@ -506,8 +506,8 @@ public partial class 売上UpdateCommand : 売上SaveCommand, ISaveCommand<Valid
                 }
             }
         
-            var before引当明細_1 = beforeDbEntity.売上の売上明細?.SelectMany(x => x.引当明細)?.OfType<引当明細DbEntity>() ?? [];
-            var after引当明細_1 = afterDbEntity.売上の売上明細?.SelectMany(x => x.引当明細)?.OfType<引当明細DbEntity>() ?? [];
+            var before引当明細_1 = beforeDbEntity.売上明細?.SelectMany(x => x.引当明細)?.OfType<引当明細DbEntity>() ?? [];
+            var after引当明細_1 = afterDbEntity.売上明細?.SelectMany(x => x.引当明細)?.OfType<引当明細DbEntity>() ?? [];
             foreach (var a in after引当明細_1) {
                 var b = before引当明細_1.SingleOrDefault(b => b.KeyEquals(a));
                 tracked.Add(a);
@@ -616,12 +616,12 @@ public partial class 売上DeleteCommand : 売上SaveCommand, ISaveCommand<Valid
             entry.State = EntityState.Deleted;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
             entry.Property(e => e.Version).CurrentValue = _command._expectedVersion;
-            var deleting売上の売上明細_0 = dbEntity.売上の売上明細?.OfType<売上の売上明細DbEntity>() ?? [];
+            var deleting売上の売上明細_0 = dbEntity.売上明細?.OfType<売上の売上明細DbEntity>() ?? [];
             foreach (var a in deleting売上の売上明細_0) {
                 tracked.Add(a);
                 _command._dbContext.Entry(a).State = EntityState.Deleted;
             }
-            var deleting引当明細_1 = dbEntity.売上の売上明細?.SelectMany(x => x.引当明細)?.OfType<引当明細DbEntity>() ?? [];
+            var deleting引当明細_1 = dbEntity.売上明細?.SelectMany(x => x.引当明細)?.OfType<引当明細DbEntity>() ?? [];
             foreach (var a in deleting引当明細_1) {
                 tracked.Add(a);
                 _command._dbContext.Entry(a).State = EntityState.Deleted;

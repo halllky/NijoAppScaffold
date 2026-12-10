@@ -11,11 +11,11 @@ partial class DB接続あり_更新あり {
         await new DummyDataGeneratorInUnitTest(new OperationContext { ValidationOnly = false }).GenerateAsync(scope.App);
 
         var user006 = await scope.App.DbContext.従業員DbSet
-            .Include(e => e.従業員の権限)
+            .Include(e => e.権限)
             .SingleAsync(e => e.従業員番号 == "user006");
 
         Assert.That(
-            user006.従業員の権限.Select(x => x.権限区分),
+            user006.権限.Select(x => x.権限区分),
             Is.EquivalentTo(new 権限区分?[] { 権限区分.入荷担当, 権限区分.販売担当 }));
     }
 }

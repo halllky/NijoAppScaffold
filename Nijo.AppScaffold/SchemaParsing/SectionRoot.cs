@@ -14,7 +14,7 @@ public class SectionRoot : ISectionRoot {
     public XElement XElement { get; }
     private protected readonly SchemaParseContext _ctx;
 
-    public string PhysicalName => _ctx.GetPhysicalName(XElement);
+    public string PhysicalName => _ctx.GetTypePhysicalName(XElement);
     public string DisplayName => XElement.GetDisplayName();
     public string LatinName => XElement.GetLatinName();
 

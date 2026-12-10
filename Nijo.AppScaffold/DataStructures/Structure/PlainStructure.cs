@@ -20,7 +20,7 @@ internal class PlainStructure : IInstancePropertyOwnerMetadata, ICreatablePresen
     internal AggregateBase Aggregate { get; }
     AggregateBase ICreatablePresentationLayerStructure.Aggregate => Aggregate;
 
-    public virtual string CsClassName => Aggregate.PhysicalName;
+    public virtual string CsClassName => Aggregate.TypePhysicalName;
     public string TsTypeName => TypeScriptSectionRootModule.GetExportName(Aggregate, "Structure");
 
     /// <summary>
@@ -269,7 +269,7 @@ internal class StructureDescendantMember : PlainStructure, IInstanceStructurePro
         }
     }
 
-    public override string CsClassName => $"{Aggregate.GetRoot().PhysicalName}_{Aggregate.PhysicalName}";
+    public override string CsClassName => $"{Aggregate.GetRoot().TypePhysicalName}_{Aggregate.TypePhysicalName}";
 
     public bool IsArray => Aggregate is ChildrenAggregate;
     string IInstanceStructurePropertyMetadata.GetTypeName(E_CsTs csts) => csts == E_CsTs.CSharp ? CsClassName : TsTypeName;

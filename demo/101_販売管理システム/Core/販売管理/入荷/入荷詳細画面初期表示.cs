@@ -13,7 +13,7 @@ partial class OverridedApplicationService {
 
         var header = await DbContext.入荷DbSet
             .Include(x => x.担当者)
-            .Include(x => x.入荷の添付書類)
+            .Include(x => x.添付書類)
             .ThenInclude(x => x.ファイル)
             .Include(x => x.RefFrom入荷明細_入荷)
             .ThenInclude(x => x.商品)
@@ -50,7 +50,7 @@ partial class OverridedApplicationService {
                 ExistsInDatabase = true,
             }).ToList(),
             // 添付した順に並べる。同じ保存で添付したものは、ファイル名の順にする
-            入荷詳細の添付書類 = header.入荷の添付書類
+            添付書類 = header.添付書類
                 .OrderBy(x => x.CreatedAt)
                 .ThenBy(x => x.ファイル?.名前)
                 .Select(x => new 入荷詳細の添付書類DisplayData {

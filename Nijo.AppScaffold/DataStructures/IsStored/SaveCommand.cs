@@ -29,14 +29,14 @@ namespace Nijo.DataStructures.IsStored {
         internal E_Type Type { get; }
 
         internal string CsClassName => Type switch {
-            E_Type.Create => $"{Aggregate.PhysicalName}CreateCommand",
-            E_Type.Update => $"{Aggregate.PhysicalName}UpdateCommand",
+            E_Type.Create => $"{Aggregate.TypePhysicalName}CreateCommand",
+            E_Type.Update => $"{Aggregate.TypePhysicalName}UpdateCommand",
             _ => throw new InvalidOperationException(),
         };
         /// <summary>新規登録・更新・削除のコマンドに共通の部品をもつ基底クラス</summary>
-        internal string CsBaseClassName => $"{Aggregate.PhysicalName}SaveCommand";
+        internal string CsBaseClassName => $"{Aggregate.TypePhysicalName}SaveCommand";
         /// <summary>削除コマンド</summary>
-        internal string CsDeleteClassName => $"{Aggregate.PhysicalName}DeleteCommand";
+        internal string CsDeleteClassName => $"{Aggregate.TypePhysicalName}DeleteCommand";
 
         internal const string TO_DBENTITY = "ToDbEntity";
         internal const string FROM_DBENTITY = "FromDbEntity";

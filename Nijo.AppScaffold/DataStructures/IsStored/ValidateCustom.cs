@@ -69,7 +69,7 @@ namespace Nijo.DataStructures.IsStored {
             var attrNode = vm.XElement.Attribute(_attribute.UniqueId!);
             if (attrNode == null) yield break;
 
-            var declaringTypeName = $"{vm.Owner.PhysicalName}DbEntity";
+            var declaringTypeName = $"{vm.Owner.TypePhysicalName}DbEntity";
             var propertyInfoExpr = $"typeof({declaringTypeName}).GetProperty(\"{prop.Metadata.GetPropertyName(E_CsTs.CSharp)}\")!";
             var valueExpr = prop.GetJoinedPathFromInstance(E_CsTs.CSharp);
 

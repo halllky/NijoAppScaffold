@@ -28,7 +28,7 @@ public class 保管庫マスタSaveCommandMessages : MessageSetter {
     public 保管庫マスタSaveCommandMessages(IEnumerable<string> path, MessageContainer context) : base(path, context) {
         this.保管庫ID = new MessageSetter([.. path, "保管庫ID"], context);
         this.保管庫名 = new MessageSetter([.. path, "保管庫名"], context);
-        this.保管庫マスタの住所 = new 保管庫マスタの住所SaveCommandMessages([.. path, "保管庫マスタの住所"], context);
+        this.住所 = new 保管庫マスタの住所SaveCommandMessages([.. path, "住所"], context);
         this.管理責任者 = new MessageSetter([.. path, "管理責任者"], context);
     }
 
@@ -37,7 +37,7 @@ public class 保管庫マスタSaveCommandMessages : MessageSetter {
     /// <summary>保管庫名に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 保管庫名 { get; }
     /// <summary>住所に対して発生したメッセージの入れ物</summary>
-    public 保管庫マスタの住所SaveCommandMessages 保管庫マスタの住所 { get; }
+    public 保管庫マスタの住所SaveCommandMessages 住所 { get; }
     /// <summary>管理責任者に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 管理責任者 { get; }
 }

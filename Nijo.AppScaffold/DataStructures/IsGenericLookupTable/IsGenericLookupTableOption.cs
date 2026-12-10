@@ -97,12 +97,12 @@ internal sealed class IsGenericLookupTableOption : FeatureOption {
     //  ○○Util クラス レンダリング
     // -----------------------------------------------------------------
 
-    private static string GetUtilityClassName(RootAggregate rootAggregate) => $"{rootAggregate.PhysicalName}Util";
-    private static string GetUtilityCategoryClassName(RootAggregate rootAggregate) => $"{rootAggregate.PhysicalName}UtilCategory";
+    private static string GetUtilityClassName(RootAggregate rootAggregate) => $"{rootAggregate.TypePhysicalName}Util";
+    private static string GetUtilityCategoryClassName(RootAggregate rootAggregate) => $"{rootAggregate.TypePhysicalName}UtilCategory";
 
     private static string RenderUtilProperty(RootAggregate rootAggregate) {
         var utilClassName = GetUtilityClassName(rootAggregate);
-        var fieldName = $"_{rootAggregate.PhysicalName}Util";
+        var fieldName = $"_{rootAggregate.TypePhysicalName}Util";
 
         return $$"""
             #region 汎用参照テーブル '{{rootAggregate.DisplayName}}' ユーティリティ
@@ -110,7 +110,7 @@ internal sealed class IsGenericLookupTableOption : FeatureOption {
             /// '{{rootAggregate.DisplayName}}' の汎用参照テーブルユーティリティ。
             /// カテゴリごとのハードコード値取得とデータソース取得を提供します。
             /// </summary>
-            public {{utilClassName}} {{rootAggregate.PhysicalName}}Util => {{fieldName}} ??= new {{utilClassName}}(this);
+            public {{utilClassName}} {{rootAggregate.TypePhysicalName}}Util => {{fieldName}} ??= new {{utilClassName}}(this);
             private {{utilClassName}}? {{fieldName}};
             #endregion 汎用参照テーブル '{{rootAggregate.DisplayName}}' ユーティリティ
             """;
@@ -192,9 +192,9 @@ internal sealed class IsGenericLookupTableOption : FeatureOption {
                 return $"{m.PhysicalName} = {propValue},";
             });
             return $$"""
-                private {{categoryClassName}}<{{rootAggregate.PhysicalName}}_{{cat.Name}}DbEntity>? _{{cat.Name}};
+                private {{categoryClassName}}<{{rootAggregate.TypePhysicalName}}_{{cat.Name}}DbEntity>? _{{cat.Name}};
                 /// <summary>カテゴリ '{{cat.DisplayName}}' のユーティリティ</summary>
-                public {{categoryClassName}}<{{rootAggregate.PhysicalName}}_{{cat.Name}}DbEntity> {{cat.Name}} => _{{cat.Name}} ??= new(_dbContext.{{rootAggregate.PhysicalName}}_{{cat.Name}}DbSet) {
+                public {{categoryClassName}}<{{rootAggregate.TypePhysicalName}}_{{cat.Name}}DbEntity> {{cat.Name}} => _{{cat.Name}} ??= new(_dbContext.{{rootAggregate.TypePhysicalName}}_{{cat.Name}}DbSet) {
                     PhysicalName = "{{cat.Name}}",
                     DisplayName = "{{cat.DisplayName.Replace("\"", "\\\"")}}",
                     {{propInits}}

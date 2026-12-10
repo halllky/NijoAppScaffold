@@ -32,8 +32,8 @@ public class 売上詳細Messages : MessageSetter {
         this.担当者 = new MessageSetter([.. path, "担当者"], context);
         this.備考 = new MessageSetter([.. path, "備考"], context);
         this.合計金額 = new MessageSetter([.. path, "合計金額"], context);
-        this.売上詳細の売上明細 = new MessageSetterList<売上詳細の売上明細Messages>([.. path, "売上詳細の売上明細"], rowIndex => {
-            return new 売上詳細の売上明細Messages([.. path, "売上詳細の売上明細", rowIndex.ToString()], context);
+        this.売上明細 = new MessageSetterList<売上詳細の売上明細Messages>([.. path, "売上明細"], rowIndex => {
+            return new 売上詳細の売上明細Messages([.. path, "売上明細", rowIndex.ToString()], context);
         }, context);
     }
 
@@ -49,8 +49,8 @@ public class 売上詳細Messages : MessageSetter {
     public IMessageSetter 備考 { get; }
     /// <summary>合計金額に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 合計金額 { get; }
-    /// <summary>売上詳細の売上明細に対して発生したメッセージの入れ物</summary>
-    public IMessageSetterList<売上詳細の売上明細Messages> 売上詳細の売上明細 { get; }
+    /// <summary>売上明細に対して発生したメッセージの入れ物</summary>
+    public IMessageSetterList<売上詳細の売上明細Messages> 売上明細 { get; }
 }
 /// <summary>
 /// 売上明細 のデータ構造と対応したメッセージの入れ物

@@ -35,8 +35,8 @@ public partial class ログインユーザー情報DisplayData {
 
     public string? 従業員番号 { get; set; }
     public string? 氏名 { get; set; }
-    [JsonPropertyName("ログインユーザー情報の権限")]
-    public List<ログインユーザー情報の権限DisplayData> ログインユーザー情報の権限 { get; set; } = new();
+    [JsonPropertyName("権限")]
+    public List<ログインユーザー情報の権限DisplayData> 権限 { get; set; } = new();
 
     /// <summary>このデータがDBに保存済みかどうか</summary>
     [JsonPropertyName("existsInDatabase")]

@@ -30,8 +30,8 @@ public class 従業員SaveCommandMessages : MessageSetter {
         this.氏名 = new MessageSetter([.. path, "氏名"], context);
         this.パスワード = new MessageSetter([.. path, "パスワード"], context);
         this.SALT = new MessageSetter([.. path, "SALT"], context);
-        this.従業員の権限 = new MessageSetterList<従業員の権限SaveCommandMessages>([.. path, "従業員の権限"], rowIndex => {
-            return new 従業員の権限SaveCommandMessages([.. path, "従業員の権限", rowIndex.ToString()], context);
+        this.権限 = new MessageSetterList<従業員の権限SaveCommandMessages>([.. path, "権限"], rowIndex => {
+            return new 従業員の権限SaveCommandMessages([.. path, "権限", rowIndex.ToString()], context);
         }, context);
     }
 
@@ -44,7 +44,7 @@ public class 従業員SaveCommandMessages : MessageSetter {
     /// <summary>SALTに対して発生したメッセージの入れ物</summary>
     public IMessageSetter SALT { get; }
     /// <summary>権限に対して発生したメッセージの入れ物</summary>
-    public IMessageSetterList<従業員の権限SaveCommandMessages> 従業員の権限 { get; }
+    public IMessageSetterList<従業員の権限SaveCommandMessages> 権限 { get; }
 }
 /// <summary>
 /// 権限 のデータ構造と対応したメッセージの入れ物

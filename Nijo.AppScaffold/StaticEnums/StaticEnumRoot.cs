@@ -21,7 +21,7 @@ public sealed class StaticEnumRoot : SectionRoot {
     /// この静的区分の値を、スキーマ定義上の登場順に返します。
     /// </summary>
     internal IEnumerable<StaticEnumValueDef> GetValues() {
-        return XElement.Elements().Select(el => new StaticEnumValueDef(el, _ctx));
+        return XElement.Elements().Select(el => new StaticEnumValueDef(el));
     }
 
     internal string RenderCSharp() {

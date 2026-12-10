@@ -29,7 +29,7 @@ public class 診療科マスタSearchConditionMessages : MessageSetter {
         this.診療科ID = new MessageSetter([.. path, "filter", "診療科ID"], context);
         this.診療科名 = new MessageSetter([.. path, "filter", "診療科名"], context);
         this.電話番号 = new MessageSetter([.. path, "filter", "電話番号"], context);
-        this.診療科マスタの住所 = new MessageSetter([.. path, "filter", "診療科マスタの住所"], context);
+        this.住所 = new MessageSetter([.. path, "filter", "住所"], context);
         this.診療時間 = new MessageSetter([.. path, "filter", "診療時間"], context);
         this.科長 = new MessageSetter([.. path, "filter", "科長"], context);
     }
@@ -41,7 +41,7 @@ public class 診療科マスタSearchConditionMessages : MessageSetter {
     /// <summary>電話番号に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 電話番号 { get; }
     /// <summary>住所に対して発生したメッセージの入れ物</summary>
-    public IMessageSetter 診療科マスタの住所 { get; }
+    public IMessageSetter 住所 { get; }
     /// <summary>診療時間に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 診療時間 { get; }
     /// <summary>科長に対して発生したメッセージの入れ物</summary>

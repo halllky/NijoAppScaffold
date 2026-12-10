@@ -9,7 +9,7 @@ partial class OverridedApplicationService {
     /// </summary>
     public static void Simulate(売上詳細DisplayData param) {
 
-        foreach (var item in param.売上詳細の売上明細) {
+        foreach (var item in param.売上明細) {
 
             // 丸め処理は明細単位
             var taxRate = item.商品?.消費税区分 switch {
@@ -22,7 +22,7 @@ partial class OverridedApplicationService {
             item.売上総額_税込_自動計算 = (int)Math.Round(multiplied, 0, MidpointRounding.AwayFromZero);
         }
 
-        param.合計金額 = param.売上詳細の売上明細.Sum(d => d.売上総額_税込_手修正
+        param.合計金額 = param.売上明細.Sum(d => d.売上総額_税込_手修正
                                                     ?? d.売上総額_税込_自動計算
                                                     ?? 0);
     }

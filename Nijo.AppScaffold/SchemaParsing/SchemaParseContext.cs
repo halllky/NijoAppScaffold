@@ -40,9 +40,9 @@ public class SchemaParseContext {
             .ToDictionary(group => group.Key, group => group.First()));
         _valueMemberTypes = rule.ValueMemberTypes.ToDictionary(m => m.SchemaTypeName);
         _staticEnumMembers = new(() => GetRootElements(E_Section.StaticEnums)
-            .ToDictionary(GetPhysicalName, el => new StaticEnumMember(el, this)));
+            .ToDictionary(GetTypePhysicalName, el => new StaticEnumMember(el, this)));
         _valueObjectMembers = new(() => GetRootElements(E_Section.ValueObjects)
-            .ToDictionary(GetPhysicalName, el => new ValueObjectMember(el, this)));
+            .ToDictionary(GetTypePhysicalName, el => new ValueObjectMember(el, this)));
         _elementCountByLocalName = new Lazy<IReadOnlyDictionary<string, int>>(() => Document
             .Descendants()
             .GroupBy(el => el.Name.LocalName)
@@ -79,9 +79,10 @@ public class SchemaParseContext {
     internal const string NODE_TYPE_REFTO = "ref-to";
 
     /// <summary>
-    /// 物理名。スキーマ内での物理名の衝突を考慮した値を返す。
+    /// 型名に使う物理名。スキーマ全体で一意になるよう、名前が衝突する子集約には親の名前を前に付ける。
+    /// 項目名（プロパティ名、JSONのキー、メッセージのパスなど）には使わない。項目名は要素名そのままである。
     /// </summary>
-    internal string GetPhysicalName(XElement xElement) {
+    internal string GetTypePhysicalName(XElement xElement) {
         return _physicalNameCache.GetOrAdd(xElement, el => {
             var nodeType = GetNodeType(el);
 
@@ -97,7 +98,7 @@ public class SchemaParseContext {
                     && count > 1;
                 if (duplicates) {
                     // 「（直近の親のPhysicalName）の（LocalName）」
-                    return GetPhysicalName(el.Parent!) + "の" + el.Name.LocalName;
+                    return GetTypePhysicalName(el.Parent!) + "の" + el.Name.LocalName;
                 }
             }
 
@@ -294,7 +295,7 @@ public class SchemaParseContext {
     /// </summary>
     internal IEnumerable<XElement> FindRefFrom(XElement xElement) {
         return _refFromCache.GetOrAdd(xElement, el => {
-            var fullPath = string.Join("/", el.AncestorsAndSelf().Reverse().Skip(2).Select(GetPhysicalName));
+            var fullPath = string.Join("/", el.AncestorsAndSelf().Reverse().Skip(2).Select(e => e.Name.LocalName));
             return Document.XPathSelectElements($"//{E_Section.DataStructures.ToXmlElementName()}//*[@{ATTR_NODE_TYPE}='{NODE_TYPE_REFTO}:{fullPath}']")?.ToArray() ?? [];
         });
     }
@@ -449,7 +450,7 @@ public class SchemaParseContext {
         // ルート集約の物理名はセクションをまたいで一意でなければならない
         var rootPhysicalNames = new HashSet<string>();
         foreach (var root in rootsBySection.Values.SelectMany(roots => roots)) {
-            var rootName = GetPhysicalName(root);
+            var rootName = GetTypePhysicalName(root);
             if (!rootPhysicalNames.Add(rootName)) {
                 validationErrors.Add(root, $"ルート集約の物理名'{rootName}'が重複しています。セクションをまたいでの重複もできません。");
             }

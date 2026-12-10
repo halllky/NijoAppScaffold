@@ -31,7 +31,7 @@ public partial class OverridedDummyDataGenerator {
             氏名 = "デモ用ユーザー",
             パスワード = adminPassword.Hash,
             SALT = adminPassword.Salt,
-            従業員の権限 = [new() { 権限区分 = 権限区分.システム管理者 }],
+            権限 = [new() { 権限区分 = 権限区分.システム管理者 }],
             Version = 0,
         });
         // 従業員: その他

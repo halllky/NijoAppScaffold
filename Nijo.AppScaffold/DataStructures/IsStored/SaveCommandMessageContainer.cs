@@ -12,7 +12,7 @@ namespace Nijo.DataStructures.IsStored {
         public SaveCommandMessageContainer(AggregateBase aggregate) : base(aggregate) {
         }
 
-        internal override string CsClassName => $"{_aggregate.PhysicalName}SaveCommandMessages";
+        internal override string CsClassName => $"{_aggregate.TypePhysicalName}SaveCommandMessages";
 
         protected override IEnumerable<MessageContainer.IMember> GetMembers() {
             // SaveCommandと同じデータ型になるのでSaveCommandの処理を流用する。

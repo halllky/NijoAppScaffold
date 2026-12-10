@@ -28,7 +28,7 @@ public class 従業員マスタSearchConditionMessages : MessageSetter {
     public 従業員マスタSearchConditionMessages(IEnumerable<string> path, MessageContainer context) : base(path, context) {
         this.従業員番号 = new MessageSetter([.. path, "filter", "従業員番号"], context);
         this.氏名 = new MessageSetter([.. path, "filter", "氏名"], context);
-        this.従業員マスタの権限 = new MessageSetter([.. path, "filter", "従業員マスタの権限"], context);
+        this.権限 = new MessageSetter([.. path, "filter", "権限"], context);
         this.Version = new MessageSetter([.. path, "filter", "Version"], context);
     }
 
@@ -37,7 +37,7 @@ public class 従業員マスタSearchConditionMessages : MessageSetter {
     /// <summary>氏名に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 氏名 { get; }
     /// <summary>権限に対して発生したメッセージの入れ物</summary>
-    public IMessageSetter 従業員マスタの権限 { get; }
+    public IMessageSetter 権限 { get; }
     /// <summary>Versionに対して発生したメッセージの入れ物</summary>
     public IMessageSetter Version { get; }
 }

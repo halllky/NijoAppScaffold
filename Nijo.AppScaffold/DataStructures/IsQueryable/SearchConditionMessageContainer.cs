@@ -19,8 +19,8 @@ namespace Nijo.DataStructures.IsQueryable {
 
         private readonly SearchCondition.Filter _filter;
 
-        internal override string CsClassName => $"{_aggregate.PhysicalName}SearchConditionMessages";
-        internal override string TsTypeName => $"{_aggregate.PhysicalName}SearchConditionMessages";
+        internal override string CsClassName => $"{_aggregate.TypePhysicalName}SearchConditionMessages";
+        internal override string TsTypeName => $"{_aggregate.TypePhysicalName}SearchConditionMessages";
 
         protected override IEnumerable<MessageContainer.IMember> GetMembers() {
             return _filter

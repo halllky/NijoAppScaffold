@@ -18,7 +18,7 @@ namespace Nijo.DataStructures.IsQueryable {
         internal DisplayData(AggregateBase aggregate) : base(aggregate) { }
 
         /// <summary>C#クラス名</summary>
-        internal override string CsClassName => $"{Aggregate.PhysicalName}DisplayData";
+        internal override string CsClassName => $"{Aggregate.TypePhysicalName}DisplayData";
         /// <summary>TypeScript型名</summary>
         internal override string TsTypeName => TypeScriptSectionRootModule.GetExportName(Aggregate, "DisplayData");
 

@@ -19,10 +19,10 @@ export type Structure = {
   担当者: 従業員Ref.RefTarget
   備考: string | undefined
   合計金額: string | undefined
-  売上詳細の売上明細: Structure_売上詳細の売上明細[]
+  売上明細: Structure_売上明細[]
 }
 /** 売上明細の構造体 */
-export type Structure_売上詳細の売上明細 = {
+export type Structure_売上明細 = {
   明細ID: string | undefined
   商品: 商品.RefTarget
   区分: EnumDefs.売上明細区分 | undefined
@@ -42,11 +42,11 @@ export function createNewStructure(): Structure {
     担当者: 従業員Ref.createNewRefTarget(),
     備考: undefined,
     合計金額: undefined,
-    売上詳細の売上明細: [],
+    売上明細: [],
   }
 }
 /** 売上明細の構造体の新しいインスタンスを作成します。 */
-export function createNewStructure_売上詳細の売上明細(): Structure_売上詳細の売上明細 {
+export function createNewStructure_売上明細(): Structure_売上明細 {
   return {
     明細ID: undefined,
     商品: 商品.createNewRefTarget(),
@@ -83,7 +83,7 @@ export type DisplayData = {
    */
   合計金額?: string | null
   /** 売上明細 */
-  売上詳細の売上明細: DisplayData_売上詳細の売上明細[]
+  売上明細: DisplayData_売上明細[]
 
   /** このデータがDBに保存済みかどうか */
   existsInDatabase: boolean
@@ -93,7 +93,7 @@ export type DisplayData = {
   willBeDeleted: boolean
 }
 /** 売上明細の画面表示用データ。 */
-export type DisplayData_売上詳細の売上明細 = {
+export type DisplayData_売上明細 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -160,11 +160,11 @@ export function createNewDisplayData(): DisplayData {
     existsInDatabase: false,
     willBeChanged: true,
     willBeDeleted: false,
-    売上詳細の売上明細: [],
+    売上明細: [],
   }
 }
 /** 売上明細の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData_売上詳細の売上明細(): DisplayData_売上詳細の売上明細 {
+export function createNewDisplayData_売上明細(): DisplayData_売上明細 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -228,8 +228,8 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
   // * 配列の長さが変わっている
   // * 要素の並び替えが発生している（instanceId 基準）
   // * 配列の要素を instanceId で突合しそれぞれの値を比較
-  const leftIds = left.売上詳細の売上明細?.map(x => x.instanceId) ?? [];
-  const rightIds = right.売上詳細の売上明細?.map(x => x.instanceId) ?? [];
+  const leftIds = left.売上明細?.map(x => x.instanceId) ?? [];
+  const rightIds = right.売上明細?.map(x => x.instanceId) ?? [];
   if (leftIds.length !== rightIds.length) {
     areEqual = false;
   } else {
@@ -241,14 +241,14 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     }
   }
   
-  const leftDict = new Map(left.売上詳細の売上明細?.map(x => [x.instanceId, x]) ?? []);
-  const rightDict = new Map(right.売上詳細の売上明細?.map(x => [x.instanceId, x]) ?? []);
+  const leftDict = new Map(left.売上明細?.map(x => [x.instanceId, x]) ?? []);
+  const rightDict = new Map(right.売上明細?.map(x => [x.instanceId, x]) ?? []);
   for (const instanceId of Array.from(new Set([...leftIds, ...rightIds]))) {
     const x = leftDict.get(instanceId);
     const y = rightDict.get(instanceId);
     if (!x && y && option?.setRightObjectWillBeChanged) y.willBeChanged = true;
     if (!x || !y) continue;
-    if (areEqual売上詳細の売上明細(x, y, compareFunction)) {
+    if (areEqual売上明細(x, y, compareFunction)) {
       if (option?.setRightObjectWillBeChanged) y.willBeChanged = false;
     } else {
       if (option?.setRightObjectWillBeChanged) y.willBeChanged = true;
@@ -272,7 +272,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     return true;
   }
 
-  function areEqual売上詳細の売上明細(left: DisplayData_売上詳細の売上明細, right: DisplayData_売上詳細の売上明細, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual売上明細(left: DisplayData_売上明細, right: DisplayData_売上明細, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.明細ID, right.明細ID)) return false;
     if (!equals('Sequence', left.商品?.商品SEQ, right.商品?.商品SEQ)) return false;
     if (!equals('Word', left.商品?.外部システム側ID, right.商品?.外部システム側ID)) return false;
@@ -300,7 +300,7 @@ export const metadata = {
     uniqueId: '2352e942-65b1-47fe-ac3b-0c49bd4e295f',
     displayName: '売上詳細',
     comment: '売上詳細画面のデータ構造。\n@[売上](f6a1b2c3-d4e5-4f2a-9b3c-4d5e6f7a8b9c) DataModel と異なり、入荷明細の引当に関する情報を持っていないのが重要。これはつまり、売上詳細画面を操作するユーザーにとってその商品の在庫引当がどの入荷に対して行われるかは入力項目ではなく、引当はシステム内部で自動的に判定されることを意味する。',
-    members: ['売上SEQ', 'Version', '売上日時', '担当者', '備考', '合計金額', '売上詳細の売上明細'],
+    members: ['売上SEQ', 'Version', '売上日時', '担当者', '備考', '合計金額', '売上明細'],
   },
   displayData: {
     '売上SEQ': {
@@ -375,37 +375,37 @@ export const metadata = {
       comment: 'DBには保存しないが画面上での表示に使用',
       isCurrency: true,
     },
-    '売上詳細の売上明細': {
+    '売上明細': {
       kind: 'children',
       parent: null,
       isOutsideTree: false,
       uniqueId: '98b7b6c4-9e74-4330-9bc8-e8594811c0a6',
-      displayName: '売上詳細の売上明細',
+      displayName: '売上明細',
       comment: '引当のロジックの都合上、一度更新確定した明細は更新や削除ができない。取消の場合は別で取消の明細を追加していく。',
-      members: ['売上詳細の売上明細.明細ID', '売上詳細の売上明細.商品', '売上詳細の売上明細.区分', '売上詳細の売上明細.売上数量', '売上詳細の売上明細.売上総額_税込_自動計算', '売上詳細の売上明細.売上総額_税込_手修正'],
+      members: ['売上明細.明細ID', '売上明細.商品', '売上明細.区分', '売上明細.売上数量', '売上明細.売上総額_税込_自動計算', '売上明細.売上総額_税込_手修正'],
     },
-    '売上詳細の売上明細.明細ID': {
+    '売上明細.明細ID': {
       kind: 'value',
-      parent: '売上詳細の売上明細',
+      parent: '売上明細',
       isOutsideTree: false,
       uniqueId: 'fe54c1ee-d63b-400c-a950-05adc927f28d',
       type: 'word',
       displayName: '明細ID',
       comment: 'UUID。非表示。',
     },
-    '売上詳細の売上明細.商品': {
+    '売上明細.商品': {
       kind: 'ref',
-      parent: '売上詳細の売上明細',
+      parent: '売上明細',
       isOutsideTree: false,
       uniqueId: '398db3b4-a77e-45a2-881e-cad75af1bb46',
       refTo: 'ref-to:商品',
       displayName: '商品',
       refToObject: 'RefTarget',
-      members: ['売上詳細の売上明細.商品.商品SEQ', '売上詳細の売上明細.商品.外部システム側ID', '売上詳細の売上明細.商品.商品名', '売上詳細の売上明細.商品.売値単価_税抜', '売上詳細の売上明細.商品.消費税区分'],
+      members: ['売上明細.商品.商品SEQ', '売上明細.商品.外部システム側ID', '売上明細.商品.商品名', '売上明細.商品.売値単価_税抜', '売上明細.商品.消費税区分'],
     },
-    '売上詳細の売上明細.商品.商品SEQ': {
+    '売上明細.商品.商品SEQ': {
       kind: 'value',
-      parent: '売上詳細の売上明細.商品',
+      parent: '売上明細.商品',
       isOutsideTree: true,
       uniqueId: 'b2c3d4e5-f6a1-4b2c-9d3e-4f5a6b7c8d9e',
       type: 'sequence',
@@ -414,9 +414,9 @@ export const metadata = {
       isKey: true,
       sequenceName: 'ITEM_SEQ',
     },
-    '売上詳細の売上明細.商品.外部システム側ID': {
+    '売上明細.商品.外部システム側ID': {
       kind: 'value',
-      parent: '売上詳細の売上明細.商品',
+      parent: '売上明細.商品',
       isOutsideTree: true,
       uniqueId: 'f5f225fa-eddd-4cca-ae58-b408e1b34100',
       type: 'word',
@@ -425,18 +425,18 @@ export const metadata = {
       isNotNull: true,
       stringSearchBehavior: 'Exact',
     },
-    '売上詳細の売上明細.商品.商品名': {
+    '売上明細.商品.商品名': {
       kind: 'value',
-      parent: '売上詳細の売上明細.商品',
+      parent: '売上明細.商品',
       isOutsideTree: true,
       uniqueId: 'c3d4e5f6-a1b2-4c3d-0e4f-5a6b7c8d9e0f',
       type: 'word',
       displayName: '商品名',
       isNotNull: true,
     },
-    '売上詳細の売上明細.商品.売値単価_税抜': {
+    '売上明細.商品.売値単価_税抜': {
       kind: 'value',
-      parent: '売上詳細の売上明細.商品',
+      parent: '売上明細.商品',
       isOutsideTree: true,
       uniqueId: 'd4e5f6a1-b2c3-4d4e-1f5a-6b7c8d9e0f1a',
       type: 'decimal',
@@ -445,26 +445,26 @@ export const metadata = {
       isCurrency: true,
       notNegative: true,
     },
-    '売上詳細の売上明細.商品.消費税区分': {
+    '売上明細.商品.消費税区分': {
       kind: 'value',
-      parent: '売上詳細の売上明細.商品',
+      parent: '売上明細.商品',
       isOutsideTree: true,
       uniqueId: '1fd1192c-06a3-4aee-b88e-96700d545049',
       enumType: '消費税区分',
       displayName: '消費税区分',
     },
-    '売上詳細の売上明細.区分': {
+    '売上明細.区分': {
       kind: 'value',
-      parent: '売上詳細の売上明細',
+      parent: '売上明細',
       isOutsideTree: false,
       uniqueId: '8c35dcac-1c74-4535-b2c0-fc5f50a37fdd',
       enumType: '売上明細区分',
       displayName: '区分',
       comment: '新規登録の場合は「売上」で固定。売上修正の場合は「取消」も選べる。',
     },
-    '売上詳細の売上明細.売上数量': {
+    '売上明細.売上数量': {
       kind: 'value',
-      parent: '売上詳細の売上明細',
+      parent: '売上明細',
       isOutsideTree: false,
       uniqueId: '88781893-d022-4594-bdda-5eedfc3a3eb4',
       type: 'int',
@@ -472,9 +472,9 @@ export const metadata = {
       comment: '取消の場合は負の数。',
       isQuantity: true,
     },
-    '売上詳細の売上明細.売上総額_税込_自動計算': {
+    '売上明細.売上総額_税込_自動計算': {
       kind: 'value',
-      parent: '売上詳細の売上明細',
+      parent: '売上明細',
       isOutsideTree: false,
       uniqueId: 'aa938911-99c2-4e98-b6d1-ed07a16eb255',
       type: 'int',
@@ -482,9 +482,9 @@ export const metadata = {
       comment: '取消の場合は負の数。丸め処理済みの値。自動計算。商品マスタの単価に売上数量を乗じたもの。手修正した金額が入力されている場合はそちらが優先される。',
       isCurrency: true,
     },
-    '売上詳細の売上明細.売上総額_税込_手修正': {
+    '売上明細.売上総額_税込_手修正': {
       kind: 'value',
-      parent: '売上詳細の売上明細',
+      parent: '売上明細',
       isOutsideTree: false,
       uniqueId: '77fbe568-1f31-4320-80b1-b4572d5543c7',
       type: 'int',

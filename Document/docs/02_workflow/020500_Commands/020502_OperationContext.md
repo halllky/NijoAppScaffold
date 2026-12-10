@@ -87,9 +87,9 @@ if (messages.HasError()) return;
 
 ```csharp
 // 売上明細の一覧を検証する例
-for (var i = 0; i < param.売上詳細の売上明細.Count; i++) {
-    var detail = param.売上詳細の売上明細[i];
-    var message = messages.売上詳細の売上明細[i]; // i 行目のメッセージコンテナ
+for (var i = 0; i < param.売上明細.Count; i++) {
+    var detail = param.売上明細[i];
+    var message = messages.売上明細[i]; // i 行目のメッセージコンテナ
 
     if (detail.商品.商品SEQ == null) {
         message.商品.AddError("商品を選択してください。");

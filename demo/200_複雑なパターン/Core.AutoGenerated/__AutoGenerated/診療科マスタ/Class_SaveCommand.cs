@@ -62,7 +62,7 @@ public partial class 診療科マスタCreateCommand : 診療科マスタSaveCom
     public string? 電話番号 { get; set; }
     /// <summary>住所</summary>
     [NijoAttr.DbName("STORE_ADDRESS")]
-    public 診療科マスタの住所CreateCommand? 診療科マスタの住所 { get; set; }
+    public 診療科マスタの住所CreateCommand? 住所 { get; set; }
     /// <summary>診療時間</summary>
     [NijoAttr.DbName("BUSINESS_HOURS")]
     public 診療時間CreateCommand? 診療時間 { get; set; }
@@ -79,12 +79,12 @@ public partial class 診療科マスタCreateCommand : 診療科マスタSaveCom
             診療科名 = this.診療科名,
             電話番号 = this.電話番号,
             科長_医療従事者ID = (string?)this.科長?.医療従事者ID,
-            診療科マスタの住所 = this.診療科マスタの住所 == null ? null : new() {
+            住所 = this.住所 == null ? null : new() {
                 Parent_診療科ID = this.診療科ID,
-                郵便番号 = this.診療科マスタの住所?.郵便番号,
-                都道府県 = this.診療科マスタの住所?.都道府県,
-                市区町村 = this.診療科マスタの住所?.市区町村,
-                番地建物名 = this.診療科マスタの住所?.番地建物名,
+                郵便番号 = this.住所?.郵便番号,
+                都道府県 = this.住所?.都道府県,
+                市区町村 = this.住所?.市区町村,
+                番地建物名 = this.住所?.番地建物名,
             },
             診療時間 = this.診療時間 == null ? null : new() {
                 Parent_診療科ID = this.診療科ID,
@@ -145,22 +145,22 @@ public partial class 診療科マスタCreateCommand : 診療科マスタSaveCom
         if ((errorMessage = _dbContext.ValidateMaxLength(this.電話番号, 20, "電話番号")) is not null) {
             messages.電話番号.AddError(errorMessage);
         }
-        if (this.診療科マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.診療科マスタの住所.郵便番号, 8, "郵便番号")) is not null) {
-                messages.診療科マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.郵便番号, 8, "郵便番号")) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
             // 都道府県
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.診療科マスタの住所.都道府県, 10, "都道府県")) is not null) {
-                messages.診療科マスタの住所.都道府県.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.都道府県, 10, "都道府県")) is not null) {
+                messages.住所.都道府県.AddError(errorMessage);
             }
             // 市区町村
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.診療科マスタの住所.市区町村, 20, "市区町村")) is not null) {
-                messages.診療科マスタの住所.市区町村.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.市区町村, 20, "市区町村")) is not null) {
+                messages.住所.市区町村.AddError(errorMessage);
             }
             // 番地建物名
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.診療科マスタの住所.番地建物名, 100, "番地建物名")) is not null) {
-                messages.診療科マスタの住所.番地建物名.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.番地建物名, 100, "番地建物名")) is not null) {
+                messages.住所.番地建物名.AddError(errorMessage);
             }
         }
         if (this.診療時間 != null) {
@@ -185,10 +185,10 @@ public partial class 診療科マスタCreateCommand : 診療科マスタSaveCom
     /// </summary>
     private void ValidateAvailableCharacter(診療科マスタSaveCommandMessages messages) {
         string? errorMessage;
-        if (this.診療科マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateAvailableCharacter(this.診療科マスタの住所.郵便番号, "半角数字および半角ハイフンのみ", typeof(診療科マスタの住所DbEntity).GetProperty("郵便番号")!)) is not null) {
-                messages.診療科マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateAvailableCharacter(this.住所.郵便番号, "半角数字および半角ハイフンのみ", typeof(診療科マスタの住所DbEntity).GetProperty("郵便番号")!)) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
         }
     }
@@ -216,7 +216,7 @@ public partial class 診療科マスタCreateCommand : 診療科マスタSaveCom
             dbEntity.CreateUser = _command._dbContext.CurrentUser.Name;
             dbEntity.UpdateUser = _command._dbContext.CurrentUser.Name;
             tracked.Add(dbEntity);
-            var new診療科マスタの住所_0 = dbEntity.診療科マスタの住所;
+            var new診療科マスタの住所_0 = dbEntity.住所;
             if (new診療科マスタの住所_0 != null) {
                 new診療科マスタの住所_0.CreatedAt = _command._dbContext.CurrentTime.Value;
                 new診療科マスタの住所_0.UpdatedAt = _command._dbContext.CurrentTime.Value;
@@ -296,7 +296,7 @@ public partial class 診療科マスタUpdateCommand : 診療科マスタSaveCom
     public string? 電話番号 { get; set; }
     /// <summary>住所</summary>
     [NijoAttr.DbName("STORE_ADDRESS")]
-    public 診療科マスタの住所UpdateCommand? 診療科マスタの住所 { get; set; }
+    public 診療科マスタの住所UpdateCommand? 住所 { get; set; }
     /// <summary>診療時間</summary>
     [NijoAttr.DbName("BUSINESS_HOURS")]
     public 診療時間UpdateCommand? 診療時間 { get; set; }
@@ -319,12 +319,12 @@ public partial class 診療科マスタUpdateCommand : 診療科マスタSaveCom
             診療科名 = this.診療科名,
             電話番号 = this.電話番号,
             科長_医療従事者ID = (string?)this.科長?.医療従事者ID,
-            診療科マスタの住所 = this.診療科マスタの住所 == null ? null : new() {
+            住所 = this.住所 == null ? null : new() {
                 Parent_診療科ID = this.診療科ID,
-                郵便番号 = this.診療科マスタの住所?.郵便番号,
-                都道府県 = this.診療科マスタの住所?.都道府県,
-                市区町村 = this.診療科マスタの住所?.市区町村,
-                番地建物名 = this.診療科マスタの住所?.番地建物名,
+                郵便番号 = this.住所?.郵便番号,
+                都道府県 = this.住所?.都道府県,
+                市区町村 = this.住所?.市区町村,
+                番地建物名 = this.住所?.番地建物名,
             },
             診療時間 = this.診療時間 == null ? null : new() {
                 Parent_診療科ID = this.診療科ID,
@@ -342,11 +342,11 @@ public partial class 診療科マスタUpdateCommand : 診療科マスタSaveCom
             診療科ID = dbEntity.診療科ID,
             診療科名 = dbEntity.診療科名,
             電話番号 = dbEntity.電話番号,
-            診療科マスタの住所 = dbEntity.診療科マスタの住所 == null ? null : new() {
-                郵便番号 = dbEntity.診療科マスタの住所?.郵便番号,
-                都道府県 = dbEntity.診療科マスタの住所?.都道府県,
-                市区町村 = dbEntity.診療科マスタの住所?.市区町村,
-                番地建物名 = dbEntity.診療科マスタの住所?.番地建物名,
+            住所 = dbEntity.住所 == null ? null : new() {
+                郵便番号 = dbEntity.住所?.郵便番号,
+                都道府県 = dbEntity.住所?.都道府県,
+                市区町村 = dbEntity.住所?.市区町村,
+                番地建物名 = dbEntity.住所?.番地建物名,
             },
             診療時間 = dbEntity.診療時間 == null ? null : new() {
                 開始時間 = dbEntity.診療時間?.開始時間,
@@ -411,22 +411,22 @@ public partial class 診療科マスタUpdateCommand : 診療科マスタSaveCom
         if ((errorMessage = _dbContext.ValidateMaxLength(this.電話番号, 20, "電話番号")) is not null) {
             messages.電話番号.AddError(errorMessage);
         }
-        if (this.診療科マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.診療科マスタの住所.郵便番号, 8, "郵便番号")) is not null) {
-                messages.診療科マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.郵便番号, 8, "郵便番号")) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
             // 都道府県
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.診療科マスタの住所.都道府県, 10, "都道府県")) is not null) {
-                messages.診療科マスタの住所.都道府県.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.都道府県, 10, "都道府県")) is not null) {
+                messages.住所.都道府県.AddError(errorMessage);
             }
             // 市区町村
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.診療科マスタの住所.市区町村, 20, "市区町村")) is not null) {
-                messages.診療科マスタの住所.市区町村.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.市区町村, 20, "市区町村")) is not null) {
+                messages.住所.市区町村.AddError(errorMessage);
             }
             // 番地建物名
-            if ((errorMessage = _dbContext.ValidateMaxLength(this.診療科マスタの住所.番地建物名, 100, "番地建物名")) is not null) {
-                messages.診療科マスタの住所.番地建物名.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateMaxLength(this.住所.番地建物名, 100, "番地建物名")) is not null) {
+                messages.住所.番地建物名.AddError(errorMessage);
             }
         }
         if (this.診療時間 != null) {
@@ -451,10 +451,10 @@ public partial class 診療科マスタUpdateCommand : 診療科マスタSaveCom
     /// </summary>
     private void ValidateAvailableCharacter(診療科マスタSaveCommandMessages messages) {
         string? errorMessage;
-        if (this.診療科マスタの住所 != null) {
+        if (this.住所 != null) {
             // 郵便番号
-            if ((errorMessage = _dbContext.ValidateAvailableCharacter(this.診療科マスタの住所.郵便番号, "半角数字および半角ハイフンのみ", typeof(診療科マスタの住所DbEntity).GetProperty("郵便番号")!)) is not null) {
-                messages.診療科マスタの住所.郵便番号.AddError(errorMessage);
+            if ((errorMessage = _dbContext.ValidateAvailableCharacter(this.住所.郵便番号, "半角数字および半角ハイフンのみ", typeof(診療科マスタの住所DbEntity).GetProperty("郵便番号")!)) is not null) {
+                messages.住所.郵便番号.AddError(errorMessage);
             }
         }
     }
@@ -488,8 +488,8 @@ public partial class 診療科マスタUpdateCommand : 診療科マスタSaveCom
             entry.State = EntityState.Modified;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
         
-            var before診療科マスタの住所_0 = beforeDbEntity.診療科マスタの住所;
-            var after診療科マスタの住所_0 = afterDbEntity.診療科マスタの住所;
+            var before診療科マスタの住所_0 = beforeDbEntity.住所;
+            var after診療科マスタの住所_0 = afterDbEntity.住所;
             if (after診療科マスタの住所_0 != null) {
                 tracked.Add(after診療科マスタの住所_0);
                 if (before診療科マスタの住所_0 != null) {
@@ -612,7 +612,7 @@ public partial class 診療科マスタDeleteCommand : 診療科マスタSaveCom
             entry.State = EntityState.Deleted;
             entry.Property(e => e.Version).OriginalValue = _command._expectedVersion;
             entry.Property(e => e.Version).CurrentValue = _command._expectedVersion;
-            var deleting診療科マスタの住所_0 = dbEntity.診療科マスタの住所;
+            var deleting診療科マスタの住所_0 = dbEntity.住所;
             if (deleting診療科マスタの住所_0 != null) {
                 tracked.Add(deleting診療科マスタの住所_0);
                 _command._dbContext.Entry(deleting診療科マスタの住所_0).State = EntityState.Deleted;

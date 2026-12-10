@@ -33,7 +33,7 @@ public class 患者マスタDisplayDataMessages : MessageSetter {
         this.性別 = new MessageSetter([.. path, "性別"], context);
         this.メールアドレス = new MessageSetter([.. path, "メールアドレス"], context);
         this.電話番号 = new MessageSetter([.. path, "電話番号"], context);
-        this.患者マスタの住所 = new 患者マスタの住所DisplayDataMessages([.. path, "患者マスタの住所"], context);
+        this.住所 = new 患者マスタの住所DisplayDataMessages([.. path, "住所"], context);
         this.患者情報 = new 患者情報DisplayDataMessages([.. path, "患者情報"], context);
     }
 
@@ -52,7 +52,7 @@ public class 患者マスタDisplayDataMessages : MessageSetter {
     /// <summary>電話番号に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 電話番号 { get; }
     /// <summary>住所に対して発生したメッセージの入れ物</summary>
-    public 患者マスタの住所DisplayDataMessages 患者マスタの住所 { get; }
+    public 患者マスタの住所DisplayDataMessages 住所 { get; }
     /// <summary>患者情報に対して発生したメッセージの入れ物</summary>
     public 患者情報DisplayDataMessages 患者情報 { get; }
 }
@@ -84,8 +84,8 @@ public class 患者情報DisplayDataMessages : MessageSetter {
         this.患者分類 = new MessageSetter([.. path, "患者分類"], context);
         this.初診日 = new MessageSetter([.. path, "初診日"], context);
         this.最終受診日 = new MessageSetter([.. path, "最終受診日"], context);
-        this.患者情報の診療履歴 = new MessageSetterList<患者情報の診療履歴DisplayDataMessages>([.. path, "患者情報の診療履歴"], rowIndex => {
-            return new 患者情報の診療履歴DisplayDataMessages([.. path, "患者情報の診療履歴", rowIndex.ToString()], context);
+        this.診療履歴 = new MessageSetterList<患者情報の診療履歴DisplayDataMessages>([.. path, "診療履歴"], rowIndex => {
+            return new 患者情報の診療履歴DisplayDataMessages([.. path, "診療履歴", rowIndex.ToString()], context);
         }, context);
     }
 
@@ -96,7 +96,7 @@ public class 患者情報DisplayDataMessages : MessageSetter {
     /// <summary>最終受診日に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 最終受診日 { get; }
     /// <summary>診療履歴に対して発生したメッセージの入れ物</summary>
-    public IMessageSetterList<患者情報の診療履歴DisplayDataMessages> 患者情報の診療履歴 { get; }
+    public IMessageSetterList<患者情報の診療履歴DisplayDataMessages> 診療履歴 { get; }
 }
 /// <summary>
 /// 診療履歴 のデータ構造と対応したメッセージの入れ物

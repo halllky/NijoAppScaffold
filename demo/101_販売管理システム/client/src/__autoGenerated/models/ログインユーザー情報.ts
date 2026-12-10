@@ -13,10 +13,10 @@ import * as EnumDefs from "../enum-defs"
 export type Structure = {
   従業員番号: string | undefined
   氏名: string | undefined
-  ログインユーザー情報の権限: Structure_ログインユーザー情報の権限[]
+  権限: Structure_権限[]
 }
 /** 権限の構造体 */
-export type Structure_ログインユーザー情報の権限 = {
+export type Structure_権限 = {
   権限区分: EnumDefs.権限区分 | undefined
 }
 //#endregion 構造体定義
@@ -27,11 +27,11 @@ export function createNewStructure(): Structure {
   return {
     従業員番号: undefined,
     氏名: undefined,
-    ログインユーザー情報の権限: [],
+    権限: [],
   }
 }
 /** 権限の構造体の新しいインスタンスを作成します。 */
-export function createNewStructure_ログインユーザー情報の権限(): Structure_ログインユーザー情報の権限 {
+export function createNewStructure_権限(): Structure_権限 {
   return {
     権限区分: undefined,
   }
@@ -50,7 +50,7 @@ export type DisplayData = {
   従業員番号?: string | null
   氏名?: string | null
   /** 権限 */
-  ログインユーザー情報の権限: DisplayData_ログインユーザー情報の権限[]
+  権限: DisplayData_権限[]
 
   /** このデータがDBに保存済みかどうか */
   existsInDatabase: boolean
@@ -60,7 +60,7 @@ export type DisplayData = {
   willBeDeleted: boolean
 }
 /** 権限の画面表示用データ。 */
-export type DisplayData_ログインユーザー情報の権限 = {
+export type DisplayData_権限 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -103,11 +103,11 @@ export function createNewDisplayData(): DisplayData {
     existsInDatabase: false,
     willBeChanged: true,
     willBeDeleted: false,
-    ログインユーザー情報の権限: [],
+    権限: [],
   }
 }
 /** 権限の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData_ログインユーザー情報の権限(): DisplayData_ログインユーザー情報の権限 {
+export function createNewDisplayData_権限(): DisplayData_権限 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -166,8 +166,8 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
   // * 配列の長さが変わっている
   // * 要素の並び替えが発生している（instanceId 基準）
   // * 配列の要素を instanceId で突合しそれぞれの値を比較
-  const leftIds = left.ログインユーザー情報の権限?.map(x => x.instanceId) ?? [];
-  const rightIds = right.ログインユーザー情報の権限?.map(x => x.instanceId) ?? [];
+  const leftIds = left.権限?.map(x => x.instanceId) ?? [];
+  const rightIds = right.権限?.map(x => x.instanceId) ?? [];
   if (leftIds.length !== rightIds.length) {
     areEqual = false;
   } else {
@@ -179,14 +179,14 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     }
   }
   
-  const leftDict = new Map(left.ログインユーザー情報の権限?.map(x => [x.instanceId, x]) ?? []);
-  const rightDict = new Map(right.ログインユーザー情報の権限?.map(x => [x.instanceId, x]) ?? []);
+  const leftDict = new Map(left.権限?.map(x => [x.instanceId, x]) ?? []);
+  const rightDict = new Map(right.権限?.map(x => [x.instanceId, x]) ?? []);
   for (const instanceId of Array.from(new Set([...leftIds, ...rightIds]))) {
     const x = leftDict.get(instanceId);
     const y = rightDict.get(instanceId);
     if (!x && y && option?.setRightObjectWillBeChanged) y.willBeChanged = true;
     if (!x || !y) continue;
-    if (areEqualログインユーザー情報の権限(x, y, compareFunction)) {
+    if (areEqual権限(x, y, compareFunction)) {
       if (option?.setRightObjectWillBeChanged) y.willBeChanged = false;
     } else {
       if (option?.setRightObjectWillBeChanged) y.willBeChanged = true;
@@ -205,7 +205,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     return true;
   }
 
-  function areEqualログインユーザー情報の権限(left: DisplayData_ログインユーザー情報の権限, right: DisplayData_ログインユーザー情報の権限, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual権限(left: DisplayData_権限, right: DisplayData_権限, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Enum', left.権限区分, right.権限区分, '権限区分')) return false;
     if ((left.willBeDeleted ?? false) !== (right.willBeDeleted ?? false)) return false;
     return true;
@@ -223,7 +223,7 @@ export const metadata = {
     isQueryable: false,
     uniqueId: 'f594d8ac-f7ff-44ca-878f-fcbfd1e79ee1',
     displayName: 'ログインユーザー情報',
-    members: ['従業員番号', '氏名', 'ログインユーザー情報の権限'],
+    members: ['従業員番号', '氏名', '権限'],
   },
   displayData: {
     '従業員番号': {
@@ -242,17 +242,17 @@ export const metadata = {
       type: 'word',
       displayName: '氏名',
     },
-    'ログインユーザー情報の権限': {
+    '権限': {
       kind: 'children',
       parent: null,
       isOutsideTree: false,
       uniqueId: '41ff739a-6477-4f0f-bda4-d65e5a7642ed',
-      displayName: 'ログインユーザー情報の権限',
-      members: ['ログインユーザー情報の権限.権限区分'],
+      displayName: '権限',
+      members: ['権限.権限区分'],
     },
-    'ログインユーザー情報の権限.権限区分': {
+    '権限.権限区分': {
       kind: 'value',
-      parent: 'ログインユーザー情報の権限',
+      parent: '権限',
       isOutsideTree: false,
       uniqueId: 'd322cef3-4a00-4242-8243-1d72b93c768b',
       enumType: '権限区分',

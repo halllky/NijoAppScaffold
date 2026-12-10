@@ -16,8 +16,8 @@ internal class DisplayDataMessageContainer : MessageContainer.Setter {
     public DisplayDataMessageContainer(AggregateBase aggregate) : base(aggregate) {
     }
 
-    internal override string CsClassName => $"{_aggregate.PhysicalName}DisplayDataMessages";
-    internal override string TsTypeName => $"{_aggregate.PhysicalName}DisplayDataMessages";
+    internal override string CsClassName => $"{_aggregate.TypePhysicalName}DisplayDataMessages";
+    internal override string TsTypeName => $"{_aggregate.TypePhysicalName}DisplayDataMessages";
 
     protected override IEnumerable<MessageContainer.IMember> GetMembers() {
         var displayData = new DisplayData(_aggregate);
