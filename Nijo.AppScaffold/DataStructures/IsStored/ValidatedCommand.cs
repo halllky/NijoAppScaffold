@@ -39,9 +39,10 @@ internal static class ValidatedCommand {
                 namespace {{ctx.Config.RootNamespace}};
 
                 /// <summary>
-                /// 検証を通過したコマンドの、検証時点の値。
-                /// 元のコマンドを検証後に書き換えても影響を受けない。
-                /// 通常の業務ロジックでは保存処理に渡すだけで、メンバーを直接使うことはない。
+                /// 自動生成されたバリデーションを通過したコマンド（<see cref="{{SaveCommand.INTERFACE}}{T}">）。
+                /// 検査済みのオブジェクトとそうでないものをC#上の型として区別して扱うことで、
+                /// アプリケーション上でのチェックをかけ忘れたオブジェクトをDB保存してしまう事故を防ぐためのクラス。
+                /// このクラスのインスタンスの作成後に元のコマンドの値を書き換えても、このクラスのインスタンスは影響を受けない。
                 /// </summary>
                 public abstract class {{CLASS_NAME}} {
                     private protected {{CLASS_NAME}}(DbContext dbContext, {{USAGE_CLASS_NAME}} usage, {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} errorDestination) {
@@ -53,8 +54,8 @@ internal static class ValidatedCommand {
                     private readonly {{USAGE_CLASS_NAME}} _usage;
 
                     /// <summary>
-                    /// 検証のときに渡された、検証エラーの書き込み先。
-                    /// 原因がこのコマンドだと分かっているエラー（まとめて保存したときの失敗など）を、検証エラーと同じ場所に書き込むために使えます。
+                    /// {{SaveCommand.TRY_VALIDATE}} のときに渡された、検証エラーの書き込み先。
+                    /// この保存対象に紐づく何らかのメッセージが出た場合はここに書き込むことを推奨。
                     /// </summary>
                     public {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} ErrorDestination { get; }
 

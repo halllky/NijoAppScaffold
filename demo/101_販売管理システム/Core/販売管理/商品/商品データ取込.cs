@@ -92,7 +92,7 @@ partial class OverridedApplicationService {
         await using var tran = await BeginTransactionAsync();
 
         var result = await DbContext.TrySaveAsync(validated, errors);
-        if (!result.Success) return string.Join(" ", errors.GetAllMessages());
+        if (!result.Success) return string.Join(" / ", errors.GetAllMessages());
 
         await tran.CommitAsync();
         return existing == null ? 取込結果_登録 : 取込結果_更新;

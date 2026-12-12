@@ -34,7 +34,6 @@ partial class OverridedApplicationService {
         employee.パスワード = passwordHash.Hash;
         employee.SALT = passwordHash.Salt;
 
-        // 対象者のデータの検証なので、エラーは画面の対象者に出す
         if (!employee.TryValidate(messages.対象者, out var validated)) return;
         if (context.ValidationOnly) return;
 

@@ -118,7 +118,7 @@ public sealed class MessageContainer {
     /// 移したメッセージはこのコンテナからは無くなる。
     /// </summary>
     internal void Move(string[] fromPath, MessageContainer target, string[] toPath) {
-        // 移動先が移動元の内側にあっても、移した直後のメッセージを再び移さないよう、先に木から切り離す
+        // 移動先が移動元の内側にあっても、移した直後のメッセージを再び移さないよう、先にツリーから切り離す
         var detached = Detach(fromPath);
         if (detached == null) return;
 
@@ -131,8 +131,8 @@ public sealed class MessageContainer {
     }
 
     /// <summary>
-    /// 指定したパスの項目を木から切り離して返す。
-    /// メッセージの無い項目を木に残さないため、切り離した結果メッセージが無くなった祖先も取り除く。
+    /// 指定したパスの項目をツリーから切り離して返す。
+    /// メッセージの無い項目をツリーに残さないため、切り離した結果メッセージが無くなった祖先も取り除く。
     /// </summary>
     private MessageContainerStructure? Detach(string[] path) {
         if (path.Length == 0) {

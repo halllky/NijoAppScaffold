@@ -10,9 +10,10 @@ using Microsoft.EntityFrameworkCore;
 namespace MyApp;
 
 /// <summary>
-/// 検証を通過したコマンドの、検証時点の値。
-/// 元のコマンドを検証後に書き換えても影響を受けない。
-/// 通常の業務ロジックでは保存処理に渡すだけで、メンバーを直接使うことはない。
+/// 自動生成されたバリデーションを通過したコマンド（<see cref="ISaveCommand{T}">）。
+/// 検査済みのオブジェクトとそうでないものをC#上の型として区別して扱うことで、
+/// アプリケーション上でのチェックをかけ忘れたオブジェクトをDB保存してしまう事故を防ぐためのクラス。
+/// このクラスのインスタンスの作成後に元のコマンドの値を書き換えても、このクラスのインスタンスは影響を受けない。
 /// </summary>
 public abstract class ValidatedCommand {
     private protected ValidatedCommand(DbContext dbContext, SaveCommandUsage usage, IMessageSetter errorDestination) {
@@ -24,8 +25,8 @@ public abstract class ValidatedCommand {
     private readonly SaveCommandUsage _usage;
 
     /// <summary>
-    /// 検証のときに渡された、検証エラーの書き込み先。
-    /// 原因がこのコマンドだと分かっているエラー（まとめて保存したときの失敗など）を、検証エラーと同じ場所に書き込むために使えます。
+    /// TryValidate のときに渡された、検証エラーの書き込み先。
+    /// この保存対象に紐づく何らかのメッセージが出た場合はここに書き込むことを推奨。
     /// </summary>
     public IMessageSetter ErrorDestination { get; }
 
