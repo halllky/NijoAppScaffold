@@ -208,7 +208,7 @@ partial class OverridedApplicationService {
 
         // コマンドの明細の並び（既存の明細、追加した明細の順）は画面と違うので、
         // 検証エラーはいったん画面に無い場所に書き込んでから、画面の同じ明細の行へ移す
-        var errors = messages.Child($"売上({param.売上SEQ})").As<売上SaveCommandMessages>();
+        var errors = messages.GetChild($"売上({param.売上SEQ})").As<売上SaveCommandMessages>();
         command.TryValidate(errors, out var validated);
         var addedRowIndexes = addedRows.ToDictionary(x => x.CommandIndex, x => x.RowIndex);
         for (var commandIndex = 0; commandIndex < command.売上明細.Count; commandIndex++) {

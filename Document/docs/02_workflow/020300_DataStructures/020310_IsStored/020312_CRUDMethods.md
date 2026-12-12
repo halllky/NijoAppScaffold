@@ -204,11 +204,11 @@ detail.TryValidate(message, out var validated);
 message.As<入荷明細SaveCommandMessages>().入荷数量.MoveTo(message.数量);
 ```
 
-明細の行の並びが違うなど、形が大きく違うときは、`Child` で画面に無い名前の項目を指して書き込み、行ごとに画面の行へ移します。
+明細の行の並びが違うなど、形が大きく違うときは、`GetChild` で画面に無い名前の項目を指して書き込み、行ごとに画面の行へ移します。
 移し忘れたエラーも、その名前の項目のエラーとして画面などに届くので、消えることはありません。
 
 ```csharp
-var errors = messages.Child($"売上({param.売上SEQ})").As<売上SaveCommandMessages>();
+var errors = messages.GetChild($"売上({param.売上SEQ})").As<売上SaveCommandMessages>();
 command.TryValidate(errors, out var validated);
 // 行ごとに、コマンドの明細の位置から画面の明細の位置へ移す（commandIndex と rowIndex の対応は画面の作りによる）
 errors.売上明細[commandIndex].MoveTo(messages.売上明細[rowIndex]);

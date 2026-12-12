@@ -361,7 +361,7 @@ namespace Nijo.Parts.CSharp {
                             /// この項目の下の、指定したパスの項目を返します。
                             /// この型のメンバーに無い名前も指定できます。
                             /// </summary>
-                            {{SETTER_INTERFACE}} Child(params string[] path);
+                            {{SETTER_INTERFACE}} GetChild(params string[] path);
 
                             /// <summary>
                             /// この項目自身とその子孫のメッセージを、引数の項目の下の同じ名前のパスへ移します。祖先のメッセージは移しません。
@@ -407,7 +407,7 @@ namespace Nijo.Parts.CSharp {
                             }
 
                             /// <inheritdoc />
-                            public {{SETTER_INTERFACE}} Child(params string[] path) {
+                            public {{SETTER_INTERFACE}} GetChild(params string[] path) {
                                 return new {{SETTER_CLASS}}([.. _path, .. path], _underlyingContext);
                             }
 

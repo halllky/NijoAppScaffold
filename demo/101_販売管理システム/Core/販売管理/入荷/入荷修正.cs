@@ -128,7 +128,7 @@ partial class OverridedApplicationService {
                 }
 
                 // 画面から消した行なので、利用者が明細を見分けられる商品名を付けた場所に書き込む
-                var deletedRowMessages = messages.Child($"入荷明細({existingItem.商品?.商品名})");
+                var deletedRowMessages = messages.GetChild($"入荷明細({existingItem.商品?.商品名})");
                 if (detail.ToDeleteCommand().TryValidate(deletedRowMessages, out var validated)) {
                     saveCommands.Add(validated);
                 }

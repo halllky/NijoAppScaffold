@@ -459,10 +459,10 @@ partial class DB接続あり_更新あり {
 
         var command = Create機器分類(db, "C1");
         command.機器分類名 = new string('あ', 51);
-        command.TryValidate(messages.Child("機器分類(C1)"), out _);
+        command.TryValidate(messages.GetChild("機器分類(C1)"), out _);
 
         Assert.Multiple(() => {
-            Assert.That(messages.Child("機器分類(C1)").As<機器分類マスタSaveCommandMessages>().機器分類名.HasError(), Is.True);
+            Assert.That(messages.GetChild("機器分類(C1)").As<機器分類マスタSaveCommandMessages>().機器分類名.HasError(), Is.True);
             Assert.That(messages.As<機器分類マスタSaveCommandMessages>().機器分類名.HasError(), Is.False);
         });
     }
@@ -488,13 +488,13 @@ partial class DB接続あり_更新あり {
         await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C1").AssertValid());
 
         var messages = SaveResultAssertion.CreateMessages();
-        Create機器分類(db, "C1").TryValidate(messages.Child("検証"), out var validated);
-        var result = await db.TrySaveAsync(validated!, messages.Child("保存"));
+        Create機器分類(db, "C1").TryValidate(messages.GetChild("検証"), out var validated);
+        var result = await db.TrySaveAsync(validated!, messages.GetChild("保存"));
 
         Assert.Multiple(() => {
             Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.UniqueConstraint));
-            Assert.That(messages.Child("保存").HasError(), Is.True);
-            Assert.That(messages.Child("検証").HasError(), Is.False);
+            Assert.That(messages.GetChild("保存").HasError(), Is.True);
+            Assert.That(messages.GetChild("検証").HasError(), Is.False);
         });
     }
 
@@ -515,15 +515,15 @@ partial class DB接続あり_更新あり {
         foreach (var id in new[] { "C1", "C2" }) {
             var command = loaded[new() { 機器分類ID = id }];
             command.機器分類名 = "更新";
-            command.TryValidate(messages.Child(id), out var validated);
+            command.TryValidate(messages.GetChild(id), out var validated);
             commands.Add(validated!);
         }
         var result = await db.TrySaveAsync(commands, messages);
 
         Assert.Multiple(() => {
             Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
-            Assert.That(messages.Child("C2").HasError(), Is.True);
-            Assert.That(messages.Child("C1").HasError(), Is.False);
+            Assert.That(messages.GetChild("C2").HasError(), Is.True);
+            Assert.That(messages.GetChild("C1").HasError(), Is.False);
             Assert.That(messages.GetState()!.Errors, Is.Empty);
         });
     }
@@ -534,14 +534,14 @@ partial class DB接続あり_更新あり {
         await using var tran = await db.Database.BeginTransactionAsync();
 
         var messages = SaveResultAssertion.CreateMessages();
-        Create機器分類(db, "C1").TryValidate(messages.Child("1件目"), out var first);
-        Create機器分類(db, "C1").TryValidate(messages.Child("2件目"), out var second);
+        Create機器分類(db, "C1").TryValidate(messages.GetChild("1件目"), out var first);
+        Create機器分類(db, "C1").TryValidate(messages.GetChild("2件目"), out var second);
         var result = await db.TrySaveAsync([first!, second!], messages);
 
         Assert.Multiple(() => {
             Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.UniqueConstraint));
-            Assert.That(messages.Child("2件目").HasError(), Is.True);
-            Assert.That(messages.Child("1件目").HasError(), Is.False);
+            Assert.That(messages.GetChild("2件目").HasError(), Is.True);
+            Assert.That(messages.GetChild("1件目").HasError(), Is.False);
         });
     }
     #endregion エラーの書き込み先

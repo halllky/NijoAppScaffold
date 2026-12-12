@@ -261,8 +261,8 @@ internal class MessageContainerのテスト {
         var context = new MessageContainer();
         var container = new 保守計画SaveCommandMessages([], context);
 
-        container.Child("保守計画(P1)", "作業工程").AddError("エラー");
-        container.Child("保守計画(P1)").As<保守計画SaveCommandMessages>().計画名.AddError("型を指定して書いたエラー");
+        container.GetChild("保守計画(P1)", "作業工程").AddError("エラー");
+        container.GetChild("保守計画(P1)").As<保守計画SaveCommandMessages>().計画名.AddError("型を指定して書いたエラー");
 
         Assert.That(AllMessages(container), Is.EquivalentTo(new[] {
             "保守計画(P1)/作業工程: エラー",
@@ -326,8 +326,8 @@ internal class MessageContainerのテスト {
         source.計画名.AddError("計画名のエラー");
         source.作業工程[0].工程名.AddError("工程名のエラー");
 
-        source.計画名.MoveTo(root.Child("別の場所"));
-        source.MoveTo(root.Child("移し先"));
+        source.計画名.MoveTo(root.GetChild("別の場所"));
+        source.MoveTo(root.GetChild("移し先"));
 
         Assert.That(AllMessages(root), Is.EquivalentTo(new[] {
             "別の場所: 計画名のエラー",
@@ -341,7 +341,7 @@ internal class MessageContainerのテスト {
         var source = new 保守計画SaveCommandMessages([], context);
         source.計画名.AddError("エラー");
 
-        source.MoveTo(source.Child("内側"));
+        source.MoveTo(source.GetChild("内側"));
 
         Assert.That(AllMessages(source), Is.EqualTo(new[] { "内側/計画名: エラー" }), "移した直後のメッセージを再び移さない");
     }

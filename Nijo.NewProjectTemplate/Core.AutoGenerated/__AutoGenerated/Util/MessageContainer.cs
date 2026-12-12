@@ -211,7 +211,7 @@ public interface IMessageSetter {
     /// この項目の下の、指定したパスの項目を返します。
     /// この型のメンバーに無い名前も指定できます。
     /// </summary>
-    IMessageSetter Child(params string[] path);
+    IMessageSetter GetChild(params string[] path);
 
     /// <summary>
     /// この項目自身とその子孫のメッセージを、引数の項目の下の同じ名前のパスへ移します。祖先のメッセージは移しません。
@@ -257,7 +257,7 @@ public partial class MessageSetter : IMessageSetter {
     }
 
     /// <inheritdoc />
-    public IMessageSetter Child(params string[] path) {
+    public IMessageSetter GetChild(params string[] path) {
         return new MessageSetter([.. _path, .. path], _underlyingContext);
     }
 
