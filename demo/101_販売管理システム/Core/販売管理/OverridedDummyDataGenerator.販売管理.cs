@@ -58,16 +58,16 @@ partial class OverridedDummyDataGenerator {
 
         var allItems = await db.商品DbSet.ToListAsync();
         var adminUser = await db.従業員DbSet.SingleAsync(e => e.従業員番号 == ADMIN_USER_ID);
-        var adminUserRef = new 従業員RefRefTarget {
+        var adminUserRef = new 従業員RefDto {
             従業員番号 = adminUser.従業員番号,
             氏名 = adminUser.氏名,
         };
 
         // 全商品を少なくとも1回は入荷する（売上データ作成時に在庫不足エラーにならないようにするため）
         foreach (var item in allItems) {
-            var details = new List<入荷商品一覧DisplayData>();
-            details.Add(new 入荷商品一覧DisplayData {
-                商品 = new 商品RefTarget {
+            var details = new List<入荷商品一覧EditDto>();
+            details.Add(new 入荷商品一覧EditDto {
+                商品 = new 商品Dto {
                     商品SEQ = item.商品SEQ,
                     外部システム側ID = item.外部システム側ID,
                     商品名 = item.商品名,
@@ -95,12 +95,12 @@ partial class OverridedDummyDataGenerator {
 
         // 入荷新規登録のパターン
         for (var i = 0; i < 50; i++) {
-            var details = new List<入荷商品一覧DisplayData>();
+            var details = new List<入荷商品一覧EditDto>();
             var itemCount = rand.Next(1, 6);
             for (var j = 0; j < itemCount; j++) {
                 var item = allItems[rand.Next(allItems.Count)];
-                details.Add(new 入荷商品一覧DisplayData {
-                    商品 = new 商品RefTarget {
+                details.Add(new 入荷商品一覧EditDto {
+                    商品 = new 商品Dto {
                         商品SEQ = item.商品SEQ,
                         外部システム側ID = item.外部システム側ID,
                         商品名 = item.商品名,
@@ -129,12 +129,12 @@ partial class OverridedDummyDataGenerator {
 
         // 売上新規登録 + 売上修正のパターン
         for (int i = 0; i < 50; i++) {
-            var details = new List<売上詳細の売上明細DisplayData>();
+            var details = new List<売上詳細の売上明細EditDto>();
             var itemCount = rand.Next(1, 4);
             for (var j = 0; j < itemCount; j++) {
                 var item = allItems[rand.Next(allItems.Count)];
-                details.Add(new 売上詳細の売上明細DisplayData {
-                    商品 = new 商品RefTarget {
+                details.Add(new 売上詳細の売上明細EditDto {
+                    商品 = new 商品Dto {
                         商品SEQ = item.商品SEQ,
                         外部システム側ID = item.外部システム側ID,
                         商品名 = item.商品名,
@@ -169,12 +169,12 @@ partial class OverridedDummyDataGenerator {
                 .FirstOrDefaultAsync();
 
             if (lastSales != null) {
-                var updateDetails = new List<売上詳細の売上明細DisplayData>();
+                var updateDetails = new List<売上詳細の売上明細EditDto>();
                 foreach (var d in lastSales.売上明細) {
                     var dItem = d.商品;
-                    updateDetails.Add(new 売上詳細の売上明細DisplayData {
+                    updateDetails.Add(new 売上詳細の売上明細EditDto {
                         明細ID = d.明細ID,
-                        商品 = dItem != null ? new 商品RefTarget {
+                        商品 = dItem != null ? new 商品Dto {
                             商品SEQ = dItem.商品SEQ,
                             外部システム側ID = dItem.外部システム側ID,
                             商品名 = dItem.商品名,
@@ -222,7 +222,7 @@ partial class OverridedDummyDataGenerator {
             }
 
             await applicationService.Execute在庫調整登録Async(new() {
-                商品 = new 商品RefTarget {
+                商品 = new 商品Dto {
                     商品SEQ = item.商品SEQ,
                     外部システム側ID = item.外部システム側ID,
                     商品名 = item.商品名,

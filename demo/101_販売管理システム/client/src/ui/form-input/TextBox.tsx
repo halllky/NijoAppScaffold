@@ -32,15 +32,15 @@ export function TextBox<TValues extends RHF.FieldValues>(props: WithFormBinding<
   const formPath = binding.toFormPath(name)
   const member = assertValueMember(findMemberMetadata(binding.metadata, name), name, 'TextBox', isWordMember)
 
-  // 画面表示用データと、範囲指定でない検索条件では1つの入力欄
-  if (binding.kind === 'display-data' || member.stringSearchBehavior !== STRING_SEARCH_BEHAVIOR_RANGE) {
+  // EditDtoと、範囲指定でない検索条件では1つの入力欄
+  if (binding.kind === 'edit-dto' || member.stringSearchBehavior !== STRING_SEARCH_BEHAVIOR_RANGE) {
     return (
       <WordInput
         formPath={formPath}
         control={binding.formMethods.control}
         rules={toRegisterRules({
           rules,
-          validators: binding.kind === 'display-data' ? [value => validateTextLength(value, member)] : [],
+          validators: binding.kind === 'edit-dto' ? [value => validateTextLength(value, member)] : [],
         })}
         member={member}
         isReadOnly={isReadOnly}

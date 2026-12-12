@@ -2,31 +2,31 @@ import React from "react"
 import * as RHF from "react-hook-form"
 import useEvent from "react-use-event-hook"
 import { EditableGrid } from "@halllky/editable-grid"
-import { FieldColumn, FieldGroup, SearchDialogHost, useDisplayDataForm, PageBase, PageTitle, Button, CheckBox } from "../../ui"
+import { FieldColumn, FieldGroup, SearchDialogHost, useEditDtoForm, PageBase, PageTitle, Button, CheckBox } from "../../ui"
 import { 従業員検索ダイアログ } from "./mocks/従業員検索ダイアログ"
 import { 検索ダイアログ一覧 } from "./mocks/検索ダイアログ一覧"
 import * as サンプル伝票 from "./mocks/サンプル伝票"
 
 /**
  * ui の動作確認画面のうち、詳細画面を想定したもの。
- * 画面表示用データのフォームを、モックの集約モジュールを使って組み立てる。
+ * EditDtoのフォームを、モックの集約モジュールを使って組み立てる。
  * nijo.xml のデータ構造定義には依存しないので、どのプロジェクトでもそのまま動作確認に使える。
  */
-export default function DisplayDataFormSamplePage() {
+export default function EditDtoFormSamplePage() {
   return (
     // 検索ダイアログの描画先と対応表。実際のアプリケーションではルートに置くが、この画面だけで完結させるためここに置く
     <SearchDialogHost dialogs={検索ダイアログ一覧}>
-      <DisplayDataFormSample />
+      <EditDtoFormSample />
     </SearchDialogHost>
   )
 }
 
-/** 画面表示用データのフォームの動作確認 */
-function DisplayDataFormSample() {
+/** EditDtoのフォームの動作確認 */
+function EditDtoFormSample() {
 
   // 動作確認用の切り替え
   const [isReadOnly, setIsReadOnly] = React.useState(false)
-  const [validValues, setValidValues] = React.useState<サンプル伝票.DisplayData>()
+  const [validValues, setValidValues] = React.useState<サンプル伝票.EditDto>()
   const [selectedEmployees, setSelectedEmployees] = React.useState<unknown>()
 
   // フォーム
@@ -38,8 +38,8 @@ function DisplayDataFormSample() {
     useEditableGrid,
     setServerMessages,
     clearServerMessages,
-  } = useDisplayDataForm(サンプル伝票, {
-    defaultValues: loadSampleDisplayData,
+  } = useEditDtoForm(サンプル伝票, {
+    defaultValues: loadSampleEditDto,
   })
   const { control, getValues, setValue, handleSubmit } = formMethods
 
@@ -47,7 +47,7 @@ function DisplayDataFormSample() {
   // 新規追加した行は配列から取り除き、DBに存在する行は削除フラグを立てるだけにする（保存時に削除される）
   const { append: appendDetailRow, remove: removeDetailRow } = RHF.useFieldArray({ control, name: '明細' })
   const handleAddDetailRow = () => {
-    appendDetailRow(サンプル伝票.createNewDisplayData_明細())
+    appendDetailRow(サンプル伝票.createNewEditDto_明細())
   }
   // グリッドが渡す行の位置は絞り込み後の画面上の位置なので、配列インデックスは instanceId から求める
   const handleRemoveDetailRow = useEvent((instanceId: string) => {
@@ -249,8 +249,8 @@ function validateTaxRate(value: unknown): string | undefined {
 }
 
 /** 既存データの読み込みを模擬する */
-async function loadSampleDisplayData(): Promise<サンプル伝票.DisplayData> {
-  const data = サンプル伝票.createNewDisplayData()
+async function loadSampleEditDto(): Promise<サンプル伝票.EditDto> {
+  const data = サンプル伝票.createNewEditDto()
   data.伝票ID = 'SAMPLE-0001'
   data.伝票番号 = 'A000000123'
   data.件名 = '動作確認用の伝票'
@@ -271,7 +271,7 @@ async function loadSampleDisplayData(): Promise<サンプル伝票.DisplayData> 
     { 品名: 'みかん', 数量: '200', 単価: '45.50', 納期: '2026-10-15', 完了: false, 優先度: '至急', 検品者: {}, 備考: '箱入り' },
     { 品名: 'ぶどう', 数量: '5', 単価: '980.00', 納期: '', 完了: false, 優先度: null, 検品者: {}, 備考: '納期未定。\n確定次第連絡する。' },
   ].map(values => ({
-    ...サンプル伝票.createNewDisplayData_明細(),
+    ...サンプル伝票.createNewEditDto_明細(),
     ...values,
     existsInDatabase: true,
     willBeChanged: false,
@@ -283,7 +283,7 @@ async function loadSampleDisplayData(): Promise<サンプル伝票.DisplayData> 
  * サーバーから返される検証エラーを模擬する。
  * 画面上に表示領域がある項目・無い項目・明細全体・明細の行・ルートのそれぞれに対するメッセージを含める。
  */
-function createSampleServerMessages(values: サンプル伝票.DisplayData) {
+function createSampleServerMessages(values: サンプル伝票.EditDto) {
   return {
     error: ['保存できませんでした。入力内容を確認してください。'],
     children: {

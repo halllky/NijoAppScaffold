@@ -7,7 +7,7 @@ import type { AggregateMetadata, SearchConditionBaseType } from "../../../__auto
  */
 
 /** サンプル従業員が他の集約から外部参照されるときの型 */
-export type RefTarget = {
+export type Dto = {
   従業員番号?: string
   氏名?: string
 }

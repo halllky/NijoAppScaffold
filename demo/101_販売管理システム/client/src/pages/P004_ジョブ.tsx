@@ -62,14 +62,14 @@ function P004_ジョブ() {
         </FieldGroup>
       )}
       defineSearchResultColumns={[() => [
-        ReadOnlyColumn.text<ジョブ一覧.DisplayData>('状態', row => row.状態, { columnId: '状態', defaultWidth: 80, getClassName: getStateClassName }),
-        ReadOnlyColumn.text<ジョブ一覧.DisplayData>('種類', row => row.種類, { columnId: '種類', defaultWidth: 160 }),
-        ReadOnlyColumn.text<ジョブ一覧.DisplayData>('登録日時', row => row.登録日時, { columnId: '登録日時', defaultWidth: 160 }),
-        ReadOnlyColumn.text<ジョブ一覧.DisplayData>('開始日時', row => row.開始日時, { columnId: '開始日時', defaultWidth: 160 }),
-        ReadOnlyColumn.text<ジョブ一覧.DisplayData>('終了日時', row => row.終了日時, { columnId: '終了日時', defaultWidth: 160 }),
-        ReadOnlyColumn.text<ジョブ一覧.DisplayData>('起動したユーザー', row => row.起動したユーザー, { columnId: '起動したユーザー', defaultWidth: 120 }),
-        ReadOnlyColumn.text<ジョブ一覧.DisplayData>('結果', row => row.結果メッセージ, { columnId: '結果メッセージ', defaultWidth: 360, wrap: true }),
-        ReadOnlyColumn.link<ジョブ一覧.DisplayData>(
+        ReadOnlyColumn.text<ジョブ一覧.EditDto>('状態', row => row.状態, { columnId: '状態', defaultWidth: 80, getClassName: getStateClassName }),
+        ReadOnlyColumn.text<ジョブ一覧.EditDto>('種類', row => row.種類, { columnId: '種類', defaultWidth: 160 }),
+        ReadOnlyColumn.text<ジョブ一覧.EditDto>('登録日時', row => row.登録日時, { columnId: '登録日時', defaultWidth: 160 }),
+        ReadOnlyColumn.text<ジョブ一覧.EditDto>('開始日時', row => row.開始日時, { columnId: '開始日時', defaultWidth: 160 }),
+        ReadOnlyColumn.text<ジョブ一覧.EditDto>('終了日時', row => row.終了日時, { columnId: '終了日時', defaultWidth: 160 }),
+        ReadOnlyColumn.text<ジョブ一覧.EditDto>('起動したユーザー', row => row.起動したユーザー, { columnId: '起動したユーザー', defaultWidth: 120 }),
+        ReadOnlyColumn.text<ジョブ一覧.EditDto>('結果', row => row.結果メッセージ, { columnId: '結果メッセージ', defaultWidth: 360, wrap: true }),
+        ReadOnlyColumn.link<ジョブ一覧.EditDto>(
           row => row.スプールのファイル.flatMap(({ ファイル名 }) => row.ジョブID && ファイル名
             ? [{ text: ファイル名, to: API_URL.JobSpoolFile({ ジョブID: row.ジョブID, ファイル名 }), download: ファイル名 }]
             : []),
@@ -82,6 +82,6 @@ function P004_ジョブ() {
 /**
  * 異常終了したジョブの状態を目立たせる。
  */
-function getStateClassName(row: ジョブ一覧.DisplayData): string {
+function getStateClassName(row: ジョブ一覧.EditDto): string {
   return row.状態 === '異常終了' ? 'text-rose-600 font-bold' : ''
 }

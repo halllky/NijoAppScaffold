@@ -19,9 +19,10 @@ IsQueryable 属性が指定されたデータ構造1個から、以下のモジ�
 | ------------------------------------------------------- | --------------------------------------------------------------------- |
 | **一覧検索処理（LoadAsync・CreateQuerySource の実装）** | [一覧検索処理](./020321_SearchProcessing.md)               |
 | SearchCondition クラス・ソート                          | [検索条件（SearchCondition）](./020322_SearchCondition.md) |
-| DisplayData クラス・ページネーション・OnAfterLoaded     | [検索結果（DisplayData）](./020323_DisplayData.md)         |
+| EditDto クラス・ページネーション・OnAfterLoaded         | [検索結果（EditDto）](./020323_EditDto.md)                 |
 | DB View へのマッピング（MapToView 属性）                | [DB View マッピング](./020324_MapToView.md)                |
 | ref-to による参照先絞り込み                             | [参照先絞り込み（ref-to）](./020325_RefTo.md)              |
+| 他のデータ構造やコマンドから使う Dto                    | [Dto と EditDto](../020340_DtoAndEditDto.md)               |
 
 ## 設計指針
 

@@ -45,8 +45,8 @@ Nijo.AppScaffold.csproj のソースは以下のルールに従って記述す�
 [こちら](./CodeGenerating/README.md) を参照。
 
 ### クラス・インターフェース・メンバー命名規則
-- クラス名およびインターフェース名はパスカルケース（例: `DisplayDataValueMember`）で記述します
-- インターフェース名は `I` プレフィックスを付けます（例: `IDisplayDataMember`）
+- クラス名およびインターフェース名はパスカルケース（例: `EditablePresentationObjectValueMember`）で記述します
+- インターフェース名は `I` プレフィックスを付けます（例: `IInstancePropertyMetadata`）
 - 列挙型は基本的に `E_` プレフィックスを付けます（例: `E_Type`）
 - プライベートフィールドには `_` プレフィックスを付けます（例: `_aggregate`）
 - 定数名は大文字のスネークケースで記述します（例: `VERSION`, `CREATE_USER`）

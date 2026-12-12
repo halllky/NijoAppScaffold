@@ -4,7 +4,7 @@ using MyApp.Core.Authorization;
 namespace MyApp;
 
 partial class OverridedApplicationService {
-    protected override async Task<売上詳細DisplayData?> OnExecute売上詳細画面初期表示Async(売上詳細画面初期表示ParameterDisplayData param, 売上詳細画面初期表示ParameterMessages messages, OperationContext context) {
+    protected override async Task<売上詳細EditDto?> OnExecute売上詳細画面初期表示Async(売上詳細画面初期表示ParameterEditDto param, 売上詳細画面初期表示ParameterMessages messages, OperationContext context) {
 
         // 新規登録モード
         if (param.新規登録モード == true) {
@@ -36,7 +36,7 @@ partial class OverridedApplicationService {
             return null;
         }
 
-        var returnValue = new 売上詳細DisplayData() {
+        var returnValue = new 売上詳細EditDto() {
             売上SEQ = entity.売上SEQ,
             Version = entity.Version,
             売上日時 = entity.売上日時,
@@ -46,7 +46,7 @@ partial class OverridedApplicationService {
             },
             合計金額 = null, // このあとのシミュレート処理で設定する
             備考 = entity.備考,
-            売上明細 = entity.売上明細.Select(x => new 売上詳細の売上明細DisplayData {
+            売上明細 = entity.売上明細.Select(x => new 売上詳細の売上明細EditDto {
                 明細ID = x.明細ID,
                 商品 = new() {
                     商品SEQ = x.商品?.商品SEQ,

@@ -8,25 +8,25 @@ import type * as Util from ".."
 import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
-//#region 構造体定義
-/** 入荷登録ReturnValueの構造体 */
-export type Structure = {
+//#region Dto
+/** 入荷登録ReturnValueのDto */
+export type Dto = {
   入荷ID: string | undefined
 }
-//#endregion 構造体定義
+//#endregion Dto
 
-//#region 構造体新規作成用関数
-/** 入荷登録ReturnValueの構造体の新しいインスタンスを作成します。 */
-export function createNewStructure(): Structure {
+//#region Dto新規作成用関数
+/** 入荷登録ReturnValueのDtoの新しいインスタンスを作成します。 */
+export function createNewDto(): Dto {
   return {
     入荷ID: undefined,
   }
 }
-//#endregion 構造体新規作成用関数
+//#endregion Dto新規作成用関数
 
-//#region 画面表示用データ
-/** 入荷登録ReturnValueの画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** 入荷登録ReturnValueのEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -42,15 +42,15 @@ export type DisplayData = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region 画面表示用データ新規作成用関数
-/** 入荷登録ReturnValueの画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** 入荷登録ReturnValueのEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -70,11 +70,11 @@ export function createNewDisplayData(): DisplayData {
     willBeDeleted: false,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -92,8 +92,8 @@ export function createNewDisplayData(): DisplayData {
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // 入荷登録ReturnValue の等価比較
@@ -108,7 +108,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqual入荷登録ReturnValue(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual入荷登録ReturnValue(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.入荷ID, right.入荷ID)) return false;
     if ((left.willBeDeleted ?? false) !== (right.willBeDeleted ?? false)) return false;
     return true;
@@ -129,7 +129,7 @@ export const metadata = {
     comment: '新規登録完了後の編集画面への遷移に使用する',
     members: ['入荷ID'],
   },
-  displayData: {
+  dto: {
     '入荷ID': {
       kind: 'value',
       parent: null,

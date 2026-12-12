@@ -93,23 +93,6 @@ export type StructureModelType
   | '売上新規登録ReturnValue'
   | '入荷登録ReturnValue'
 
-/** StructureModelの編集用データの種類の一覧 */
-export type StructureModelDisplayDataType
-  = '入荷詳細'
-  | 'パスワード再発行Parameter'
-  | '従業員一括更新Parameter'
-  | '売上詳細'
-  | '売上詳細画面初期表示Parameter'
-  | '在庫調整Parameter'
-  | 'ログインParameter'
-  | 'パスワード変更Parameter'
-  | '通知既読設定Parameter'
-  | '未読通知件数ReturnValue'
-  | '入荷詳細画面初期表示Parameter'
-  | 'ログインユーザー情報'
-  | '売上新規登録ReturnValue'
-  | '入荷登録ReturnValue'
-
 /** DataModelの種類の一覧を文字列として返します。 */
 export function getDataModelTypeList(): DataModelType[] {
   return [

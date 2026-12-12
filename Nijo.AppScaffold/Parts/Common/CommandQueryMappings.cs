@@ -45,10 +45,6 @@ namespace Nijo.Parts.Common {
         /// JavaScript用: 構造体の型名のリテラル型
         /// </summary>
         internal const string STRUCTURE_MODEL_TYPE = "StructureModelType";
-        /// <summary>
-        /// JavaScript用: 構造体の編集用データの型名のリテラル型
-        /// </summary>
-        internal const string STRUCTURE_MODEL_DISPLAY_DATA_TYPE = "StructureModelDisplayDataType";
 
         private readonly Lock _lock = new();
         private readonly List<RootAggregate> _queryModels = [];
@@ -80,22 +76,22 @@ namespace Nijo.Parts.Common {
         /// TypeScript側で、このクラスが生成するモジュールのうち "import * as" で読み込んで再エクスポートされるものの、ファイル名（拡張子なし）と別名の一覧。
         /// </summary>
         private static IReadOnlyDictionary<string, string> TsNamespaceModules { get; } = new Dictionary<string, string> {
-            [TS_DISPLAY_DATA] = "DisplayData",
-            [TS_REF_TARGET] = "RefTarget",
+            [TS_EDIT_DTO] = "EditDto",
+            [TS_DTO] = "Dto",
             [TS_SEARCH_CONDITION] = "SearchCondition",
             [TS_COMMAND_PARAM] = "CommandParam",
             [TS_COMMAND_RETURN_VALUE] = "CommandReturnValue",
-            [TS_STRUCTURE_MODEL] = "StructureModel",
-            [TS_STRUCTURE_MODEL_DISPLAY_DATA] = "StructureModelDisplayData",
+            [TS_STRUCTURE_MODEL_DTO] = "StructureModelDto",
+            [TS_STRUCTURE_MODEL_EDIT_DTO] = "StructureModelEditDto",
         };
         private const string TS_MODEL_TYPES = "model-types";
-        private const string TS_DISPLAY_DATA = "display-data";
-        private const string TS_REF_TARGET = "ref-target";
+        private const string TS_EDIT_DTO = "edit-dto";
+        private const string TS_DTO = "dto";
         private const string TS_SEARCH_CONDITION = "search-condition";
         private const string TS_COMMAND_PARAM = "command-param";
         private const string TS_COMMAND_RETURN_VALUE = "command-return-value";
-        private const string TS_STRUCTURE_MODEL = "structure-model";
-        private const string TS_STRUCTURE_MODEL_DISPLAY_DATA = "structure-model-display-data";
+        private const string TS_STRUCTURE_MODEL_DTO = "structure-model-dto";
+        private const string TS_STRUCTURE_MODEL_EDIT_DTO = "structure-model-edit-dto";
         private const string TS_DEEP_EQUAL_FUNCTION = "deep-equal-function";
 
         /// <summary>
@@ -194,16 +190,6 @@ namespace Nijo.Parts.Common {
                     """)}}
                     """)}}
 
-                    /** StructureModelの編集用データの種類の一覧 */
-                    export type {{STRUCTURE_MODEL_DISPLAY_DATA_TYPE}}
-                    {{If(targets.ParameterStructureModels.Length == 0, () => $$"""
-                      = never
-                    """).Else(() => $$"""
-                    {{targets.ParameterStructureModels.SelectTextTemplate((agg, i) => $$"""
-                      {{(i == 0 ? "=" : "|")}} '{{agg.PhysicalName}}'
-                    """)}}
-                    """)}}
-
                     /** DataModelの種類の一覧を文字列として返します。 */
                     export function getDataModelTypeList(): {{DATA_MODEL_TYPE}}[] {
                       return [
@@ -256,32 +242,32 @@ namespace Nijo.Parts.Common {
                 FileName = $"{TS_DEEP_EQUAL_FUNCTION}.ts",
                 Contents = $$"""
                     import type * as Util from "./index"
-                    {{RenderTsModelTypesImport(QUERY_MODEL_TYPE, STRUCTURE_MODEL_DISPLAY_DATA_TYPE)}}
-                    import type * as {{TsNamespaceModules[TS_DISPLAY_DATA]}} from "./{{TS_DISPLAY_DATA}}"
-                    import type * as {{TsNamespaceModules[TS_STRUCTURE_MODEL_DISPLAY_DATA]}} from "./{{TS_STRUCTURE_MODEL_DISPLAY_DATA}}"
-                    {{RenderImports(targets.QueryModels.Concat(targets.ParameterStructureModels), false)}}
+                    {{RenderTsModelTypesImport(QUERY_MODEL_TYPE, STRUCTURE_MODEL_TYPE)}}
+                    import type * as {{TsNamespaceModules[TS_EDIT_DTO]}} from "./{{TS_EDIT_DTO}}"
+                    import type * as {{TsNamespaceModules[TS_STRUCTURE_MODEL_EDIT_DTO]}} from "./{{TS_STRUCTURE_MODEL_EDIT_DTO}}"
+                    {{RenderImports(targets.QueryModels.Concat(targets.StructureModels), false)}}
 
                     {{DeepEqualFunction.JSDOC}}
                     export const deepEqualFunction: {
-                      [K in {{QUERY_MODEL_TYPE}} | {{STRUCTURE_MODEL_DISPLAY_DATA_TYPE}}]: (
+                      [K in {{QUERY_MODEL_TYPE}} | {{STRUCTURE_MODEL_TYPE}}]: (
                         left: K extends {{QUERY_MODEL_TYPE}}
-                          ? {{TsNamespaceModules[TS_DISPLAY_DATA]}}.TypeMap[K]
-                          : K extends {{STRUCTURE_MODEL_DISPLAY_DATA_TYPE}}
-                          ? {{TsNamespaceModules[TS_STRUCTURE_MODEL_DISPLAY_DATA]}}.TypeMap[K]
+                          ? {{TsNamespaceModules[TS_EDIT_DTO]}}.TypeMap[K]
+                          : K extends {{STRUCTURE_MODEL_TYPE}}
+                          ? {{TsNamespaceModules[TS_STRUCTURE_MODEL_EDIT_DTO]}}.TypeMap[K]
                           : never,
                         right: K extends {{QUERY_MODEL_TYPE}}
-                          ? {{TsNamespaceModules[TS_DISPLAY_DATA]}}.TypeMap[K]
-                          : K extends {{STRUCTURE_MODEL_DISPLAY_DATA_TYPE}}
-                          ? {{TsNamespaceModules[TS_STRUCTURE_MODEL_DISPLAY_DATA]}}.TypeMap[K]
+                          ? {{TsNamespaceModules[TS_EDIT_DTO]}}.TypeMap[K]
+                          : K extends {{STRUCTURE_MODEL_TYPE}}
+                          ? {{TsNamespaceModules[TS_STRUCTURE_MODEL_EDIT_DTO]}}.TypeMap[K]
                           : never,
                         option?: Util.{{DeepEqualFunction.OptionType.TYPENAME}}
                       ) => boolean
                     } = {
                     {{targets.QueryModels.SelectTextTemplate(agg => $$"""
-                      '{{agg.PhysicalName}}': {{Q(agg, new DeepEqualFunction(new DisplayData(agg)).FunctionName)}},
+                      '{{agg.PhysicalName}}': {{Q(agg, new DeepEqualFunction(new QueryableEditDto(agg)).FunctionName)}},
                     """)}}
-                    {{targets.ParameterStructureModels.SelectTextTemplate(agg => $$"""
-                      '{{agg.PhysicalName}}': {{Q(agg, new DeepEqualFunction(new StructureDisplayData(agg)).FunctionName)}},
+                    {{targets.StructureModels.SelectTextTemplate(agg => $$"""
+                      '{{agg.PhysicalName}}': {{Q(agg, new DeepEqualFunction(new StructureEditDto(agg)).FunctionName)}},
                     """)}}
                     }
                     """,
@@ -303,12 +289,8 @@ namespace Nijo.Parts.Common {
                     .OrderBy(x => x.GetRoot().GetIndexOfDataFlow(ctx.Schema))
                     .ThenBy(x => x.GetOrderInTree())
                     .ToArray();
-                ParameterStructureModels = StructureModels
-                    .Where(x => CommandRoot.IsReferredAsParameter(x)
-                             || CommandRoot.IsReferredAsReturnValue(x))
-                    .ToArray();
                 ReferedRefEntries = QueryModels
-                    .SelectMany(rootAggregate => DisplayDataRef.GetReferedMembersRecursively(rootAggregate).Entries)
+                    .SelectMany(rootAggregate => QueryableDto.GetReferedMembersRecursively(rootAggregate).Entries)
                     .ToArray();
             }
 
@@ -322,10 +304,8 @@ namespace Nijo.Parts.Common {
             internal RootAggregate[] StructureModels { get; }
             /// <summary>検索可能なデータ構造のルート集約だけでなくツリー全部</summary>
             internal AggregateBase[] QueryModelAggregates { get; }
-            /// <summary>コマンド のパラメータまたは戻り値に指定されている 構造体</summary>
-            internal RootAggregate[] ParameterStructureModels { get; }
-            /// <summary>Ref関連モジュールは他の集約から参照されているもののみ使用可能</summary>
-            internal DisplayDataRef.Entry[] ReferedRefEntries { get; }
+            /// <summary>Dto 関連モジュールは、ほかの集約またはコマンドから参照されているもののみ使用可能</summary>
+            internal QueryableDto.Entry[] ReferedRefEntries { get; }
         }
         internal CommandQueryMappings AddQueryModel(RootAggregate rootAggregate) {
             lock (_lock) {

@@ -314,7 +314,7 @@ namespace Nijo.DataStructures.IsQueryable {
 
             #region GetFullPath
             /// <summary>
-            /// エントリーから引数の集約までのパスをRefTargetのルールに従って返す
+            /// エントリーから引数の集約までのパスをDtoのルールに従って返す
             /// </summary>
             internal static IEnumerable<string> GetPathFromEntry(ValueMember vm, E_CsTs csts) {
                 if (csts == E_CsTs.CSharp) {

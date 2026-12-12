@@ -9,38 +9,38 @@ import * as EnumDefs from "../enum-defs"
 import * as 商品 from "./商品"
 
 //#region 型定義
-//#region 構造体定義
-/** 在庫調整Parameterの構造体 */
-export type Structure = {
-  商品: 商品.RefTarget
+//#region Dto
+/** 在庫調整ParameterのDto */
+export type Dto = {
+  商品: 商品.Dto
   増減数: string | undefined
   絶対数: string | undefined
   在庫調整理由: string | undefined
 }
-//#endregion 構造体定義
+//#endregion Dto
 
-//#region 構造体新規作成用関数
-/** 在庫調整Parameterの構造体の新しいインスタンスを作成します。 */
-export function createNewStructure(): Structure {
+//#region Dto新規作成用関数
+/** 在庫調整ParameterのDtoの新しいインスタンスを作成します。 */
+export function createNewDto(): Dto {
   return {
-    商品: 商品.createNewRefTarget(),
+    商品: 商品.createNewDto(),
     増減数: undefined,
     絶対数: undefined,
     在庫調整理由: undefined,
   }
 }
-//#endregion 構造体新規作成用関数
+//#endregion Dto新規作成用関数
 
-//#region 画面表示用データ
-/** 在庫調整Parameterの画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** 在庫調整ParameterのEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
    * エラーメッセージとの紐づけなどに使用できないため、そういった用途に使用する。
    */
   instanceId: string
-  商品: 商品.RefTarget
+  商品: 商品.Dto
   増減数?: string | null
   絶対数?: string | null
   在庫調整理由?: string | null
@@ -52,15 +52,15 @@ export type DisplayData = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region 画面表示用データ新規作成用関数
-/** 在庫調整Parameterの画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** 在庫調整ParameterのEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -74,7 +74,7 @@ export function createNewDisplayData(): DisplayData {
 
   return {
     instanceId: generateRandomUniqueId(),
-    商品: 商品.createNewRefTarget(),
+    商品: 商品.createNewDto(),
     増減数: '',
     絶対数: '',
     在庫調整理由: '',
@@ -83,11 +83,11 @@ export function createNewDisplayData(): DisplayData {
     willBeDeleted: false,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -105,8 +105,8 @@ export function createNewDisplayData(): DisplayData {
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // 在庫調整Parameter の等価比較
@@ -121,7 +121,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqual在庫調整Parameter(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual在庫調整Parameter(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Sequence', left.商品?.商品SEQ, right.商品?.商品SEQ)) return false;
     if (!equals('Word', left.商品?.外部システム側ID, right.商品?.外部システム側ID)) return false;
     if (!equals('Word', left.商品?.商品名, right.商品?.商品名)) return false;
@@ -149,7 +149,7 @@ export const metadata = {
     comment: '在庫調整の入力パラメータ。\n棚卸など商品の絶対数を正とする場合は絶対数を、返品や破損など増減数で調整する場合は増減数を指定する。',
     members: ['商品', '増減数', '絶対数', '在庫調整理由'],
   },
-  displayData: {
+  dto: {
     '商品': {
       kind: 'ref',
       parent: null,
@@ -157,7 +157,7 @@ export const metadata = {
       uniqueId: 'cb60d0f6-8dcb-4c4a-bc62-31aa338c4034',
       refTo: 'ref-to:商品',
       displayName: '商品',
-      refToObject: 'RefTarget',
+      refToObject: 'Dto',
       members: ['商品.商品SEQ', '商品.外部システム側ID', '商品.商品名', '商品.売値単価_税抜', '商品.消費税区分'],
     },
     '商品.商品SEQ': {

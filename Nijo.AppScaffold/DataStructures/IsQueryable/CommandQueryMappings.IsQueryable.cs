@@ -15,49 +15,49 @@ namespace Nijo.Parts.Common {
         /// <summary>
         /// 検索可能なデータ構造のメタデータの型
         /// </summary>
-        private const string TS_QUERY_MODEL_METADATA = $$"""{ displayData: {{TS_METADATA_TABLE}}, searchCondition: {{TS_METADATA_TABLE}} }""";
+        private const string TS_QUERY_MODEL_METADATA = $$"""{ dto: {{TS_METADATA_TABLE}}, searchCondition: {{TS_METADATA_TABLE}} }""";
 
         /// <summary>
         /// 検索可能なデータ構造の種類をキーにした対応表のモジュールをレンダリングします。
         /// </summary>
         private static IEnumerable<SourceFile> RenderQueryModelModules(RenderingTargets targets) {
-            // 画面表示用データ
+            // EditDto
             yield return new SourceFile {
-                FileName = $"{TS_DISPLAY_DATA}.ts",
+                FileName = $"{TS_EDIT_DTO}.ts",
                 Contents = $$"""
                     {{RenderTsModelTypesImport(QUERY_MODEL_TYPE_ALL)}}
                     {{RenderImports(targets.QueryModels, false)}}
 
-                    /** DisplayData型一覧 */
+                    /** EditDto型一覧 */
                     export interface TypeMap {
                     {{targets.QueryModelAggregates.SelectTextTemplate(agg => $$"""
-                      '{{agg.EnumerateThisAndAncestors().Select(x => x.PhysicalName).Join("/")}}': {{Q(agg, new DisplayData(agg).TsTypeName)}}
+                      '{{agg.EnumerateThisAndAncestors().Select(x => x.PhysicalName).Join("/")}}': {{Q(agg, new QueryableEditDto(agg).TsTypeName)}}
                     """)}}
                     }
-                    /** DisplayData新規作成関数 */
+                    /** EditDto新規作成関数 */
                     export const create: { [K in {{QUERY_MODEL_TYPE_ALL}}]: (() => TypeMap[K]) } = {
                     {{targets.QueryModelAggregates.SelectTextTemplate(agg => $$"""
-                      '{{agg.EnumerateThisAndAncestors().Select(x => x.PhysicalName).Join("/")}}': {{Q(agg, new DisplayData(agg).TsNewObjectFunction)}},
+                      '{{agg.EnumerateThisAndAncestors().Select(x => x.PhysicalName).Join("/")}}': {{Q(agg, new QueryableEditDto(agg).TsNewObjectFunction)}},
                     """)}}
                     }
                     """,
             };
 
-            // 画面表示用データ（外部参照）
+            // Dto
             yield return new SourceFile {
-                FileName = $"{TS_REF_TARGET}.ts",
+                FileName = $"{TS_DTO}.ts",
                 Contents = $$"""
                     import type * as Util from "./index"
                     {{RenderTsModelTypesImport(REFERED_QUERY_MODEL_TYPE)}}
                     {{RenderImports(targets.ReferedRefEntries.Select(x => x.Aggregate), false)}}
 
-                    /** RefTarget型一覧 */
+                    /** Dto型一覧 */
                     export interface TypeMap {
                     {{targets.ReferedRefEntries.SelectTextTemplate(refEntry => $$"""
                       '{{refEntry.Aggregate.RefEntryName}}': {{Q(refEntry.Aggregate, refEntry.TsTypeName)}}
                     """)}}
                     }
-                    /** RefTarget新規作成関数 */
+                    /** Dto新規作成関数 */
                     export const create: { [K in {{REFERED_QUERY_MODEL_TYPE}}]: (() => TypeMap[K]) } = {
                     {{targets.ReferedRefEntries.SelectTextTemplate(refEntry => $$"""
                       '{{refEntry.Aggregate.RefEntryName}}': {{Q(refEntry.Aggregate, refEntry.TsNewObjectFunction)}},

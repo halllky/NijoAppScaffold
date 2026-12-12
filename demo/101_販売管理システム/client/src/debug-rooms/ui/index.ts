@@ -12,7 +12,7 @@ import type { RouteObject } from "react-router-dom"
  */
 
 /** 詳細画面サンプルの URL */
-export const 詳細画面サンプルURL = "/debug/ui/display-data"
+export const 詳細画面サンプルURL = "/debug/ui/edit-dto"
 
 /** 一覧検索サンプルの URL */
 export const 一覧検索サンプルURL = "/debug/ui/search-condition"

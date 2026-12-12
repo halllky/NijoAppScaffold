@@ -41,8 +41,8 @@ export async function uploadAttachmentAsync(file: File, signal?: AbortSignal): P
 }
 
 /**
- * 添付ファイルの情報。データの項目では、クエリモデル「添付ファイルRef」への参照（自動生成される RefTarget）と同じ形になる。
- * RefTarget は添付ファイルを参照する項目が1つも無いと生成されないので、ここで同じ形の型を定義している。
+ * 添付ファイルの情報。データの項目では、クエリモデル「添付ファイルRef」への参照（自動生成される Dto）と同じ形になる。
+ * Dto は添付ファイルを参照する項目が1つも無いと生成されないので、ここで同じ形の型を定義している。
  */
 export type AttachmentFile = {
   識別子?: string

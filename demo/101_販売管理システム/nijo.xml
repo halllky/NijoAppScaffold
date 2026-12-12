@@ -158,7 +158,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
         Type="datetime"
         UniqueId="99365fd5-0fca-4bc1-94af-2b4c8a44936a" />
       <担当者
-        RefToObject="RefTarget"
+        RefToObject="Dto"
         Type="ref-to:従業員Ref"
         UniqueId="37a8c98a-0d7c-4a59-8898-2958c91710ad" />
       <備考
@@ -175,7 +175,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
           Type="word"
           UniqueId="a0b1c2d3-e4f5-6789-0123-456789abcdef" />
         <商品
-          RefToObject="RefTarget"
+          RefToObject="Dto"
           Type="ref-to:商品"
           UniqueId="23cd27b4-406d-4e5c-988a-8715fcbd4a4d" />
         <数量
@@ -206,7 +206,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
           Type="word"
           UniqueId="631597bc-b158-43a3-beb3-e0353819e0e6" />
         <ファイル
-          RefToObject="RefTarget"
+          RefToObject="Dto"
           Type="ref-to:添付ファイルRef"
           UniqueId="ce5e0863-6de6-4852-bd57-2f696cef2c09" />
         <備考
@@ -309,7 +309,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
     <パスワード再発行Parameter
       UniqueId="ca0a28e1-6792-4d8b-ad9e-4a373ba190fc">
       <対象者
-        RefToObject="RefTarget"
+        RefToObject="Dto"
         Type="ref-to:従業員Ref"
         UniqueId="c804ad2e-ce78-469c-b58d-447d7561cb86" />
     </パスワード再発行Parameter>
@@ -345,7 +345,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
         Type="children"
         UniqueId="4f82b721-bd04-4279-8acb-ed14ab690eaf">
         <従業員
-          RefToObject="DisplayData"
+          RefToObject="EditDto"
           Type="ref-to:従業員マスタ"
           UniqueId="46c347d6-20f0-453b-814f-45093b7923c7" />
       </更新対象従業員一覧>
@@ -393,7 +393,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
         Type="datetime"
         UniqueId="5fe83afc-073e-490f-932d-5eefad3b0c85" />
       <担当者
-        RefToObject="RefTarget"
+        RefToObject="Dto"
         Type="ref-to:従業員Ref"
         UniqueId="c2758cdd-4867-41b6-94db-208ca2559858" />
       <備考
@@ -413,7 +413,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
           Type="word"
           UniqueId="fe54c1ee-d63b-400c-a950-05adc927f28d" />
         <商品
-          RefToObject="RefTarget"
+          RefToObject="Dto"
           Type="ref-to:商品"
           UniqueId="398db3b4-a77e-45a2-881e-cad75af1bb46" />
         <!--新規登録の場合は「売上」で固定。売上修正の場合は「取消」も選べる。-->
@@ -509,7 +509,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
     <在庫調整Parameter
       UniqueId="2555dc15-3ed7-48cb-9e78-0e7b09de86a3">
       <商品
-        RefToObject="RefTarget"
+        RefToObject="Dto"
         Type="ref-to:商品"
         UniqueId="cb60d0f6-8dcb-4c4a-bc62-31aa338c4034" />
       <増減数
@@ -950,8 +950,8 @@ Webアプリケーションなので明示的にログアウトしない限り�
     <入荷登録
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="入荷担当"
-      Parameter="入荷詳細"
-      ReturnValue="入荷登録ReturnValue"
+      Parameter="入荷詳細:EditDto"
+      ReturnValue="入荷登録ReturnValue:EditDto"
       UniqueId="c2a6e537-f471-4512-ae2b-d4a38017604e" />
     <!--外部システム（商品管理システム）からデータを受け取ってこのシステムの
     @[商品](a1b2c3d4-e5f6-4a1b-8c2d-3e4f5a6b7c8d) マスタにマージするジョブを登録する。取込の完了は待たずに応答を返す。
@@ -963,8 +963,8 @@ Webアプリケーションなので明示的にログアウトしない限り�
     <!--パスワード認証でのログイン。-->
     <ログイン
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="ログイン不要"
-      Parameter="ログインParameter"
-      ReturnValue="ログインユーザー情報"
+      Parameter="ログインParameter:EditDto"
+      ReturnValue="ログインユーザー情報:EditDto"
       UniqueId="af387361-2401-4308-9e04-8e5973f39426" />
     <ログアウト
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="ログイン不要"
@@ -975,39 +975,39 @@ Webアプリケーションなので明示的にログアウトしない限り�
     <パスワード再発行
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="システム管理者"
-      Parameter="パスワード再発行Parameter"
+      Parameter="パスワード再発行Parameter:EditDto"
       UniqueId="abbe87d5-69df-45a0-9166-1b05f08de613" />
     <!--従業員マスタの一括更新処理。システム管理者のみ利用可能。-->
     <従業員一括更新
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="システム管理者"
-      Parameter="従業員一括更新Parameter"
+      Parameter="従業員一括更新Parameter:EditDto"
       UniqueId="5388c52e-2932-4226-bf5b-734ae8a50112" />
     <!--売上データを新規登録する。
 在庫引当計算もこの中で行われる。-->
     <売上新規登録
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="販売担当"
-      Parameter="売上詳細"
-      ReturnValue="売上新規登録ReturnValue"
+      Parameter="売上詳細:EditDto"
+      ReturnValue="売上新規登録ReturnValue:EditDto"
       UniqueId="e4e427ae-7a2d-468b-864e-6536dbb0a47a" />
     <売上詳細画面初期表示
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="販売担当"
-      Parameter="売上詳細画面初期表示Parameter"
-      ReturnValue="売上詳細"
+      Parameter="売上詳細画面初期表示Parameter:EditDto"
+      ReturnValue="売上詳細:EditDto"
       UniqueId="590f0ad0-92c9-4281-82f7-6f8c0d04de1d" />
     <!--一度登録された売上を修正する。-->
     <売上修正
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="販売担当"
-      Parameter="売上詳細"
+      Parameter="売上詳細:EditDto"
       UniqueId="271203a5-7b54-449b-a443-92019f7f1035" />
     <!--入力ミスの修正が主な用途。-->
     <入荷修正
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="入荷担当"
-      Parameter="入荷詳細"
+      Parameter="入荷詳細:EditDto"
       UniqueId="6eae3b9e-64ab-49a6-bb26-1738a31561c7" />
     <!--棚卸しによる差異の修正、破損による廃棄、返品の受入などで利用する。
 @[在庫調整](4a1fa98c-1503-4d77-8161-e0e2f5f2fd1d) データを登録し、
@@ -1017,12 +1017,12 @@ Webアプリケーションなので明示的にログアウトしない限り�
     <在庫調整登録
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="入荷担当"
-      Parameter="在庫調整Parameter"
+      Parameter="在庫調整Parameter:EditDto"
       UniqueId="23aacfdc-c4d5-499f-891e-999542dc5258" />
     <!--ログインユーザー自身が自分のパスワードを変更する。-->
     <パスワード変更
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="ログインユーザー全員"
-      Parameter="パスワード変更Parameter"
+      Parameter="パスワード変更Parameter:EditDto"
       UniqueId="c6feafdf-b973-4196-afa1-111eb9638087" />
     <!--古くなったセッション・冪等キー・通知・ジョブの削除を行う。
 毎日、定期実行のジョブとして実行される。画面からはシステム管理者のみ実行できる。-->
@@ -1033,25 +1033,25 @@ Webアプリケーションなので明示的にログアウトしない限り�
     <入荷詳細画面初期表示
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="入荷担当"
-      Parameter="入荷詳細画面初期表示Parameter"
-      ReturnValue="入荷詳細"
+      Parameter="入荷詳細画面初期表示Parameter:EditDto"
+      ReturnValue="入荷詳細:EditDto"
       UniqueId="d8cff664-d1a8-43c8-ac5e-cc1b2a8fb400" />
     <!--画面上での金額のリアルタイム入力時と保存時とで金額計算ロジックに齟齬が出ないようにするため、計算処理をC#側に一元化するためのコマンド。DBとのやり取りは行わず、メモリ上で計算だけを行なってクライアント側に結果を返す。-->
     <売上金額シミュレート
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="権限で指定"
       Custom-b9d2e4f6-0a13-4c57-8e29-6d4f1b3a7c80="販売担当"
-      Parameter="売上詳細"
-      ReturnValue="売上詳細"
+      Parameter="売上詳細:EditDto"
+      ReturnValue="売上詳細:EditDto"
       UniqueId="00556384-1f6d-4596-89d6-2cd1a9094ea5" />
     <!--ブラウザのあるタブでログインし、その後別のタブで多重起動したとき、Cookieとサーバー側にはログイン状態が残っているが、新しいタブのJavaScriptには残っていないので、サーバー側に問い合わせてログイン中ならその情報を受け取る。-->
     <ログイン状態確認
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="ログイン不要"
-      ReturnValue="ログインユーザー情報"
+      ReturnValue="ログインユーザー情報:EditDto"
       UniqueId="87def3ce-18a3-4ad1-9ab1-bf0ad3c80763" />
     <!--ログインユーザー宛ての通知を1件、既読または未読にする。取り消しが容易な操作なので、確認を挟まずに呼び出す。-->
     <通知既読設定
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="ログインユーザー全員"
-      Parameter="通知既読設定Parameter"
+      Parameter="通知既読設定Parameter:EditDto"
       UniqueId="a5448bce-1ea3-471a-98cd-cf248e5cf4cb" />
     <!--ログインユーザー宛ての未読の通知を、すべて既読にする。-->
     <通知すべて既読
@@ -1060,7 +1060,7 @@ Webアプリケーションなので明示的にログアウトしない限り�
     <!--ログインユーザー宛ての未読の通知の件数。画面のナビゲーションに表示するため、画面を移動するたびに呼ばれる。-->
     <未読通知件数
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="ログインユーザー全員"
-      ReturnValue="未読通知件数ReturnValue"
+      ReturnValue="未読通知件数ReturnValue:EditDto"
       UniqueId="55ffff41-8e50-4da9-b282-b3b082c90ef6" />
   </Commands>
   <StaticEnums>

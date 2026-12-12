@@ -75,6 +75,9 @@ public partial class 予約SearchResult {
     /// <summary>最終受診日</summary>
     [NijoAttr.DbName("LAST_VISIT")]
     public DateOnly? 患者_患者情報_最終受診日 { get; set; }
+    /// <summary>診療履歴</summary>
+    [NijoAttr.DbName("POINT_HISTORY")]
+    public List<患者情報の診療履歴SearchResult> 患者_患者情報_診療履歴 { get; set; } = new();
     /// <summary>予約区分</summary>
     [NijoAttr.DbName("RESERVATION_TYPE")]
     public reservation_type? 予約区分 { get; set; }
@@ -90,6 +93,12 @@ public partial class 予約SearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 担当医_氏名カナ { get; set; }
+    /// <summary>所属診療科</summary>
+    [NijoAttr.DbName("SHOZOKU")]
+    public List<所属診療科SearchResult> 担当医_所属診療科 { get; set; } = new();
+    /// <summary>権限</summary>
+    [NijoAttr.DbName("AUTHORITY")]
+    public List<権限SearchResult> 担当医_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]
     public DateOnly? 担当医_退職日 { get; set; }

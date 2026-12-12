@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Nijo.SchemaParsing;
+using Nijo.DataStructures.Aggregates;
 
 namespace Nijo.DataStructures {
     /// <summary>
@@ -45,6 +46,26 @@ namespace Nijo.DataStructures {
                 current = current.PreviousNode;
             }
             return current;
+        }
+
+        /// <summary>
+        /// このノードが、子から親へさかのぼってたどり着いたもの（Parent）かどうかを返す。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Parent としてたどり着いた集約の Children は生成しない、という規則の判定に使う。
+        /// 子孫集約を参照したとき、親の Children を生成すると、参照元の行そのものが親の Children の中にもう一度現れるうえ、
+        /// 参照元が一覧の場合は 行数 × 兄弟の数 のデータを読み込むことになるため。
+        /// </para>
+        /// <para>
+        /// 省くのは Parent 自身の Children だけで、Parent の Child のさらに下の Children は省かない。
+        /// Parent の Child の型（{子}DtoVia{親}）は、親からふつうに下りてきたときと同じ型を使い回すので、
+        /// そこで Children を省くと、同じ型の形がたどってきた経路によって変わってしまうため。
+        /// </para>
+        /// </remarks>
+        public static bool IsReachedFromChild(this ISchemaPathNode node) {
+            return node.PreviousNode is not null and not RefToMember
+                && node.PreviousNode.XElement.Parent == node.XElement;
         }
 
         /// <summary>

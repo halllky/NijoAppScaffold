@@ -117,7 +117,7 @@ if (messages.HasError()) return;
 
 ```csharp
 protected override async Task OnExecute売上修正Async(
-    売上詳細DisplayData param,
+    売上詳細EditDto param,
     売上詳細Messages messages,
     OperationContext context) {
 
@@ -169,7 +169,7 @@ if (employee == null) {
     return null;
 }
 await tran.CommitAsync();
-return LoginUser.From(employee).ToDisplayData();
+return LoginUser.From(employee).ToEditDto();
 ```
 
 ---

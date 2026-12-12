@@ -48,9 +48,9 @@ export function getSortableMember(): SortableMember[] {
   ]
 }
 
-//#region 画面表示用データ
-/** 商品在庫増減履歴の画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** 商品在庫増減履歴のEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -83,7 +83,7 @@ export type DisplayData = {
    */
   入荷ID?: string | null
   /** 増減履歴引当元売上一覧 */
-  増減履歴引当元売上一覧: DisplayData_増減履歴引当元売上一覧[]
+  増減履歴引当元売上一覧: EditDto_増減履歴引当元売上一覧[]
 
   /** このデータがDBに保存済みかどうか */
   existsInDatabase: boolean
@@ -92,8 +92,8 @@ export type DisplayData = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 増減履歴引当元売上一覧の画面表示用データ。 */
-export type DisplayData_増減履歴引当元売上一覧 = {
+/** 増減履歴引当元売上一覧のEditDto。 */
+export type EditDto_増減履歴引当元売上一覧 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -112,10 +112,10 @@ export type DisplayData_増減履歴引当元売上一覧 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
-//#region 他の集約から参照されるときの画面表示用オブジェクト
-//#endregion 他の集約から参照されるときの画面表示用オブジェクト
+//#region Dto
+//#endregion Dto
 
 //#endregion 型定義
 
@@ -142,9 +142,9 @@ export function createNewSearchCondition(): SearchCondition {
   }
 }
 
-//#region 画面表示用データ新規作成用関数
-/** 商品在庫増減履歴の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** 商品在庫増減履歴のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -171,8 +171,8 @@ export function createNewDisplayData(): DisplayData {
     増減履歴引当元売上一覧: [],
   }
 }
-/** 増減履歴引当元売上一覧の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData_増減履歴引当元売上一覧(): DisplayData_増減履歴引当元売上一覧 {
+/** 増減履歴引当元売上一覧のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto_増減履歴引当元売上一覧(): EditDto_増減履歴引当元売上一覧 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -192,11 +192,11 @@ export function createNewDisplayData_増減履歴引当元売上一覧(): Displa
     willBeDeleted: false,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -214,8 +214,8 @@ export function createNewDisplayData_増減履歴引当元売上一覧(): Displa
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // 商品在庫増減履歴 の等価比較
@@ -263,7 +263,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqual商品在庫増減履歴(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual商品在庫増減履歴(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Integer', left.商品SEQ, right.商品SEQ)) return false;
     if (!equals('Word', left.外部システム側ID, right.外部システム側ID)) return false;
     if (!equals('Word', left.商品名, right.商品名)) return false;
@@ -275,7 +275,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     return true;
   }
 
-  function areEqual増減履歴引当元売上一覧(left: DisplayData_増減履歴引当元売上一覧, right: DisplayData_増減履歴引当元売上一覧, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual増減履歴引当元売上一覧(left: EditDto_増減履歴引当元売上一覧, right: EditDto_増減履歴引当元売上一覧, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Integer', left.売上SEQ, right.売上SEQ)) return false;
     if ((left.willBeDeleted ?? false) !== (right.willBeDeleted ?? false)) return false;
     return true;
@@ -283,8 +283,8 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 }
 //#endregion ディープイコール関数
 
-//#region 他の集約から参照されるときの画面表示用オブジェクトの新規作成関数
-//#endregion 他の集約から参照されるときの画面表示用オブジェクトの新規作成関数
+//#region Dto新規作成関数
+//#endregion Dto新規作成関数
 
 //#region メタデータ
 
@@ -301,7 +301,7 @@ export const metadata = {
     operationAccessRole: ['入荷担当', '販売担当'],
     members: ['商品SEQ', '外部システム側ID', '商品名', '日時', '増減数', '事由', '入荷ID', '増減履歴引当元売上一覧'],
   },
-  displayData: {
+  dto: {
     '商品SEQ': {
       kind: 'value',
       parent: null,

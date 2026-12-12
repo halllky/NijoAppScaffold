@@ -40,7 +40,7 @@ partial class DB接続あり_更新あり {
         await new DummyDataGeneratorInUnitTest(new OperationContext { ValidationOnly = false }).GenerateAsync(scope.App);
 
         // 新規追加
-        await Execute従業員一括更新Async(scope.App, new 更新対象従業員一覧DisplayData {
+        await Execute従業員一括更新Async(scope.App, new 更新対象従業員一覧EditDto {
             ExistsInDatabase = false,
             従業員 = new() { 従業員番号 = "E1", 氏名 = "氏名", 権限 = [new() { 権限区分 = 権限区分.システム管理者 }] },
         });
@@ -48,7 +48,7 @@ partial class DB接続あり_更新あり {
 
         // 権限をなくす
         var saved = await scope.App.DbContext.従業員DbSet.AsNoTracking().SingleAsync(e => e.従業員番号 == "E1");
-        await Execute従業員一括更新Async(scope.App, new 更新対象従業員一覧DisplayData {
+        await Execute従業員一括更新Async(scope.App, new 更新対象従業員一覧EditDto {
             ExistsInDatabase = true,
             WillBeChanged = true,
             従業員 = new() { 従業員番号 = "E1", 氏名 = "氏名", Version = saved.Version, 権限 = [] },
@@ -56,7 +56,7 @@ partial class DB接続あり_更新あり {
         Assert.That(await Load権限Async(scope.App.DbContext, "E1"), Is.Empty);
     }
 
-    private static async Task Execute従業員一括更新Async(OverridedApplicationService app, 更新対象従業員一覧DisplayData row) {
+    private static async Task Execute従業員一括更新Async(OverridedApplicationService app, 更新対象従業員一覧EditDto row) {
         var messages = new 従業員一括更新ParameterMessages([], new());
         var context = new OperationContext { ValidationOnly = false };
         await app.Execute従業員一括更新Async(new() { 更新対象従業員一覧 = [row] }, messages, context);

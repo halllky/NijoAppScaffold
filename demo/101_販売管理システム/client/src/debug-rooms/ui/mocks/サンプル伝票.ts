@@ -11,10 +11,10 @@ import { ui動作確認用_優先度 } from "./サンプル列挙体"
  * 列挙体はプロジェクトごとに定義が異なり、実在の型名を書くとデータ構造定義に依存してしまうので、動作確認用の列挙体を使う。
  */
 
-//#region 画面表示用データ
+//#region EditDto
 
-/** サンプル伝票の画面表示用データ */
-export type DisplayData = {
+/** サンプル伝票のEditDto */
+export type EditDto = {
   instanceId: string
   伝票ID?: string | null
   伝票番号?: string | null
@@ -26,18 +26,18 @@ export type DisplayData = {
   税率?: string | null
   確定済み?: boolean | null
   優先度?: string | null
-  担当者: サンプル従業員.RefTarget
+  担当者: サンプル従業員.Dto
   備考?: string | null
   Version?: string | null
-  明細: DisplayData_明細[]
+  明細: EditDto_明細[]
 
   existsInDatabase: boolean
   willBeChanged: boolean
   willBeDeleted: boolean
 }
 
-/** 明細の画面表示用データ */
-export type DisplayData_明細 = {
+/** 明細のEditDto */
+export type EditDto_明細 = {
   instanceId: string
   品名?: string | null
   数量?: string | null
@@ -45,7 +45,7 @@ export type DisplayData_明細 = {
   納期?: string | null
   完了?: boolean | null
   優先度?: string | null
-  検品者: サンプル従業員.RefTarget
+  検品者: サンプル従業員.Dto
   備考?: string | null
 
   existsInDatabase: boolean
@@ -53,8 +53,8 @@ export type DisplayData_明細 = {
   willBeDeleted: boolean
 }
 
-/** サンプル伝票の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+/** サンプル伝票のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   return {
     instanceId: generateRandomUniqueId(),
     伝票ID: '',
@@ -77,8 +77,8 @@ export function createNewDisplayData(): DisplayData {
   }
 }
 
-/** 明細の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData_明細(): DisplayData_明細 {
+/** 明細のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto_明細(): EditDto_明細 {
   return {
     instanceId: generateRandomUniqueId(),
     品名: '',
@@ -95,7 +95,7 @@ export function createNewDisplayData_明細(): DisplayData_明細 {
   }
 }
 
-//#endregion 画面表示用データ
+//#endregion EditDto
 
 //#region 検索条件
 
@@ -157,7 +157,7 @@ export const metadata = {
     comment: 'ui の動作確認用のデータ構造。',
     members: ['伝票ID', '伝票番号', '件名', '伝票日付', '登録日時', '計上年月', '合計金額', '税率', '確定済み', '優先度', '担当者', '備考', 'Version', '明細'],
   },
-  displayData: {
+  dto: {
     '伝票ID': {
       kind: 'value', parent: null, isOutsideTree: false, uniqueId: 'mock-0001',
       type: 'word', displayName: '伝票ID', comment: '非表示。自動採番',

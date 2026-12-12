@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace MyApp;
 
 partial class OverridedApplicationService {
-    protected override async Task<入荷登録ReturnValueDisplayData?> OnExecute入荷登録Async(入荷詳細DisplayData param, 入荷詳細Messages messages, OperationContext context) {
+    protected override async Task<入荷登録ReturnValueEditDto?> OnExecute入荷登録Async(入荷詳細EditDto param, 入荷詳細Messages messages, OperationContext context) {
         // 入荷ヘッダ
         var newId = $"{CurrentTime:yyyyMMdd}-{Guid.NewGuid().GetHashCode():X8}";
         var header = DbContext.StartCreating入荷();

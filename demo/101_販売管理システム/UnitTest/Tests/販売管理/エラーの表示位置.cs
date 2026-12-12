@@ -61,7 +61,7 @@ partial class DB接続あり_更新あり {
         var scope = TestUtilImpl.Instance.CreateScope(nameof(従業員一括更新で読み込んだ後に他者が更新していた行のエラーはその行に付く));
         await new DummyDataGeneratorInUnitTest(new OperationContext { ValidationOnly = false }).GenerateAsync(scope.App);
         foreach (var 従業員番号 in new[] { "E1", "E2" }) {
-            await Execute従業員一括更新Async(scope.App, new 更新対象従業員一覧DisplayData {
+            await Execute従業員一括更新Async(scope.App, new 更新対象従業員一覧EditDto {
                 ExistsInDatabase = false,
                 従業員 = new() { 従業員番号 = 従業員番号, 氏名 = "氏名", 権限 = [] },
             });
@@ -73,7 +73,7 @@ partial class DB接続あり_更新あり {
             .ToDictionaryAsync(e => e.従業員番号!, e => e.Version);
 
         // 2行目だけ、画面に表示した後に他者が更新した
-        var rows = new[] { "E1", "E2" }.Select(従業員番号 => new 更新対象従業員一覧DisplayData {
+        var rows = new[] { "E1", "E2" }.Select(従業員番号 => new 更新対象従業員一覧EditDto {
             ExistsInDatabase = true,
             WillBeChanged = true,
             従業員 = new() { 従業員番号 = 従業員番号, 氏名 = "変更後", Version = versions[従業員番号], 権限 = [] },

@@ -4,7 +4,7 @@ using MyApp.Core.Authorization;
 namespace MyApp;
 
 partial class OverridedApplicationService {
-    protected override async Task<売上新規登録ReturnValueDisplayData?> OnExecute売上新規登録Async(売上詳細DisplayData param, 売上詳細Messages messages, OperationContext context) {
+    protected override async Task<売上新規登録ReturnValueEditDto?> OnExecute売上新規登録Async(売上詳細EditDto param, 売上詳細Messages messages, OperationContext context) {
         // 入力チェック
         if (param.売上明細.Count == 0) {
             messages.売上明細.AddError(MSG_DEMO101.SalesDetailRequiredError());
@@ -12,7 +12,7 @@ partial class OverridedApplicationService {
         }
 
         // 在庫引当計算
-        var allocationPlans = new List<(売上詳細の売上明細DisplayData Detail, List<(string StockId, int Deduct)> Plan)>();
+        var allocationPlans = new List<(売上詳細の売上明細EditDto Detail, List<(string StockId, int Deduct)> Plan)>();
 
         // 入荷明細のキャッシュ（商品SEQ -> List<入荷明細DbEntity>）
         var stockCache = new Dictionary<int, List<入荷明細DbEntity>>();

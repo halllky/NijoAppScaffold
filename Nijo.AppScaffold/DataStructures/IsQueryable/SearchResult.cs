@@ -17,15 +17,15 @@ namespace Nijo.DataStructures.IsQueryable {
     /// 検索可能なデータ構造の検索結果型。
     /// SQLのSELECT句の形と対応する。
     /// EFCoreによるWhere句の付加が可能。
-    /// <see cref="DisplayData"/> が持つ項目は全て検索結果型にも存在する。
+    /// <see cref="QueryableEditDto"/> が持つ項目は全て検索結果型にも存在する。
     ///
     /// <para>
     /// 検索条件のプロパティはChildやRefといった親と1対1のリレーションについては
-    /// DisplayData等のネストされたオブジェクトではなく"_"で接続されたフラットな構造になる（以下例）。
+    /// EditDto等のネストされたオブジェクトではなく"_"で接続されたフラットな構造になる（以下例）。
     /// こうなっている理由は、もしパフォーマンスに問題が出た場合に、EFCoreのLINQ to Entity からSQLへ実装を変更しやすい余地を残すため。
     /// <code>
-    /// // DisplayDataなどのネストされたオブジェクトにおける親と1対1対応のオブジェクトの構造
-    /// var displayData = new なんらかのDisplayData {
+    /// // EditDtoなどのネストされたオブジェクトにおける親と1対1対応のオブジェクトの構造
+    /// var editDto = new なんらかのQueryableEditDto {
     ///     親のID = "xxx",
     ///     子 = new() {
     ///         子のID = "xxx",
@@ -155,8 +155,8 @@ namespace Nijo.DataStructures.IsQueryable {
                         // aggregateが参照先の場合、かつ子から親へ辿られたとき、循環参照を防ぐ
                         if (aggregate.PreviousNode == (ISchemaPathNode)children) continue;
 
-                        // 参照先のChildrenは、コンフィグで明示的に指定されていない場合は生成しない
-                        if (isOutOfEntryTree && !aggregate.SchemaParseContext.ProjectOptions.GenerateRefToChildrenDisplayData) continue;
+                        // Parent の Children は Dto に含まれないので、検索結果にも含めない
+                        if (aggregate.IsReachedFromChild()) continue;
 
                         yield return new SearchResultChildrenMember(children, isOutOfEntryTree);
 
@@ -282,7 +282,7 @@ namespace Nijo.DataStructures.IsQueryable {
                     .ThenBy(x => x.Index)
                     .Select(x => x.Member);
 
-                // Child がDB存在しているかのフラグ項目。DisplayData への変換時に使用される。
+                // Child がDB存在しているかのフラグ項目。QueryableEditDto への変換時に使用される。
                 var descendantChildMembers = sr.Aggregate
                     .EnumerateThisAndDescendants()
                     .Where(agg => agg is ChildAggregate child

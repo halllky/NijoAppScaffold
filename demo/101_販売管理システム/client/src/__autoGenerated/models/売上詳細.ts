@@ -10,57 +10,57 @@ import * as 商品 from "./商品"
 import * as 従業員Ref from "./従業員Ref"
 
 //#region 型定義
-//#region 構造体定義
-/** 売上詳細の構造体 */
-export type Structure = {
+//#region Dto
+/** 売上詳細のDto */
+export type Dto = {
   売上SEQ: string | undefined
   Version: string | undefined
   売上日時: string | undefined
-  担当者: 従業員Ref.RefTarget
+  担当者: 従業員Ref.Dto
   備考: string | undefined
   合計金額: string | undefined
-  売上明細: Structure_売上明細[]
+  売上明細: Dto_売上明細[]
 }
-/** 売上明細の構造体 */
-export type Structure_売上明細 = {
+/** 売上明細のDto */
+export type Dto_売上明細 = {
   明細ID: string | undefined
-  商品: 商品.RefTarget
+  商品: 商品.Dto
   区分: EnumDefs.売上明細区分 | undefined
   売上数量: string | undefined
   売上総額_税込_自動計算: string | undefined
   売上総額_税込_手修正: string | undefined
 }
-//#endregion 構造体定義
+//#endregion Dto
 
-//#region 構造体新規作成用関数
-/** 売上詳細の構造体の新しいインスタンスを作成します。 */
-export function createNewStructure(): Structure {
+//#region Dto新規作成用関数
+/** 売上詳細のDtoの新しいインスタンスを作成します。 */
+export function createNewDto(): Dto {
   return {
     売上SEQ: undefined,
     Version: undefined,
     売上日時: undefined,
-    担当者: 従業員Ref.createNewRefTarget(),
+    担当者: 従業員Ref.createNewDto(),
     備考: undefined,
     合計金額: undefined,
     売上明細: [],
   }
 }
-/** 売上明細の構造体の新しいインスタンスを作成します。 */
-export function createNewStructure_売上明細(): Structure_売上明細 {
+/** 売上明細のDtoの新しいインスタンスを作成します。 */
+export function createNewDto_売上明細(): Dto_売上明細 {
   return {
     明細ID: undefined,
-    商品: 商品.createNewRefTarget(),
+    商品: 商品.createNewDto(),
     区分: undefined,
     売上数量: undefined,
     売上総額_税込_自動計算: undefined,
     売上総額_税込_手修正: undefined,
   }
 }
-//#endregion 構造体新規作成用関数
+//#endregion Dto新規作成用関数
 
-//#region 画面表示用データ
-/** 売上詳細の画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** 売上詳細のEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -76,14 +76,14 @@ export type DisplayData = {
    */
   Version?: string | null
   売上日時?: string | null
-  担当者: 従業員Ref.RefTarget
+  担当者: 従業員Ref.Dto
   備考?: string | null
   /**
    * DBには保存しないが画面上での表示に使用
    */
   合計金額?: string | null
   /** 売上明細 */
-  売上明細: DisplayData_売上明細[]
+  売上明細: EditDto_売上明細[]
 
   /** このデータがDBに保存済みかどうか */
   existsInDatabase: boolean
@@ -92,8 +92,8 @@ export type DisplayData = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 売上明細の画面表示用データ。 */
-export type DisplayData_売上明細 = {
+/** 売上明細のEditDto。 */
+export type EditDto_売上明細 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -104,7 +104,7 @@ export type DisplayData_売上明細 = {
    * UUID。非表示。
    */
   明細ID?: string | null
-  商品: 商品.RefTarget
+  商品: 商品.Dto
   /**
    * 新規登録の場合は「売上」で固定。売上修正の場合は「取消」も選べる。
    */
@@ -129,15 +129,15 @@ export type DisplayData_売上明細 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region 画面表示用データ新規作成用関数
-/** 売上詳細の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** 売上詳細のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -154,7 +154,7 @@ export function createNewDisplayData(): DisplayData {
     売上SEQ: '',
     Version: '',
     売上日時: '',
-    担当者: 従業員Ref.createNewRefTarget(),
+    担当者: 従業員Ref.createNewDto(),
     備考: '',
     合計金額: '',
     existsInDatabase: false,
@@ -163,8 +163,8 @@ export function createNewDisplayData(): DisplayData {
     売上明細: [],
   }
 }
-/** 売上明細の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData_売上明細(): DisplayData_売上明細 {
+/** 売上明細のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto_売上明細(): EditDto_売上明細 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -179,7 +179,7 @@ export function createNewDisplayData_売上明細(): DisplayData_売上明細 {
   return {
     instanceId: generateRandomUniqueId(),
     明細ID: '',
-    商品: 商品.createNewRefTarget(),
+    商品: 商品.createNewDto(),
     区分: null,
     売上数量: '',
     売上総額_税込_自動計算: '',
@@ -189,11 +189,11 @@ export function createNewDisplayData_売上明細(): DisplayData_売上明細 {
     willBeDeleted: false,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -211,8 +211,8 @@ export function createNewDisplayData_売上明細(): DisplayData_売上明細 {
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // 売上詳細 の等価比較
@@ -260,7 +260,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqual売上詳細(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual売上詳細(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Integer', left.売上SEQ, right.売上SEQ)) return false;
     if (!equals('Integer', left.Version, right.Version)) return false;
     if (!equals('DateTime', left.売上日時, right.売上日時)) return false;
@@ -272,7 +272,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     return true;
   }
 
-  function areEqual売上明細(left: DisplayData_売上明細, right: DisplayData_売上明細, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual売上明細(left: EditDto_売上明細, right: EditDto_売上明細, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.明細ID, right.明細ID)) return false;
     if (!equals('Sequence', left.商品?.商品SEQ, right.商品?.商品SEQ)) return false;
     if (!equals('Word', left.商品?.外部システム側ID, right.商品?.外部システム側ID)) return false;
@@ -302,7 +302,7 @@ export const metadata = {
     comment: '売上詳細画面のデータ構造。\n@[売上](f6a1b2c3-d4e5-4f2a-9b3c-4d5e6f7a8b9c) DataModel と異なり、入荷明細の引当に関する情報を持っていないのが重要。これはつまり、売上詳細画面を操作するユーザーにとってその商品の在庫引当がどの入荷に対して行われるかは入力項目ではなく、引当はシステム内部で自動的に判定されることを意味する。',
     members: ['売上SEQ', 'Version', '売上日時', '担当者', '備考', '合計金額', '売上明細'],
   },
-  displayData: {
+  dto: {
     '売上SEQ': {
       kind: 'value',
       parent: null,
@@ -336,7 +336,7 @@ export const metadata = {
       uniqueId: 'c2758cdd-4867-41b6-94db-208ca2559858',
       refTo: 'ref-to:従業員Ref',
       displayName: '担当者',
-      refToObject: 'RefTarget',
+      refToObject: 'Dto',
       members: ['担当者.従業員番号', '担当者.氏名'],
     },
     '担当者.従業員番号': {
@@ -400,7 +400,7 @@ export const metadata = {
       uniqueId: '398db3b4-a77e-45a2-881e-cad75af1bb46',
       refTo: 'ref-to:商品',
       displayName: '商品',
-      refToObject: 'RefTarget',
+      refToObject: 'Dto',
       members: ['売上明細.商品.商品SEQ', '売上明細.商品.外部システム側ID', '売上明細.商品.商品名', '売上明細.商品.売値単価_税抜', '売上明細.商品.消費税区分'],
     },
     '売上明細.商品.商品SEQ': {

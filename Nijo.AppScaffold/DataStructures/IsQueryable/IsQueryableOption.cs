@@ -25,7 +25,7 @@ internal sealed class IsQueryableOption : FeatureOption {
     public override E_NodeOptionType Type => E_NodeOptionType.Boolean;
     public override string HelpText => $$"""
         このデータ構造が画面や帳票から検索・照会されることを表します。
-        検索条件、検索処理、画面表示用データなどが生成されます。
+        検索条件、検索処理、画面で編集するためのオブジェクト（EditDto）などが生成されます。
         {{IsStoredOption.ATTRIBUTE_NAME}} が指定されていない場合、各項目をどのテーブルから取得するかを定義する処理は手動で実装する必要があります。
         {{IsStoredOption.ATTRIBUTE_NAME}} と同時に指定した場合の挙動は {{IsStoredOption.ATTRIBUTE_NAME}} の説明を参照してください。
         """;
@@ -111,23 +111,22 @@ internal sealed class IsQueryableOption : FeatureOption {
             ctx.Use<DbContextClass>().AddEntities(searchResult.EnumerateThisAndChildren());
         }
 
-        // データ型: 画面表示用型 DisplayData
+        // データ型: 編集する形 EditDto
         // - 定義(CS, TS): 値 + 状態(existsInDB, willBeChanged, willBeDeleted)
         // - ディープイコール関数
-        // - UIの制約定義オブジェクト（文字種、maxlength, 桁, required）
         // - TS側オブジェクト作成関数
-        // - 変換処理: SearchResult => DisplayData
-        // - 主キーの抽出・設定関数（URLなどのために使用）
-        var displayData = new DisplayData(rootAggregate);
-        aggregateFile.AddCSharpClass(DisplayData.RenderCSharpRecursively(rootAggregate, ctx), "Class_DisplayData");
-        aggregateFile.AddTypeScriptTypeDef(DisplayData.RenderTypeScriptRecursively(rootAggregate, ctx));
-        aggregateFile.AddTypeScriptFunction(EditablePresentationObject.RenderTsNewObjectFunctionRecursively(displayData, ctx));
-        aggregateFile.AddTypeScriptFunction(new DeepEqualFunction(displayData).Render(ctx));
+        // - 変換処理: SearchResult => EditDto
+        // 一覧検索の結果として必要なので、どこから参照されているかに関係なく常に生成する
+        var editDto = new QueryableEditDto(rootAggregate);
+        aggregateFile.AddCSharpClass(QueryableEditDto.RenderCSharpRecursively(rootAggregate, ctx), "Class_EditDto");
+        aggregateFile.AddTypeScriptTypeDef(QueryableEditDto.RenderTypeScriptRecursively(rootAggregate, ctx));
+        aggregateFile.AddTypeScriptFunction(EditablePresentationObject.RenderTsNewObjectFunctionRecursively(editDto, ctx));
+        aggregateFile.AddTypeScriptFunction(new DeepEqualFunction(editDto).Render(ctx));
 
-        // データ型: 画面表示用型メッセージ
-        var displayDataMessages = new DisplayDataMessageContainer(rootAggregate);
-        aggregateFile.AddCSharpClass(DisplayDataMessageContainer.RenderCSharpRecursively(rootAggregate), "Class_DisplayDataMessage");
-        ctx.Use<MessageContainer.BaseClass>().Register(displayDataMessages.CsClassName, displayDataMessages.CsClassName);
+        // データ型: EditDto, Dto に対するメッセージ
+        var messages = new QueryableMessageContainer(rootAggregate);
+        aggregateFile.AddCSharpClass(QueryableMessageContainer.RenderCSharpRecursively(rootAggregate), "Class_Messages");
+        ctx.Use<MessageContainer.BaseClass>().Register(messages.CsClassName, messages.CsClassName);
 
         // 検索処理
         // - AppSrv
@@ -139,16 +138,21 @@ internal sealed class IsQueryableOption : FeatureOption {
         var searchProcessing = new SearchProcessing(rootAggregate);
         aggregateFile.AddAppSrvMethod(searchProcessing.RenderAppSrvMethods(ctx), "検索処理");
 
-        // RefToモジュール
+        // データ型: 編集しない形 Dto と、その参照検索処理
         // - データ型
-        //   - RefDisplayData
         // - TS側オブジェクト作成関数
-        // - 検索処理
-        //   - ApplicationService
-        aggregateFile.AddCSharpClass(DisplayDataRef.RenderCSharpRecursively(rootAggregate, ctx), "Class_DisplayDataRef");
-        aggregateFile.AddTypeScriptTypeDef(DisplayDataRef.RenderTypeScriptRecursively(rootAggregate, ctx));
-        aggregateFile.AddTypeScriptFunction(DisplayDataRef.RenderTypeScriptFunctionsRecursively(rootAggregate, ctx));
+        // - 参照検索処理
+        aggregateFile.AddCSharpClass(QueryableDto.RenderCSharpRecursively(rootAggregate, ctx), "Class_Dto");
+        aggregateFile.AddTypeScriptTypeDef(QueryableDto.RenderTypeScriptRecursively(rootAggregate, ctx));
+        aggregateFile.AddTypeScriptFunction(QueryableDto.RenderTypeScriptFunctionsRecursively(rootAggregate, ctx));
         aggregateFile.AddAppSrvMethod(SearchProcessingRefs.RenderAppSrvMethodRecursively(rootAggregate, ctx), "参照検索処理");
+
+        // データ型: 構造体から子孫を EditDto で参照するときの、親のデータを加えた EditDto
+        foreach (var editDtoWithParent in QueryableEditDtoWithParent.EnumerateReferred(rootAggregate)) {
+            aggregateFile.AddCSharpClass(editDtoWithParent.RenderCSharp(ctx), "Class_EditDtoWithParent");
+            aggregateFile.AddTypeScriptTypeDef(editDtoWithParent.RenderTypeScriptType());
+            aggregateFile.AddTypeScriptFunction(editDtoWithParent.RenderTypeScriptObjectCreationFunction());
+        }
 
         // 一覧検索と参照検索をクエリ・コマンドの一覧に登録
         ctx.Use<OperationCatalog>().Add(rootAggregate, [
@@ -162,7 +166,7 @@ internal sealed class IsQueryableOption : FeatureOption {
         }
 
         // UI用モジュール
-        // - DisplayData等のマッピングオブジェクト
+        // - EditDto等のマッピングオブジェクト
         // - React Router のURL定義
         // - ナビゲーション用関数
         // など
@@ -170,7 +174,7 @@ internal sealed class IsQueryableOption : FeatureOption {
             .AddQueryModel(rootAggregate);
 
         // 定数: メタデータ
-        aggregateFile.AddTypeScriptFunction(AggregateMetadata.RenderTsConstant(rootAggregate, displayData, searchCondition.FilterRoot, ctx));
+        aggregateFile.AddTypeScriptFunction(AggregateMetadata.RenderTsConstant(rootAggregate, editDto, searchCondition.FilterRoot, ctx));
     }
 
     public override void RenderCommon(CodeRenderingContext ctx) {
@@ -199,56 +203,5 @@ internal sealed class IsQueryableOption : FeatureOption {
                 errors.Add(refElement, $"{ATTRIBUTE_NAME}属性が指定されたデータ構造からは、同じく{ATTRIBUTE_NAME}属性が指定されたデータ構造しか参照できません。");
             }
         }
-
-        if (HasCircularReferences(rootAggregateElement, context)) {
-            errors.Add(rootAggregateElement, $"{ATTRIBUTE_NAME}属性のみが指定されたデータ構造で循環参照を定義することはできません。");
-        }
-    }
-
-    /// <summary>
-    /// 検索可能なデータ構造の循環参照をチェックします
-    /// </summary>
-    private static bool HasCircularReferences(XElement rootAggregateElement, SchemaParseContext context) {
-        var visited = new HashSet<XElement>();
-        var recStack = new HashSet<XElement>();
-
-        // DFSで循環参照を検出
-        bool HasCircular(XElement element) {
-            if (recStack.Contains(element)) {
-                return true; // 循環参照発見
-            }
-
-            if (visited.Contains(element)) {
-                return false; // 既に訪問済みで循環なし
-            }
-
-            visited.Add(element);
-            recStack.Add(element);
-
-            // この要素からの参照をチェック
-            var refElements = element.Descendants()
-                .Where(el => el.Attribute(SchemaParseContext.ATTR_NODE_TYPE)?.Value?.StartsWith(SchemaParseContext.NODE_TYPE_REFTO + ":") == true);
-
-            foreach (var refElement in refElements) {
-                var refTo = context.FindRefTo(refElement);
-                if (refTo == null) continue;
-
-                // 参照先のルート要素
-                var refToRoot = refTo.AncestorsAndSelf().Last(e => e.Parent?.Parent == e.Document?.Root);
-
-                // 自身のツリー内の参照はスキップ
-                var currentRoot = element.AncestorsAndSelf().Last(e => e.Parent?.Parent == e.Document?.Root);
-                if (refToRoot == currentRoot) continue;
-
-                if (HasCircular(refToRoot)) {
-                    return true;
-                }
-            }
-
-            recStack.Remove(element);
-            return false;
-        }
-
-        return HasCircular(rootAggregateElement);
     }
 }

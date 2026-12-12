@@ -147,8 +147,8 @@ EF Core のクエリ実行後、C# のメモリ上でデータを加工したい
 SQL では表現しにくい加工や、外部 API / キャッシュからのデータ補完に使います。
 
 ```csharp
-protected override IEnumerable<OrderQueryDisplayData> OnAfterLoaded(
-    IEnumerable<OrderQueryDisplayData> currentPageItems,
+protected override IEnumerable<OrderQueryEditDto> OnAfterLoaded(
+    IEnumerable<OrderQueryEditDto> currentPageItems,
     OrderQuerySearchCondition searchCondition, OperationContext context) {
 
     // 例: 外部サービスから配送ステータスを一括取得して補完
@@ -217,7 +217,7 @@ const response = await fetch(endpoint, {
   body: JSON.stringify(condition),
 })
 
-// 戻り値: { items: OrderQueryDisplayData[], totalCount: number }
+// 戻り値: { items: OrderQueryEditDto[], totalCount: number }
 const result: Operation.ReturnType['OrderQuery'] = await response.json()
 console.log(`${result.totalCount} 件中 ${result.items.length} 件を表示`)
 ```

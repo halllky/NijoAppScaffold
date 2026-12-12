@@ -7,7 +7,7 @@ using MyApp.Core.Authorization;
 namespace MyApp;
 
 partial class OverridedApplicationService {
-    protected override async Task<ログインユーザー情報DisplayData?> OnExecuteログインAsync(ログインParameterDisplayData param, ログインParameterMessages messages, OperationContext context) {
+    protected override async Task<ログインユーザー情報EditDto?> OnExecuteログインAsync(ログインParameterEditDto param, ログインParameterMessages messages, OperationContext context) {
         // 入力チェック
         if (string.IsNullOrWhiteSpace(param.従業員番号)) {
             messages.従業員番号.AddError(MSG.RequiredError("従業員番号"));
@@ -89,7 +89,7 @@ partial class OverridedApplicationService {
         Log.LogInformation("ログインしました。従業員番号: {EmployeeNumber}", employee.従業員番号);
 
         // JavaScriptで使うログインユーザー情報
-        return Core.Authorization.LoginUser.From(employee).ToDisplayData();
+        return Core.Authorization.LoginUser.From(employee).ToEditDto();
     }
 
     /// <summary>

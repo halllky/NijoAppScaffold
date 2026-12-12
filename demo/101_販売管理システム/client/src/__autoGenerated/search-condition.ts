@@ -70,7 +70,7 @@ export const getSortableMembers: { [K in QueryModelType]: (() => string[]) } = {
   '添付ファイルRef': 添付ファイルRef.getSortableMember,
 }
 /** クエリモデルのメタデータ */
-export const metadata: { [K in QueryModelType]: { displayData: Util.AggregateMetadata.Table, searchCondition: Util.AggregateMetadata.Table } } = {
+export const metadata: { [K in QueryModelType]: { dto: Util.AggregateMetadata.Table, searchCondition: Util.AggregateMetadata.Table } } = {
   '商品': 商品.metadata,
   '従業員Ref': 従業員Ref.metadata,
   '従業員マスタ': 従業員マスタ.metadata,

@@ -11,53 +11,53 @@ import * as 従業員Ref from "./従業員Ref"
 import * as 添付ファイルRef from "./添付ファイルRef"
 
 //#region 型定義
-//#region 構造体定義
-/** 入荷詳細の構造体 */
-export type Structure = {
+//#region Dto
+/** 入荷詳細のDto */
+export type Dto = {
   入荷ID: string | undefined
   入荷日時: string | undefined
-  担当者: 従業員Ref.RefTarget
+  担当者: 従業員Ref.Dto
   備考: string | undefined
   Version: string | undefined
-  入荷商品一覧: Structure_入荷商品一覧[]
-  添付書類: Structure_添付書類[]
+  入荷商品一覧: Dto_入荷商品一覧[]
+  添付書類: Dto_添付書類[]
 }
-/** 入荷商品一覧の構造体 */
-export type Structure_入荷商品一覧 = {
+/** 入荷商品一覧のDto */
+export type Dto_入荷商品一覧 = {
   入荷明細ID: string | undefined
-  商品: 商品.RefTarget
+  商品: 商品.Dto
   数量: string | undefined
   仕入単価_税抜: string | undefined
   消費税区分: EnumDefs.消費税区分 | undefined
   備考: string | undefined
   Version: string | undefined
 }
-/** 添付書類の構造体 */
-export type Structure_添付書類 = {
+/** 添付書類のDto */
+export type Dto_添付書類 = {
   添付書類ID: string | undefined
-  ファイル: 添付ファイルRef.RefTarget
+  ファイル: 添付ファイルRef.Dto
   備考: string | undefined
 }
-//#endregion 構造体定義
+//#endregion Dto
 
-//#region 構造体新規作成用関数
-/** 入荷詳細の構造体の新しいインスタンスを作成します。 */
-export function createNewStructure(): Structure {
+//#region Dto新規作成用関数
+/** 入荷詳細のDtoの新しいインスタンスを作成します。 */
+export function createNewDto(): Dto {
   return {
     入荷ID: undefined,
     入荷日時: undefined,
-    担当者: 従業員Ref.createNewRefTarget(),
+    担当者: 従業員Ref.createNewDto(),
     備考: undefined,
     Version: undefined,
     入荷商品一覧: [],
     添付書類: [],
   }
 }
-/** 入荷商品一覧の構造体の新しいインスタンスを作成します。 */
-export function createNewStructure_入荷商品一覧(): Structure_入荷商品一覧 {
+/** 入荷商品一覧のDtoの新しいインスタンスを作成します。 */
+export function createNewDto_入荷商品一覧(): Dto_入荷商品一覧 {
   return {
     入荷明細ID: undefined,
-    商品: 商品.createNewRefTarget(),
+    商品: 商品.createNewDto(),
     数量: undefined,
     仕入単価_税抜: undefined,
     消費税区分: undefined,
@@ -65,19 +65,19 @@ export function createNewStructure_入荷商品一覧(): Structure_入荷商品�
     Version: undefined,
   }
 }
-/** 添付書類の構造体の新しいインスタンスを作成します。 */
-export function createNewStructure_添付書類(): Structure_添付書類 {
+/** 添付書類のDtoの新しいインスタンスを作成します。 */
+export function createNewDto_添付書類(): Dto_添付書類 {
   return {
     添付書類ID: undefined,
-    ファイル: 添付ファイルRef.createNewRefTarget(),
+    ファイル: 添付ファイルRef.createNewDto(),
     備考: undefined,
   }
 }
-//#endregion 構造体新規作成用関数
+//#endregion Dto新規作成用関数
 
-//#region 画面表示用データ
-/** 入荷詳細の画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** 入荷詳細のEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -89,16 +89,16 @@ export type DisplayData = {
    */
   入荷ID?: string | null
   入荷日時?: string | null
-  担当者: 従業員Ref.RefTarget
+  担当者: 従業員Ref.Dto
   備考?: string | null
   /**
    * 楽観排他用
    */
   Version?: string | null
   /** 入荷商品一覧 */
-  入荷商品一覧: DisplayData_入荷商品一覧[]
+  入荷商品一覧: EditDto_入荷商品一覧[]
   /** 添付書類 */
-  添付書類: DisplayData_添付書類[]
+  添付書類: EditDto_添付書類[]
 
   /** このデータがDBに保存済みかどうか */
   existsInDatabase: boolean
@@ -107,8 +107,8 @@ export type DisplayData = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 入荷商品一覧の画面表示用データ。 */
-export type DisplayData_入荷商品一覧 = {
+/** 入荷商品一覧のEditDto。 */
+export type EditDto_入荷商品一覧 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -116,7 +116,7 @@ export type DisplayData_入荷商品一覧 = {
    */
   instanceId: string
   入荷明細ID?: string | null
-  商品: 商品.RefTarget
+  商品: 商品.Dto
   数量?: string | null
   仕入単価_税抜?: string | null
   消費税区分?: EnumDefs.消費税区分 | null
@@ -133,8 +133,8 @@ export type DisplayData_入荷商品一覧 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 添付書類の画面表示用データ。 */
-export type DisplayData_添付書類 = {
+/** 添付書類のEditDto。 */
+export type EditDto_添付書類 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -145,7 +145,7 @@ export type DisplayData_添付書類 = {
    * 非表示。UUID。新しく添付した行では空
    */
   添付書類ID?: string | null
-  ファイル: 添付ファイルRef.RefTarget
+  ファイル: 添付ファイルRef.Dto
   備考?: string | null
 
   /** このデータがDBに保存済みかどうか */
@@ -155,15 +155,15 @@ export type DisplayData_添付書類 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region 画面表示用データ新規作成用関数
-/** 入荷詳細の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** 入荷詳細のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -179,7 +179,7 @@ export function createNewDisplayData(): DisplayData {
     instanceId: generateRandomUniqueId(),
     入荷ID: '',
     入荷日時: '',
-    担当者: 従業員Ref.createNewRefTarget(),
+    担当者: 従業員Ref.createNewDto(),
     備考: '',
     Version: '',
     existsInDatabase: false,
@@ -189,8 +189,8 @@ export function createNewDisplayData(): DisplayData {
     添付書類: [],
   }
 }
-/** 入荷商品一覧の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData_入荷商品一覧(): DisplayData_入荷商品一覧 {
+/** 入荷商品一覧のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto_入荷商品一覧(): EditDto_入荷商品一覧 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -205,7 +205,7 @@ export function createNewDisplayData_入荷商品一覧(): DisplayData_入荷商
   return {
     instanceId: generateRandomUniqueId(),
     入荷明細ID: '',
-    商品: 商品.createNewRefTarget(),
+    商品: 商品.createNewDto(),
     数量: '',
     仕入単価_税抜: '',
     消費税区分: null,
@@ -216,8 +216,8 @@ export function createNewDisplayData_入荷商品一覧(): DisplayData_入荷商
     willBeDeleted: false,
   }
 }
-/** 添付書類の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData_添付書類(): DisplayData_添付書類 {
+/** 添付書類のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto_添付書類(): EditDto_添付書類 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -232,18 +232,18 @@ export function createNewDisplayData_添付書類(): DisplayData_添付書類 {
   return {
     instanceId: generateRandomUniqueId(),
     添付書類ID: '',
-    ファイル: 添付ファイルRef.createNewRefTarget(),
+    ファイル: 添付ファイルRef.createNewDto(),
     備考: '',
     existsInDatabase: false,
     willBeChanged: true,
     willBeDeleted: false,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -261,8 +261,8 @@ export function createNewDisplayData_添付書類(): DisplayData_添付書類 {
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // 入荷詳細 の等価比較
@@ -343,7 +343,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqual入荷詳細(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual入荷詳細(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.入荷ID, right.入荷ID)) return false;
     if (!equals('DateTime', left.入荷日時, right.入荷日時)) return false;
     if (!equals('Word', left.担当者?.従業員番号, right.担当者?.従業員番号)) return false;
@@ -354,7 +354,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     return true;
   }
 
-  function areEqual入荷商品一覧(left: DisplayData_入荷商品一覧, right: DisplayData_入荷商品一覧, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual入荷商品一覧(left: EditDto_入荷商品一覧, right: EditDto_入荷商品一覧, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.入荷明細ID, right.入荷明細ID)) return false;
     if (!equals('Sequence', left.商品?.商品SEQ, right.商品?.商品SEQ)) return false;
     if (!equals('Word', left.商品?.外部システム側ID, right.商品?.外部システム側ID)) return false;
@@ -370,7 +370,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
     return true;
   }
 
-  function areEqual添付書類(left: DisplayData_添付書類, right: DisplayData_添付書類, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual添付書類(left: EditDto_添付書類, right: EditDto_添付書類, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.添付書類ID, right.添付書類ID)) return false;
     if (!equals('Word', left.ファイル?.識別子, right.ファイル?.識別子)) return false;
     if (!equals('Word', left.ファイル?.名前, right.ファイル?.名前)) return false;
@@ -396,7 +396,7 @@ export const metadata = {
     comment: '入荷詳細画面のデータ構造。',
     members: ['入荷ID', '入荷日時', '担当者', '備考', 'Version', '入荷商品一覧', '添付書類'],
   },
-  displayData: {
+  dto: {
     '入荷ID': {
       kind: 'value',
       parent: null,
@@ -421,7 +421,7 @@ export const metadata = {
       uniqueId: '37a8c98a-0d7c-4a59-8898-2958c91710ad',
       refTo: 'ref-to:従業員Ref',
       displayName: '担当者',
-      refToObject: 'RefTarget',
+      refToObject: 'Dto',
       members: ['担当者.従業員番号', '担当者.氏名'],
     },
     '担当者.従業員番号': {
@@ -482,7 +482,7 @@ export const metadata = {
       uniqueId: '23cd27b4-406d-4e5c-988a-8715fcbd4a4d',
       refTo: 'ref-to:商品',
       displayName: '商品',
-      refToObject: 'RefTarget',
+      refToObject: 'Dto',
       members: ['入荷商品一覧.商品.商品SEQ', '入荷商品一覧.商品.外部システム側ID', '入荷商品一覧.商品.商品名', '入荷商品一覧.商品.売値単価_税抜', '入荷商品一覧.商品.消費税区分'],
     },
     '入荷商品一覧.商品.商品SEQ': {
@@ -602,7 +602,7 @@ export const metadata = {
       uniqueId: 'ce5e0863-6de6-4852-bd57-2f696cef2c09',
       refTo: 'ref-to:添付ファイルRef',
       displayName: 'ファイル',
-      refToObject: 'RefTarget',
+      refToObject: 'Dto',
       members: ['添付書類.ファイル.識別子', '添付書類.ファイル.名前', '添付書類.ファイル.サイズ', '添付書類.ファイル.種類'],
     },
     '添付書類.ファイル.識別子': {

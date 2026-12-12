@@ -24,21 +24,21 @@ namespace Nijo.DataStructures.IsQueryable {
         private string LoadMethod => $"LoadRefs{_entryAggregate.TypePhysicalName}Async";
         private string OnAfterLoadMethod => $"OnAfterLoadedRef{_entryAggregate.TypePhysicalName}";
         private string CsInstanceName => OperationCatalog.GetCsInstanceName($"RefTo{_entryAggregate.TypePhysicalName}");
-        private string ToRefTarget => $"To{_entryAggregate.TypePhysicalName}RefTarget";
+        private string ToDto => $"To{_entryAggregate.TypePhysicalName}Dto";
 
 
         /// <summary>
         /// クエリ・コマンドの一覧に載せる、このルート集約とその子孫集約の参照検索処理の定義
         /// </summary>
         internal static OperationCatalog.Definition[] ToCatalogDefinitionsRecursively(RootAggregate rootAggregate) {
-            var (entries, _) = DisplayDataRef.GetReferedMembersRecursively(rootAggregate);
+            var (entries, _) = QueryableDto.GetReferedMembersRecursively(rootAggregate);
             return entries
                 .Select(e => new SearchProcessingRefs(e.Aggregate).ToCatalogDefinition())
                 .ToArray();
         }
 
         internal static string RenderAppSrvMethodRecursively(RootAggregate rootAggregate, CodeRenderingContext ctx) {
-            var (entries, _) = DisplayDataRef.GetReferedMembersRecursively(rootAggregate);
+            var (entries, _) = QueryableDto.GetReferedMembersRecursively(rootAggregate);
             var searchProcesses = entries.Select(e => new SearchProcessingRefs(e.Aggregate));
 
             return $$"""
@@ -51,7 +51,7 @@ namespace Nijo.DataStructures.IsQueryable {
         private OperationCatalog.Definition ToCatalogDefinition() {
             var root = _entryAggregate.GetRoot();
             var searchCondition = new SearchCondition.Entry(root);
-            var displayData = new DisplayDataRef.Entry(_entryAggregate);
+            var dto = new QueryableDto.Entry(_entryAggregate);
             var module = new TypeScriptSectionRootModule(root);
 
             return new() {
@@ -63,10 +63,10 @@ namespace Nijo.DataStructures.IsQueryable {
                 MetadataSource = root.XElement,
                 AppSrvMethodName = LoadMethod,
                 ParameterCsType = searchCondition.CsClassName,
-                ReturnValueCsType = $"{SearchProcessingReturn.TYPE_CS}<{displayData.CsClassName}>",
+                ReturnValueCsType = $"{SearchProcessingReturn.TYPE_CS}<{dto.CsClassName}>",
                 MessagesCsType = new SearchConditionMessageContainer(root).CsClassName,
                 ParameterTsType = module.Qualify(searchCondition.TsTypeName),
-                ReturnValueTsType = $"Util.{SearchProcessingReturn.TYPE_TS}<{module.Qualify(displayData.TsTypeName)}>",
+                ReturnValueTsType = $"Util.{SearchProcessingReturn.TYPE_TS}<{module.Qualify(dto.TsTypeName)}>",
                 TsReferencedAggregates = [root],
             };
         }
@@ -75,9 +75,9 @@ namespace Nijo.DataStructures.IsQueryable {
             var root = _entryAggregate.GetRoot();
             var searchCondition = new SearchCondition.Entry(root);
             var searchConditionMessage = new SearchConditionMessageContainer(root);
-            var displayData = new DisplayDataRef.Entry(_entryAggregate);
+            var dto = new QueryableDto.Entry(_entryAggregate);
 
-            var isDisplayDataArray = _entryAggregate.EnumerateThisAndAncestors().Any(agg => agg is ChildrenAggregate);
+            var isDtoArray = _entryAggregate.EnumerateThisAndAncestors().Any(agg => agg is ChildrenAggregate);
 
             return $$"""
                 /// <summary>
@@ -88,7 +88,7 @@ namespace Nijo.DataStructures.IsQueryable {
                 /// <param name="messages">検索条件に対するエラーなどのメッセージの格納先</param>
                 /// <param name="context">この呼び出しについての、全処理に共通の入出力</param>
                 /// <returns>検索結果。検索条件にエラーがある場合は null</returns>
-                public Task<{{SearchProcessingReturn.TYPE_CS}}<{{displayData.CsClassName}}>?> {{LoadMethod}}({{searchCondition.CsClassName}} searchCondition, {{searchConditionMessage.CsClassName}} messages, {{ApplicationService.CONTEXT_TYPE_PARAMETER}} context) {
+                public Task<{{SearchProcessingReturn.TYPE_CS}}<{{dto.CsClassName}}>?> {{LoadMethod}}({{searchCondition.CsClassName}} searchCondition, {{searchConditionMessage.CsClassName}} messages, {{ApplicationService.CONTEXT_TYPE_PARAMETER}} context) {
                     return {{OperationCatalog.CS_INTERCEPT}}({{CsInstanceName}}, searchCondition, messages, context, async () => {
                         // エラーチェック
                         {{ValidateMethod}}(searchCondition, messages, context);
@@ -113,10 +113,10 @@ namespace Nijo.DataStructures.IsQueryable {
                         }
 
                         // 画面表示用の型への変換
-                        var converted = query.{{(isDisplayDataArray ? "SelectMany" : "Select")}}({{ToRefTarget}}());
+                        var converted = query.{{(isDtoArray ? "SelectMany" : "Select")}}({{ToDto}}());
 
                         // 検索処理実行
-                        {{displayData.CsClassName}}[] loaded;
+                        {{dto.CsClassName}}[] loaded;
                         int totalCount;
                         try {
                             // トータル件数取得と、ページングされたデータの取得を直列で行う。
@@ -157,12 +157,12 @@ namespace Nijo.DataStructures.IsQueryable {
                     this.{{SearchProcessing.VALIDATE_METHOD}}(searchCondition, messages, context);
                 }
 
-                {{RenderConvertToRefTarget()}}
+                {{RenderConvertToDto()}}
 
                 /// <summary>
                 /// {{_entryAggregate.DisplayName}}の参照検索の読み込み後処理
                 /// </summary>
-                protected virtual IEnumerable<{{displayData.CsClassName}}> {{OnAfterLoadMethod}}(IEnumerable<{{displayData.CsClassName}}> currentPageItems, {{searchCondition.CsClassName}} searchCondition, {{ApplicationService.CONTEXT_TYPE_PARAMETER}} context) {
+                protected virtual IEnumerable<{{dto.CsClassName}}> {{OnAfterLoadMethod}}(IEnumerable<{{dto.CsClassName}}> currentPageItems, {{searchCondition.CsClassName}} searchCondition, {{ApplicationService.CONTEXT_TYPE_PARAMETER}} context) {
                     // 読み込み後処理がある場合はここで実装してください。
                     return currentPageItems;
                 }
@@ -171,15 +171,15 @@ namespace Nijo.DataStructures.IsQueryable {
 
         /// <summary>
         /// ルート集約の <see cref="SearchResult"/> を、
-        /// ルート集約または子孫集約の <see cref="DisplayDataRef"/> に変換する式をレンダリングする
+        /// ルート集約または子孫集約の <see cref="QueryableDto"/> に変換する式をレンダリングする
         /// </summary>
-        private string RenderConvertToRefTarget() {
+        private string RenderConvertToDto() {
             // ルート集約をエントリーとしてレンダリングしたほうが都合がよいので
             var rootAsEntry = (RootAggregate)_entryAggregate.GetRoot().AsEntry();
             var thisAggregateAsNotEntry = rootAsEntry.EnumerateThisAndDescendants().Single(a => ((ISchemaPathNode)a).XElement == ((ISchemaPathNode)_entryAggregate).XElement);
 
             var searchResult = new SearchResult(rootAsEntry);
-            var displayData = new DisplayDataRef.Entry(thisAggregateAsNotEntry);
+            var dto = new QueryableDto.Entry(thisAggregateAsNotEntry);
             var sr = new Variable("searchResult", searchResult);
 
             // ------------------------------------------
@@ -241,14 +241,14 @@ namespace Nijo.DataStructures.IsQueryable {
             if (!isReturnArray) {
                 // *** ルート集約と戻り値の多重度が1対1の場合 ***
 
-                var left = new Variable("newステートメントなので変数名なし", displayData);
+                var left = new Variable("newステートメントなので変数名なし", dto);
 
                 return $$"""
                     /// <summary>
                     /// {{thisAggregateAsNotEntry.DisplayName}}の参照検索結果型を画面表示用の型に変換する式を返します。
                     /// </summary>
-                    protected virtual Expression<Func<{{searchResult.CsClassName}}, {{displayData.CsClassName}}>> {{ToRefTarget}}() {
-                        return {{sr.Name}} => new {{displayData.CsClassName}}() {
+                    protected virtual Expression<Func<{{searchResult.CsClassName}}, {{dto.CsClassName}}>> {{ToDto}}() {
+                        return {{sr.Name}} => new {{dto.CsClassName}}() {
                             {{WithIndent(RenderBody(left))}}
                         };
                     }
@@ -274,22 +274,22 @@ namespace Nijo.DataStructures.IsQueryable {
                 var loopVar = loopVarDict[thisAggregateAsNotEntry];
 
                 // 左辺
-                var left = new Variable("newステートメントなので変数名なし", displayData);
+                var left = new Variable("newステートメントなので変数名なし", dto);
 
                 return $$"""
                     /// <summary>
                     /// {{thisAggregateAsNotEntry.DisplayName}}の参照検索結果型を画面表示用の型に変換する式を返します。
                     /// </summary>
-                    protected virtual Expression<Func<{{searchResult.CsClassName}}, IEnumerable<{{displayData.CsClassName}}>>> {{ToRefTarget}}() {
-                        return {{sr.Name}} => {{arrayPath}}.Select({{loopVar.Name}} => new {{displayData.CsClassName}}() {
+                    protected virtual Expression<Func<{{searchResult.CsClassName}}, IEnumerable<{{dto.CsClassName}}>>> {{ToDto}}() {
+                        return {{sr.Name}} => {{arrayPath}}.Select({{loopVar.Name}} => new {{dto.CsClassName}}() {
                             {{WithIndent(RenderBody(left))}}
                         });
                     }
                     """;
             }
 
-            IEnumerable<string> RenderBody(IInstancePropertyOwner displayDataInstance) {
-                foreach (var member in displayDataInstance.CreateProperties()) {
+            IEnumerable<string> RenderBody(IInstancePropertyOwner dtoInstance) {
+                foreach (var member in dtoInstance.CreateProperties()) {
 
                     if (member is InstanceValueProperty vp) {
                         yield return $$"""
@@ -299,7 +299,7 @@ namespace Nijo.DataStructures.IsQueryable {
                     } else if (member is InstanceStructureProperty sp) {
 
                         if (sp.Metadata.IsArray) {
-                            var childrenMetadata = (DisplayDataRef.RefDisplayDataChildrenMember)sp.Metadata;
+                            var childrenMetadata = (QueryableDto.DtoChildrenMember)sp.Metadata;
                             var arrayPath = rightInstances.GetValueOrDefault(sp.Metadata.SchemaPathNode.ToMappingKey());
                             var loopVarName = childrenMetadata.ChildrenAggregate.GetLoopVarName();
                             var left = new Variable("newステートメントなので変数名なし", childrenMetadata);

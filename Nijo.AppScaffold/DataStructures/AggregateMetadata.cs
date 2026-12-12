@@ -78,8 +78,8 @@ internal class AggregateMetadata : ISharedSourceFile<CodeRenderingContext> {
                   export type {{TYPE_ENTRY}} = {
                     /** ルート集約自身のメタデータ */
                     root: {{TYPE_ROOT}}
-                    /** 画面表示用データのメタデータ */
-                    displayData?: {{TYPE_TABLE}}
+                    /** Dto と EditDto のメタデータ。両者はメンバーの構成が同じなので共通 */
+                    dto?: {{TYPE_TABLE}}
                     /** 検索条件の絞り込み条件のメタデータ。キーは絞り込み条件のプロパティ名を除いたパス */
                     searchCondition?: {{TYPE_TABLE}}
                   }
@@ -175,11 +175,11 @@ internal class AggregateMetadata : ISharedSourceFile<CodeRenderingContext> {
     /// ルート集約のメタデータの定数をレンダリングする。
     /// </summary>
     /// <param name="root">ルート集約</param>
-    /// <param name="displayData">画面表示用データ。生成されない場合は null</param>
+    /// <param name="dto">Dto と EditDto のメンバーの定義元。両者はメンバーの構成が同じなので、どちらを渡してもよい。生成されない場合は null</param>
     /// <param name="searchConditionFilter">検索条件の絞り込み条件部分。生成されない場合は null</param>
     internal static string RenderTsConstant(
         RootAggregate root,
-        IInstancePropertyOwnerMetadata? displayData,
+        IInstancePropertyOwnerMetadata? dto,
         IInstancePropertyOwnerMetadata? searchConditionFilter,
         CodeRenderingContext ctx) {
 
@@ -198,9 +198,9 @@ internal class AggregateMetadata : ISharedSourceFile<CodeRenderingContext> {
             """)}}
                 members: [{{root.GetMembers().Select(m => ToTsString(m.PhysicalName)).Join(", ")}}],
               },
-            {{If(displayData != null, () => $$"""
-              displayData: {
-            {{EnumerateTableMembers(displayData!).SelectTextTemplate(member => $$"""
+            {{If(dto != null, () => $$"""
+              dto: {
+            {{EnumerateTableMembers(dto!).SelectTextTemplate(member => $$"""
                 {{WithIndent(member.Render(ctx))}},
             """)}}
               },
@@ -284,7 +284,7 @@ internal class AggregateMetadata : ISharedSourceFile<CodeRenderingContext> {
                     kindSpecificProps.Add($"kind: '{KIND_REF}'");
                     kindSpecificProps.Add($"refTo: {ToTsString(refTo.RefTo.RefEntryName)}");
 
-                } else if (structure is DisplayDataRef.RefDisplayDataParentMember) {
+                } else if (structure is QueryableDto.DtoParentMember) {
                     kindSpecificProps.Add($"kind: '{KIND_PARENT}'");
 
                 } else if (structure.IsArray) {

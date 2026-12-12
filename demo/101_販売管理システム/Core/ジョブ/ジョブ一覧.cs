@@ -40,10 +40,10 @@ partial class OverridedApplicationService {
     /// <summary>
     /// スプールのファイルは DB に保存していないので、表示中のページのジョブについてだけ、サーバーのフォルダからファイル名を取得する。
     /// </summary>
-    protected override IEnumerable<ジョブ一覧DisplayData> OnAfterLoaded(IEnumerable<ジョブ一覧DisplayData> currentPageItems, ジョブ一覧SearchCondition searchCondition, OperationContext context) {
+    protected override IEnumerable<ジョブ一覧EditDto> OnAfterLoaded(IEnumerable<ジョブ一覧EditDto> currentPageItems, ジョブ一覧SearchCondition searchCondition, OperationContext context) {
         foreach (var item in currentPageItems) {
             item.スプールのファイル = Getスプールのファイル名(item.ジョブID!)
-                .Select(name => new スプールのファイルDisplayData { ファイル名 = name, ExistsInDatabase = true })
+                .Select(name => new スプールのファイルEditDto { ファイル名 = name, ExistsInDatabase = true })
                 .ToList();
             yield return item;
         }

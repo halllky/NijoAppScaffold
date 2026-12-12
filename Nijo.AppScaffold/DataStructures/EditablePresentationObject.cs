@@ -106,7 +106,7 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
 
         return $$"""
             /// <summary>
-            /// {{Aggregate.DisplayName}}の画面表示用データ。
+            /// {{Aggregate.DisplayName}}のEditDto。
             /// </summary>
             {{NijoAttr.RenderAttributeValues(ctx, Aggregate)}}
             public partial class {{CsClassName}} {
@@ -147,7 +147,7 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
 
     internal string RenderTypeScriptType(CodeRenderingContext ctx) {
         return $$"""
-            /** {{Aggregate.DisplayName}}の画面表示用データ。 */
+            /** {{Aggregate.DisplayName}}のEditDto。 */
             export type {{TsTypeName}} = {
               /**
                * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -233,25 +233,19 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
     internal class EditablePresentationObjectRefMember : IEditablePresentationObjectValueOrRefMember, IInstanceStructurePropertyMetadata {
         internal EditablePresentationObjectRefMember(RefToMember refTo) {
             Member = refTo;
-
+            RefEntry = GetRefEntry(refTo);
+        }
+        /// <summary>
+        /// 外部参照のメンバーの型。
+        /// 構造体からの参照は、参照先の種類に関係なく RefToObject 属性の指定だけで決まる。
+        /// 永続化されるデータ構造や検索可能なデータ構造からの参照は、既存データを選んで指すだけなので、参照先の編集しない形になる。
+        /// </summary>
+        private static ICreatablePresentationLayerStructure GetRefEntry(RefToMember refTo) {
             var ownerRoot = refTo.Owner.GetRoot();
-            var refToRoot = refTo.RefTo.GetRoot();
-
-            if (ownerRoot.IsStored || ownerRoot.IsQueryable || refToRoot.IsStored) {
-                // Query => Query
-                RefEntry = new DisplayDataRef.Entry(refTo.RefTo);
-
-            } else if (!refToRoot.IsStored && !refToRoot.IsQueryable) {
-                // Structure => Structure
-                if (refTo.RefTo is not RootAggregate refToRootAggregate) throw new InvalidOperationException("ありえない");
-                RefEntry = new PlainStructure(refToRootAggregate);
-
-            } else {
-                // Structure => Query
-                RefEntry = QueryableObjectKind.Create(
-                    refTo.RefToObject ?? throw new InvalidOperationException("構造体から検索可能なデータ構造への参照には参照先オブジェクトの指定が必須"),
-                    refTo.RefTo);
+            if (ownerRoot.IsStored || ownerRoot.IsQueryable) {
+                return new QueryableDto.Entry(refTo.RefTo);
             }
+            return ObjectKind.CreateRefToFromStructure(refTo);
         }
         internal RefToMember Member { get; }
         internal ICreatablePresentationLayerStructure RefEntry { get; }
@@ -307,16 +301,16 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
         }));
 
         return $$"""
-            //#region 画面表示用データ新規作成用関数
+            //#region EditDto新規作成用関数
             {{tree.SelectTextTemplate(disp => $$"""
             {{disp.RenderTypeScriptObjectCreationFunction(ctx)}}
             """)}}
-            //#endregion 画面表示用データ新規作成用関数
+            //#endregion EditDto新規作成用関数
             """;
     }
     private string RenderTypeScriptObjectCreationFunction(CodeRenderingContext ctx) {
         return $$"""
-            /** {{Aggregate.DisplayName}}の画面表示用データの新しいインスタンスを作成します。 */
+            /** {{Aggregate.DisplayName}}のEditDtoの新しいインスタンスを作成します。 */
             export function {{TsNewObjectFunction}}(): {{TsTypeName}} {
               // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
               function generateRandomUniqueId(): string {
@@ -361,8 +355,8 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
 
         internal string PhysicalName => Aggregate.PhysicalName;
         internal string DisplayName => Aggregate.DisplayName;
-        internal override string CsClassName => $"{Aggregate.TypePhysicalName}DisplayData";
-        internal override string TsTypeName => TypeScriptSectionRootModule.GetExportName(Aggregate, "DisplayData");
+        internal override string CsClassName => $"{Aggregate.TypePhysicalName}EditDto";
+        internal override string TsTypeName => TypeScriptSectionRootModule.GetExportName(Aggregate, "EditDto");
         internal abstract string CsClassNameAsMember { get; }
         internal abstract string TsTypeNameAsMember { get; }
         internal override bool HasVersion => Aggregate is RootAggregate;

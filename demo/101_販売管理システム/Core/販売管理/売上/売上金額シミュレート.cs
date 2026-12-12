@@ -7,7 +7,7 @@ partial class OverridedApplicationService {
     /// 自動計算される売上金額をシミュレートする。
     /// 結果は引数のオブジェクトのプロパティに直接設定される。
     /// </summary>
-    public static void Simulate(売上詳細DisplayData param) {
+    public static void Simulate(売上詳細EditDto param) {
 
         foreach (var item in param.売上明細) {
 
@@ -27,8 +27,8 @@ partial class OverridedApplicationService {
                                                     ?? 0);
     }
 
-    protected override Task<売上詳細DisplayData?> OnExecute売上金額シミュレートAsync(売上詳細DisplayData param, 売上詳細Messages messages, OperationContext context) {
+    protected override Task<売上詳細EditDto?> OnExecute売上金額シミュレートAsync(売上詳細EditDto param, 売上詳細Messages messages, OperationContext context) {
         Simulate(param);
-        return Task.FromResult<売上詳細DisplayData?>(param);
+        return Task.FromResult<売上詳細EditDto?>(param);
     }
 }

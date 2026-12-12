@@ -18,7 +18,7 @@ callOperationAsync('ログイン状態確認', {}, { confirmed: true })
   .then(result => {
     return result.type !== 'ok' || !result.returnValue
       ? undefined
-      : { ...ログインユーザー情報.createNewDisplayData(), ...result.returnValue }
+      : { ...ログインユーザー情報.createNewEditDto(), ...result.returnValue }
   })
   .then(loginUser => {
     startSharingLoginUser(loginUser)

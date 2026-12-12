@@ -6,7 +6,7 @@ using MyApp.Core.Authorization;
 namespace MyApp;
 
 partial class OverridedApplicationService {
-    protected override async Task OnExecuteパスワード変更Async(パスワード変更ParameterDisplayData param, パスワード変更ParameterMessages messages, OperationContext context) {
+    protected override async Task OnExecuteパスワード変更Async(パスワード変更ParameterEditDto param, パスワード変更ParameterMessages messages, OperationContext context) {
         // ログインチェック
         if (LoginUser == null) {
             messages.AddError(MSG.NotLoggedInError());

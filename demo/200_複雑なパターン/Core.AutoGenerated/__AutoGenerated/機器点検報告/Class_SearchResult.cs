@@ -72,6 +72,9 @@ public partial class 機器点検報告SearchResult {
     /// <summary>奥行</summary>
     [NijoAttr.DbName("DEPTH"), NijoAttr.TotalDigit(16)]
     public int? 対象機器_Parent_機器詳細_機器仕様_サイズ_奥行 { get; set; }
+    /// <summary>付属品</summary>
+    [NijoAttr.DbName("ACCESSORIES")]
+    public List<付属品SearchResult> 対象機器_Parent_機器詳細_付属品 { get; set; } = new();
     /// <summary>保管庫ID</summary>
     [NijoAttr.DbName("WAREHOUSE_ID"), NijoAttr.IsKey, NijoAttr.MaxLength(10)]
     public string? 対象機器_保管庫_保管庫ID { get; set; }
@@ -99,6 +102,12 @@ public partial class 機器点検報告SearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 対象機器_保管庫_管理責任者_氏名カナ { get; set; }
+    /// <summary>所属診療科</summary>
+    [NijoAttr.DbName("SHOZOKU")]
+    public List<所属診療科SearchResult> 対象機器_保管庫_管理責任者_所属診療科 { get; set; } = new();
+    /// <summary>権限</summary>
+    [NijoAttr.DbName("AUTHORITY")]
+    public List<権限SearchResult> 対象機器_保管庫_管理責任者_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]
     public DateOnly? 対象機器_保管庫_管理責任者_退職日 { get; set; }
@@ -108,6 +117,9 @@ public partial class 機器点検報告SearchResult {
     /// <summary>棚卸日時</summary>
     [NijoAttr.DbName("INVENTORY_DATE")]
     public DateTime? 対象機器_棚卸日時 { get; set; }
+    /// <summary>在庫状況履歴</summary>
+    [NijoAttr.DbName("STOCK_HISTORY")]
+    public List<在庫状況履歴SearchResult> 対象機器_在庫状況履歴 { get; set; } = new();
     /// <summary>点検日</summary>
     [NijoAttr.DbName("SURVEY_DATE"), NijoAttr.IsNotNull]
     public DateOnly? 点検日 { get; set; }
@@ -120,6 +132,12 @@ public partial class 機器点検報告SearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 点検担当者_氏名カナ { get; set; }
+    /// <summary>所属診療科</summary>
+    [NijoAttr.DbName("SHOZOKU")]
+    public List<所属診療科SearchResult> 点検担当者_所属診療科 { get; set; } = new();
+    /// <summary>権限</summary>
+    [NijoAttr.DbName("AUTHORITY")]
+    public List<権限SearchResult> 点検担当者_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]
     public DateOnly? 点検担当者_退職日 { get; set; }
@@ -171,6 +189,12 @@ public partial class 対応措置SearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 実施担当者_氏名カナ { get; set; }
+    /// <summary>所属診療科</summary>
+    [NijoAttr.DbName("SHOZOKU")]
+    public List<所属診療科SearchResult> 実施担当者_所属診療科 { get; set; } = new();
+    /// <summary>権限</summary>
+    [NijoAttr.DbName("AUTHORITY")]
+    public List<権限SearchResult> 実施担当者_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]
     public DateOnly? 実施担当者_退職日 { get; set; }

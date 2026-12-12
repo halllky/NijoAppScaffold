@@ -11,7 +11,7 @@ partial class OverridedApplicationService {
     /// </summary>
     private const string INIT_PASSWORD = "pass";
 
-    protected override async Task OnExecuteパスワード再発行Async(パスワード再発行ParameterDisplayData param, パスワード再発行ParameterMessages messages, OperationContext context) {
+    protected override async Task OnExecuteパスワード再発行Async(パスワード再発行ParameterEditDto param, パスワード再発行ParameterMessages messages, OperationContext context) {
 
         // 入力チェック
         if (param.対象者 == null) {

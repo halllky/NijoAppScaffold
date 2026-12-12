@@ -148,6 +148,12 @@ public partial class 在庫情報SearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 保管庫_管理責任者_氏名カナ { get; set; }
+    /// <summary>所属診療科</summary>
+    [NijoAttr.DbName("SHOZOKU")]
+    public List<所属診療科SearchResult> 保管庫_管理責任者_所属診療科 { get; set; } = new();
+    /// <summary>権限</summary>
+    [NijoAttr.DbName("AUTHORITY")]
+    public List<権限SearchResult> 保管庫_管理責任者_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]
     public DateOnly? 保管庫_管理責任者_退職日 { get; set; }
@@ -188,6 +194,12 @@ public partial class 在庫状況履歴SearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 担当者_氏名カナ { get; set; }
+    /// <summary>所属診療科</summary>
+    [NijoAttr.DbName("SHOZOKU")]
+    public List<所属診療科SearchResult> 担当者_所属診療科 { get; set; } = new();
+    /// <summary>権限</summary>
+    [NijoAttr.DbName("AUTHORITY")]
+    public List<権限SearchResult> 担当者_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]
     public DateOnly? 担当者_退職日 { get; set; }

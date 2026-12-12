@@ -5,9 +5,9 @@
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
 import type * as Util from "./index"
-import type { QueryModelType, StructureModelDisplayDataType } from "./model-types"
-import type * as DisplayData from "./display-data"
-import type * as StructureModelDisplayData from "./structure-model-display-data"
+import type { QueryModelType, StructureModelType } from "./model-types"
+import type * as EditDto from "./edit-dto"
+import type * as StructureModelEditDto from "./structure-model-edit-dto"
 import * as ジョブ一覧 from "./models/ジョブ一覧"
 import * as パスワード再発行Parameter from "./models/パスワード再発行Parameter"
 import * as パスワード変更Parameter from "./models/パスワード変更Parameter"
@@ -34,7 +34,7 @@ import * as 通知一覧 from "./models/通知一覧"
 import * as 通知既読設定Parameter from "./models/通知既読設定Parameter"
 
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -53,18 +53,18 @@ import * as 通知既読設定Parameter from "./models/通知既読設定Paramet
  * @param option 比較ルールのオプション
  */
 export const deepEqualFunction: {
-  [K in QueryModelType | StructureModelDisplayDataType]: (
+  [K in QueryModelType | StructureModelType]: (
     left: K extends QueryModelType
-      ? DisplayData.TypeMap[K]
-      : K extends StructureModelDisplayDataType
-      ? StructureModelDisplayData.TypeMap[K]
+      ? EditDto.TypeMap[K]
+      : K extends StructureModelType
+      ? StructureModelEditDto.TypeMap[K]
       : never,
     right: K extends QueryModelType
-      ? DisplayData.TypeMap[K]
-      : K extends StructureModelDisplayDataType
-      ? StructureModelDisplayData.TypeMap[K]
+      ? EditDto.TypeMap[K]
+      : K extends StructureModelType
+      ? StructureModelEditDto.TypeMap[K]
       : never,
-    option?: Util.DisplayDataDeepEqualOption
+    option?: Util.EditDtoDeepEqualOption
   ) => boolean
 } = {
   '商品': 商品.deepEqual,

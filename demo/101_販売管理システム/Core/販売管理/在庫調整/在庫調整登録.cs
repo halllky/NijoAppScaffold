@@ -5,7 +5,7 @@ using MyApp.Core.Authorization;
 namespace MyApp;
 
 partial class OverridedApplicationService {
-    protected override async Task OnExecute在庫調整登録Async(在庫調整ParameterDisplayData param, 在庫調整ParameterMessages messages, OperationContext context) {
+    protected override async Task OnExecute在庫調整登録Async(在庫調整ParameterEditDto param, 在庫調整ParameterMessages messages, OperationContext context) {
         // 入力チェック: 商品
         // ※ 自動生成されたコードでもチェックされるが、商品のキーがないとこのあとの処理が成り立たないので先にチェックする。
         if (param.商品.商品SEQ == null) {

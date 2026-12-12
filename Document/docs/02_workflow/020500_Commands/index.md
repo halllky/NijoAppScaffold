@@ -32,7 +32,7 @@ sidebar_position: 5
 ### 引数と戻り値のデータ構造
 
 コマンド自体はデータ構造を持ちません。
-引数・戻り値が必要な場合は、IsStored も IsQueryable も指定しない **構造体**、または IsQueryable 属性が指定されたデータ構造（SearchCondition / DisplayData）を指定します。
+引数・戻り値が必要な場合は、IsStored も IsQueryable も指定しない **構造体**、または IsQueryable 属性が指定されたデータ構造を、`データ構造名:種類`（種類は `Dto`, `EditDto`, `SearchCondition`）の形で指定します。
 
 詳細は [引数・戻り値の型定義](./020501_Parameters.md) を参照してください。
 
@@ -47,20 +47,20 @@ sidebar_position: 5
 // Application Service に生成されるメソッド。
 // TOperationContext は、アプリケーションが型引数に指定したクラス（テンプレートでは OperationContext）
 public Task Execute受注登録Async(
-    受注登録FormDisplayData param,
-    受注登録FormDisplayDataMessages messages,
+    受注登録FormEditDto param,
+    受注登録FormMessages messages,
     TOperationContext context) {
     return InterceptAsync(受注登録Operation, param, messages, context, async () => { await OnExecute受注登録Async(param, messages, context); return null; });
 }
 protected abstract Task OnExecute受注登録Async(
-    受注登録FormDisplayData param,
-    受注登録FormDisplayDataMessages messages,
+    受注登録FormEditDto param,
+    受注登録FormMessages messages,
     TOperationContext context);
 
 // 開発者が実装
 protected override async Task OnExecute受注登録Async(
-    受注登録FormDisplayData param,
-    受注登録FormDisplayDataMessages messages,
+    受注登録FormEditDto param,
+    受注登録FormMessages messages,
     OperationContext context) {
 
     // IsStored 属性が指定されたデータ構造のコマンドを作成して検証する
@@ -108,8 +108,8 @@ protected override Task<TReturnValue?> InterceptAsync<TParameter, TReturnValue, 
 ```xml
 <!-- 引数と戻り値あり（Parameter・ReturnValue はXML属性で指定する） -->
 <受注登録 DisplayName="受注登録"
-          Parameter="受注登録Form"
-          ReturnValue="受注詳細Query:DisplayData" />
+          Parameter="受注登録Form:EditDto"
+          ReturnValue="受注詳細Query:EditDto" />
 
 <!-- 引数なし・戻り値なし -->
 <月次集計 DisplayName="月次集計実行" />

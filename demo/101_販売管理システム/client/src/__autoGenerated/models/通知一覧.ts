@@ -39,9 +39,9 @@ export function getSortableMember(): SortableMember[] {
   ]
 }
 
-//#region 画面表示用データ
-/** 通知一覧の画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** 通知一覧のEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -64,10 +64,10 @@ export type DisplayData = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
-//#region 他の集約から参照されるときの画面表示用オブジェクト
-//#endregion 他の集約から参照されるときの画面表示用オブジェクト
+//#region Dto
+//#endregion Dto
 
 //#endregion 型定義
 
@@ -89,9 +89,9 @@ export function createNewSearchCondition(): SearchCondition {
   }
 }
 
-//#region 画面表示用データ新規作成用関数
-/** 通知一覧の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** 通知一覧のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -115,11 +115,11 @@ export function createNewDisplayData(): DisplayData {
     willBeDeleted: false,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -137,8 +137,8 @@ export function createNewDisplayData(): DisplayData {
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // 通知一覧 の等価比較
@@ -153,7 +153,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqual通知一覧(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual通知一覧(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.通知ID, right.通知ID)) return false;
     if (!equals('Description', left.本文, right.本文)) return false;
     if (!equals('Word', left.リンク先, right.リンク先)) return false;
@@ -165,8 +165,8 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 }
 //#endregion ディープイコール関数
 
-//#region 他の集約から参照されるときの画面表示用オブジェクトの新規作成関数
-//#endregion 他の集約から参照されるときの画面表示用オブジェクトの新規作成関数
+//#region Dto新規作成関数
+//#endregion Dto新規作成関数
 
 //#region メタデータ
 
@@ -182,7 +182,7 @@ export const metadata = {
     operationAccessLevel: 'ログインユーザー全員',
     members: ['通知ID', '本文', 'リンク先', '既読日時', '作成日時'],
   },
-  displayData: {
+  dto: {
     '通知ID': {
       kind: 'value',
       parent: null,

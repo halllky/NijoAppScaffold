@@ -12,7 +12,7 @@ import { createFormMessages } from "../message/FormMessages"
  * ui フォルダ内部でのみ使用する。画面側はこの型を意識しない。
  *
  * TValues は、各コンポーネントの name の起点となるオブジェクトの型。
- * 画面表示用データのフォームではフォーム全体の値、検索条件のフォームでは絞り込み条件のオブジェクトになる。
+ * EditDtoのフォームではフォーム全体の値、検索条件のフォームでは絞り込み条件のオブジェクトになる。
  * name をメタデータの表のキーと同じ形にそろえるため、起点をフォーム全体の値とは限らないものにしている。
  *
  * ## 参照の不変性
@@ -28,7 +28,7 @@ export type FormBinding<TValues extends RHF.FieldValues> = {
    * フォームの種類。
    * 検索条件の場合、各入力コンポーネントは検索条件用の外観になる（数値・日付は範囲指定、列挙体は複数選択など）。
    */
-  kind: 'display-data' | 'search-condition'
+  kind: 'edit-dto' | 'search-condition'
   /**
    * react-hook-form の useForm の戻り値。
    * フォーム全体の値の型は TValues と一致しないことがあるため、型引数は持たせない。
@@ -125,7 +125,7 @@ export function findMemberMetadata(table: AggregateMetadata.Table, path: string)
 
 /**
  * フォームの FormBinding を作るフック。
- * useDisplayDataForm と useSearchConditionForm が共通で使う。ui フォルダ内部でのみ使用する。
+ * useEditDtoForm と useSearchConditionForm が共通で使う。ui フォルダ内部でのみ使用する。
  *
  * 戻り値の binding と関数の参照は、このフックを呼んだコンポーネントが生きている間は変わらない。
  * formMethods と metadata は最初に渡したものを使い続ける。
@@ -136,7 +136,7 @@ export function useFormBinding<TValues extends RHF.FieldValues>(params: {
   metadata: AggregateMetadata.Table
   /**
    * name の起点の、フォーム全体の値から見たパス。
-   * 画面表示用データのフォームでは空文字、検索条件のフォームでは絞り込み条件のプロパティ名。
+   * EditDtoのフォームでは空文字、検索条件のフォームでは絞り込み条件のプロパティ名。
    */
   nameRoot: string
 }): {

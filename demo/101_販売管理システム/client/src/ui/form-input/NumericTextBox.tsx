@@ -38,8 +38,8 @@ export function NumericTextBox<TValues extends RHF.FieldValues>(props: WithFormB
   const format = numericFormatOf(member)
   const validateDigits = (value: unknown) => validateNumericDigits(toNumericText(value), format)
 
-  // 画面表示用データでは1つの入力欄
-  if (binding.kind === 'display-data') {
+  // EditDtoでは1つの入力欄
+  if (binding.kind === 'edit-dto') {
     return (
       <NumericInput
         formPath={formPath}

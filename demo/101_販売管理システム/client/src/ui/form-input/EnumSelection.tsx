@@ -28,8 +28,8 @@ export function EnumSelection<TValues extends RHF.FieldValues>(props: WithFormBi
   const formPath = binding.toFormPath(name)
   const options = enumOptionsOf(findMemberMetadata(binding.metadata, name), name)
 
-  // 画面表示用データではドロップダウン
-  if (binding.kind === 'display-data') {
+  // EditDtoではドロップダウン
+  if (binding.kind === 'edit-dto') {
     return (
       <EnumDropDown
         formPath={formPath}

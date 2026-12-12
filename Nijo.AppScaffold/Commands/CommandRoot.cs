@@ -42,20 +42,17 @@ public sealed class CommandRoot : SectionRoot {
     }
 
     /// <summary>
-    /// 引数のデータ構造が、いずれかのコマンドの <see cref="ParameterOption"/> に指定されているかどうかを返します。
+    /// 引数のデータ構造の、指定された種類のオブジェクトが、いずれかのコマンドの引数または戻り値に指定されているかどうかを返します。
     /// </summary>
-    internal static bool IsReferredAsParameter(RootAggregate dataStructure) {
-        return IsReferredBy(dataStructure, ParameterOption.ATTRIBUTE_NAME);
-    }
-    /// <summary>
-    /// 引数のデータ構造が、いずれかのコマンドの <see cref="ReturnValueOption"/> に指定されているかどうかを返します。
-    /// </summary>
-    internal static bool IsReferredAsReturnValue(RootAggregate dataStructure) {
-        return IsReferredBy(dataStructure, ReturnValueOption.ATTRIBUTE_NAME);
-    }
-    private static bool IsReferredBy(RootAggregate dataStructure, string attributeName) {
+    internal static bool IsReferredAs(RootAggregate dataStructure, string objectKind) {
         var commandElements = dataStructure.XElement.Document?.GetRootElements(E_Section.Commands) ?? [];
-        return commandElements.Any(command => CommandTypeSpecification.TryParse(command.Attribute(attributeName)?.Value, out var specification)
-                                           && specification.DataStructureName == dataStructure.PhysicalName);
+        return commandElements
+            .SelectMany(command => new[] {
+                command.Attribute(ParameterOption.ATTRIBUTE_NAME)?.Value,
+                command.Attribute(ReturnValueOption.ATTRIBUTE_NAME)?.Value,
+            })
+            .Any(value => CommandTypeSpecification.TryParse(value, out var specification)
+                       && specification.DataStructureName == dataStructure.XElement.Name.LocalName
+                       && specification.ObjectKind == objectKind);
     }
 }

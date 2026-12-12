@@ -123,13 +123,14 @@ namespace Nijo.Commands {
 
         /// <summary>
         /// 処理パラメータに対するメッセージの型。メッセージの形はパラメータの形に沿う。
+        /// 編集しない形と編集する形は項目が同じなので、メッセージの型も同じものを使う。
         /// </summary>
         private static string GetMessagesCsType(ICreatablePresentationLayerStructure? paramStructure) {
             return paramStructure switch {
-                StructureDisplayData structureDisplayData => new StructureDisplayDataMessageContainer(structureDisplayData.Aggregate).CsClassName,
-                DisplayData displayData => new DisplayDataMessageContainer(displayData.Aggregate).CsClassName,
+                null => MessageContainer.SETTER_CLASS,
                 SearchCondition.Entry searchCondition => new SearchConditionMessageContainer(searchCondition.EntryAggregate).CsClassName,
-                _ => MessageContainer.SETTER_CLASS,
+                _ when paramStructure.Aggregate.GetRoot().IsQueryable => new QueryableMessageContainer(paramStructure.Aggregate).CsClassName,
+                _ => new StructureMessageContainer(paramStructure.Aggregate).CsClassName,
             };
         }
     }

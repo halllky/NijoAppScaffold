@@ -2,7 +2,7 @@
 // 入力コンポーネント・ラベル・メッセージ表示の実体は、フックの戻り値を通して使う。
 
 // フォーム
-export * from "./form/useDisplayDataForm"
+export * from "./form/useEditDtoForm"
 export * from "./form/useSearchConditionForm"
 export { FieldGroup, FieldColumn, type FieldGroupProps, type FieldColumnProps } from "./form/FieldGroup"
 export type { FieldLabelProps } from "./form/FieldLabel"
@@ -41,7 +41,7 @@ export type { SearchResult } from "./search/usePagedSearch"
 
 // メタデータから機械的に組み立てる画面部品
 export { AutoSearchConditionFields, type AutoSearchConditionFieldsProps } from "./auto/AutoSearchConditionFields"
-export { AutoDisplayDataFields, type AutoDisplayDataFieldsProps } from "./auto/AutoDisplayDataFields"
+export { AutoEditDtoFields, type AutoEditDtoFieldsProps } from "./auto/AutoEditDtoFields"
 export { autoResultColumns } from "./auto/autoResultColumns"
 export { defineAutoSearchDialog, type AutoSearchDialogDefinition } from "./auto/defineAutoSearchDialog"
 

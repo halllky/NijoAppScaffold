@@ -4,7 +4,7 @@ namespace MyApp;
 
 partial class OverridedApplicationService {
 
-    protected override async Task<入荷詳細DisplayData?> OnExecute入荷詳細画面初期表示Async(入荷詳細画面初期表示ParameterDisplayData param, 入荷詳細画面初期表示ParameterMessages messages, OperationContext context) {
+    protected override async Task<入荷詳細EditDto?> OnExecute入荷詳細画面初期表示Async(入荷詳細画面初期表示ParameterEditDto param, 入荷詳細画面初期表示ParameterMessages messages, OperationContext context) {
         var id = param.入荷ID;
         if (string.IsNullOrEmpty(id)) {
             messages.AddError(MSG_DEMO101.NotSpecifiedError("入荷ID"));
@@ -33,7 +33,7 @@ partial class OverridedApplicationService {
                 氏名 = header.担当者?.氏名,
             },
             Version = header.Version,
-            入荷商品一覧 = header.RefFrom入荷明細_入荷.Select(detail => new 入荷商品一覧DisplayData {
+            入荷商品一覧 = header.RefFrom入荷明細_入荷.Select(detail => new 入荷商品一覧EditDto {
                 入荷明細ID = detail.入荷明細ID,
                 商品 = new() {
                     商品SEQ = detail.商品?.商品SEQ,
@@ -53,7 +53,7 @@ partial class OverridedApplicationService {
             添付書類 = header.添付書類
                 .OrderBy(x => x.CreatedAt)
                 .ThenBy(x => x.ファイル?.名前)
-                .Select(x => new 入荷詳細の添付書類DisplayData {
+                .Select(x => new 入荷詳細の添付書類EditDto {
                     添付書類ID = x.添付書類ID,
                     ファイル = new() {
                         識別子 = x.ファイル?.識別子,

@@ -9,35 +9,35 @@ import * as EnumDefs from "../enum-defs"
 import * as 従業員マスタ from "./従業員マスタ"
 
 //#region 型定義
-//#region 構造体定義
-/** 従業員一括更新Parameterの構造体 */
-export type Structure = {
-  更新対象従業員一覧: Structure_更新対象従業員一覧[]
+//#region Dto
+/** 従業員一括更新ParameterのDto */
+export type Dto = {
+  更新対象従業員一覧: Dto_更新対象従業員一覧[]
 }
-/** 更新対象従業員一覧の構造体 */
-export type Structure_更新対象従業員一覧 = {
-  従業員: 従業員マスタ.DisplayData
+/** 更新対象従業員一覧のDto */
+export type Dto_更新対象従業員一覧 = {
+  従業員: 従業員マスタ.EditDto
 }
-//#endregion 構造体定義
+//#endregion Dto
 
-//#region 構造体新規作成用関数
-/** 従業員一括更新Parameterの構造体の新しいインスタンスを作成します。 */
-export function createNewStructure(): Structure {
+//#region Dto新規作成用関数
+/** 従業員一括更新ParameterのDtoの新しいインスタンスを作成します。 */
+export function createNewDto(): Dto {
   return {
     更新対象従業員一覧: [],
   }
 }
-/** 更新対象従業員一覧の構造体の新しいインスタンスを作成します。 */
-export function createNewStructure_更新対象従業員一覧(): Structure_更新対象従業員一覧 {
+/** 更新対象従業員一覧のDtoの新しいインスタンスを作成します。 */
+export function createNewDto_更新対象従業員一覧(): Dto_更新対象従業員一覧 {
   return {
-    従業員: 従業員マスタ.createNewDisplayData(),
+    従業員: 従業員マスタ.createNewEditDto(),
   }
 }
-//#endregion 構造体新規作成用関数
+//#endregion Dto新規作成用関数
 
-//#region 画面表示用データ
-/** 従業員一括更新Parameterの画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** 従業員一括更新ParameterのEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -45,7 +45,7 @@ export type DisplayData = {
    */
   instanceId: string
   /** 更新対象従業員一覧 */
-  更新対象従業員一覧: DisplayData_更新対象従業員一覧[]
+  更新対象従業員一覧: EditDto_更新対象従業員一覧[]
 
   /** このデータがDBに保存済みかどうか */
   existsInDatabase: boolean
@@ -54,15 +54,15 @@ export type DisplayData = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 更新対象従業員一覧の画面表示用データ。 */
-export type DisplayData_更新対象従業員一覧 = {
+/** 更新対象従業員一覧のEditDto。 */
+export type EditDto_更新対象従業員一覧 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
    * エラーメッセージとの紐づけなどに使用できないため、そういった用途に使用する。
    */
   instanceId: string
-  従業員: 従業員マスタ.DisplayData
+  従業員: 従業員マスタ.EditDto
 
   /** このデータがDBに保存済みかどうか */
   existsInDatabase: boolean
@@ -71,15 +71,15 @@ export type DisplayData_更新対象従業員一覧 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region 画面表示用データ新規作成用関数
-/** 従業員一括更新Parameterの画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** 従業員一括更新ParameterのEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -99,8 +99,8 @@ export function createNewDisplayData(): DisplayData {
     更新対象従業員一覧: [],
   }
 }
-/** 更新対象従業員一覧の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData_更新対象従業員一覧(): DisplayData_更新対象従業員一覧 {
+/** 更新対象従業員一覧のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto_更新対象従業員一覧(): EditDto_更新対象従業員一覧 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -114,17 +114,17 @@ export function createNewDisplayData_更新対象従業員一覧(): DisplayData_
 
   return {
     instanceId: generateRandomUniqueId(),
-    従業員: 従業員マスタ.createNewDisplayData(),
+    従業員: 従業員マスタ.createNewEditDto(),
     existsInDatabase: false,
     willBeChanged: true,
     willBeDeleted: false,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -142,8 +142,8 @@ export function createNewDisplayData_更新対象従業員一覧(): DisplayData_
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // 従業員一括更新Parameter の等価比較
@@ -191,12 +191,12 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqual従業員一括更新Parameter(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual従業員一括更新Parameter(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if ((left.willBeDeleted ?? false) !== (right.willBeDeleted ?? false)) return false;
     return true;
   }
 
-  function areEqual更新対象従業員一覧(left: DisplayData_更新対象従業員一覧, right: DisplayData_更新対象従業員一覧, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual更新対象従業員一覧(left: EditDto_更新対象従業員一覧, right: EditDto_更新対象従業員一覧, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.従業員?.従業員番号, right.従業員?.従業員番号)) return false;
     if (!equals('Word', left.従業員?.氏名, right.従業員?.氏名)) return false;
     if (!equals('Integer', left.従業員?.Version, right.従業員?.Version)) return false;
@@ -219,7 +219,7 @@ export const metadata = {
     displayName: '従業員一括更新Parameter',
     members: ['更新対象従業員一覧'],
   },
-  displayData: {
+  dto: {
     '更新対象従業員一覧': {
       kind: 'children',
       parent: null,
@@ -235,7 +235,7 @@ export const metadata = {
       uniqueId: '46c347d6-20f0-453b-814f-45093b7923c7',
       refTo: 'ref-to:従業員マスタ',
       displayName: '従業員',
-      refToObject: 'DisplayData',
+      refToObject: 'EditDto',
       members: ['更新対象従業員一覧.従業員.従業員番号', '更新対象従業員一覧.従業員.氏名', '更新対象従業員一覧.従業員.Version', '更新対象従業員一覧.従業員.権限'],
     },
     '更新対象従業員一覧.従業員.従業員番号': {

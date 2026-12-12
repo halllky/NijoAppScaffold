@@ -806,11 +806,11 @@
     <医療機器管理Parameter
       UniqueId="76755f0b-6020-4d24-bdcc-d4a3120bfef0">
       <担当者
-        RefToObject="DisplayData"
+        RefToObject="EditDto"
         Type="ref-to:医療従事者マスタ"
         UniqueId="23a0757a-4b84-43a0-bbbb-c7ed6a78e44a" />
       <診療科
-        RefToObject="DisplayData"
+        RefToObject="EditDto"
         Type="ref-to:診療科マスタ"
         UniqueId="d1291d11-0638-4960-a043-3ec2926ae4ed" />
       <管理理由
@@ -823,11 +823,11 @@
         Type="children"
         UniqueId="50ea93fd-83fb-4b0a-8c89-fbd0ebf2bcd6">
         <医療機器
-          RefToObject="DisplayData"
+          RefToObject="EditDto"
           Type="ref-to:医療機器マスタ"
           UniqueId="db8fb20d-49e2-45ca-be78-8aab442b047a" />
         <保管庫
-          RefToObject="DisplayData"
+          RefToObject="EditDto"
           Type="ref-to:保管庫マスタ"
           UniqueId="82aa1f13-1657-4c7d-bb91-be1066072660" />
         <現在数量
@@ -837,7 +837,7 @@
           Type="int"
           UniqueId="2eeae516-8eb2-480e-97e3-9b1ac3691d1d" />
         <過去履歴
-          RefToObject="RefTarget"
+          RefToObject="Dto"
           Type="ref-to:医療機器マスタ/在庫情報/在庫状況履歴"
           UniqueId="c8ce4f9f-889f-4762-b51d-aeabf3eae59a" />
       </管理機器リスト>
@@ -845,16 +845,16 @@
         Type="child"
         UniqueId="8355a525-a6c3-4d5a-93de-9dc995c6e2f4">
         <権限レベル
-          RefToObject="DisplayData"
+          RefToObject="EditDto"
           Type="ref-to:医療従事者マスタ/権限"
           UniqueId="2c6c0e75-04ca-407e-b984-5bbb00d3e03a" />
         <承認者
-          RefToObject="DisplayData"
+          RefToObject="EditDto"
           Type="ref-to:医療従事者マスタ"
           UniqueId="16acdb81-2c06-4c90-85d5-d42d460fbd3e" />
       </権限確認>
       <診療データ
-        RefToObject="DisplayData"
+        RefToObject="EditDto"
         Type="ref-to:診療収益分析"
         UniqueId="632b0c5b-524d-47c9-a8e3-72ab6d60f83a" />
     </医療機器管理Parameter>
@@ -870,11 +870,11 @@
         Type="children"
         UniqueId="3af20d66-9401-481f-b743-8701b5ba780e">
         <医療機器
-          RefToObject="DisplayData"
+          RefToObject="EditDto"
           Type="ref-to:医療機器マスタ"
           UniqueId="473fbdf6-050e-48d2-a80f-172917a4fca5" />
         <保管庫
-          RefToObject="DisplayData"
+          RefToObject="EditDto"
           Type="ref-to:保管庫マスタ"
           UniqueId="57dc1e2b-2562-4262-82f4-caea041e1984" />
         <管理前数量
@@ -901,7 +901,7 @@
         Type="child"
         UniqueId="eaccfe35-ebcd-4461-b29c-e5573a9a844a">
         <承認者
-          RefToObject="DisplayData"
+          RefToObject="EditDto"
           Type="ref-to:医療従事者マスタ"
           UniqueId="4e5383b7-2bfd-452f-abed-a20ca576f85e" />
         <承認日時
@@ -1506,14 +1506,14 @@
     <!-- シンプルなCommandModelの構造。 @[診療履歴](696c1fb8-79e6-4150-bf7a-0d7ac70a49aa) への登録を行う。-->
     <簡易診療登録
       LatinName="Simple Treatment Registration"
-      Parameter="簡易診療登録Parameter"
-      ReturnValue="簡易診療登録ReturnValue"
+      Parameter="簡易診療登録Parameter:EditDto"
+      ReturnValue="簡易診療登録ReturnValue:EditDto"
       UniqueId="4d167764-687c-4db8-9f3f-13fe7d287b73" />
     <!-- コマンドモデル -->
     <医療機器管理
       LatinName="Medical Equipment Management"
-      Parameter="医療機器管理Parameter"
-      ReturnValue="医療機器管理ReturnValue"
+      Parameter="医療機器管理Parameter:EditDto"
+      ReturnValue="医療機器管理ReturnValue:EditDto"
       UniqueId="394d98d6-d461-4873-a6a0-9de128fbe1cc" />
     <!--引数・戻り値ともに存在しないコマンドモデルの例。
 \←コメントにバックスラッシュがあるときのテスト-->

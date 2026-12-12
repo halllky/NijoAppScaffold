@@ -34,7 +34,7 @@ export function TextArea<TValues extends RHF.FieldValues>(props: WithFormBinding
     control: binding.formMethods.control,
     rules: toRegisterRules({
       rules,
-      validators: binding.kind === 'display-data' ? [value => validateTextLength(value, member)] : [],
+      validators: binding.kind === 'edit-dto' ? [value => validateTextLength(value, member)] : [],
     }),
   })
   const selectAllOnFocus = useSelectAllOnFocus()

@@ -84,7 +84,7 @@ export type UseSearchConditionFormReturn<
  * 読み取り専用はフォーム全体では指定できない。入力コンポーネントごとに指定する。
  *
  * ## メッセージ
- * 出どころの区別と消え方は useDisplayDataForm と同じ。
+ * 出どころの区別と消え方は useEditDtoForm と同じ。
  *
  * - クライアント側エラー: react-hook-form の検証エラー。範囲指定の下限が上限より大きい場合など。
  * - サーバー側メッセージ: setServerMessages で渡したもの。検索処理が返したエラーなど。

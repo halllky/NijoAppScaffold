@@ -57,7 +57,7 @@ const condition: OrderQuerySearchCondition = {
 
 ## OnlySearchCondition — 検索専用フィールド
 
-`OnlySearchCondition="true"` を付与した属性は、検索条件にのみ現れ、検索結果（DisplayData）には表示されません。
+`OnlySearchCondition="true"` を付与した属性は、検索条件にのみ現れ、検索結果（EditDto）には表示されません。
 
 ```xml
 <OrderQuery IsQueryable="True" DisplayName="受注一覧">

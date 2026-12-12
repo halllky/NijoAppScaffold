@@ -85,4 +85,13 @@ internal static class SchemaParseContextExtensions {
         return element.IsInDataStructuresSection()
             && element.GetRootAggregateElement().Attribute(IsQueryableOption.ATTRIBUTE_NAME) != null;
     }
+
+    /// <summary>
+    /// 要素のルート集約が、構造体（IsStored 属性も IsQueryable 属性も付与されていないデータ構造）かを返します
+    /// </summary>
+    internal static bool IsStructure(this XElement element) {
+        return element.IsInDataStructuresSection()
+            && !element.IsStored()
+            && !element.IsQueryable();
+    }
 }

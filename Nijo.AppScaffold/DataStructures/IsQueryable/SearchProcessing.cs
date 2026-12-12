@@ -33,7 +33,7 @@ namespace Nijo.DataStructures.IsQueryable {
         internal const string APPEND_WHERE_CLAUSE = "AppendWhereClause";
         internal const string APPEND_ORDERBY_CLAUSE = "AppendOrderByClause";
         private const string ON_AFTER_LOADED = "OnAfterLoaded";
-        private string ToDisplayData => $"To{_rootAggregate.TypePhysicalName}DisplayDataAsync";
+        private string ToEditDto => $"To{_rootAggregate.TypePhysicalName}EditDtoAsync";
         private string CsInstanceName => OperationCatalog.GetCsInstanceName(_rootAggregate.PhysicalName);
 
 
@@ -42,7 +42,7 @@ namespace Nijo.DataStructures.IsQueryable {
         /// </summary>
         internal OperationCatalog.Definition ToCatalogDefinition() {
             var searchCondition = new SearchCondition.Entry(_rootAggregate);
-            var displayData = new DisplayData(_rootAggregate);
+            var editDto = new QueryableEditDto(_rootAggregate);
             var module = new TypeScriptSectionRootModule(_rootAggregate);
 
             return new() {
@@ -54,10 +54,10 @@ namespace Nijo.DataStructures.IsQueryable {
                 MetadataSource = _rootAggregate.XElement,
                 AppSrvMethodName = LOAD_METHOD,
                 ParameterCsType = searchCondition.CsClassName,
-                ReturnValueCsType = $"{SearchProcessingReturn.TYPE_CS}<{displayData.CsClassName}>",
+                ReturnValueCsType = $"{SearchProcessingReturn.TYPE_CS}<{editDto.CsClassName}>",
                 MessagesCsType = new SearchConditionMessageContainer(_rootAggregate).CsClassName,
                 ParameterTsType = module.Qualify(searchCondition.TsTypeName),
-                ReturnValueTsType = $"Util.{SearchProcessingReturn.TYPE_TS}<{module.Qualify(displayData.TsTypeName)}>",
+                ReturnValueTsType = $"Util.{SearchProcessingReturn.TYPE_TS}<{module.Qualify(editDto.TsTypeName)}>",
                 TsReferencedAggregates = [_rootAggregate],
             };
         }
@@ -66,7 +66,7 @@ namespace Nijo.DataStructures.IsQueryable {
             var searchCondition = new SearchCondition.Entry(_rootAggregate);
             var searchConditionMessage = new SearchConditionMessageContainer(_rootAggregate);
             var searchResult = new SearchResult(_rootAggregate);
-            var displayData = new DisplayData(_rootAggregate);
+            var editDto = new QueryableEditDto(_rootAggregate);
 
             return $$"""
                 /// <summary>
@@ -77,7 +77,7 @@ namespace Nijo.DataStructures.IsQueryable {
                 /// <param name="messages">検索条件に対するエラーなどのメッセージの格納先</param>
                 /// <param name="context">この呼び出しについての、全処理に共通の入出力</param>
                 /// <returns>検索結果。検索条件にエラーがある場合は null</returns>
-                public Task<{{SearchProcessingReturn.TYPE_CS}}<{{displayData.CsClassName}}>?> {{LOAD_METHOD}}({{searchCondition.CsClassName}} searchCondition, {{searchConditionMessage.CsClassName}} messages, {{ApplicationService.CONTEXT_TYPE_PARAMETER}} context) {
+                public Task<{{SearchProcessingReturn.TYPE_CS}}<{{editDto.CsClassName}}>?> {{LOAD_METHOD}}({{searchCondition.CsClassName}} searchCondition, {{searchConditionMessage.CsClassName}} messages, {{ApplicationService.CONTEXT_TYPE_PARAMETER}} context) {
                     return {{OperationCatalog.CS_INTERCEPT}}({{CsInstanceName}}, searchCondition, messages, context, async () => {
                         // エラーチェック
                         {{VALIDATE_METHOD}}(searchCondition, messages, context);
@@ -102,14 +102,14 @@ namespace Nijo.DataStructures.IsQueryable {
                         }
 
                         // 検索処理実行
-                        {{displayData.CsClassName}}[] loaded;
+                        {{editDto.CsClassName}}[] loaded;
                         int totalCount;
                         try {
                             // トータル件数取得と、ページングされたデータの取得を直列で行う。
                             // 並列で行うと、DbContextが前の処理の完了前に次の処理を開始したとしてエラーになるリスクがあるのと、
                             // ネットワークやコネクションの負荷が高まる可能性があるため。
                             totalCount = await filtered.CountAsync().ConfigureAwait(false);
-                            loaded = await {{ToDisplayData}}(query);
+                            loaded = await {{ToEditDto}}(query);
                         } catch {
                             Log.LogDebug("{{_rootAggregate.DisplayName.Replace("\"", "\\\"")}} エラー発生時検索条件: {data}", {{ApplicationService.SERIALIZE_FOR_LOG}}(searchCondition));
                             try {
@@ -160,12 +160,12 @@ namespace Nijo.DataStructures.IsQueryable {
 
                 {{RenderAppendOrderByClause()}}
 
-                {{RenderToDisplayData(ctx)}}
+                {{RenderToEditDto(ctx)}}
 
                 /// <summary>
                 /// {{_rootAggregate.DisplayName}}の一覧検索の読み込み後処理
                 /// </summary>
-                protected virtual IEnumerable<{{displayData.CsClassName}}> {{ON_AFTER_LOADED}}(IEnumerable<{{displayData.CsClassName}}> currentPageItems, {{searchCondition.CsClassName}} searchCondition, {{ApplicationService.CONTEXT_TYPE_PARAMETER}} context) {
+                protected virtual IEnumerable<{{editDto.CsClassName}}> {{ON_AFTER_LOADED}}(IEnumerable<{{editDto.CsClassName}}> currentPageItems, {{searchCondition.CsClassName}} searchCondition, {{ApplicationService.CONTEXT_TYPE_PARAMETER}} context) {
                     // 読み込み後処理がある場合はここで実装してください。
                     return currentPageItems;
                 }
@@ -466,12 +466,12 @@ namespace Nijo.DataStructures.IsQueryable {
         }
 
         /// <summary>
-        /// ToDisplayData
+        /// ToEditDto
         /// </summary>
-        private string RenderToDisplayData(CodeRenderingContext ctx) {
+        private string RenderToEditDto(CodeRenderingContext ctx) {
             // 左辺
-            var displayData = new DisplayData(_rootAggregate);
-            var newObject = new Variable("※ここの名前は使われないので適当※", displayData);
+            var editDto = new QueryableEditDto(_rootAggregate);
+            var newObject = new Variable("※ここの名前は使われないので適当※", editDto);
 
             // 右辺
             var searchResult = new SearchResult(_rootAggregate);
@@ -480,53 +480,53 @@ namespace Nijo.DataStructures.IsQueryable {
             //     .Create1To1PropertiesRecursively()
             //     .ToDictionary(x => x.Metadata.SchemaPathNode.ToMappingKey());
 
-            // CreateQuerySource で GROUP BY したクエリを onlyExistsInDisplayData で変換できないことがあったのでいったんオフ
+            // CreateQuerySource で GROUP BY したクエリを onlyExistsInEditDto で変換できないことがあったのでいったんオフ
             const bool FILTER_ONLY_DISPLAY_MEMBERS = false;
 
             return $$"""
                 /// <summary>
                 /// {{_rootAggregate.DisplayName}}の検索結果型を画面表示用の型に変換する式を返します。
-                /// 検索条件には存在するが画面表示用データには存在しない項目は、この式の結果に含まれません。
+                /// 検索条件には存在するがEditDtoには存在しない項目は、この式の結果に含まれません。
                 /// </summary>
-                protected virtual async Task<{{displayData.CsClassName}}[]> {{ToDisplayData}}(IQueryable<{{searchResult.CsClassName}}> query) {
+                protected virtual async Task<{{editDto.CsClassName}}[]> {{ToEditDto}}(IQueryable<{{searchResult.CsClassName}}> query) {
                 {{If(FILTER_ONLY_DISPLAY_MEMBERS, () => $$"""
 
-                    // クエリの項目のうち画面表示用データに含まれるもののみを抽出
-                    var onlyExistsInDisplayData = query.Select({{right.Name}} => new {
-                        {{WithIndent(RenderBodyOfOnlyExistsInDisplayData(searchResult, right, ctx))}}
-                {{If(displayData.HasVersion, () => $$"""
+                    // クエリの項目のうちEditDtoに含まれるもののみを抽出
+                    var onlyExistsInEditDto = query.Select({{right.Name}} => new {
+                        {{WithIndent(RenderBodyOfOnlyExistsInEditDto(searchResult, right, ctx))}}
+                {{If(editDto.HasVersion, () => $$"""
                         {{right.Name}}.{{SearchResult.VERSION}},
                 """)}}
                     });
 
                     // ここでSQLを発行
-                    var searchResultList = await onlyExistsInDisplayData.ToArrayAsync().ConfigureAwait(false);
+                    var searchResultList = await onlyExistsInEditDto.ToArrayAsync().ConfigureAwait(false);
                 """).Else(() => $$"""
 
                     // ここでSQLを発行
                     var searchResultList = await query.ToArrayAsync().ConfigureAwait(false);
                 """)}}
 
-                    // 画面表示用データへの変換はC#メモリ上で行なう
-                    var displayDataList = searchResultList.Select({{right.Name}} => new {{displayData.CsClassName}}() {
-                        {{WithIndent(RenderValueMembers(displayData, right))}}
-                {{displayData.GetChildMembers().SelectTextTemplate(child => $$"""
+                    // EditDtoへの変換はC#メモリ上で行なう
+                    var editDtoList = searchResultList.Select({{right.Name}} => new {{editDto.CsClassName}}() {
+                        {{WithIndent(RenderValueMembers(editDto, right))}}
+                {{editDto.GetChildMembers().SelectTextTemplate(child => $$"""
                         {{WithIndent(RenderDescendantMember(child, right))}}
                 """)}}
-                        {{DisplayData.EXISTS_IN_DB_CS}} = true,
-                        {{DisplayData.WILL_BE_CHANGED_CS}} = false,
-                        {{DisplayData.WILL_BE_DELETED_CS}} = false,
-                {{If(displayData.HasVersion, () => $$"""
-                        {{DisplayData.VERSION_CS}} = searchResult.{{SearchResult.VERSION}},
+                        {{QueryableEditDto.EXISTS_IN_DB_CS}} = true,
+                        {{QueryableEditDto.WILL_BE_CHANGED_CS}} = false,
+                        {{QueryableEditDto.WILL_BE_DELETED_CS}} = false,
+                {{If(editDto.HasVersion, () => $$"""
+                        {{QueryableEditDto.VERSION_CS}} = searchResult.{{SearchResult.VERSION}},
                 """)}}
                     }).ToArray();
 
-                    return displayDataList;
+                    return editDtoList;
                 }
                 """;
 
-            // TODO: DisplayDataに含まれるメンバーのみにする
-            static IEnumerable<string> RenderBodyOfOnlyExistsInDisplayData(SearchResult right, IInstancePropertyOwner rightInstance, CodeRenderingContext ctx) {
+            // TODO: EditDtoに含まれるメンバーのみにする
+            static IEnumerable<string> RenderBodyOfOnlyExistsInEditDto(SearchResult right, IInstancePropertyOwner rightInstance, CodeRenderingContext ctx) {
                 var rightMembers = rightInstance
                     .CreatePropertiesRecursively()
                     .ToDictionary(x => x.Metadata.SchemaPathNode.ToMappingKey());
@@ -540,19 +540,13 @@ namespace Nijo.DataStructures.IsQueryable {
                     } else if (member is InstanceStructureProperty structureProp) {
                         var metadata = (SearchResult.SearchResultChildrenMember)structureProp.Metadata;
 
-                        // 外部参照先のChildrenの場合、アプリケーション全体で外部参照先のChildrenを
-                        // 画面表示用データに含めるよう明示的に設定されている場合のみ列挙する。
-                        if (metadata.IsOutOfEntryTree && !metadata.Aggregate.SchemaParseContext.ProjectOptions.GenerateRefToChildrenDisplayData) {
-                            continue;
-                        }
-
                         // Children
                         var property = rightMembers.GetValueOrDefault(metadata.Aggregate.ToMappingKey());
                         var loopVar = new Variable(metadata.Aggregate.GetLoopVarName(), metadata);
 
                         yield return $$"""
                             {{structureProp.Metadata.GetPropertyName(E_CsTs.CSharp)}} = {{property?.GetJoinedPathFromInstance(E_CsTs.CSharp, "!.")}}.Select({{loopVar.Name}} => new {
-                                {{WithIndent(RenderBodyOfOnlyExistsInDisplayData(metadata, loopVar, ctx))}}
+                                {{WithIndent(RenderBodyOfOnlyExistsInEditDto(metadata, loopVar, ctx))}}
                             }),
                             """;
                     }
@@ -576,26 +570,26 @@ namespace Nijo.DataStructures.IsQueryable {
                             """;
 
                     } else if (member is EditablePresentationObject.EditablePresentationObjectRefMember refTo) {
-                        if (refTo.RefEntry is not DisplayDataRef.DisplayDataRefBase displayDataRef) {
+                        if (refTo.RefEntry is not QueryableDto.DtoBase dto) {
                             throw new InvalidOperationException("この分岐にくることは無い");
                         }
 
                         yield return $$"""
                             {{member.GetPropertyName(E_CsTs.CSharp)}} = new() {
-                                {{WithIndent(RenderRefMember(displayDataRef, rightInstance, rightMembers))}}
+                                {{WithIndent(RenderRefMember(dto, rightInstance, rightMembers))}}
                             },
                             """;
 
-                        static IEnumerable<string> RenderRefMember(DisplayDataRef.DisplayDataRefBase left, IInstancePropertyOwner rightInstance, IReadOnlyDictionary<SchemaNodeIdentity, IInstanceProperty> rightMembers) {
+                        static IEnumerable<string> RenderRefMember(QueryableDto.DtoBase left, IInstancePropertyOwner rightInstance, IReadOnlyDictionary<SchemaNodeIdentity, IInstanceProperty> rightMembers) {
                             foreach (var member in left.GetMembers()) {
-                                if (member is DisplayDataRef.RefDisplayDataValueMember vm) {
+                                if (member is QueryableDto.DtoValueMember vm) {
                                     var property = rightMembers.GetValueOrDefault(vm.Member.ToMappingKey());
 
                                     yield return $$"""
                                         {{member.PhysicalName}} = {{vm.Member.Type.RenderCastToDomainType()}}{{property?.GetJoinedPathFromInstance(E_CsTs.CSharp, "?.")}},
                                         """;
 
-                                } else if (member is DisplayDataRef.RefDisplayDataChildrenMember children) {
+                                } else if (member is QueryableDto.DtoChildrenMember children) {
                                     var searchResultChildren = new SearchResult.SearchResultChildrenMember(children.ChildrenAggregate, true);
                                     var property = rightMembers.GetValueOrDefault(children.ChildrenAggregate.ToMappingKey());
                                     var loopVar = new Variable(children.ChildrenAggregate.GetLoopVarName(), searchResultChildren);
@@ -612,7 +606,7 @@ namespace Nijo.DataStructures.IsQueryable {
                                         }).ToList(),
                                         """;
 
-                                } else if (member is DisplayDataRef.DisplayDataRefBase container) {
+                                } else if (member is QueryableDto.DtoBase container) {
                                     yield return $$"""
                                         {{member.PhysicalName}} = new() {
                                             {{WithIndent(RenderRefMember(container, rightInstance, rightMembers))}}
@@ -627,15 +621,15 @@ namespace Nijo.DataStructures.IsQueryable {
                 }
             }
 
-            static string RenderDescendantMember(EditablePresentationObject.EditablePresentationObjectDescendant displayData, IInstancePropertyOwner rightInstance) {
-                if (displayData.Aggregate is ChildAggregate child) {
+            static string RenderDescendantMember(EditablePresentationObject.EditablePresentationObjectDescendant editDto, IInstancePropertyOwner rightInstance) {
+                if (editDto.Aggregate is ChildAggregate child) {
 
                     var existsInDb = rightInstance.GetName(E_CsTs.CSharp) + "." + SearchResult.GetExistsInDbFlagName(child);
 
                     return $$"""
-                        {{displayData.PhysicalName}} = new() {
-                            {{WithIndent(RenderValueMembers(displayData, rightInstance))}}
-                        {{displayData.GetChildMembers().SelectTextTemplate(child => $$"""
+                        {{editDto.PhysicalName}} = new() {
+                            {{WithIndent(RenderValueMembers(editDto, rightInstance))}}
+                        {{editDto.GetChildMembers().SelectTextTemplate(child => $$"""
                             {{WithIndent(RenderDescendantMember(child, rightInstance))}}
                         """)}}
                             {{EditablePresentationObject.EXISTS_IN_DB_CS}} = {{existsInDb}},
@@ -644,7 +638,7 @@ namespace Nijo.DataStructures.IsQueryable {
                         },
                         """;
 
-                } else if (displayData.Aggregate is ChildrenAggregate children) {
+                } else if (editDto.Aggregate is ChildrenAggregate children) {
                     var mappingKey = children.ToMappingKey();
                     var rightArray = rightInstance
                         .CreatePropertiesRecursively()
@@ -653,9 +647,9 @@ namespace Nijo.DataStructures.IsQueryable {
                     var loopVar = new Variable(children.GetLoopVarName(), (IInstancePropertyOwnerMetadata)rightArray.Metadata);
 
                     return $$"""
-                        {{displayData.PhysicalName}} = {{rightArray.GetJoinedPathFromInstance(E_CsTs.CSharp, "!.")}}.Select({{loopVar.Name}} => new {{displayData.CsClassName}} {
-                            {{WithIndent(RenderValueMembers(displayData, loopVar))}}
-                        {{displayData.GetChildMembers().SelectTextTemplate(child => $$"""
+                        {{editDto.PhysicalName}} = {{rightArray.GetJoinedPathFromInstance(E_CsTs.CSharp, "!.")}}.Select({{loopVar.Name}} => new {{editDto.CsClassName}} {
+                            {{WithIndent(RenderValueMembers(editDto, loopVar))}}
+                        {{editDto.GetChildMembers().SelectTextTemplate(child => $$"""
                             {{WithIndent(RenderDescendantMember(child, loopVar))}}
                         """)}}
                             {{EditablePresentationObject.EXISTS_IN_DB_CS}} = true,

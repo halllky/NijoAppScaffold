@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 namespace MyApp;
 
 partial class OverridedApplicationService {
-    protected override async Task OnExecute売上修正Async(売上詳細DisplayData param, 売上詳細Messages messages, OperationContext context) {
+    protected override async Task OnExecute売上修正Async(売上詳細EditDto param, 売上詳細Messages messages, OperationContext context) {
         // 入力チェック
         if (param.売上SEQ == null) {
             messages.AddError(MSG_DEMO101.NotSpecifiedError("売上SEQ"));
@@ -19,7 +19,7 @@ partial class OverridedApplicationService {
             return;
         }
 
-        var allocationPlans = new List<(売上詳細の売上明細DisplayData Detail, int RowIndex, List<(string StockId, int Deduct)> Plan)>();
+        var allocationPlans = new List<(売上詳細の売上明細EditDto Detail, int RowIndex, List<(string StockId, int Deduct)> Plan)>();
 
         // 入荷明細のキャッシュ
         var stockCache = new Dictionary<int, List<入荷明細DbEntity>>();

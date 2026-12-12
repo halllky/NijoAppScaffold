@@ -31,12 +31,12 @@ namespace Nijo.DataStructures.IsQueryable {
                     /// <summary>
                     /// 一覧検索処理の戻り値の型
                     /// </summary>
-                    public class {{TYPE_CS}}<TDisplayData> {
+                    public class {{TYPE_CS}}<TItem> {
                         /// <summary>
                         /// 検索結果のうち現在のページに表示されるもの
                         /// </summary>
                         [JsonPropertyName("{{CURRENT_PAGE_ITEMS_TS}}")]
-                        public IReadOnlyList<TDisplayData> {{CURRENT_PAGE_ITEMS_CS}} { get; init; } = [];
+                        public IReadOnlyList<TItem> {{CURRENT_PAGE_ITEMS_CS}} { get; init; } = [];
                         /// <summary>
                         /// 検索結果のトータル件数（検索結果のうち現在のページ以外も含む）
                         /// </summary>
@@ -58,9 +58,9 @@ namespace Nijo.DataStructures.IsQueryable {
                 FileName = $"{TS_FILE_NAME}.ts",
                 Contents = $$"""
                     /** 一覧検索処理の戻り値の型 */
-                    export type {{TYPE_TS}}<TDisplayData> = {
+                    export type {{TYPE_TS}}<TItem> = {
                       /** 検索結果のうち現在のページに表示されるもの */
-                      {{CURRENT_PAGE_ITEMS_TS}}: TDisplayData[]
+                      {{CURRENT_PAGE_ITEMS_TS}}: TItem[]
                       /** 検索結果のトータル件数（検索結果のうち現在のページ以外も含む） */
                       {{TOTAL_COUNT_TS}}: number
                     }

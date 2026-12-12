@@ -5,9 +5,9 @@
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
 /** 一覧検索処理の戻り値の型 */
-export type LoadReturnType<TDisplayData> = {
+export type LoadReturnType<TItem> = {
   /** 検索結果のうち現在のページに表示されるもの */
-  currentPageItems: TDisplayData[]
+  currentPageItems: TItem[]
   /** 検索結果のトータル件数（検索結果のうち現在のページ以外も含む） */
   totalCount: number
 }

@@ -87,62 +87,62 @@ export interface ParamType {
   'ジョブ一覧': ジョブ一覧.SearchCondition
   '添付ファイルRef': 添付ファイルRef.SearchCondition
   'ref-to:添付ファイルRef': 添付ファイルRef.SearchCondition
-  '入荷登録': 入荷詳細.DisplayData
+  '入荷登録': 入荷詳細.EditDto
   '商品データ取込': Record<string, never> // 引数なし
-  'ログイン': ログインParameter.DisplayData
+  'ログイン': ログインParameter.EditDto
   'ログアウト': Record<string, never> // 引数なし
-  'パスワード再発行': パスワード再発行Parameter.DisplayData
-  '従業員一括更新': 従業員一括更新Parameter.DisplayData
-  '売上新規登録': 売上詳細.DisplayData
-  '売上詳細画面初期表示': 売上詳細画面初期表示Parameter.DisplayData
-  '売上修正': 売上詳細.DisplayData
-  '入荷修正': 入荷詳細.DisplayData
-  '在庫調整登録': 在庫調整Parameter.DisplayData
-  'パスワード変更': パスワード変更Parameter.DisplayData
+  'パスワード再発行': パスワード再発行Parameter.EditDto
+  '従業員一括更新': 従業員一括更新Parameter.EditDto
+  '売上新規登録': 売上詳細.EditDto
+  '売上詳細画面初期表示': 売上詳細画面初期表示Parameter.EditDto
+  '売上修正': 売上詳細.EditDto
+  '入荷修正': 入荷詳細.EditDto
+  '在庫調整登録': 在庫調整Parameter.EditDto
+  'パスワード変更': パスワード変更Parameter.EditDto
   'クリーンナップ': Record<string, never> // 引数なし
-  '入荷詳細画面初期表示': 入荷詳細画面初期表示Parameter.DisplayData
-  '売上金額シミュレート': 売上詳細.DisplayData
+  '入荷詳細画面初期表示': 入荷詳細画面初期表示Parameter.EditDto
+  '売上金額シミュレート': 売上詳細.EditDto
   'ログイン状態確認': Record<string, never> // 引数なし
-  '通知既読設定': 通知既読設定Parameter.DisplayData
+  '通知既読設定': 通知既読設定Parameter.EditDto
   '通知すべて既読': Record<string, never> // 引数なし
   '未読通知件数': Record<string, never> // 引数なし
 }
 
 /** クエリとコマンドの戻り値の型の一覧 */
 export interface ReturnType {
-  '商品': Util.LoadReturnType<商品.DisplayData>
-  'ref-to:商品': Util.LoadReturnType<商品.RefTarget>
-  '従業員Ref': Util.LoadReturnType<従業員Ref.DisplayData>
-  'ref-to:従業員Ref': Util.LoadReturnType<従業員Ref.RefTarget>
-  '従業員マスタ': Util.LoadReturnType<従業員マスタ.DisplayData>
-  'ref-to:従業員マスタ': Util.LoadReturnType<従業員マスタ.RefTarget>
-  '売上一覧': Util.LoadReturnType<売上一覧.DisplayData>
-  '入荷一覧': Util.LoadReturnType<入荷一覧.DisplayData>
-  '商品一覧': Util.LoadReturnType<商品一覧.DisplayData>
-  '商品在庫増減履歴': Util.LoadReturnType<商品在庫増減履歴.DisplayData>
-  '通知一覧': Util.LoadReturnType<通知一覧.DisplayData>
-  'ジョブ一覧': Util.LoadReturnType<ジョブ一覧.DisplayData>
-  '添付ファイルRef': Util.LoadReturnType<添付ファイルRef.DisplayData>
-  'ref-to:添付ファイルRef': Util.LoadReturnType<添付ファイルRef.RefTarget>
-  '入荷登録': 入荷登録ReturnValue.DisplayData
+  '商品': Util.LoadReturnType<商品.EditDto>
+  'ref-to:商品': Util.LoadReturnType<商品.Dto>
+  '従業員Ref': Util.LoadReturnType<従業員Ref.EditDto>
+  'ref-to:従業員Ref': Util.LoadReturnType<従業員Ref.Dto>
+  '従業員マスタ': Util.LoadReturnType<従業員マスタ.EditDto>
+  'ref-to:従業員マスタ': Util.LoadReturnType<従業員マスタ.Dto>
+  '売上一覧': Util.LoadReturnType<売上一覧.EditDto>
+  '入荷一覧': Util.LoadReturnType<入荷一覧.EditDto>
+  '商品一覧': Util.LoadReturnType<商品一覧.EditDto>
+  '商品在庫増減履歴': Util.LoadReturnType<商品在庫増減履歴.EditDto>
+  '通知一覧': Util.LoadReturnType<通知一覧.EditDto>
+  'ジョブ一覧': Util.LoadReturnType<ジョブ一覧.EditDto>
+  '添付ファイルRef': Util.LoadReturnType<添付ファイルRef.EditDto>
+  'ref-to:添付ファイルRef': Util.LoadReturnType<添付ファイルRef.Dto>
+  '入荷登録': 入荷登録ReturnValue.EditDto
   '商品データ取込': Record<string, never> // 戻り値なし
-  'ログイン': ログインユーザー情報.DisplayData
+  'ログイン': ログインユーザー情報.EditDto
   'ログアウト': Record<string, never> // 戻り値なし
   'パスワード再発行': Record<string, never> // 戻り値なし
   '従業員一括更新': Record<string, never> // 戻り値なし
-  '売上新規登録': 売上新規登録ReturnValue.DisplayData
-  '売上詳細画面初期表示': 売上詳細.DisplayData
+  '売上新規登録': 売上新規登録ReturnValue.EditDto
+  '売上詳細画面初期表示': 売上詳細.EditDto
   '売上修正': Record<string, never> // 戻り値なし
   '入荷修正': Record<string, never> // 戻り値なし
   '在庫調整登録': Record<string, never> // 戻り値なし
   'パスワード変更': Record<string, never> // 戻り値なし
   'クリーンナップ': Record<string, never> // 戻り値なし
-  '入荷詳細画面初期表示': 入荷詳細.DisplayData
-  '売上金額シミュレート': 売上詳細.DisplayData
-  'ログイン状態確認': ログインユーザー情報.DisplayData
+  '入荷詳細画面初期表示': 入荷詳細.EditDto
+  '売上金額シミュレート': 売上詳細.EditDto
+  'ログイン状態確認': ログインユーザー情報.EditDto
   '通知既読設定': Record<string, never> // 戻り値なし
   '通知すべて既読': Record<string, never> // 戻り値なし
-  '未読通知件数': 未読通知件数ReturnValue.DisplayData
+  '未読通知件数': 未読通知件数ReturnValue.EditDto
 }
 
 /**

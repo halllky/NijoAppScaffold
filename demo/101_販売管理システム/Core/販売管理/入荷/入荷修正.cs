@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 namespace MyApp;
 
 partial class OverridedApplicationService {
-    protected override async Task OnExecute入荷修正Async(入荷詳細DisplayData param, 入荷詳細Messages messages, OperationContext context) {
+    protected override async Task OnExecute入荷修正Async(入荷詳細EditDto param, 入荷詳細Messages messages, OperationContext context) {
         var id = param.入荷ID;
         if (string.IsNullOrEmpty(id)) {
             messages.AddError(MSG_DEMO101.NotSpecifiedError("入荷ID"));

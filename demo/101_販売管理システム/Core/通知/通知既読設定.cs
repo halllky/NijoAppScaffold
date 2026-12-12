@@ -1,7 +1,7 @@
 namespace MyApp;
 
 partial class OverridedApplicationService {
-    protected override async Task OnExecute通知既読設定Async(通知既読設定ParameterDisplayData param, 通知既読設定ParameterMessages messages, OperationContext context) {
+    protected override async Task OnExecute通知既読設定Async(通知既読設定ParameterEditDto param, 通知既読設定ParameterMessages messages, OperationContext context) {
         if (param.既読 == null) {
             messages.既読.AddError(MSG.ReadStatusRequiredError());
             return;

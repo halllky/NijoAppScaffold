@@ -17,17 +17,17 @@ namespace Nijo.DataStructures;
 /// </summary>
 internal class DeepEqualFunction {
 
-    internal DeepEqualFunction(EditablePresentationObject displayData) {
-        _displayData = displayData;
+    internal DeepEqualFunction(EditablePresentationObject editDto) {
+        _editDto = editDto;
     }
 
-    private readonly EditablePresentationObject _displayData;
+    private readonly EditablePresentationObject _editDto;
 
     internal string FunctionName => "deepEqual";
 
     internal const string JSDOC = $$"""
         /**
-         * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+         * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
          *
          * * 以下は差があっても変更なしと判定します。
          *   * ネストされたオブジェクトや配列の参照等価性
@@ -48,7 +48,7 @@ internal class DeepEqualFunction {
         """;
 
     internal class OptionType : ISharedSourceFile<CodeRenderingContext> {
-        internal const string TYPENAME = "DisplayDataDeepEqualOption";
+        internal const string TYPENAME = "EditDtoDeepEqualOption";
         void ISharedSourceFile<CodeRenderingContext>.RegisterDependencies(CodeRenderingContext ctx) {
             ctx.Use<IndexTs>().AddModule(TYPENAME);
         }
@@ -125,7 +125,7 @@ internal class DeepEqualFunction {
                 }
 
                 /**
-                 * DisplayData のディープイコール関数のオプション
+                 * QueryableEditDto のディープイコール関数のオプション
                  */
                 export type {{TYPENAME}} = {
                   /**
@@ -165,8 +165,8 @@ internal class DeepEqualFunction {
                 t.TsTypeName,
             });
 
-        var left = new Variable("left", _displayData);
-        var right = new Variable("right", _displayData);
+        var left = new Variable("left", _editDto);
+        var right = new Variable("right", _editDto);
 
         var varNameCounter = 1;
 
@@ -188,16 +188,16 @@ internal class DeepEqualFunction {
         return $$"""
             //#region ディープイコール関数
             {{JSDOC}}
-            export function {{FunctionName}}({{left.Name}}: {{_displayData.TsTypeName}}, {{right.Name}}: {{_displayData.TsTypeName}}, option?: Util.{{OptionType.TYPENAME}}): boolean {
+            export function {{FunctionName}}({{left.Name}}: {{_editDto.TsTypeName}}, {{right.Name}}: {{_editDto.TsTypeName}}, option?: Util.{{OptionType.TYPENAME}}): boolean {
               const compareFunction: Exclude<Util.{{OptionType.TYPENAME}}["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
               let areEqual = true;
 
-              {{WithIndent(RenderAggregate(_displayData, left, right))}}
+              {{WithIndent(RenderAggregate(_editDto, left, right))}}
 
               return areEqual;
 
               // ------ 値比較関数 --------
-            {{CollectDescendants(_displayData).SelectTextTemplate(disp => $$"""
+            {{CollectDescendants(_editDto).SelectTextTemplate(disp => $$"""
 
               {{WithIndent(RenderLocalCompareFunction(disp))}}
             """)}}
@@ -322,7 +322,7 @@ internal class DeepEqualFunction {
             IEnumerable<string> RenderMember(IInstancePropertyMetadata member, bool onlyKey) {
 
                 if (member is IInstanceValuePropertyMetadata valueMember) {
-                    if (onlyKey && member is DisplayDataRef.RefDisplayDataValueMember refValueMember && !refValueMember.Member.IsKey) {
+                    if (onlyKey && member is QueryableDto.DtoValueMember refValueMember && !refValueMember.Member.IsKey) {
                         yield break; // 外部参照オブジェクトはキー以外を比較しない
                     }
 

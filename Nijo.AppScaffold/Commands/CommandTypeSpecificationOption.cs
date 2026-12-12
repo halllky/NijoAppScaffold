@@ -1,42 +1,42 @@
-using Nijo.SchemaParsing;
-using Nijo.DataStructures.IsStored;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Nijo.DataStructures.IsQueryable;
 using Nijo.DataStructures;
-using Nijo.CodeGenerating;
+using Nijo.SchemaParsing;
+using System.Linq;
 
 namespace Nijo.Commands;
 
 /// <summary>
 /// コマンドの引数または戻り値の型を指定する属性。
-/// 値は、データ構造のルート集約名か、検索可能なデータ構造のルート集約名とそこから生成されるオブジェクトの種類をコロンで区切ったもの。
+/// 値は、データ構造のルート集約名と、そこから生成されるオブジェクトの種類をコロンで区切ったもの。
 /// </summary>
 internal abstract class CommandTypeSpecificationOption : NodeOption {
 
-    protected static void ValidateTypeSpecification(NodeOptionValidateContext ctx) {
-        if (!CommandTypeSpecification.TryParse(ctx.Value, out var specification)) {
-            ctx.AddError("値が不正です。「データ構造名」または「データ構造名:種類」の形式で指定してください。");
-            return;
-        }
+    public override E_NodeOptionType Type => E_NodeOptionType.String;
 
-        if (specification.ObjectKind != null && !QueryableObjectKind.All.Contains(specification.ObjectKind)) {
-            ctx.AddError($"参照先の種類は {string.Join(" または ", QueryableObjectKind.All)} のみ指定できます。");
+    protected static string RenderHelpTextOfValue() => $$"""
+        「データ構造のルート集約名:種類」の形式で指定します。種類は省略できません。
+        - 構造体（IsStored 属性も IsQueryable 属性も指定されていないデータ構造）: {{ObjectKind.DTO}}, {{ObjectKind.EDIT_DTO}}
+        - IsQueryable 属性が指定されたデータ構造: {{ObjectKind.DTO}}, {{ObjectKind.EDIT_DTO}}, {{ObjectKind.SEARCH_CONDITION}}
+        {{ObjectKind.DTO}} は編集用の状態を持たないデータだけのオブジェクト、{{ObjectKind.EDIT_DTO}} は画面で編集するための状態を持つオブジェクトです。
+        """;
+
+    public override void Validate(NodeOptionValidateContext ctx) {
+        if (!CommandTypeSpecification.TryParse(ctx.Value, out var specification)) {
+            ctx.AddError("値が不正です。「データ構造名:種類」の形式で指定してください。");
             return;
         }
 
         var target = specification.FindDataStructure(ctx.SchemaParseContext);
         if (target == null) {
-            ctx.AddError($"参照先の集約が見つかりません。物理名: {specification.DataStructureName}");
+            ctx.AddError($"データ構造が見つかりません。物理名: {specification.DataStructureName}");
             return;
         }
 
-        // 種類を省略した場合は構造体、種類を指定した場合は検索可能なデータ構造でなければならない
-        if (specification.ObjectKind == null && (target.IsStored() || target.IsQueryable())) {
-            ctx.AddError($"データ構造「{specification.DataStructureName}」は{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造ではありません。");
-        } else if (specification.ObjectKind != null && !target.IsQueryable()) {
-            ctx.AddError($"データ構造「{specification.DataStructureName}」は{IsQueryableOption.ATTRIBUTE_NAME}属性が指定されたデータ構造ではありません。");
+        var available = ObjectKind.GetAvailableForCommand(target);
+        if (available.Count == 0) {
+            // 永続化されるだけのデータ構造は画面向けのオブジェクトを持たない
+            ctx.AddError($"データ構造「{specification.DataStructureName}」はコマンドの引数や戻り値に指定できません。構造体か、IsQueryable 属性が指定されたデータ構造を指定してください。");
+        } else if (!available.Contains(specification.ObjectKind)) {
+            ctx.AddError($"データ構造「{specification.DataStructureName}」に指定できる種類は {string.Join(", ", available)} です。");
         }
     }
 }

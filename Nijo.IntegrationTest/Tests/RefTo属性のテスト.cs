@@ -154,7 +154,8 @@ public class RefTo属性のテスト {
 
     [Test]
     public async Task StructureModel_から_StructureModel() {
-        using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
+        // 正常系: RefToObject指定
+        using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
                 <Struct1>
@@ -162,12 +163,47 @@ public class RefTo属性のテスト {
                 </Struct1>
                 <Struct2>
                   <Id Type="int" />
+                  <Ref1 Type="ref-to:Struct1" RefToObject="Dto" />
+                  <Ref2 Type="ref-to:Struct1" RefToObject="EditDto" />
+                </Struct2>
+              </DataStructures>
+            </NijoAppScaffold>
+            """);
+        Assert.That(await project1.EnumerateValidationErrorsAsync(), Is.Empty);
+
+        // 異常系: 参照先が構造体でもRefToObjectは必須
+        using var project2 = await NijoTestUtil.CreateNewProjectAsync($$"""
+            <NijoAppScaffold>
+              <DataStructures>
+                <Struct1>
+                  <Id Type="int" />
+                </Struct1>
+                <Struct2>
                   <Ref1 Type="ref-to:Struct1" />
                 </Struct2>
               </DataStructures>
             </NijoAppScaffold>
             """);
-        Assert.That(await project.EnumerateValidationErrorsAsync(), Is.Empty);
+        Assert.That(await EnumerateErrorMessagesAsync(project2), Does.Contain("IsStored属性もIsQueryable属性も指定されていないデータ構造から外部参照する場合、RefToObject属性を指定する必要があります。"));
+    }
+
+    [Test]
+    public async Task StructureModelの子孫は参照できない() {
+        using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
+            <NijoAppScaffold>
+              <DataStructures>
+                <Struct1>
+                  <Child1 Type="child">
+                    <Id Type="int" />
+                  </Child1>
+                </Struct1>
+                <Struct2>
+                  <Ref1 Type="ref-to:Struct1/Child1" RefToObject="Dto" />
+                </Struct2>
+              </DataStructures>
+            </NijoAppScaffold>
+            """);
+        Assert.That(await EnumerateErrorMessagesAsync(project), Has.Some.StartsWith("IsStored属性もIsQueryable属性も指定されていないデータ構造の子孫は参照できません。"));
     }
 
     [Test]
@@ -180,7 +216,7 @@ public class RefTo属性のテスト {
                   <Id Type="int" />
                 </Query1>
                 <Struct1>
-                    <Ref1 Type="ref-to:Query1" RefToObject="RefTarget" />
+                    <Ref1 Type="ref-to:Query1" RefToObject="Dto" />
                 </Struct1>
               </DataStructures>
             </NijoAppScaffold>
@@ -200,9 +236,63 @@ public class RefTo属性のテスト {
               </DataStructures>
             </NijoAppScaffold>
             """);
-        var errors = await project2.EnumerateValidationErrorsAsync();
-        var allErrors = errors.SelectMany(e => e.OwnErrors.Concat(e.AttributeErrors.Values.SelectMany(v => v)));
-        Assert.That(allErrors, Does.Contain("IsQueryable属性が指定されたデータ構造を外部参照する場合、RefToObject属性を指定する必要があります。"));
+        Assert.That(await EnumerateErrorMessagesAsync(project2), Does.Contain("IsStored属性もIsQueryable属性も指定されていないデータ構造から外部参照する場合、RefToObject属性を指定する必要があります。"));
+    }
+
+    [Test]
+    public async Task 循環参照は種類や必須かどうかに関係なくエラーになる() {
+        // 必須でない参照どうしの、永続化されるデータ構造の循環
+        using var stored = await NijoTestUtil.CreateNewProjectAsync($$"""
+            <NijoAppScaffold>
+              <DataStructures>
+                <DataA IsStored="True">
+                  <Id Type="int" IsKey="True" />
+                  <RefB Type="ref-to:DataB" />
+                </DataA>
+                <DataB IsStored="True">
+                  <Id Type="int" IsKey="True" />
+                  <RefA Type="ref-to:DataA" />
+                </DataB>
+              </DataStructures>
+            </NijoAppScaffold>
+            """);
+        Assert.That(await EnumerateErrorMessagesAsync(stored), Does.Contain("外部参照が循環しています。データ構造の間の外部参照は、必須かどうかに関係なく循環させることができません。循環: DataA -> DataB -> DataA"));
+        Assert.That(await EnumerateErrorMessagesAsync(stored), Does.Contain("外部参照が循環しています。データ構造の間の外部参照は、必須かどうかに関係なく循環させることができません。循環: DataB -> DataA -> DataB"));
+
+        // 永続化される検索可能なデータ構造の循環
+        using var storedQueryable = await NijoTestUtil.CreateNewProjectAsync($$"""
+            <NijoAppScaffold>
+              <DataStructures>
+                <DataA IsStored="True" IsQueryable="True">
+                  <Id Type="int" IsKey="True" />
+                  <RefB Type="ref-to:DataB" />
+                </DataA>
+                <DataB IsStored="True" IsQueryable="True">
+                  <Id Type="int" IsKey="True" />
+                  <RefA Type="ref-to:DataA" />
+                </DataB>
+              </DataStructures>
+            </NijoAppScaffold>
+            """);
+        Assert.That(await EnumerateErrorMessagesAsync(storedQueryable), Has.Some.StartsWith("外部参照が循環しています。"));
+
+        // 構造体の3つ以上のデータ構造にまたがる循環
+        using var structure = await NijoTestUtil.CreateNewProjectAsync($$"""
+            <NijoAppScaffold>
+              <DataStructures>
+                <StructA>
+                  <RefB Type="ref-to:StructB" RefToObject="Dto" />
+                </StructA>
+                <StructB>
+                  <RefC Type="ref-to:StructC" RefToObject="Dto" />
+                </StructB>
+                <StructC>
+                  <RefA Type="ref-to:StructA" RefToObject="Dto" />
+                </StructC>
+              </DataStructures>
+            </NijoAppScaffold>
+            """);
+        Assert.That(await EnumerateErrorMessagesAsync(structure), Does.Contain("外部参照が循環しています。データ構造の間の外部参照は、必須かどうかに関係なく循環させることができません。循環: StructA -> StructB -> StructC -> StructA"));
     }
 
     [Test]
@@ -245,6 +335,11 @@ public class RefTo属性のテスト {
 
     [Test]
     public async Task 複雑な参照関係_QueryModelとStructureModel() {
+
+        // * 構造体から、検索可能なデータ構造のルートと子孫を Dto, EditDto の両方で参照している
+        // * 構造体から構造体を参照している
+        // * コマンドの引数・戻り値に、検索可能なデータ構造の Dto を指定している（ほかの集約からは参照されていない）
+
         using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
@@ -263,16 +358,30 @@ public class RefTo属性のテスト {
                   <Ref2 Type="ref-to:QueryA/ChildA/GrandChildA" IsKey="True" />
                 </QueryB>
 
+                <QueryC IsQueryable="True">
+                  <Id Type="int" />
+                  <ChildC Type="children">
+                    <ChildId Type="int" />
+                  </ChildC>
+                </QueryC>
+
                 <StructC>
-                  <RefB1 Type="ref-to:QueryB" RefToObject="RefTarget" />
-                  <RefB2 Type="ref-to:QueryB" RefToObject="DisplayData" />
+                  <RefB1 Type="ref-to:QueryB" RefToObject="Dto" />
+                  <RefB2 Type="ref-to:QueryB" RefToObject="EditDto" />
+                  <RefChildA1 Type="ref-to:QueryA/ChildA" RefToObject="Dto" />
+                  <RefChildA2 Type="ref-to:QueryA/ChildA" RefToObject="EditDto" />
                 </StructC>
 
                 <StructD>
-                  <RefC1 Type="ref-to:StructC" />
-                  <RefC2 Type="ref-to:StructC" />
+                  <RefC1 Type="ref-to:StructC" RefToObject="Dto" />
+                  <RefC2 Type="ref-to:StructC" RefToObject="EditDto" />
                 </StructD>
               </DataStructures>
+              <Commands>
+                <CommandA Parameter="StructD:Dto" ReturnValue="StructD:EditDto" />
+                <CommandB Parameter="QueryC:Dto" ReturnValue="QueryC:EditDto" />
+                <CommandC Parameter="QueryC:SearchCondition" ReturnValue="QueryA:Dto" />
+              </Commands>
             </NijoAppScaffold>
             """);
         Assert.That(await project.EnumerateValidationErrorsAsync(), Is.Empty);
@@ -280,5 +389,29 @@ public class RefTo属性のテスト {
         await project.GenerateCodeAsync();
 
         Assert.That(await project.CheckCompileAsync(), Is.True);
+    }
+
+    [Test]
+    public async Task コマンドの引数と戻り値の種類は省略できず指定できるものが決まっている() {
+        using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
+            <NijoAppScaffold>
+              <DataStructures>
+                <Struct1>
+                  <Id Type="int" />
+                </Struct1>
+              </DataStructures>
+              <Commands>
+                <CommandA Parameter="Struct1" />
+                <CommandB Parameter="Struct1:SearchCondition" />
+              </Commands>
+            </NijoAppScaffold>
+            """);
+        var errors = await project.EnumerateValidationErrorsAsync();
+        Assert.That(errors.Select(e => e.XElement.Name.LocalName), Is.SupersetOf(new[] { "CommandA", "CommandB" }));
+    }
+
+    private static async Task<IEnumerable<string>> EnumerateErrorMessagesAsync(NijoTestUtil.GeneratedProjectWithTestUtil project) {
+        var errors = await project.EnumerateValidationErrorsAsync();
+        return errors.SelectMany(e => e.OwnErrors.Concat(e.AttributeErrors.Values.SelectMany(v => v))).ToArray();
     }
 }

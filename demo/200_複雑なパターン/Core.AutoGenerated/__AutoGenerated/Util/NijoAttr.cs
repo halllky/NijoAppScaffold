@@ -201,8 +201,8 @@ public sealed class OnlySearchConditionAttribute : System.Attribute {
 [AttributeUsage(AttributeTargets.All, Inherited = false, AllowMultiple = false)]
 public sealed class RefToObjectAttribute : System.Attribute {
     public enum E_Value {
-        DisplayData,
-        RefTarget,
+        Dto,
+        EditDto,
     }
 
     public E_Value Value { get; }

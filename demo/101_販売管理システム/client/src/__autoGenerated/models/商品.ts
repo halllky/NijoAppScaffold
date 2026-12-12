@@ -39,9 +39,9 @@ export function getSortableMember(): SortableMember[] {
   ]
 }
 
-//#region 画面表示用データ
-/** 商品の画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** 商品のEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -74,13 +74,13 @@ export type DisplayData = {
   /** 楽観排他制御用のバージョニング情報 */
   version: number | null | undefined
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
-//#region 他の集約から参照されるときの画面表示用オブジェクト
+//#region Dto
 /**
- * 商品が他の集約から外部参照されるときの商品の型
+ * 商品のDto
  */
-export type RefTarget = {
+export type Dto = {
   商品SEQ?: string
   外部システム側ID?: string
   商品名?: string
@@ -88,7 +88,7 @@ export type RefTarget = {
   消費税区分?: EnumDefs.消費税区分
 }
 
-//#endregion 他の集約から参照されるときの画面表示用オブジェクト
+//#endregion Dto
 
 //#endregion 型定義
 
@@ -110,9 +110,9 @@ export function createNewSearchCondition(): SearchCondition {
   }
 }
 
-//#region 画面表示用データ新規作成用関数
-/** 商品の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** 商品のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -137,11 +137,11 @@ export function createNewDisplayData(): DisplayData {
     version: null,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -159,8 +159,8 @@ export function createNewDisplayData(): DisplayData {
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // 商品 の等価比較
@@ -175,7 +175,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqual商品(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual商品(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Sequence', left.商品SEQ, right.商品SEQ)) return false;
     if (!equals('Word', left.外部システム側ID, right.外部システム側ID)) return false;
     if (!equals('Word', left.商品名, right.商品名)) return false;
@@ -187,9 +187,9 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 }
 //#endregion ディープイコール関数
 
-//#region 他の集約から参照されるときの画面表示用オブジェクトの新規作成関数
-/** 商品RefTargetを新規作成します。 */
-export function createNewRefTarget(): RefTarget {
+//#region Dto新規作成関数
+/** 商品Dtoを新規作成します。 */
+export function createNewDto(): Dto {
   return {
     商品SEQ: undefined,
     外部システム側ID: undefined,
@@ -199,7 +199,7 @@ export function createNewRefTarget(): RefTarget {
   }
 }
 
-//#endregion 他の集約から参照されるときの画面表示用オブジェクトの新規作成関数
+//#endregion Dto新規作成関数
 
 //#region メタデータ
 
@@ -217,7 +217,7 @@ export const metadata = {
     operationAccessRole: ['入荷担当', '販売担当'],
     members: ['商品SEQ', '外部システム側ID', '商品名', '売値単価_税抜', '消費税区分'],
   },
-  displayData: {
+  dto: {
     '商品SEQ': {
       kind: 'value',
       parent: null,

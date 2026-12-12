@@ -8,19 +8,25 @@
 
 ## 指定できる型の組み合わせ
 
-コマンドの引数・戻り値にはそれぞれ以下のいずれかを指定します。
+コマンドの引数・戻り値には、`データ構造名:種類` の形で、データ構造から生成されるオブジェクトを指定します。
+種類は省略できません。
 
-| 指定方法                         | C# 型                             | 用途                             |
-| -------------------------------- | --------------------------------- | -------------------------------- |
-| 指定なし                         | なし（引数なし・戻り値なし）      | 引数・戻り値が不要な処理         |
-| `{構造体名}`             | `{Name}DisplayData`（画面編集用） | 任意の入力フォーム・出力データ   |
-| `{検索可能なデータ構造名}:SearchCondition` | `{Name}SearchCondition`           | 検索条件を引数にする処理         |
-| `{検索可能なデータ構造名}:DisplayData`     | `{Name}DisplayData`               | 検索結果を引数・戻り値にする処理 |
+| 指定方法                                     | C# 型                   | 用途                                                   |
+| -------------------------------------------- | ----------------------- | ------------------------------------------------------ |
+| 指定なし                                     | なし                    | 引数・戻り値が不要な処理                               |
+| `{構造体名}:EditDto`                         | `{Name}EditDto`         | 画面のフォームから呼ぶ処理の入力、画面に返すデータ     |
+| `{構造体名}:Dto`                             | `{Name}Dto`             | 外部システムやバッチから呼ぶ処理の入出力               |
+| `{検索可能なデータ構造名}:EditDto`           | `{Name}EditDto`         | 検索結果を画面で編集する処理                           |
+| `{検索可能なデータ構造名}:Dto`               | `{Name}Dto`             | 検索結果と同じ形のデータを、編集用の状態なしで受け渡す処理 |
+| `{検索可能なデータ構造名}:SearchCondition`   | `{Name}SearchCondition` | 検索条件を引数にする処理                               |
 
-:::note 構造体を引数にすると DisplayData が生成される
-構造体名を `Parameter` 属性に指定すると、単純な `Form` クラスではなく `FormDisplayData` クラスが生成されます。
-`DisplayData` には削除フラグや変更管理のための仕組みが含まれており、画面での編集操作を前提としています。
-詳細は [StructureDisplayData](../020300_DataStructures/020330_Structure/020331_DisplayData.md) を参照してください。
+IsStored だけが指定されたデータ構造は、画面向けのオブジェクトを持たないので指定できません。
+
+:::note 種類を省略できない理由
+構造体にも検索可能なデータ構造にも、編集しない形（Dto）と編集する形（EditDto）の両方があります。
+省略したときにどちらかを推論する仕組みは、スキーマを GUI から編集する限り書く手間をほとんど減らさず、
+「何も書かないと何になるか」という暗黙の決まりを覚えることになるため、常に明示する仕様にしています。
+詳細は [Dto と EditDto](../020300_DataStructures/020340_DtoAndEditDto.md) を参照してください。
 :::
 
 ## XML での指定方法
@@ -40,14 +46,14 @@
 </受注登録Form>
 
 <!-- コマンドで参照（Parameter はXML属性で指定する） -->
-<受注登録 DisplayName="受注登録" Parameter="受注登録Form" />
+<受注登録 DisplayName="受注登録" Parameter="受注登録Form:EditDto" />
 ```
 
 生成される、処理の本体を実装するメソッドのシグネチャ:
 ```csharp
 protected abstract Task OnExecute受注登録Async(
-    受注登録FormDisplayData param,
-    受注登録FormDisplayDataMessages messages,
+    受注登録FormEditDto param,
+    受注登録FormMessages messages,
     TOperationContext context);
 ```
 
@@ -66,21 +72,21 @@ protected abstract Task OnExecute受注一括処理Async(
     TOperationContext context);
 ```
 
-### パターン3: 検索可能なデータ構造の DisplayData を戻り値にする
+### パターン3: 検索可能なデータ構造の EditDto を戻り値にする
 
 ```xml
 <受注詳細取得 DisplayName="受注詳細取得"
-             Parameter="受注検索キー"
-             ReturnValue="受注詳細Query:DisplayData" />
+             Parameter="受注検索キー:Dto"
+             ReturnValue="受注詳細Query:EditDto" />
 ```
 
 生成される、処理の本体を実装するメソッドのシグネチャ:
 ```csharp
-protected abstract Task<受注詳細QueryDisplayData?> OnExecute受注詳細取得Async(
-    受注検索キーDisplayData param,
-    受注検索キーDisplayDataMessages messages,
+protected abstract Task<受注詳細QueryEditDto?> OnExecute受注詳細取得Async(
+    受注検索キーDto param,
+    受注検索キーMessages messages,
     TOperationContext context);
-// 受注詳細QueryDisplayData を戻り値として返す
+// 受注詳細QueryEditDto を戻り値として返す
 ```
 
 ### パターン4: 引数なし・戻り値なし

@@ -15,7 +15,7 @@ export const create: { [K in CommandModelType]: (() => TypeMap[K]) } = {
 }
 /**
  * Command戻り値のメタデータ。戻り値なしの場合は null。
- * 戻り値が検索条件の場合は検索条件の表を、それ以外の場合は画面表示用データの表を持つ。
+ * 戻り値が検索条件の場合は検索条件の表を、それ以外の場合は Dto の表を持つ。
  */
-export const metadata: { [K in CommandModelType]: { kind: 'display-data', entry: { displayData: Util.AggregateMetadata.Table } } | { kind: 'search-condition', entry: { searchCondition: Util.AggregateMetadata.Table } } | null } = {
+export const metadata: { [K in CommandModelType]: { kind: 'dto' | 'edit-dto', entry: { dto: Util.AggregateMetadata.Table } } | { kind: 'search-condition', entry: { searchCondition: Util.AggregateMetadata.Table } } | null } = {
 }

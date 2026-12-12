@@ -401,7 +401,7 @@ public class SchemaParseContext {
                     var notEnumerated = rest.Where(agg => next.refTargets.Contains(agg.root));
                     if (notEnumerated.Any()) {
                         // 集約間の循環参照が存在するなどの場合は無限ループが発生するので例外。
-                        // なお循環参照はスキーマ作成時にエラーとする想定
+                        // なお循環参照はスキーマの検証でエラーにしている（DataStructuresSection.ValidateNoCircularReferences）
                         if (indexForDataModels + 1 >= rest.Count) throw new InvalidOperationException("集約間のデータの流れを決定できません。");
 
                         indexForDataModels++;

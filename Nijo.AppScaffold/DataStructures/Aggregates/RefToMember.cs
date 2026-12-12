@@ -72,8 +72,8 @@ namespace Nijo.DataStructures.Aggregates {
         public string? Category => XElement.Attribute(GenericLookupCategoryOption.ATTRIBUTE_NAME)?.Value;
 
         /// <summary>
-        /// 構造体が検索可能なデータ構造を参照する際の、そのデータ構造から生成されるどのオブジェクトを参照するかの指定。
-        /// <see cref="IsQueryable.QueryableObjectKind"/> のいずれか。
+        /// 構造体から参照する際の、参照先から生成されるどのオブジェクトを参照するかの指定。
+        /// <see cref="ObjectKind.AvailableForRefTo"/> のいずれか。
         /// </summary>
         public string? RefToObject => XElement.Attribute(RefToObjectOption.ATTRIBUTE_NAME)?.Value;
         #endregion モデル毎に定義される属性

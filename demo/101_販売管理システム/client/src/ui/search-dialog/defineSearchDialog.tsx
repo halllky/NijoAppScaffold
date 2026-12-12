@@ -65,7 +65,7 @@ export type SearchDialogRefFieldDefinition<TSearchCondition extends SearchCondit
   /** 入力欄に名称として表示する値の、アイテムから見たパス。コードと同じく文字列型の項目だけを指定できる */
   namePath: RHF.Path<TItem>
   /**
-   * 画面表示用データの入力欄で、手入力されたコードを照合するときの検索条件。
+   * EditDtoの入力欄で、手入力されたコードを照合するときの検索条件。
    * 検索結果がちょうど1件ならそれを選んだものとし、2件以上ならエラーとする。
    * 検索条件のフォームの入力欄ではコードの照合を行わないので呼ばれない。
    */

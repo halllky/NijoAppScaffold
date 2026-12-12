@@ -4,26 +4,26 @@
 // ※ このファイルを生成したメソッド: Render
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
-export * from "./DisplayDataDeepEqualOption"
+export * from "./EditDtoDeepEqualOption"
 export * from "./aggregate-metadata"
 export * from "./deep-equal-function"
 export * from "./model-types"
 
 import * as CommandParam from "./command-param"
 import * as CommandReturnValue from "./command-return-value"
-import * as DisplayData from "./display-data"
+import * as Dto from "./dto"
+import * as EditDto from "./edit-dto"
 import * as Operation from "./operation"
-import * as RefTarget from "./ref-target"
 import * as SearchCondition from "./search-condition"
-import * as StructureModel from "./structure-model"
-import * as StructureModelDisplayData from "./structure-model-display-data"
+import * as StructureModelDto from "./structure-model-dto"
+import * as StructureModelEditDto from "./structure-model-edit-dto"
 export {
   CommandParam,
   CommandReturnValue,
-  DisplayData,
+  Dto,
+  EditDto,
   Operation,
-  RefTarget,
   SearchCondition,
-  StructureModel,
-  StructureModelDisplayData,
+  StructureModelDto,
+  StructureModelEditDto,
 }

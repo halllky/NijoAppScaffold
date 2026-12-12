@@ -1,14 +1,11 @@
-using Nijo.DataStructures.IsQueryable;
-using Nijo.DataStructures.IsStored;
 using Nijo.SchemaParsing;
-using System;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace Nijo.DataStructures.Members;
 
 /// <summary>
-/// 検索可能なデータ構造を外部参照するときに、そのデータ構造から生成されるオブジェクトのうちどれを参照するかを指定する属性
+/// 構造体から外部参照するときに、参照先から生成されるオブジェクトのうちどれをメンバーの型にするかを指定する属性。
+/// 参照先が構造体でも検索可能なデータ構造でも指定が必須（理由は <see cref="ObjectKind"/> を参照）。
 /// </summary>
 internal sealed class RefToObjectOption : NodeOption {
     internal const string ATTRIBUTE_NAME = "RefToObject";
@@ -16,23 +13,15 @@ internal sealed class RefToObjectOption : NodeOption {
     public override string AttributeName => ATTRIBUTE_NAME;
     public override string DisplayName => "参照先オブジェクト";
     public override E_NodeOptionType Type => E_NodeOptionType.EnumSelect;
-    public override string[]? TypeEnumValues => AvailableFromStructureToQuery.ToArray();
+    public override string[]? TypeEnumValues => ObjectKind.AvailableForRefTo.ToArray();
     public override string HelpText => $$"""
-        {{IsStoredOption.ATTRIBUTE_NAME}} 属性も {{IsQueryableOption.ATTRIBUTE_NAME}} 属性も指定されていないデータ構造が
-        {{IsQueryableOption.ATTRIBUTE_NAME}} 属性の指定されたデータ構造を参照する場合、画面表示用データ、外部参照のいずれかしか参照できない。
-        その2種のうちどちらを参照するかの指定。
-        {{string.Join(", ", AvailableFromStructureToQuery.Select(key => $"\"{key}\""))}}のみ指定可能。
+        構造体（IsStored 属性も IsQueryable 属性も指定されていないデータ構造）から外部参照するときに、
+        参照先から生成されるオブジェクトのうちどれをこのメンバーの型にするかを指定します。必須です。
+        - {{ObjectKind.DTO}}: 編集用の状態を持たない、データだけのオブジェクト。既存データを選んで指すだけのときや、画面以外での受け渡しに使います。
+        - {{ObjectKind.EDIT_DTO}}: 画面で編集するための状態を持つオブジェクト。一括編集のように、参照先のデータそのものを画面で編集するときに使います。
         """;
 
     public override bool IsAvailable(NodeOptionTarget target) {
         return target.IsStructure && target.NodeType == E_NodeType.Ref;
     }
-
-    /// <summary>
-    /// IsStored 属性も IsQueryable 属性も指定されていないデータ構造から参照可能な、検索可能なデータ構造のオブジェクトの種類
-    /// </summary>
-    internal static List<string> AvailableFromStructureToQuery => [
-        QueryableObjectKind.DISPLAY_DATA,
-        QueryableObjectKind.REF_TARGET,
-    ];
 }

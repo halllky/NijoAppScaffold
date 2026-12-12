@@ -66,6 +66,12 @@ public partial class 診療収益分析SearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 診療科_科長_氏名カナ { get; set; }
+    /// <summary>所属診療科</summary>
+    [NijoAttr.DbName("SHOZOKU")]
+    public List<所属診療科SearchResult> 診療科_科長_所属診療科 { get; set; } = new();
+    /// <summary>権限</summary>
+    [NijoAttr.DbName("AUTHORITY")]
+    public List<権限SearchResult> 診療科_科長_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]
     public DateOnly? 診療科_科長_退職日 { get; set; }
@@ -177,6 +183,12 @@ public partial class 機器別収益SearchResult {
     /// <summary>奥行</summary>
     [NijoAttr.DbName("DEPTH"), NijoAttr.TotalDigit(16)]
     public int? 医療機器_機器詳細_機器仕様_サイズ_奥行 { get; set; }
+    /// <summary>付属品</summary>
+    [NijoAttr.DbName("ACCESSORIES")]
+    public List<付属品SearchResult> 医療機器_機器詳細_付属品 { get; set; } = new();
+    /// <summary>在庫情報</summary>
+    [NijoAttr.DbName("INVENTORY")]
+    public List<在庫情報SearchResult> 医療機器_在庫情報 { get; set; } = new();
     /// <summary>診療収益</summary>
     public int? 診療収益 { get; set; }
     /// <summary>使用回数</summary>

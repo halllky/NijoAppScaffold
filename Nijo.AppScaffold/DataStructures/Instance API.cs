@@ -9,7 +9,7 @@ using Nijo.CodeGenerating;
 namespace Nijo.DataStructures;
 
 // ------------------------------------------
-// メタデータの抽象度の世界（EFCoreEntityやDisplayDataはこのレベル）
+// メタデータの抽象度の世界（EFCoreEntityやEditDtoはこのレベル）
 
 /// <summary>
 /// 自動生成されるソースコード上に表れる構造体のメタ情報。

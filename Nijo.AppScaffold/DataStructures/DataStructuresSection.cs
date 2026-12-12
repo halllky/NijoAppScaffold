@@ -1,3 +1,4 @@
+using Nijo.Util.DotnetEx;
 using Nijo.CodeGenerating;
 using Nijo.DataStructures.IsQueryable;
 using Nijo.DataStructures.IsStored;
@@ -34,6 +35,7 @@ internal sealed class DataStructuresSection : Section {
 
     public override void Validate(IReadOnlyList<XElement> rootAggregateElements, SchemaParseContext context, SchemaValidationErrors errors) {
         ValidateTableNames(rootAggregateElements, context, errors);
+        ValidateNoCircularReferences(rootAggregateElements, context, errors);
 
         foreach (var rootAggregateElement in rootAggregateElements) {
             foreach (var aggregate in rootAggregateElement.DescendantsAndSelf().Where(el => context.GetNodeType(el).HasFlag(E_NodeType.Aggregate))) {
@@ -46,7 +48,7 @@ internal sealed class DataStructuresSection : Section {
             foreach (var feature in GetFeaturesOf(rootAggregateElement)) {
                 feature.ValidateRootAggregate(rootAggregateElement, context, errors);
             }
-            if (IsStructure(rootAggregateElement)) {
+            if (rootAggregateElement.IsStructure()) {
                 ValidateStructureRefTo(rootAggregateElement, context, errors);
             }
         }
@@ -120,7 +122,7 @@ internal sealed class DataStructuresSection : Section {
             foreach (var feature in GetFeaturesOf(rootAggregate.XElement)) {
                 feature.Render(ctx, rootAggregate, aggregateFile);
             }
-            if (IsStructure(rootAggregate.XElement)) {
+            if (rootAggregate.XElement.IsStructure()) {
                 RenderStructure(ctx, rootAggregate, aggregateFile);
             }
             AddTypeScriptImports(rootAggregate, aggregateFile);
@@ -133,7 +135,7 @@ internal sealed class DataStructuresSection : Section {
                 feature.RenderCommon(ctx);
             }
         }
-        if (rootAggregates.Any(root => IsStructure(root.XElement))) {
+        if (rootAggregates.Any(root => root.XElement.IsStructure())) {
             ctx.Use<DeepEqualFunction.OptionType>();
         }
 
@@ -172,10 +174,6 @@ internal sealed class DataStructuresSection : Section {
         return _features.Where(feature => rootAggregateElement.Attribute(feature.AttributeName) != null && feature.IsAvailable(target));
     }
 
-    private static bool IsStructure(XElement rootAggregateElement) {
-        return !rootAggregateElement.IsStored() && !rootAggregateElement.IsQueryable();
-    }
-
     /// <summary>
     /// ルート集約1個と対応する TypeScript のモジュールが、外部参照先の集約と値オブジェクトのモジュールを読み込むようにします。
     /// </summary>
@@ -196,60 +194,115 @@ internal sealed class DataStructuresSection : Section {
     /// IsStored 属性も IsQueryable 属性も指定されていないデータ構造のルート集約1個と対応するソースコードを生成します。
     /// サーバー(C#)とクライアント(TypeScript)の双方で共有するための入れ子可能なオブジェクトの定義が生成されます。
     /// </summary>
+    /// <remarks>
+    /// 編集しない形・編集する形・メッセージは、どこから参照されているかに関係なく常に生成する。
+    /// 「参照されているときだけ生成する」とすると、参照の有無の判定に漏れがあったときに生成物がビルドできなくなる
+    /// （例えば、構造体Aが構造体Bを参照し、Aだけがコマンドの引数のとき、Bのメッセージが無くてビルドが失敗していた）。
+    /// また、スキーマを書き換えるたびに生成されるクラスが増えたり減ったりして、利用者のコードが急にコンパイルできなくなる。
+    /// </remarks>
     private static void RenderStructure(CodeRenderingContext ctx, RootAggregate rootAggregate, SourceFileBySectionRoot aggregateFile) {
-        // C# クラス定義（ルートと子孫）
-        aggregateFile.AddCSharpClass(PlainStructure.RenderCSharpRecursively(rootAggregate, ctx), "Class_Structure");
+        // 編集しない形
+        aggregateFile.AddCSharpClass(StructureDto.RenderCSharpRecursively(rootAggregate, ctx), "Class_Dto");
+        aggregateFile.AddTypeScriptTypeDef(StructureDto.RenderTypeScriptRecursively(rootAggregate, ctx));
+        aggregateFile.AddTypeScriptTypeDef(StructureDto.RenderTsNewObjectFunctionRecursively(rootAggregate, ctx));
 
-        // TypeScript 型定義（ルートと子孫）
-        aggregateFile.AddTypeScriptTypeDef(PlainStructure.RenderTypeScriptRecursively(rootAggregate, ctx));
+        // 編集する形
+        var editDto = new StructureEditDto(rootAggregate);
+        aggregateFile.AddCSharpClass(StructureEditDto.RenderCSharpRecursively(rootAggregate, ctx), "Class_EditDto");
+        aggregateFile.AddTypeScriptTypeDef(StructureEditDto.RenderTypeScriptRecursively(rootAggregate, ctx));
+        aggregateFile.AddTypeScriptFunction(EditablePresentationObject.RenderTsNewObjectFunctionRecursively(editDto, ctx));
+        aggregateFile.AddTypeScriptFunction(new DeepEqualFunction(editDto).Render(ctx));
 
-        // TypeScript 新規オブジェクト作成関数（ルートと子孫）
-        aggregateFile.AddTypeScriptTypeDef(PlainStructure.RenderTsNewObjectFunctionRecursively(rootAggregate, ctx));
-
-        // この構造体がいずれかのコマンドの引数or戻り値として参照されている場合、
-        // プレゼンテーション層での編集用のオブジェクト等を生成する。
-        var refferdAsParameter = CommandRoot.IsReferredAsParameter(rootAggregate);
-        var refferdAsReturnValue = CommandRoot.IsReferredAsReturnValue(rootAggregate);
-        StructureDisplayData? displayData = null;
-        if (refferdAsParameter || refferdAsReturnValue) {
-            // 画面表示用データ
-            displayData = new StructureDisplayData(rootAggregate);
-            aggregateFile.AddCSharpClass(StructureDisplayData.RenderCSharpRecursively(rootAggregate, ctx), "Class_DisplayData");
-            aggregateFile.AddTypeScriptTypeDef(StructureDisplayData.RenderTypeScriptRecursively(rootAggregate, ctx));
-            aggregateFile.AddTypeScriptFunction(EditablePresentationObject.RenderTsNewObjectFunctionRecursively(displayData, ctx));
-            aggregateFile.AddTypeScriptFunction(new DeepEqualFunction(displayData).Render(ctx));
-        }
-        if (refferdAsParameter) {
-            // メッセージコンテナ
-            var messageContainer = new StructureDisplayDataMessageContainer(rootAggregate);
-            aggregateFile.AddCSharpClass(StructureDisplayDataMessageContainer.RenderCSharpRecursively(rootAggregate), "Class_DisplayDataMessage");
-            ctx.Use<Parts.CSharp.MessageContainer.BaseClass>().Register(messageContainer.CsClassName, messageContainer.CsClassName);
-        }
+        // メッセージ
+        var messageContainer = new StructureMessageContainer(rootAggregate);
+        aggregateFile.AddCSharpClass(StructureMessageContainer.RenderCSharpRecursively(rootAggregate), "Class_Messages");
+        ctx.Use<Parts.CSharp.MessageContainer.BaseClass>().Register(messageContainer.CsClassName, messageContainer.CsClassName);
 
         // TypeScriptのマッピングファイルへの登録
         ctx.Use<CommandQueryMappings>().AddStructureModel(rootAggregate);
 
         // 定数: メタデータ
-        aggregateFile.AddTypeScriptFunction(AggregateMetadata.RenderTsConstant(rootAggregate, displayData, null, ctx));
+        aggregateFile.AddTypeScriptFunction(AggregateMetadata.RenderTsConstant(rootAggregate, editDto, null, ctx));
     }
 
     /// <summary>
-    /// IsStored 属性も IsQueryable 属性も指定されていないデータ構造からの外部参照の制約を検証します。
+    /// IsStored 属性も IsQueryable 属性も指定されていないデータ構造（構造体）からの外部参照の制約を検証します。
     /// </summary>
     private static void ValidateStructureRefTo(XElement rootAggregateElement, SchemaParseContext context, SchemaValidationErrors errors) {
-        foreach (var (refElement, _, refToRoot) in context.EnumerateRefsToOtherTrees(rootAggregateElement)) {
+        foreach (var (refElement, refTo, refToRoot) in context.EnumerateRefsToOtherTrees(rootAggregateElement)) {
             var refToIsQueryable = refToRoot.IsQueryable();
 
-            // 検索可能なデータ構造または構造体しか参照できない
+            // 検索可能なデータ構造または構造体しか参照できない。
+            // 永続化されるだけのデータ構造は画面向けのオブジェクトを持たないため。
             if (refToRoot.IsStored() && !refToIsQueryable) {
                 errors.Add(refElement, $"{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造からは、{IsQueryableOption.ATTRIBUTE_NAME}属性が指定されたデータ構造、または{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造しか参照できません。");
                 continue;
             }
 
-            // 検索可能なデータ構造からはどのオブジェクトを参照するかが一意に決まらないため、明示が必要
-            if (refToIsQueryable && refElement.Attribute(RefToObjectOption.ATTRIBUTE_NAME) == null) {
-                errors.Add(refElement, $"{IsQueryableOption.ATTRIBUTE_NAME}属性が指定されたデータ構造を外部参照する場合、{RefToObjectOption.ATTRIBUTE_NAME}属性を指定する必要があります。");
+            // 構造体の子孫は参照できず、参照できるのはルートだけ。
+            // 子孫を参照すると、検索可能なデータ構造の子孫と同じように、親をたどるための Parent を持たせることになる。
+            // しかし構造体には既存のデータが無く、Parent に入れるべき親のデータが存在しないため、Parent に意味が無い。
+            // 構造体の一部の形だけを使い回したいなら、その部分を別の構造体として定義し、それを参照すればよい。
+            if (refToRoot.IsStructure() && refTo != refToRoot) {
+                errors.Add(refElement, $"{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造の子孫は参照できません。ルートを参照してください。" +
+                    $"構造体には既存のデータが無く、子孫を参照しても親のデータを持たせられないためです。一部の形だけを使い回したい場合は、その部分を別の構造体として定義してください。");
             }
+
+            // 参照先が構造体でも検索可能なデータ構造でも、どのオブジェクトを参照するかを明示する（理由は ObjectKind を参照）
+            if (refElement.Attribute(RefToObjectOption.ATTRIBUTE_NAME) == null) {
+                errors.Add(refElement, $"{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造から外部参照する場合、{RefToObjectOption.ATTRIBUTE_NAME}属性を指定する必要があります。");
+            }
+        }
+    }
+
+    /// <summary>
+    /// データ構造の間の外部参照が循環していないことを検証します。
+    /// 循環している場合は、循環に含まれるルート集約それぞれに、そのルート集約から始まる循環の経路をエラーとして追加します。
+    /// </summary>
+    /// <remarks>
+    /// データ構造の種類（IsStored, IsQueryable, 構造体）や、参照が必須かどうかに関係なく、すべての循環を禁止する。
+    /// <list type="bullet">
+    /// <item>生成されるクラスや検索処理は参照先のメンバーを型として展開するため、循環があると展開が終わらない。
+    /// 必須でない参照でも、型の展開は値の有無と関係なく起きるので同じである。</item>
+    /// <item>永続化されるデータ構造の登録順など、データ構造の間のデータの流れも決められなくなる。</item>
+    /// <item>何階層まで展開するかを指定させる方法もあるが、どの種類にも効く仕組みにすると生成処理全体が複雑になり、
+    /// 利用者にとっても「どこで展開が打ち切られるか」という覚えることが増える。</item>
+    /// </list>
+    /// 循環が必要に見える場合は、片方の向きの参照を、参照専用の別のデータ構造にするなどして断ち切る。
+    /// </remarks>
+    private static void ValidateNoCircularReferences(IReadOnlyList<XElement> rootAggregateElements, SchemaParseContext context, SchemaValidationErrors errors) {
+        var graph = rootAggregateElements.ToDictionary(
+            root => root,
+            root => context.EnumerateRefsToOtherTrees(root).Select(r => r.RefToRoot).Distinct().ToArray());
+
+        foreach (var start in rootAggregateElements) {
+            var cycle = FindShortestCycle(start);
+            if (cycle == null) continue;
+
+            var path = cycle.Select(context.GetTypePhysicalName).Join(" -> ");
+            errors.Add(start, $"外部参照が循環しています。データ構造の間の外部参照は、必須かどうかに関係なく循環させることができません。循環: {path}");
+        }
+
+        // start から出て start に戻る最短の経路を幅優先探索で探す。経路は start で始まり start で終わる。
+        List<XElement>? FindShortestCycle(XElement start) {
+            var previous = new Dictionary<XElement, XElement>();
+            var queue = new Queue<XElement>();
+            queue.Enqueue(start);
+            while (queue.Count > 0) {
+                var current = queue.Dequeue();
+                foreach (var next in graph.GetValueOrDefault(current) ?? []) {
+                    if (next == start) {
+                        var cycle = new List<XElement> { start };
+                        for (var node = current; node != start; node = previous[node]) cycle.Insert(1, node);
+                        cycle.Add(start);
+                        return cycle;
+                    }
+                    if (previous.ContainsKey(next)) continue;
+                    previous[next] = current;
+                    queue.Enqueue(next);
+                }
+            }
+            return null;
         }
     }
 }

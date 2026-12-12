@@ -86,15 +86,15 @@ function SearchConditionFormSample() {
         </FieldGroup>
       )}
       defineSearchResultColumns={[() => [
-        ReadOnlyColumn.text<サンプル伝票.DisplayData>('伝票番号', row => row.伝票番号, { columnId: '伝票番号', defaultWidth: 112 }),
-        ReadOnlyColumn.text<サンプル伝票.DisplayData>('件名', row => row.件名, { columnId: '件名', defaultWidth: 200 }),
-        ReadOnlyColumn.text<サンプル伝票.DisplayData>('伝票日付', row => row.伝票日付, { columnId: '伝票日付', defaultWidth: 112 }),
-        ReadOnlyColumn.numeric<サンプル伝票.DisplayData>('合計金額', row => row.合計金額, { columnId: '合計金額', defaultWidth: 120, suffix: '円' }),
-        ReadOnlyColumn.text<サンプル伝票.DisplayData>('確定済み', row => row.確定済み ? '確定' : '', { columnId: '確定済み', defaultWidth: 80 }),
-        ReadOnlyColumn.text<サンプル伝票.DisplayData>('優先度', row => row.優先度, { columnId: '優先度', defaultWidth: 80 }),
-        ReadOnlyColumn.text<サンプル伝票.DisplayData>('担当者', row => row.担当者.従業員番号, { columnId: '担当者.従業員番号', defaultWidth: 96 }),
-        ReadOnlyColumn.text<サンプル伝票.DisplayData>('', row => row.担当者.氏名, { columnId: '担当者.氏名', defaultWidth: 120 }),
-        ReadOnlyColumn.text<サンプル伝票.DisplayData>('備考', row => row.備考, { columnId: '備考', defaultWidth: 240 }),
+        ReadOnlyColumn.text<サンプル伝票.EditDto>('伝票番号', row => row.伝票番号, { columnId: '伝票番号', defaultWidth: 112 }),
+        ReadOnlyColumn.text<サンプル伝票.EditDto>('件名', row => row.件名, { columnId: '件名', defaultWidth: 200 }),
+        ReadOnlyColumn.text<サンプル伝票.EditDto>('伝票日付', row => row.伝票日付, { columnId: '伝票日付', defaultWidth: 112 }),
+        ReadOnlyColumn.numeric<サンプル伝票.EditDto>('合計金額', row => row.合計金額, { columnId: '合計金額', defaultWidth: 120, suffix: '円' }),
+        ReadOnlyColumn.text<サンプル伝票.EditDto>('確定済み', row => row.確定済み ? '確定' : '', { columnId: '確定済み', defaultWidth: 80 }),
+        ReadOnlyColumn.text<サンプル伝票.EditDto>('優先度', row => row.優先度, { columnId: '優先度', defaultWidth: 80 }),
+        ReadOnlyColumn.text<サンプル伝票.EditDto>('担当者', row => row.担当者.従業員番号, { columnId: '担当者.従業員番号', defaultWidth: 96 }),
+        ReadOnlyColumn.text<サンプル伝票.EditDto>('', row => row.担当者.氏名, { columnId: '担当者.氏名', defaultWidth: 120 }),
+        ReadOnlyColumn.text<サンプル伝票.EditDto>('備考', row => row.備考, { columnId: '備考', defaultWidth: 240 }),
       ], []]}
     />
   )
@@ -122,7 +122,7 @@ async function searchOnMockServer(
   condition: サンプル伝票.SearchCondition,
   signal: AbortSignal,
   simulatesServerError: boolean,
-): Promise<SearchResult<サンプル伝票.DisplayData>> {
+): Promise<SearchResult<サンプル伝票.EditDto>> {
   await new Promise(resolve => setTimeout(resolve, 300))
   if (signal.aborted) return { type: 'canceled' }
 
@@ -154,7 +154,7 @@ async function searchOnMockServer(
 }
 
 /** 伝票が絞り込み条件に合うかどうか。範囲指定は両端を含む */
-function matchesFilter(slip: サンプル伝票.DisplayData, filter: サンプル伝票.SearchConditionFilter): boolean {
+function matchesFilter(slip: サンプル伝票.EditDto, filter: サンプル伝票.SearchConditionFilter): boolean {
   if (filter.伝票番号 && slip.伝票番号 !== filter.伝票番号) return false
   if (filter.件名 && !slip.件名?.includes(filter.件名)) return false
   if (filter.備考 && !slip.備考?.includes(filter.備考)) return false
@@ -175,7 +175,7 @@ function matchesFilter(slip: サンプル伝票.DisplayData, filter: サンプ�
 }
 
 /** 並び順の指定に従って伝票を比較する。先に指定されたものほど優先する */
-function compareBySort(a: サンプル伝票.DisplayData, b: サンプル伝票.DisplayData, sort: サンプル伝票.SearchCondition['sort']): number {
+function compareBySort(a: サンプル伝票.EditDto, b: サンプル伝票.EditDto, sort: サンプル伝票.SearchCondition['sort']): number {
   for (const key of sort) {
     const descending = key.endsWith('（降順）')
     const member = key.replace(/（昇順）$|（降順）$/, '') as サンプル伝票.SortableMember
@@ -188,15 +188,15 @@ function compareBySort(a: サンプル伝票.DisplayData, b: サンプル伝票.
 }
 
 /** 並び順に指定できるメンバーの値の取り出し方 */
-const SORT_KEY_OF: Record<サンプル伝票.SortableMember, (slip: サンプル伝票.DisplayData) => string | null | undefined> = {
+const SORT_KEY_OF: Record<サンプル伝票.SortableMember, (slip: サンプル伝票.EditDto) => string | null | undefined> = {
   'サンプル伝票.伝票番号': slip => slip.伝票番号,
   'サンプル伝票.伝票日付': slip => slip.伝票日付,
   'サンプル伝票.合計金額': slip => slip.合計金額,
 }
 
 /** 模擬サーバーのデータ。ページングを確認できるよう、複数ページにわたる件数にしている */
-const MOCK_SLIPS: サンプル伝票.DisplayData[] = Array.from({ length: 57 }, (_, i) => ({
-  ...サンプル伝票.createNewDisplayData(),
+const MOCK_SLIPS: サンプル伝票.EditDto[] = Array.from({ length: 57 }, (_, i) => ({
+  ...サンプル伝票.createNewEditDto(),
   伝票ID: `SAMPLE-${(i + 1).toString().padStart(4, '0')}`,
   伝票番号: `A${(i + 1).toString().padStart(9, '0')}`,
   件名: `${['りんご', 'みかん', 'ぶどう', 'もも'][i % 4]}の${['仕入', '返品', '補充'][i % 3]}`,

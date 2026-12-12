@@ -30,9 +30,9 @@ public class LoginUser {
     /// <summary>
     /// JavaScriptで使うログインユーザー情報に変換する。
     /// </summary>
-    public ログインユーザー情報DisplayData ToDisplayData() => new() {
+    public ログインユーザー情報EditDto ToEditDto() => new() {
         従業員番号 = 従業員番号,
         氏名 = 氏名,
-        権限 = 権限.Select(x => new ログインユーザー情報の権限DisplayData { 権限区分 = x }).ToList(),
+        権限 = 権限.Select(x => new ログインユーザー情報の権限EditDto { 権限区分 = x }).ToList(),
     };
 }

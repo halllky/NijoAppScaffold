@@ -38,7 +38,7 @@ partial class DB接続あり_更新あり {
         }
     }
 
-    private static async Task<売上詳細DisplayData> Load売上詳細Async(OverridedApplicationService app, int 売上SEQ, OperationContext context) {
+    private static async Task<売上詳細EditDto> Load売上詳細Async(OverridedApplicationService app, int 売上SEQ, OperationContext context) {
         var messages = new 売上詳細画面初期表示ParameterMessages([], new());
         var detail = await app.Execute売上詳細画面初期表示Async(new() { 売上SEQ = 売上SEQ }, messages, context);
         Assert.That(detail, Is.Not.Null, TestFailureMessage.Build("売上を読み込めませんでした。", context, messages));

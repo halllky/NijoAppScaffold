@@ -11,12 +11,12 @@ namespace MyApp;
 /// <summary>
 /// 一覧検索処理の戻り値の型
 /// </summary>
-public class LoadReturnType<TDisplayData> {
+public class LoadReturnType<TItem> {
     /// <summary>
     /// 検索結果のうち現在のページに表示されるもの
     /// </summary>
     [JsonPropertyName("currentPageItems")]
-    public IReadOnlyList<TDisplayData> CurrentPageItems { get; init; } = [];
+    public IReadOnlyList<TItem> CurrentPageItems { get; init; } = [];
     /// <summary>
     /// 検索結果のトータル件数（検索結果のうち現在のページ以外も含む）
     /// </summary>

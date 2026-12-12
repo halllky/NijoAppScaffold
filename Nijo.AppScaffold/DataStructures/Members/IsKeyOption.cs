@@ -21,8 +21,8 @@ internal sealed class IsKeyOption : NodeOption {
         {{IsQueryableOption.ATTRIBUTE_NAME}} のみが指定されたデータ構造のキーは、ビューにマッピングされる場合のみ指定可能。
 
         なお、{{IsQueryableOption.ATTRIBUTE_NAME}} のみが指定されたデータ構造のキーに依存する自動生成処理は無い。
-        DisplayDataの主キーアサイン関数にのみ影響する。
-        （カスタマイズ処理でURLとDisplayDataの間のデータのやり取りに使用する想定）
+        EditDtoの主キーアサイン関数にのみ影響する。
+        （カスタマイズ処理でURLとEditDtoの間のデータのやり取りに使用する想定）
         """;
 
     public override bool IsAvailable(NodeOptionTarget target) {

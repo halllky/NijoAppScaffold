@@ -63,6 +63,12 @@ public partial class 診療科マスタSearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 科長_氏名カナ { get; set; }
+    /// <summary>所属診療科</summary>
+    [NijoAttr.DbName("SHOZOKU")]
+    public List<所属診療科SearchResult> 科長_所属診療科 { get; set; } = new();
+    /// <summary>権限</summary>
+    [NijoAttr.DbName("AUTHORITY")]
+    public List<権限SearchResult> 科長_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]
     public DateOnly? 科長_退職日 { get; set; }

@@ -28,10 +28,6 @@ export type CommandModelType
 export type StructureModelType
   = never
 
-/** StructureModelの編集用データの種類の一覧 */
-export type StructureModelDisplayDataType
-  = never
-
 /** DataModelの種類の一覧を文字列として返します。 */
 export function getDataModelTypeList(): DataModelType[] {
   return [

@@ -8,29 +8,29 @@ import type * as Util from ".."
 import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
-//#region 構造体定義
-/** パスワード変更Parameterの構造体 */
-export type Structure = {
+//#region Dto
+/** パスワード変更ParameterのDto */
+export type Dto = {
   現在のパスワード: string | undefined
   新しいパスワード: string | undefined
   新しいパスワード_確認用: string | undefined
 }
-//#endregion 構造体定義
+//#endregion Dto
 
-//#region 構造体新規作成用関数
-/** パスワード変更Parameterの構造体の新しいインスタンスを作成します。 */
-export function createNewStructure(): Structure {
+//#region Dto新規作成用関数
+/** パスワード変更ParameterのDtoの新しいインスタンスを作成します。 */
+export function createNewDto(): Dto {
   return {
     現在のパスワード: undefined,
     新しいパスワード: undefined,
     新しいパスワード_確認用: undefined,
   }
 }
-//#endregion 構造体新規作成用関数
+//#endregion Dto新規作成用関数
 
-//#region 画面表示用データ
-/** パスワード変更Parameterの画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** パスワード変更ParameterのEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -51,15 +51,15 @@ export type DisplayData = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region 画面表示用データ新規作成用関数
-/** パスワード変更Parameterの画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** パスワード変更ParameterのEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -81,11 +81,11 @@ export function createNewDisplayData(): DisplayData {
     willBeDeleted: false,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -103,8 +103,8 @@ export function createNewDisplayData(): DisplayData {
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // パスワード変更Parameter の等価比較
@@ -119,7 +119,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqualパスワード変更Parameter(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqualパスワード変更Parameter(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.現在のパスワード, right.現在のパスワード)) return false;
     if (!equals('Word', left.新しいパスワード, right.新しいパスワード)) return false;
     if (!equals('Word', left.新しいパスワード_確認用, right.新しいパスワード_確認用)) return false;
@@ -141,7 +141,7 @@ export const metadata = {
     displayName: 'パスワード変更Parameter',
     members: ['現在のパスワード', '新しいパスワード', '新しいパスワード_確認用'],
   },
-  displayData: {
+  dto: {
     '現在のパスワード': {
       kind: 'value',
       parent: null,

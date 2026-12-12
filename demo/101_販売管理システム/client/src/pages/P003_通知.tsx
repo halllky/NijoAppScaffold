@@ -41,12 +41,12 @@ function P003_通知() {
   const reload = () => navigate({ pathname: location.pathname, search: location.search }, { replace: true })
 
   // 既読と未読の切り替えと、すべて既読は、取り消しが容易な操作なので確認を挟まない
-  const set既読 = async (row: 通知一覧.DisplayData, 既読: boolean) => {
-    const param = { ...通知既読設定Parameter.createNewDisplayData(), 通知ID: row.通知ID, 既読 }
+  const set既読 = async (row: 通知一覧.EditDto, 既読: boolean) => {
+    const param = { ...通知既読設定Parameter.createNewEditDto(), 通知ID: row.通知ID, 既読 }
     const result = await callOperationAsync('通知既読設定', param, { confirmed: true })
     if (result.type === 'error') setServerMessages(result.messages)
   }
-  const handleSet既読 = async (row: 通知一覧.DisplayData, 既読: boolean) => {
+  const handleSet既読 = async (row: 通知一覧.EditDto, 既読: boolean) => {
     await set既読(row, 既読)
     reload()
   }
@@ -81,13 +81,13 @@ function P003_通知() {
       )}
       defineSearchResultColumns={[() => [
         // リンクをたどったら既読にする。画面を移動するので、検索し直しは要らない
-        ReadOnlyColumn.link<通知一覧.DisplayData>(
+        ReadOnlyColumn.link<通知一覧.EditDto>(
           row => isアプリケーションの中のパス(row.リンク先) ? [{ text: '開く', to: row.リンク先 }] : [],
           { columnId: 'リンク', defaultWidth: 60, disableResizing: true, isFixed: true, onBeforeNavigate: row => set既読(row, true) }),
         // 未読かどうか。変えるのはグリッドの値ではなく通知の既読なので、読み取り専用のグリッドでも操作できるようにする
-        ReadOnlyColumn.checkBox<通知一覧.DisplayData>(row => !row.既読日時, (row, 未読) => handleSet既読(row, !未読), { columnId: '未読', header: '未読', enabledWhenReadOnly: true }),
-        ReadOnlyColumn.text<通知一覧.DisplayData>('日時', row => row.作成日時, { columnId: '作成日時', defaultWidth: 160 }),
-        ReadOnlyColumn.text<通知一覧.DisplayData>('本文', row => row.本文, { columnId: '本文', defaultWidth: 480, wrap: true }),
+        ReadOnlyColumn.checkBox<通知一覧.EditDto>(row => !row.既読日時, (row, 未読) => handleSet既読(row, !未読), { columnId: '未読', header: '未読', enabledWhenReadOnly: true }),
+        ReadOnlyColumn.text<通知一覧.EditDto>('日時', row => row.作成日時, { columnId: '作成日時', defaultWidth: 160 }),
+        ReadOnlyColumn.text<通知一覧.EditDto>('本文', row => row.本文, { columnId: '本文', defaultWidth: 480, wrap: true }),
       ], [location]]}
       searchResultGridProps={{
         getRowClassName,
@@ -138,6 +138,6 @@ function isアプリケーションの中のパス(path: string | null | undefin
 /**
  * 未読なら太字にする。
  */
-function getRowClassName(row: 通知一覧.DisplayData): string {
+function getRowClassName(row: 通知一覧.EditDto): string {
   return row.既読日時 ? '' : 'font-bold'
 }

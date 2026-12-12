@@ -45,9 +45,9 @@ export function getSortableMember(): SortableMember[] {
   ]
 }
 
-//#region 画面表示用データ
-/** 入荷一覧の画面表示用データ。 */
-export type DisplayData = {
+//#region EditDto
+/** 入荷一覧のEditDto。 */
+export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
    * GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
@@ -59,7 +59,7 @@ export type DisplayData = {
    */
   入荷ID?: string | null
   入荷日時?: string | null
-  担当者: 従業員Ref.RefTarget
+  担当者: 従業員Ref.Dto
   /**
    * 備考
    */
@@ -74,10 +74,10 @@ export type DisplayData = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion 画面表示用データ
+//#endregion EditDto
 
-//#region 他の集約から参照されるときの画面表示用オブジェクト
-//#endregion 他の集約から参照されるときの画面表示用オブジェクト
+//#region Dto
+//#endregion Dto
 
 //#endregion 型定義
 
@@ -103,9 +103,9 @@ export function createNewSearchCondition(): SearchCondition {
   }
 }
 
-//#region 画面表示用データ新規作成用関数
-/** 入荷一覧の画面表示用データの新しいインスタンスを作成します。 */
-export function createNewDisplayData(): DisplayData {
+//#region EditDto新規作成用関数
+/** 入荷一覧のEditDtoの新しいインスタンスを作成します。 */
+export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
     return [
@@ -121,7 +121,7 @@ export function createNewDisplayData(): DisplayData {
     instanceId: generateRandomUniqueId(),
     入荷ID: '',
     入荷日時: '',
-    担当者: 従業員Ref.createNewRefTarget(),
+    担当者: 従業員Ref.createNewDto(),
     備考: '',
     明細件数: '',
     入荷数量合計: '',
@@ -130,11 +130,11 @@ export function createNewDisplayData(): DisplayData {
     willBeDeleted: false,
   }
 }
-//#endregion 画面表示用データ新規作成用関数
+//#endregion EditDto新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つの画面表示用オブジェクトをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -152,8 +152,8 @@ export function createNewDisplayData(): DisplayData {
  * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの willBeChanged を自動的に変更することもできます。
  * @param option 比較ルールのオプション
  */
-export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.DisplayDataDeepEqualOption): boolean {
-  const compareFunction: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
+export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDeepEqualOption): boolean {
+  const compareFunction: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined> = option?.compareFunction ?? ((_, left, right, __?, ___?) => Object.is(left, right));
   let areEqual = true;
 
   // 入荷一覧 の等価比較
@@ -168,7 +168,7 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 
   // ------ 値比較関数 --------
 
-  function areEqual入荷一覧(left: DisplayData, right: DisplayData, equals: Exclude<Util.DisplayDataDeepEqualOption["compareFunction"], undefined>): boolean {
+  function areEqual入荷一覧(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
     if (!equals('Word', left.入荷ID, right.入荷ID)) return false;
     if (!equals('DateTime', left.入荷日時, right.入荷日時)) return false;
     if (!equals('Word', left.担当者?.従業員番号, right.担当者?.従業員番号)) return false;
@@ -182,8 +182,8 @@ export function deepEqual(left: DisplayData, right: DisplayData, option?: Util.D
 }
 //#endregion ディープイコール関数
 
-//#region 他の集約から参照されるときの画面表示用オブジェクトの新規作成関数
-//#endregion 他の集約から参照されるときの画面表示用オブジェクトの新規作成関数
+//#region Dto新規作成関数
+//#endregion Dto新規作成関数
 
 //#region メタデータ
 
@@ -200,7 +200,7 @@ export const metadata = {
     operationAccessRole: ['入荷担当'],
     members: ['入荷ID', '入荷日時', '担当者', '備考', '明細件数', '入荷数量合計'],
   },
-  displayData: {
+  dto: {
     '入荷ID': {
       kind: 'value',
       parent: null,

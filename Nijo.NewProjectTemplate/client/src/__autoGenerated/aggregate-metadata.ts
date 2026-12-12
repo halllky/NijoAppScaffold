@@ -12,8 +12,8 @@ export namespace AggregateMetadata {
   export type Entry = {
     /** ルート集約自身のメタデータ */
     root: Root
-    /** 画面表示用データのメタデータ */
-    displayData?: Table
+    /** Dto と EditDto のメタデータ。両者はメンバーの構成が同じなので共通 */
+    dto?: Table
     /** 検索条件の絞り込み条件のメタデータ。キーは絞り込み条件のプロパティ名を除いたパス */
     searchCondition?: Table
   }

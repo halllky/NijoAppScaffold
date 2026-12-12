@@ -6,18 +6,22 @@ sidebar_position: 3
 # 構造体（IsStored も IsQueryable も指定しないデータ構造）
 
 サーバーとクライアントで共有するデータ構造を定義します。
-DB 永続化やキーは不要で、**単純なデータクラスとして C# と TypeScript の定義だけを生成**します。
+DB への永続化やキーは不要で、**C# と TypeScript のデータクラスだけを生成**します。
 
 スキーマ定義ファイル (`nijo.xml`) での指定方法: `DataStructures` セクションのルート集約に `IsStored` も `IsQueryable` も指定しません。
 
 ## 自動生成されるモジュール
 
-| モジュール                                  | 説明                                                           |
-| ------------------------------------------- | -------------------------------------------------------------- |
-| C# クラス                                   | `{PhysicalName}` クラス（サフィックスなし）                    |
-| TypeScript 型                               | `{PhysicalName}` 型                                            |
-| TypeScript ファクトリ関数                   | `createNew{PhysicalName}()`                                    |
-| StructureDisplayData（コマンドの引数時）    | [StructureDisplayData](./020331_DisplayData.md)                |
+構造体からは、どこから参照されているかに関係なく、次のものが常に生成されます（理由は [Dto と EditDto](../020340_DtoAndEditDto.md) を参照）。
+
+| モジュール       | C#                            | TypeScript                                          |
+| ---------------- | ----------------------------- | --------------------------------------------------- |
+| Dto              | `{Name}Dto` クラス            | `Dto` 型、`createNewDto()` 関数                     |
+| EditDto          | `{Name}EditDto` クラス        | `EditDto` 型、`createNewEditDto()` 関数、`deepEqual` 関数 |
+| メッセージ       | `{Name}Messages` クラス       | -                                                   |
+| メタデータ       | -                             | `metadata` 定数                                     |
+
+Child, Children のクラスは `{子の名前}Dto`, `{子の名前}EditDto` の形で生成されます。
 
 ## IsStored, IsQueryable 属性を指定する場合との使い分け
 
@@ -42,9 +46,8 @@ DB 永続化やキーは不要で、**単純なデータクラスとして C# �
 <!-- ネストした構造（Child / Children も使用可能） -->
 <OrderForm DisplayName="受注フォーム">
   <OrderDate  IsNotNull="true" DisplayName="受注日" />
-  <CustomerId IsNotNull="true" DisplayName="得意先コード" />
+  <Customer   Type="ref-to:Customer" RefToObject="Dto" DisplayName="得意先" />
   <Details Type="children" DisplayName="明細">
-    <LineNo    IsKey="true"    DisplayName="行番号" />
     <ProductId IsNotNull="true" DisplayName="商品コード" />
     <Quantity  IsNotNull="true" DisplayName="数量" />
   </Details>
@@ -54,57 +57,40 @@ DB 永続化やキーは不要で、**単純なデータクラスとして C# �
 ## 生成される C# クラス
 
 ```csharp
-public partial class OrderForm {
-    public DateTime? OrderDate  { get; set; }
-    public string?   CustomerId { get; set; }
-    public List<OrderFormDetails>? Details { get; set; }
+// Dto: データだけ
+public partial class OrderFormDto {
+    public DateTime? OrderDate { get; set; }
+    public CustomerDto Customer { get; set; } = new();
+    public List<DetailsDto> Details { get; set; } = new();
 }
 
-public partial class OrderFormDetails {
-    public int?    LineNo    { get; set; }
-    public string? ProductId { get; set; }
-    public int?    Quantity  { get; set; }
+// EditDto: データに加えて、画面で編集するための状態を持つ
+public partial class OrderFormEditDto {
+    public string InstanceId { get; set; } = Guid.NewGuid().ToString();
+    public DateTime? OrderDate { get; set; }
+    public CustomerDto Customer { get; set; } = new();
+    public List<DetailsEditDto> Details { get; set; } = new();
+    public bool ExistsInDatabase { get; set; }
+    public bool WillBeChanged { get; set; }
+    public bool WillBeDeleted { get; set; }
 }
 ```
 
-クラス名にサフィックスはつきません（`OrderForm` のまま）。
-Children の子クラスは `{親名}{Children名}` の形で生成されます。
+外部参照のメンバーの型は、`RefToObject` 属性の指定だけで決まります。
+上の例では `RefToObject="Dto"` なので、Dto でも EditDto でも `CustomerDto` になります。
 
-## 生成される TypeScript 型・ファクトリ関数
+## コマンドの引数・戻り値にする場合
 
-```typescript
-export type OrderForm = {
-  orderDate?:  string
-  customerId?: string
-  details?:    OrderFormDetails[]
-}
+コマンドの `Parameter`, `ReturnValue` 属性に `構造体名:Dto` または `構造体名:EditDto` と書きます。
+画面のフォームから呼ぶコマンドなら EditDto を、外部システムやバッチから呼ぶコマンドなら Dto を選びます。
 
-export type OrderFormDetails = {
-  lineNo?:    number
-  productId?: string
-  quantity?:  number
-}
-
-// ファクトリ関数：型安全に新規オブジェクトを作成
-export const createNewOrderForm = (): OrderForm => ({
-  orderDate:  undefined,
-  customerId: undefined,
-  details:    [],
-})
-```
-
-`createNew{Name}()` 関数は、すべてのフィールドが初期化された空のオブジェクトを返します。
-TypeScript で新規フォームデータを作成するときに使います。
-
-## 構造体をコマンドの引数にする場合
-
-構造体をコマンドの引数として使用すると、単純なクラスではなく `{Name}DisplayData` が生成されます。
-`DisplayData` には画面編集のための削除フラグや変更管理の仕組みが追加されています。
-
-詳細は [StructureDisplayData](./020331_DisplayData.md) を参照してください。
+詳細は [引数・戻り値の型定義](../../020500_Commands/020501_Parameters.md) を参照してください。
 
 ## 制約
 
-- キー（`IsKey`）は指定できますが、DB キー制約としては機能しません
-- `ref-to` は使用可能ですが、外部キー制約は生成されません
-- 再帰定義（自己参照）はサポートされていません
+- キー（`IsKey`）は指定できますが、DB のキー制約としては機能しません
+- 外部参照（`ref-to`）には `RefToObject` 属性が必須です。外部キー制約は生成されません
+- 構造体の子孫（Child, Children）は参照できません。参照できるのはルートだけです
+- 外部参照を循環させることはできません
+
+各制約の理由は [外部参照のルール](../020350_RefRules.md) を参照してください。
