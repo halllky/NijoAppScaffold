@@ -25,7 +25,7 @@ public abstract class ValidatedCommand {
 
     /// <summary>
     /// 検証のときに渡された、検証エラーの書き込み先。
-    /// このコマンドで起きたことが分かっているエラーを、検証エラーと同じ場所に書き込むために使えます。
+    /// 原因がこのコマンドだと分かっているエラー（まとめて保存したときの失敗など）を、検証エラーと同じ場所に書き込むために使えます。
     /// </summary>
     public IMessageSetter ErrorDestination { get; }
 

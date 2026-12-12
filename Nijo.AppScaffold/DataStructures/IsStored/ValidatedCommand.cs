@@ -54,7 +54,7 @@ internal static class ValidatedCommand {
 
                     /// <summary>
                     /// 検証のときに渡された、検証エラーの書き込み先。
-                    /// このコマンドで起きたことが分かっているエラーを、検証エラーと同じ場所に書き込むために使えます。
+                    /// 原因がこのコマンドだと分かっているエラー（まとめて保存したときの失敗など）を、検証エラーと同じ場所に書き込むために使えます。
                     /// </summary>
                     public {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} ErrorDestination { get; }
 
@@ -224,7 +224,7 @@ internal static class ValidatedCommand {
 
     /// <summary>
     /// TryValidate メソッドの末尾の、検証結果に応じて検証済みコマンドを返す部分をレンダリングします。
-    /// <see cref="RenderBeginTryValidate"/> の後に置くこと。
+    /// 同じメソッドの中で <see cref="RenderBeginTryValidate"/> の後に置くこと。out 引数 validated がスコープに存在する前提。
     /// </summary>
     /// <param name="implConstructorArgs">実装クラスのコンストラクタの引数。検証時点の値を固定する式を含む。</param>
     internal static string RenderReturnFromTryValidate(string implConstructorArgs) {

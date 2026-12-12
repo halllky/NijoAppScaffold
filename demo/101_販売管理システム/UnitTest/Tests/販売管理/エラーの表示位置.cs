@@ -18,7 +18,7 @@ partial class DB接続あり_更新あり {
         var context = new OperationContext { ValidationOnly = true };
         var detail = await Load売上詳細Async(request.Value, sales.売上SEQ!.Value, context);
 
-        // 保存するデータでは既存の明細の後ろに並ぶ明細を、画面では先頭に置く
+        // 画面の先頭に明細を追加する。保存するコマンドでは、追加した明細は既存の明細の後ろに並ぶので、画面とコマンドで行の位置が食い違う
         detail.売上明細.Insert(0, new() {
             商品 = detail.売上明細[0].商品,
             区分 = 売上明細区分.売上,

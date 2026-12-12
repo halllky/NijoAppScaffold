@@ -227,6 +227,7 @@ partial class OverridedApplicationService {
             error.売上総額_税込.MoveTo(rowMessages.売上総額_税込_手修正);
             error.MoveTo(rowMessages);
         }
+        // 残り（ヘッダの項目や、楽観排他など売上全体に対するエラー）は、画面の同じ名前の項目と画面全体へ移す
         errors.MoveTo(messages);
 
         foreach (var (commandIndex, rowIndex) in addedRows) {

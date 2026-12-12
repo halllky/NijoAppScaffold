@@ -228,7 +228,7 @@ namespace Nijo.Parts.CSharp {
                                         }
                                         current = child;
                                     }
-                                    // メッセージを移した後は、ルートなど、メッセージの無い項目が残ることがある
+                                    // メッセージを移した後は、メッセージの無い項目（ルートなど）が残ることがあるので、子孫にもメッセージが無ければ見つからなかったものとして扱う
                                     return current.DescendantsAndSelf().Any(n => n.Errors.Count > 0 || n.Warns.Count > 0 || n.Infos.Count > 0)
                                         ? current
                                         : null;

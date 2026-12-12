@@ -255,10 +255,6 @@ internal class MessageContainerのテスト {
         Assert.That((string)付属品Json["children"]!["7"]!["children"]!["数量"]!["warn"]![0]!, Is.EqualTo("数量が標準的ではありません。"));
     }
 
-    /// <summary>
-    /// メッセージの木構造を、確認しやすいように JSON に変換する。
-    /// 各要素はメッセージがある種類（error, warn, info）と、子要素（children）だけを持つ。
-    /// </summary>
     #region 子の項目
     [Test]
     public void Childで型のメンバーに無い名前の項目を指せること() {
@@ -377,6 +373,10 @@ internal class MessageContainerのテスト {
     #endregion 移動
 
 
+    /// <summary>
+    /// メッセージの木構造を、確認しやすいように JSON に変換する。
+    /// 各要素はメッセージがある種類（error, warn, info）と、子要素（children）だけを持つ。
+    /// </summary>
     private static JsonObject ToJsonObject(IReadOnlyMessageContainer messageContainer) {
         var result = new JsonObject();
         if (messageContainer.Errors.Any()) result["error"] = new JsonArray([.. messageContainer.Errors.Select(x => JsonValue.Create(x))]);

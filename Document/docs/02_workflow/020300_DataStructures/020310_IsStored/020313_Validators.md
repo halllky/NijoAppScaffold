@@ -182,7 +182,7 @@ if (totalQty > 9999) {
 if (validated == null || messages.HasError()) return;
 ```
 
-手動のチェックのエラーは `TryValidate()` の戻り値と検証済みコマンドの有無に影響しません。保存を止めるには `messages.HasError()` を確認してください。
+`TryValidate()` の外（呼び出しの前後）で書き込んだエラーは、`TryValidate()` の戻り値と検証済みコマンドの有無に影響しません。保存を止めるには `messages.HasError()` を確認してください。
 
 ### カスタム属性による検証
 

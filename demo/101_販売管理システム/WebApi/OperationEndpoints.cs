@@ -232,7 +232,7 @@ public static class OperationEndpoints {
         var children = new JsonObject();
         foreach (var child in messageContainer.Children) {
             var childJson = ToJsonObject(child.Value);
-            // 画面側は項目の位置を名前を「.」でつないだ文字列で扱うので、名前に含まれる「.」は全角にする
+            // 画面側では項目の位置を、各項目の名前を「.」でつないだ文字列で表すので、名前に含まれる「.」は全角の「．」にする
             if (childJson != null) children[child.Key.Replace('.', '．')] = childJson;
         }
         if (children.Count > 0) result["children"] = children;

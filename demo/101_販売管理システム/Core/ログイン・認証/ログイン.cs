@@ -116,7 +116,7 @@ partial class OverridedApplicationService {
         employee.パスワード = passwordHash.Hash;
         employee.SALT = passwordHash.Salt;
 
-        // ログインには影響させないので、エラーの内容は利用者に見せずに捨てる
+        // 保存し直せなくてもログインは続けるので、エラーは利用者に見せず、警告のログだけを出す
         var errors = new MessageSetter([], new MessageContainer());
         if (!employee.TryValidate(errors, out var validated)
             || !(await DbContext.TrySaveAsync(validated, errors)).Success) {

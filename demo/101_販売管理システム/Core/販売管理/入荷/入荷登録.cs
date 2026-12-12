@@ -68,7 +68,7 @@ partial class OverridedApplicationService {
     }
 
     /// <summary>
-    /// 入荷明細のコマンドを検証し、検証エラーを画面の入荷商品一覧の行に書き込みます。
+    /// 入荷明細のコマンドを検証し、検証エラーを画面の入荷商品一覧の行に書き込みます。入荷数量と残数量のエラーは、画面の数量に書き込みます。
     /// </summary>
     private static bool TryValidate入荷明細(
         ISaveCommand<ValidatedCommand<入荷明細UpdateCommand>> command,

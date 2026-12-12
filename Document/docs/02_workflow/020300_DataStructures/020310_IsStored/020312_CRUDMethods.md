@@ -182,7 +182,7 @@ bool TryValidate(IMessageSetter destination, out ValidatedCommand<売上UpdateCo
 - 戻り値: この検証でエラーが書き込まれなければ true。`destination` に元から入っていたエラーの影響は受けません。
 
 検証済みコマンドは検証時点の値を保持します。検証後にコマンドを書き換えても保存される内容は変わりません。コマンド自身の状態は検証で変更されません。
-検証済みコマンドは書き込み先も覚えていて、`ErrorDestination` で参照できます。
+検証済みコマンドは検証エラーの書き込み先も覚えています（`ErrorDestination`）。まとめて保存して失敗したときは、原因のコマンドのこの書き込み先にエラーが書き込まれます。
 
 ### 書き込み先の選び方
 
@@ -210,7 +210,9 @@ message.As<入荷明細SaveCommandMessages>().入荷数量.MoveTo(message.数量
 ```csharp
 var errors = messages.Child($"売上({param.売上SEQ})").As<売上SaveCommandMessages>();
 command.TryValidate(errors, out var validated);
+// 行ごとに、コマンドの明細の位置から画面の明細の位置へ移す（commandIndex と rowIndex の対応は画面の作りによる）
 errors.売上明細[commandIndex].MoveTo(messages.売上明細[rowIndex]);
+// 残り（ヘッダの項目や、コマンド全体に対するエラー）は、画面の同じ名前の項目へ移す
 errors.MoveTo(messages);
 ```
 
@@ -279,6 +281,8 @@ EF Core が既定で Error レベルで出力する DB エラーのログは `Ov
 | 1件だけ保存する | 引数の `messages` |
 | 複数件をまとめて保存し、失敗の原因のコマンドが1つに特定できる | そのコマンドの `ErrorDestination`（検証エラーの書き込み先） |
 | 複数件をまとめて保存し、失敗の原因のコマンドが特定できない | 引数の `messages` |
+
+同時に保存するコマンドの中でキーが重複した場合は、後ろにあるコマンドの書き込み先に書き込みます。
 
 エラーメッセージは項目ごとではなく、コマンド全体に対するものとして書き込まれます。キー重複を項目ごとに見せたいなどの場合は、検証の際に独自に確認してください。
 
