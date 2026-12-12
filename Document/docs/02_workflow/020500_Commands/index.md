@@ -66,20 +66,14 @@ protected override async Task OnExecute受注登録Async(
     // IsStored 属性が指定されたデータ構造のコマンドを作成して検証する
     var command = DbContext.StartCreatingOrder();
     command.OrderDate = param.OrderDate;
-    if (!command.TryValidate(out var validated, out var errors)) {
-        errors.CopyTo(messages);
-        return;
-    }
+    if (!command.TryValidate(messages, out var validated)) return;
     if (context.ValidationOnly) return;
 
     // トランザクションの範囲を明示して保存する
     await using var transaction = await DbContext.Database.BeginTransactionAsync();
 
-    var result = await DbContext.TrySaveAsync(validated);
-    if (!result.Success) {
-        result.Errors.CopyTo(messages);
-        return;
-    }
+    var result = await DbContext.TrySaveAsync(validated, messages);
+    if (!result.Success) return;
 
     await transaction.CommitAsync();
 }

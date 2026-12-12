@@ -17,13 +17,13 @@ partial class DB接続あり_更新あり {
         var 確定する = await 一時保存Async(app, "確定する.txt");
 
         await using (var tran = await app.BeginTransactionAsync()) {
-            var result = await Save入荷Async(app, "IN-1", 取り消される);
-            Assert.That(result.Success, Is.True, string.Join(", ", result.Errors.GetAllMessages()));
+            var (result, messages) = await Save入荷Async(app, "IN-1", 取り消される);
+            Assert.That(result.Success, Is.True, string.Join(", ", messages.GetAllMessages()));
             // コミットせずに終わる
         }
         await using (var tran = await app.BeginTransactionAsync()) {
-            var result = await Save入荷Async(app, "IN-2", 確定する);
-            Assert.That(result.Success, Is.True, string.Join(", ", result.Errors.GetAllMessages()));
+            var (result, messages) = await Save入荷Async(app, "IN-2", 確定する);
+            Assert.That(result.Success, Is.True, string.Join(", ", messages.GetAllMessages()));
             await tran.CommitAsync();
         }
 
@@ -41,7 +41,7 @@ partial class DB接続あり_更新あり {
         await using var request = await NewRequestAsAsync(scope, "USER_A");
         await using var tran = await request.Value.BeginTransactionAsync();
         foreach (var 識別子 in new[] { 他人のファイル, "NOT_EXISTS" }) {
-            var result = await Save入荷Async(request.Value, $"IN-{識別子}", 識別子);
+            var (result, messages) = await Save入荷Async(request.Value, $"IN-{識別子}", 識別子);
             Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.AttachmentNotAvailable), 識別子);
         }
     }
@@ -61,8 +61,8 @@ partial class DB接続あり_更新あり {
 
         await using var request = await NewRequestAsAsync(scope, "USER_A");
         await using (var tran = await request.Value.BeginTransactionAsync()) {
-            var result = await Save入荷Async(request.Value, "IN-1", 確定済み, 参照なし);
-            Assert.That(result.Success, Is.True, string.Join(", ", result.Errors.GetAllMessages()));
+            var (result, messages) = await Save入荷Async(request.Value, "IN-1", 確定済み, 参照なし);
+            Assert.That(result.Success, Is.True, string.Join(", ", messages.GetAllMessages()));
             await tran.CommitAsync();
         }
 
@@ -88,8 +88,8 @@ partial class DB接続あり_更新あり {
         var 再び参照された = await 一時保存Async(app, "再び参照された.txt");
         var 古い参照なし = await 一時保存Async(app, "古い参照なし.txt");
         await using (var tran = await app.BeginTransactionAsync()) {
-            var result = await Save入荷Async(app, "IN-1", 参照されている, 再び参照された);
-            Assert.That(result.Success, Is.True, string.Join(", ", result.Errors.GetAllMessages()));
+            var (result, messages) = await Save入荷Async(app, "IN-1", 参照されている, 再び参照された);
+            Assert.That(result.Success, Is.True, string.Join(", ", messages.GetAllMessages()));
             await tran.CommitAsync();
         }
 
@@ -123,7 +123,8 @@ partial class DB接続あり_更新あり {
     /// <summary>
     /// 指定したファイルを添付書類にもつ入荷を、USER_A の担当で新規登録する。トランザクションの中で呼ぶ。
     /// </summary>
-    private static async Task<SaveResult> Save入荷Async(OverridedApplicationService app, string 入荷ID, params string[] 識別子一覧) {
+    /// <returns>保存の結果と、保存できなかった場合のエラーメッセージ</returns>
+    private static async Task<(SaveResult Result, MessageSetter Messages)> Save入荷Async(OverridedApplicationService app, string 入荷ID, params string[] 識別子一覧) {
         var command = app.DbContext.StartCreating入荷();
         command.入荷ID = 入荷ID;
         command.入荷日時 = app.CurrentTime;
@@ -133,10 +134,9 @@ partial class DB接続あり_更新あり {
             ファイル = new() { 識別子 = 識別子 },
             備考 = null,
         }).ToList();
-        if (!command.TryValidate(out var validated, out var errors)) {
-            throw new InvalidOperationException(string.Join(", ", errors.GetAllMessages()));
-        }
-        return await app.DbContext.TrySaveAsync(validated);
+        var messages = SaveResultAssertion.CreateMessages();
+        var result = await app.DbContext.TrySaveAsync(command.AssertValid(), messages);
+        return (result, messages);
     }
 
     private static async Task<添付ファイルの状態?> Get状態Async(OverridedApplicationService app, string 識別子) {

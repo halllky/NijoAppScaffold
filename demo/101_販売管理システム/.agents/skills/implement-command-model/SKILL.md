@@ -56,9 +56,11 @@ description: nijo.xml で として定義した処理を C# で実装・修正�
 
 決まりは標準仕様書「更新」の「保存の処理」に従う。
 
-- 検証は `command.TryValidate(messages, out var validated)` と書く。エラーは同名のパスにそのまま書き込まれるので、階層が違うときは対応する階層（例: `messages.明細名[i]`）を渡す。
-- 項目名を読み替えて書き込みたいときや、画面に返さずにエラーの内容を見たいときだけ、 `TryValidate(out var validated, out var errors)` を使う。この場合は `errors.CopyTo(...)` などでエラーを渡し忘れないこと。
-- 保存の結果は `result.Success` で確かめ、失敗していれば `result.Errors.CopyTo(messages)` を呼んで抜ける。
+- 検証は `command.TryValidate(書き込み先, out var validated)` と書く。エラーは書き込み先の下の同名のパスに書き込まれる。書き込み先は、標準仕様書「エラーとメッセージ」の「データモデルの入力チェックのエラーの位置」に従い、画面を見て、利用者に最も自然な位置を選ぶ。
+  - 階層が違うだけなら、対応する階層（例: `messages.明細名[i]`）を渡す。
+  - 項目名が違うなら、検証の後で `messages.As<{データモデル名}SaveCommandMessages>().項目名.MoveTo(messages.画面の項目名)` で移す。
+  - 明細の並びが違うなど形が大きく違うなら、`messages.Child("集約名(キー)")` に書き込み、行ごとに画面の行へ `MoveTo` で移す。
+- 保存は `DbContext.TrySaveAsync(検証済みコマンド, messages)` と書き、`result.Success` で確かめて、失敗していれば抜ける。エラーは保存の処理が書き込む。
 - 複数件はループの後でまとめて `TrySaveAsync` に渡す。
 - 更新・削除では、画面が読み込んだ時点のバージョンを引数から受け取って `{データモデル名}KeyWithVersion` に渡し、`LoadForEdit{データモデル名}Async` または `LoadForEdit{データモデル名}ManyAsync` で読み込む。
 - 画面で編集された行ではないなど、画面が読み込んだ時点のバージョンが無い場合だけ、`LoadLatestForEdit{データモデル名}Async`（キーで1件）または `LoadLatestForEdit{データモデル名}WhereAsync`（任意の条件）で読み込む。この場合は読み込んだ時点のバージョンで排他をかける。
@@ -69,9 +71,8 @@ description: nijo.xml で として定義した処理を C# で実装・修正�
 
 ```csharp
 await using var tran = await BeginTransactionAsync();
-var result = await DbContext.TrySaveAsync(command);
+var result = await DbContext.TrySaveAsync(validated, messages);
 if (!result.Success) { // コミットせずに抜ければ、DB はロールバックされ、予約した外部更新も実行されない
-    result.Errors.CopyTo(messages);
     return; // 戻り値のあるコマンドでは return null;
 }
 await tran.CommitAsync();

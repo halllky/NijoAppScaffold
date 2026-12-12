@@ -70,9 +70,8 @@ partial class OverridedApplicationService {
 
         await using var tran = await BeginTransactionAsync();
 
-        var result = await DbContext.TrySaveAsync(validated);
+        var result = await DbContext.TrySaveAsync(validated, messages);
         if (!result.Success) {
-            result.Errors.CopyTo(messages);
             return null;
         }
 
@@ -117,8 +116,10 @@ partial class OverridedApplicationService {
         employee.パスワード = passwordHash.Hash;
         employee.SALT = passwordHash.Salt;
 
-        if (!employee.TryValidate(out var validated, out _)
-            || !(await DbContext.TrySaveAsync(validated)).Success) {
+        // ログインには影響させないので、エラーの内容は利用者に見せずに捨てる
+        var errors = new MessageSetter([], new MessageContainer());
+        if (!employee.TryValidate(errors, out var validated)
+            || !(await DbContext.TrySaveAsync(validated, errors)).Success) {
             Log.LogWarning("パスワードを現在の方式で保存し直せませんでした。従業員番号: {EmployeeNumber}", employeeNumber);
         }
     }

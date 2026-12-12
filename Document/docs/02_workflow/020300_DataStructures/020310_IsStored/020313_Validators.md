@@ -163,25 +163,26 @@ partial class OverridedDbContext {
 
 ## カスタムバリデーション
 
-スキーマ定義では表現できない複雑なバリデーションは、`TryValidate()` が返すメッセージコンテナに追記する形で手動実装します。
+スキーマ定義では表現できない複雑なバリデーションは、`TryValidate()` の前後で、エラーを見せたい項目に直接書き込む形で手動実装します。
 
 ```csharp
-command.TryValidate(out var validated, out var errors);
+command.TryValidate(messages, out var validated);
 
 // 受注日が未来日でないかチェック
 if (command.OrderDate > DateTime.Today) {
-    errors.OrderDate.AddError("受注日に未来日は指定できません。");
+    messages.OrderDate.AddError("受注日に未来日は指定できません。");
 }
 
 // 明細の合計数量チェック
 var totalQty = command.OrderDetails.Sum(d => d.Quantity) ?? 0;
 if (totalQty > 9999) {
-    errors.AddError("合計数量が上限を超えています。");
+    messages.AddError("合計数量が上限を超えています。");
 }
 
-errors.CopyTo(messages);
 if (validated == null || messages.HasError()) return;
 ```
+
+手動のチェックのエラーは `TryValidate()` の戻り値と検証済みコマンドの有無に影響しません。保存を止めるには `messages.HasError()` を確認してください。
 
 ### カスタム属性による検証
 

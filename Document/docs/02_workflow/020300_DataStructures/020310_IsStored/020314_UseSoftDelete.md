@@ -81,19 +81,13 @@ var loaded = await DbContext.LoadForEditOrderAsync(new OrderKeyWithVersion(origi
 });
 if (loaded == null) { ... }
 
-if (!loaded.ToDeleteCommand().TryValidate(out var validated, out var errors)) {
-    errors.CopyTo(messages);
-    return;
-}
+if (!loaded.ToDeleteCommand().TryValidate(messages, out var validated)) return;
 if (context.ValidationOnly) return;
 
 await using var tran = await DbContext.Database.BeginTransactionAsync();
 
-var result = await DbContext.TrySaveAsync(validated);
-if (!result.Success) {
-    result.Errors.CopyTo(messages);
-    return;
-}
+var result = await DbContext.TrySaveAsync(validated, messages);
+if (!result.Success) return;
 
 await tran.CommitAsync();
 ```

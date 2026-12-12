@@ -206,23 +206,40 @@ partial class OverridedApplicationService {
             });
         }
 
-        command.TryValidate(out var validated, out var errors);
-        foreach (var (commandIndex, _) in addedRows) {
-            var detail = command.売上明細[commandIndex];
+        // コマンドの明細の並び（既存の明細、追加した明細の順）は画面と違うので、
+        // 検証エラーはいったん画面に無い場所に書き込んでから、画面の同じ明細の行へ移す
+        var errors = messages.Child($"売上({param.売上SEQ})").As<売上SaveCommandMessages>();
+        command.TryValidate(errors, out var validated);
+        var addedRowIndexes = addedRows.ToDictionary(x => x.CommandIndex, x => x.RowIndex);
+        for (var commandIndex = 0; commandIndex < command.売上明細.Count; commandIndex++) {
+            if (!addedRowIndexes.TryGetValue(commandIndex, out var rowIndex)) {
+                var 明細ID = command.売上明細[commandIndex].明細ID;
+                rowIndex = param.売上明細.FindIndex(x => x.ExistsInDatabase && x.明細ID == 明細ID);
+            }
             var error = errors.売上明細[commandIndex];
+            if (rowIndex == -1) {
+                // 画面に無い明細（画面を表示した後に追加されたものなど）は、明細全体のエラーとして見せる
+                error.MoveTo(messages.売上明細);
+                continue;
+            }
+            // 金額を利用者が入力できるのは手修正の列だけなので、金額のエラーはそこに出す
+            var rowMessages = messages.売上明細[rowIndex];
+            error.売上総額_税込.MoveTo(rowMessages.売上総額_税込_手修正);
+            error.MoveTo(rowMessages);
+        }
+        errors.MoveTo(messages);
+
+        foreach (var (commandIndex, rowIndex) in addedRows) {
+            var detail = command.売上明細[commandIndex];
+            var amountMessages = messages.売上明細[rowIndex].売上総額_税込_手修正;
 
             // 金額は、売上なら0以上、取消なら0以下
             if (detail.区分 == 売上明細区分.売上 && detail.売上総額_税込 < 0) {
-                error.売上総額_税込.AddError(MSG_DEMO101.SalesAmountNegativeError());
+                amountMessages.AddError(MSG_DEMO101.SalesAmountNegativeError());
             }
             if (detail.区分 == 売上明細区分.取消 && detail.売上総額_税込 > 0) {
-                error.売上総額_税込.AddError(MSG_DEMO101.CancelAmountPositiveError());
+                amountMessages.AddError(MSG_DEMO101.CancelAmountPositiveError());
             }
-        }
-
-        errors.CopyTo(messages);
-        foreach (var (commandIndex, rowIndex) in addedRows) {
-            errors.売上明細[commandIndex].CopyTo(messages.売上明細[rowIndex]);
         }
 
         // 入荷明細の残数量更新
@@ -243,15 +260,13 @@ partial class OverridedApplicationService {
         // 保存処理
         await using var tran = await BeginTransactionAsync();
 
-        var updateResult = await DbContext.TrySaveAsync(validated);
+        var updateResult = await DbContext.TrySaveAsync(validated, messages);
         if (!updateResult.Success) {
-            updateResult.Errors.CopyTo(messages);
             return;
         }
 
-        var stockResult = await DbContext.TrySaveAsync(stockCommands);
+        var stockResult = await DbContext.TrySaveAsync(stockCommands, messages);
         if (!stockResult.Success) {
-            stockResult.Errors.CopyTo(messages);
             return;
         }
         await Notify在庫数量Async(stockResult.Updated.Select(x => x.商品?.商品SEQ));

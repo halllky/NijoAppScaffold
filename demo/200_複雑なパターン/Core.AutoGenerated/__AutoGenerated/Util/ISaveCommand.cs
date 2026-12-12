@@ -13,20 +13,22 @@ namespace MyApp;
 /// 集約の種類を問わずにコマンドを扱う共通処理を書くときに使う。
 /// </summary>
 /// <typeparam name="TValidated">検証済みコマンドの型</typeparam>
-/// <typeparam name="TMessages">検証エラーのメッセージの入れ物の型</typeparam>
-public interface ISaveCommand<TValidated, TMessages>
-    where TValidated : ValidatedCommand
-    where TMessages : MessageSetter {
+public interface ISaveCommand<TValidated> where TValidated : ValidatedCommand {
 
     /// <summary>
     /// このコマンドの現在の値を検証します。このコマンドの状態は変更しません。
     /// 必須チェックなどスキーマ定義から自動生成されるチェックと、楽観排他のバージョンの食い違いのチェックが行なわれます。
     /// </summary>
+    /// <param name="destination">
+    /// 検証エラーの書き込み先。このコマンドの各項目のエラーは、この項目の下の、コマンドと同じ名前のパスに書き込まれます。
+    /// </param>
     /// <param name="validated">
     /// エラーが無い場合のみ、現時点の値を固定した検証済みコマンド。
     /// 以降にこのコマンドを書き換えても影響を受けない。
     /// </param>
-    /// <param name="errors">検証エラー。エラーが無い場合は空。</param>
-    /// <returns>エラーが無ければ true</returns>
-    bool TryValidate([NotNullWhen(true)] out TValidated? validated, out TMessages errors);
+    /// <returns>
+    /// この検証でエラーが書き込まれなければ true。
+    /// <paramref name="destination"/> に元から入っていたエラーの影響は受けません。
+    /// </returns>
+    bool TryValidate(IMessageSetter destination, [NotNullWhen(true)] out TValidated? validated);
 }

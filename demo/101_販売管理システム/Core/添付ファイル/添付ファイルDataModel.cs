@@ -45,16 +45,18 @@ partial class OverridedApplicationService {
             command.種類 = string.IsNullOrWhiteSpace(種類) ? "application/octet-stream" : 種類;
             command.状態 = 添付ファイルの状態.一時保存;
 
-            if (!command.TryValidate(out var validated, out var errors)) {
+            var errors = new MessageSetter([], new MessageContainer());
+
+            if (!command.TryValidate(errors, out var validated)) {
                 foreach (var message in errors.GetAllMessages()) messages.AddError(message);
                 await 添付ファイル保存先.DeleteAsync(識別子, CancellationToken.None);
                 return null;
             }
 
             await using var tran = await BeginTransactionAsync();
-            var result = await DbContext.TrySaveAsync(validated);
+            var result = await DbContext.TrySaveAsync(validated, errors);
             if (!result.Success) {
-                foreach (var message in result.Errors.GetAllMessages()) messages.AddError(message);
+                foreach (var message in errors.GetAllMessages()) messages.AddError(message);
                 await 添付ファイル保存先.DeleteAsync(識別子, CancellationToken.None);
                 return null;
             }

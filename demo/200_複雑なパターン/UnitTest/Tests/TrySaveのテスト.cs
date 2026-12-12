@@ -23,13 +23,13 @@ partial class DB接続あり_更新あり {
     public async Task 読み込んだ時点のバージョンを期待するバージョンにして単数を読み込める() {
         var db = TestUtilImpl.Instance.CreateScope(nameof(読み込んだ時点のバージョンを期待するバージョンにして単数を読み込める)).App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
-        (await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C1").AssertValid());
         await db.機器分類マスタDbSet.ExecuteUpdateAsync(x => x.SetProperty(e => e.Version, 5));
 
         var loaded = await db.LoadLatestForEdit機器分類マスタAsync(new() { 機器分類ID = "C1" });
         loaded!.機器分類名 = "更新";
 
-        (await db.TrySaveAsync(loaded.AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(loaded.AssertValid());
     }
 
     [Test]
@@ -44,7 +44,7 @@ partial class DB接続あり_更新あり {
         // 1回のSQLあたりのキーの数の上限である100件を超える件数を用意する
         const int COUNT = 230;
         await using (var tran = await db.Database.BeginTransactionAsync()) {
-            (await db.TrySaveAsync(Enumerable.Range(0, COUNT).Select(i => Create機器分類(db, $"C{i}").AssertValid()).ToArray())).AssertSucceeded();
+            await db.SaveAndAssertSucceededAsync(Enumerable.Range(0, COUNT).Select(i => Create機器分類(db, $"C{i}").AssertValid()).ToArray());
             await tran.CommitAsync();
         }
 
@@ -74,13 +74,13 @@ partial class DB接続あり_更新あり {
             var department = db.StartCreating診療科マスタ();
             department.診療科ID = DEPARTMENT_ID;
             department.診療科名 = "内科";
-            (await db.TrySaveAsync(department.AssertValid())).AssertSucceeded();
+            await db.SaveAndAssertSucceededAsync(department.AssertValid());
 
             var schedule = db.StartCreating勤務スケジュール();
             schedule.医療従事者 = new() { 医療従事者ID = (医療従事者ID型?)employee.医療従事者ID };
             schedule.診療科 = new() { 診療科ID = DEPARTMENT_ID };
             schedule.日付 = date;
-            (await db.TrySaveAsync(schedule.AssertValid())).AssertSucceeded();
+            await db.SaveAndAssertSucceededAsync(schedule.AssertValid());
             await tran.CommitAsync();
         }
 
@@ -101,8 +101,8 @@ partial class DB接続あり_更新あり {
     public async Task 任意の条件で子孫ごと読み込める() {
         var db = TestUtilImpl.Instance.CreateScope(nameof(任意の条件で子孫ごと読み込める)).App.DbContext;
         await using (var tran = await db.Database.BeginTransactionAsync()) {
-            (await db.TrySaveAsync(Create保守計画(db, "PLAN1").AssertValid())).AssertSucceeded();
-            (await db.TrySaveAsync(Create保守計画(db, "PLAN2").AssertValid())).AssertSucceeded();
+            await db.SaveAndAssertSucceededAsync(Create保守計画(db, "PLAN1").AssertValid());
+            await db.SaveAndAssertSucceededAsync(Create保守計画(db, "PLAN2").AssertValid());
             await tran.CommitAsync();
         }
 
@@ -122,16 +122,18 @@ partial class DB接続あり_更新あり {
     public async Task 読み込み時点でバージョンが食い違っていれば検証エラーになる() {
         var db = TestUtilImpl.Instance.CreateScope(nameof(読み込み時点でバージョンが食い違っていれば検証エラーになる)).App.DbContext;
         await using (var tran = await db.Database.BeginTransactionAsync()) {
-            (await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid())).AssertSucceeded();
+            await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C1").AssertValid());
             await tran.CommitAsync();
         }
 
         var loaded = await db.LoadForEdit機器分類マスタAsync(new 機器分類マスタKeyWithVersion(99) { 機器分類ID = "C1" });
 
+        var updateErrors = SaveResultAssertion.CreateMessages();
+        var deleteErrors = SaveResultAssertion.CreateMessages();
         Assert.Multiple(() => {
-            Assert.That(loaded!.TryValidate(out _, out var updateErrors), Is.False);
+            Assert.That(loaded!.TryValidate(updateErrors, out _), Is.False);
             Assert.That(updateErrors.HasError(), Is.True);
-            Assert.That(loaded.ToDeleteCommand().TryValidate(out _, out var deleteErrors), Is.False);
+            Assert.That(loaded.ToDeleteCommand().TryValidate(deleteErrors, out _), Is.False);
             Assert.That(deleteErrors.HasError(), Is.True);
         });
     }
@@ -145,13 +147,15 @@ partial class DB接続あり_更新あり {
         reservation.予約ID = "R1";
         reservation.予約日時 = DateTime.Now;
         reservation.患者 = null;
-        reservation.TryValidate(out _, out var reservationErrors);
+        var reservationErrors = SaveResultAssertion.CreateMessages().As<予約SaveCommandMessages>();
+        reservation.TryValidate(reservationErrors, out _);
         Assert.That(reservationErrors.患者.HasError(), Is.True);
 
         // Children の2行目の項目
         var plan = Create保守計画(db, "PLAN1");
         plan.作業工程[1].工程名 = new string('あ', 101);
-        plan.TryValidate(out _, out var planErrors);
+        var planErrors = SaveResultAssertion.CreateMessages().As<保守計画SaveCommandMessages>();
+        plan.TryValidate(planErrors, out _);
         Assert.Multiple(() => {
             Assert.That(planErrors.作業工程[0].工程名.HasError(), Is.False);
             Assert.That(planErrors.作業工程[1].工程名.HasError(), Is.True);
@@ -161,7 +165,8 @@ partial class DB接続あり_更新あり {
         var employee = db.StartCreating医療従事者マスタ();
         employee.医療従事者ID = null;
         employee.氏名 = "氏名";
-        employee.TryValidate(out _, out var employeeErrors);
+        var employeeErrors = SaveResultAssertion.CreateMessages().As<医療従事者マスタSaveCommandMessages>();
+        employee.TryValidate(employeeErrors, out _);
         Assert.That(employeeErrors.医療従事者ID.HasError(), Is.True);
 
         // 検証はコマンドの状態を変更しない
@@ -182,8 +187,10 @@ partial class DB接続あり_更新あり {
         department.診療科名 = "内科";
         department.住所 = new() { 郵便番号 = "XYZ", 都道府県 = null, 市区町村 = null, 番地建物名 = null };
 
-        warehouse.TryValidate(out _, out var warehouseErrors);
-        department.TryValidate(out _, out var departmentErrors);
+        var warehouseErrors = SaveResultAssertion.CreateMessages().As<保管庫マスタSaveCommandMessages>();
+        warehouse.TryValidate(warehouseErrors, out _);
+        var departmentErrors = SaveResultAssertion.CreateMessages().As<診療科マスタSaveCommandMessages>();
+        department.TryValidate(departmentErrors, out _);
         Assert.Multiple(() => {
             Assert.That(warehouseErrors.住所.郵便番号.HasError(), Is.True);
             Assert.That(departmentErrors.住所.郵便番号.HasError(), Is.True);
@@ -196,7 +203,8 @@ partial class DB接続あり_更新あり {
 
         var command = Create機器分類(db, "C1");
         command.機器分類名 = new string('あ', 51);
-        var isValid = command.TryValidate(out var validated, out var errors);
+        var errors = SaveResultAssertion.CreateMessages().As<機器分類マスタSaveCommandMessages>();
+        var isValid = command.TryValidate(errors, out var validated);
         Assert.Multiple(() => {
             Assert.That(isValid, Is.False);
             Assert.That(validated, Is.Null);
@@ -204,7 +212,8 @@ partial class DB接続あり_更新あり {
         });
 
         command.機器分類名 = "修正後";
-        var isValid2 = command.TryValidate(out var validated2, out var errors2);
+        var errors2 = SaveResultAssertion.CreateMessages();
+        var isValid2 = command.TryValidate(errors2, out var validated2);
         Assert.Multiple(() => {
             Assert.That(isValid2, Is.True);
             Assert.That(validated2, Is.Not.Null);
@@ -222,7 +231,7 @@ partial class DB接続あり_更新あり {
         command.計画名 = "検証後の値";
         command.作業工程[0].工程名 = "検証後の値";
         command.作業工程.RemoveAt(1);
-        (await db.TrySaveAsync(validated)).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(validated);
 
         var root = await db.保守計画DbSet.SingleAsync();
         var processes = await db.作業工程DbSet.OrderBy(x => x.工程番号).ToListAsync();
@@ -239,7 +248,7 @@ partial class DB接続あり_更新あり {
     public async Task 一括保存の結果は引数の順番と対応し削除は含まれない() {
         var db = TestUtilImpl.Instance.CreateScope(nameof(一括保存の結果は引数の順番と対応し削除は含まれない)).App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
-        (await db.TrySaveAsync([Create機器分類(db, "UPD").AssertValid(), Create機器分類(db, "DEL").AssertValid()])).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync([Create機器分類(db, "UPD").AssertValid(), Create機器分類(db, "DEL").AssertValid()]);
 
         var loaded = await db.LoadForEdit機器分類マスタManyAsync([
             new 機器分類マスタKeyWithVersion(0) { 機器分類ID = "UPD" },
@@ -248,11 +257,11 @@ partial class DB接続あり_更新あり {
         var update = loaded[new() { 機器分類ID = "UPD" }];
         update.機器分類名 = "更新後";
 
-        var saved = (await db.TrySaveAsync<機器分類マスタUpdateCommand>(new ValidatedCommand<機器分類マスタUpdateCommand>[] {
+        var saved = await db.SaveAndAssertSucceededAsync<機器分類マスタUpdateCommand>(new ValidatedCommand<機器分類マスタUpdateCommand>[] {
             Create機器分類(db, "NEW").AssertValid(),
             loaded[new() { 機器分類ID = "DEL" }].ToDeleteCommand().AssertValid(),
             update.AssertValid(),
-        })).AssertSucceeded();
+        });
 
         Assert.Multiple(async () => {
             Assert.That(saved.Select(x => x.機器分類ID), Is.EqualTo(new[] { "NEW", "UPD" }));
@@ -267,11 +276,11 @@ partial class DB接続あり_更新あり {
         var db = TestUtilImpl.Instance.CreateScope(nameof(保存後のコマンドは別の更新にそのまま使える)).App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
 
-        var saved = (await db.TrySaveAsync(Create保守計画(db, "PLAN1").AssertValid())).AssertSucceeded();
+        var saved = await db.SaveAndAssertSucceededAsync(Create保守計画(db, "PLAN1").AssertValid());
         saved.計画名 = "1回目の更新";
-        var saved2 = (await db.TrySaveAsync(saved.AssertValid())).AssertSucceeded();
+        var saved2 = await db.SaveAndAssertSucceededAsync(saved.AssertValid());
         saved2.計画名 = "2回目の更新";
-        (await db.TrySaveAsync(saved2.AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(saved2.AssertValid());
 
         var entity = await db.保守計画DbSet.SingleAsync();
         Assert.Multiple(() => {
@@ -287,7 +296,7 @@ partial class DB接続あり_更新あり {
     public async Task 読み込み後に他者が更新すると楽観排他エラーになる() {
         var db = TestUtilImpl.Instance.CreateScope(nameof(読み込み後に他者が更新すると楽観排他エラーになる)).App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
-        (await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C1").AssertValid());
 
         // バージョンを指定して読み込んだ場合も、読み込んだ時点のバージョンを使って読み込んだ場合も、楽観排他エラーになる
         var byKey = await db.LoadForEdit機器分類マスタAsync(new(0) { 機器分類ID = "C1" });
@@ -296,17 +305,18 @@ partial class DB接続あり_更新あり {
         await db.機器分類マスタDbSet.ExecuteUpdateAsync(x => x.SetProperty(e => e.Version, 5));
 
         byKey!.機器分類名 = "更新";
-        var byKeyResult = await db.TrySaveAsync(byKey.AssertValid());
+        var byKeyMessages = SaveResultAssertion.CreateMessages();
+        var byKeyResult = await db.TrySaveAsync(byKey.AssertValid(), byKeyMessages);
         latestByKey!.機器分類名 = "更新";
-        var latestByKeyResult = await db.TrySaveAsync(latestByKey.AssertValid());
+        var latestByKeyResult = await db.TrySaveAsync(latestByKey.AssertValid(), SaveResultAssertion.CreateMessages());
         latestByQuery.機器分類名 = "更新";
-        var latestByQueryResult = await db.TrySaveAsync(latestByQuery.AssertValid());
+        var latestByQueryResult = await db.TrySaveAsync(latestByQuery.AssertValid(), SaveResultAssertion.CreateMessages());
 
         Assert.Multiple(() => {
             Assert.That(byKeyResult.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
             Assert.That(latestByKeyResult.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
             Assert.That(latestByQueryResult.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
-            Assert.That(byKeyResult.Errors.HasError(), Is.True);
+            Assert.That(byKeyMessages.HasError(), Is.True);
         });
     }
 
@@ -314,9 +324,9 @@ partial class DB接続あり_更新あり {
     public async Task 既存データとのキー重複は一意制約違反になる() {
         var db = TestUtilImpl.Instance.CreateScope(nameof(既存データとのキー重複は一意制約違反になる)).App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
-        (await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C1").AssertValid());
 
-        var result = await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid());
+        var result = await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid(), SaveResultAssertion.CreateMessages());
 
         Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.UniqueConstraint));
     }
@@ -326,7 +336,7 @@ partial class DB接続あり_更新あり {
         var db = TestUtilImpl.Instance.CreateScope(nameof(同時に保存するコマンド同士のキー重複は一意制約違反になる)).App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
 
-        var result = await db.TrySaveAsync([Create機器分類(db, "C1").AssertValid(), Create機器分類(db, "C1").AssertValid()]);
+        var result = await db.TrySaveAsync([Create機器分類(db, "C1").AssertValid(), Create機器分類(db, "C1").AssertValid()], SaveResultAssertion.CreateMessages());
 
         Assert.Multiple(() => {
             Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.UniqueConstraint));
@@ -342,16 +352,16 @@ partial class DB接続あり_更新あり {
             services => services.AddLogging(logging => logging.AddProvider(logs)));
         var db = scope.App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
-        (await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C1").AssertValid());
 
         // 一意制約違反
-        var unique = await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid());
+        var unique = await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid(), SaveResultAssertion.CreateMessages());
         Assert.That(unique.FailureKind, Is.EqualTo(SaveFailureKind.UniqueConstraint));
 
         // 楽観排他エラー
         var loaded = await db.LoadForEdit機器分類マスタAsync(new 機器分類マスタKeyWithVersion(0) { 機器分類ID = "C1" });
         await db.機器分類マスタDbSet.ExecuteUpdateAsync(x => x.SetProperty(e => e.Version, 5));
-        var concurrency = await db.TrySaveAsync(loaded!.AssertValid());
+        var concurrency = await db.TrySaveAsync(loaded!.AssertValid(), SaveResultAssertion.CreateMessages());
         Assert.That(concurrency.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
 
         Assert.That(logs.Messages, Is.Empty);
@@ -371,7 +381,7 @@ partial class DB接続あり_更新あり {
         schedule.医療従事者 = new() { 医療従事者ID = (医療従事者ID型?)"NOTHING" };
         schedule.診療科 = new() { 診療科ID = "NOTHING" };
         schedule.日付 = new DateOnly(2030, 1, 2);
-        var result = await db.TrySaveAsync(schedule.AssertValid());
+        var result = await db.TrySaveAsync(schedule.AssertValid(), SaveResultAssertion.CreateMessages());
 
         Assert.Multiple(() => {
             Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.DatabaseError));
@@ -399,7 +409,7 @@ partial class DB接続あり_更新あり {
         await using var tran = await db.Database.BeginTransactionAsync();
         db.機器分類マスタDbSet.Add(new 機器分類マスタDbEntity { 機器分類ID = "OTHER", Version = 0 });
 
-        Assert.ThrowsAsync<InvalidOperationException>(async () => await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid()));
+        Assert.ThrowsAsync<InvalidOperationException>(async () => await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid(), SaveResultAssertion.CreateMessages()));
     }
 
     [Test]
@@ -407,13 +417,14 @@ partial class DB接続あり_更新あり {
         var db = TestUtilImpl.Instance.CreateScope(nameof(成功しても失敗しても変更追跡が残らない)).App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
 
-        (await db.TrySaveAsync(Create保守計画(db, "PLAN1").AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(Create保守計画(db, "PLAN1").AssertValid());
         Assert.That(db.ChangeTracker.Entries(), Is.Empty);
 
-        var failed = await db.TrySaveAsync(Create保守計画(db, "PLAN1").AssertValid());
+        var failedMessages = SaveResultAssertion.CreateMessages();
+        var failed = await db.TrySaveAsync(Create保守計画(db, "PLAN1").AssertValid(), failedMessages);
         Assert.Multiple(() => {
             Assert.That(failed.Success, Is.False);
-            Assert.That(failed.Errors.HasError(), Is.True);
+            Assert.That(failedMessages.HasError(), Is.True);
             Assert.That(() => failed.Updated, Throws.InvalidOperationException);
             Assert.That(db.ChangeTracker.Entries(), Is.Empty);
         });
@@ -425,19 +436,115 @@ partial class DB接続あり_更新あり {
         await using var tran = await db.Database.BeginTransactionAsync();
         var command = Create機器分類(db, "C1");
         var validated = command.AssertValid();
-        (await db.TrySaveAsync(validated)).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(validated);
 
-        Assert.ThrowsAsync<InvalidOperationException>(async () => await db.TrySaveAsync(validated));
-        Assert.ThrowsAsync<InvalidOperationException>(async () => await db.TrySaveAsync(command.AssertValid()), "検証し直して別の検証済みコマンドを作っても再度使用できないこと");
+        Assert.ThrowsAsync<InvalidOperationException>(async () => await db.TrySaveAsync(validated, SaveResultAssertion.CreateMessages()));
+        Assert.ThrowsAsync<InvalidOperationException>(async () => await db.TrySaveAsync(command.AssertValid(), SaveResultAssertion.CreateMessages()), "検証し直して別の検証済みコマンドを作っても再度使用できないこと");
     }
 
     [Test]
     public void トランザクションを開始せずに保存すると例外になる() {
         var db = TestUtilImpl.Instance.CreateScope(nameof(トランザクションを開始せずに保存すると例外になる)).App.DbContext;
 
-        Assert.ThrowsAsync<InvalidOperationException>(async () => await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid()));
+        Assert.ThrowsAsync<InvalidOperationException>(async () => await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid(), SaveResultAssertion.CreateMessages()));
     }
     #endregion 失敗の分類
+
+
+    #region エラーの書き込み先
+    [Test]
+    public void 検証エラーは渡した書き込み先の下に入る() {
+        var db = TestUtilImpl.Instance.CreateScope(nameof(検証エラーは渡した書き込み先の下に入る)).App.DbContext;
+        var messages = SaveResultAssertion.CreateMessages();
+
+        var command = Create機器分類(db, "C1");
+        command.機器分類名 = new string('あ', 51);
+        command.TryValidate(messages.Child("機器分類(C1)"), out _);
+
+        Assert.Multiple(() => {
+            Assert.That(messages.Child("機器分類(C1)").As<機器分類マスタSaveCommandMessages>().機器分類名.HasError(), Is.True);
+            Assert.That(messages.As<機器分類マスタSaveCommandMessages>().機器分類名.HasError(), Is.False);
+        });
+    }
+
+    [Test]
+    public void 書き込み先に元からあるエラーは検証の成否に影響しない() {
+        var db = TestUtilImpl.Instance.CreateScope(nameof(書き込み先に元からあるエラーは検証の成否に影響しない)).App.DbContext;
+        var messages = SaveResultAssertion.CreateMessages();
+        messages.AddError("元からあるエラー");
+
+        var isValid = Create機器分類(db, "C1").TryValidate(messages, out var validated);
+
+        Assert.Multiple(() => {
+            Assert.That(isValid, Is.True);
+            Assert.That(validated, Is.Not.Null);
+        });
+    }
+
+    [Test]
+    public async Task 一件の保存のエラーは引数の書き込み先に入る() {
+        var db = TestUtilImpl.Instance.CreateScope(nameof(一件の保存のエラーは引数の書き込み先に入る)).App.DbContext;
+        await using var tran = await db.Database.BeginTransactionAsync();
+        await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C1").AssertValid());
+
+        var messages = SaveResultAssertion.CreateMessages();
+        Create機器分類(db, "C1").TryValidate(messages.Child("検証"), out var validated);
+        var result = await db.TrySaveAsync(validated!, messages.Child("保存"));
+
+        Assert.Multiple(() => {
+            Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.UniqueConstraint));
+            Assert.That(messages.Child("保存").HasError(), Is.True);
+            Assert.That(messages.Child("検証").HasError(), Is.False);
+        });
+    }
+
+    [Test]
+    public async Task 一括保存で失敗したコマンドが分かればそのコマンドの検証エラーの書き込み先に入る() {
+        var db = TestUtilImpl.Instance.CreateScope(nameof(一括保存で失敗したコマンドが分かればそのコマンドの検証エラーの書き込み先に入る)).App.DbContext;
+        await using var tran = await db.Database.BeginTransactionAsync();
+        await db.SaveAndAssertSucceededAsync<機器分類マスタUpdateCommand>([Create機器分類(db, "C1").AssertValid(), Create機器分類(db, "C2").AssertValid()]);
+
+        var loaded = await db.LoadForEdit機器分類マスタManyAsync([
+            new 機器分類マスタKeyWithVersion(0) { 機器分類ID = "C1" },
+            new 機器分類マスタKeyWithVersion(0) { 機器分類ID = "C2" },
+        ]);
+        await db.機器分類マスタDbSet.Where(x => x.機器分類ID == "C2").ExecuteUpdateAsync(x => x.SetProperty(e => e.Version, 5));
+
+        var messages = SaveResultAssertion.CreateMessages();
+        var commands = new List<ValidatedCommand<機器分類マスタUpdateCommand>>();
+        foreach (var id in new[] { "C1", "C2" }) {
+            var command = loaded[new() { 機器分類ID = id }];
+            command.機器分類名 = "更新";
+            command.TryValidate(messages.Child(id), out var validated);
+            commands.Add(validated!);
+        }
+        var result = await db.TrySaveAsync(commands, messages);
+
+        Assert.Multiple(() => {
+            Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.Concurrency));
+            Assert.That(messages.Child("C2").HasError(), Is.True);
+            Assert.That(messages.Child("C1").HasError(), Is.False);
+            Assert.That(messages.GetState()!.Errors, Is.Empty);
+        });
+    }
+
+    [Test]
+    public async Task 一括保存でキーが重複したら後のコマンドの検証エラーの書き込み先に入る() {
+        var db = TestUtilImpl.Instance.CreateScope(nameof(一括保存でキーが重複したら後のコマンドの検証エラーの書き込み先に入る)).App.DbContext;
+        await using var tran = await db.Database.BeginTransactionAsync();
+
+        var messages = SaveResultAssertion.CreateMessages();
+        Create機器分類(db, "C1").TryValidate(messages.Child("1件目"), out var first);
+        Create機器分類(db, "C1").TryValidate(messages.Child("2件目"), out var second);
+        var result = await db.TrySaveAsync([first!, second!], messages);
+
+        Assert.Multiple(() => {
+            Assert.That(result.FailureKind, Is.EqualTo(SaveFailureKind.UniqueConstraint));
+            Assert.That(messages.Child("2件目").HasError(), Is.True);
+            Assert.That(messages.Child("1件目").HasError(), Is.False);
+        });
+    }
+    #endregion エラーの書き込み先
 
 
     #region トランザクション
@@ -446,13 +553,13 @@ partial class DB接続あり_更新あり {
         var db = TestUtilImpl.Instance.CreateScope(nameof(同一トランザクション内で失敗したあとも後続の保存をコミットできる)).App.DbContext;
 
         await using (var tran = await db.Database.BeginTransactionAsync()) {
-            (await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid())).AssertSucceeded();
+            await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C1").AssertValid());
 
             // SQL発行時点で失敗させる
-            var failed = await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid());
+            var failed = await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid(), SaveResultAssertion.CreateMessages());
             Assert.That(failed.Success, Is.False);
 
-            (await db.TrySaveAsync(Create機器分類(db, "C2").AssertValid())).AssertSucceeded();
+            await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C2").AssertValid());
             await tran.CommitAsync();
         }
 
@@ -465,7 +572,7 @@ partial class DB接続あり_更新あり {
         var db = TestUtilImpl.Instance.CreateScope(nameof(コミットしなければロールバックされる)).App.DbContext;
 
         await using (var tran = await db.Database.BeginTransactionAsync()) {
-            (await db.TrySaveAsync(Create機器分類(db, "C1").AssertValid())).AssertSucceeded();
+            await db.SaveAndAssertSucceededAsync(Create機器分類(db, "C1").AssertValid());
         }
 
         Assert.That(await db.機器分類マスタDbSet.AnyAsync(), Is.False);
@@ -484,7 +591,7 @@ partial class DB接続あり_更新あり {
         var db = scope.App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
 
-        var created = (await db.TrySaveAsync(Create保守計画(db, "PLAN1").AssertValid())).AssertSucceeded();
+        var created = await db.SaveAndAssertSucceededAsync(Create保守計画(db, "PLAN1").AssertValid());
 
         time.Value = new DateTime(2030, 2, 2);
         user.Name = "更新者";
@@ -492,7 +599,7 @@ partial class DB接続あり_更新あり {
         created.作業工程[0].工程名 = "更新された工程";
         created.作業工程.RemoveAt(1);
         created.作業工程.Add(new() { 工程番号 = 3, 工程名 = "追加された工程", 作業手順 = [], 作業体制 = null });
-        var updated = (await db.TrySaveAsync(created.AssertValid())).AssertSucceeded();
+        var updated = await db.SaveAndAssertSucceededAsync(created.AssertValid());
 
         var root = await db.保守計画DbSet.SingleAsync();
         var existing = await db.作業工程DbSet.SingleAsync(x => x.工程番号 == 1);
@@ -516,14 +623,14 @@ partial class DB接続あり_更新あり {
         await using var tran = await db.Database.BeginTransactionAsync();
 
         var plan = Create保守計画(db, "PLAN1");
-        (await db.TrySaveAsync(plan.AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(plan.AssertValid());
         Assert.That(await db.作業体制DbSet.CountAsync(), Is.EqualTo(1));
 
         var loaded = await db.LoadForEdit保守計画Async(new 保守計画KeyWithVersion(0) { 保守計画ID = "PLAN1" });
         Assert.That(loaded!.作業工程.Single(x => x.工程番号 == 2).作業体制, Is.Null);
 
         loaded.計画名 = "更新";
-        (await db.TrySaveAsync(loaded.AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(loaded.AssertValid());
 
         Assert.That(await db.作業体制DbSet.CountAsync(), Is.EqualTo(1));
     }
@@ -537,10 +644,10 @@ partial class DB接続あり_更新あり {
             services => services.AddScoped<ICurrentTime>(_ => time).AddScoped<ICurrentUser>(_ => user));
         var db = scope.App.DbContext;
         await using var tran = await db.Database.BeginTransactionAsync();
-        (await db.TrySaveAsync(Create保守計画(db, "PLAN1").AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(Create保守計画(db, "PLAN1").AssertValid());
 
         var loaded = await db.LoadForEdit保守計画Async(new 保守計画KeyWithVersion(0) { 保守計画ID = "PLAN1" });
-        (await db.TrySaveAsync(loaded!.ToDeleteCommand().AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(loaded!.ToDeleteCommand().AssertValid());
 
         var deleted = await db.保守計画DeletedDbSet.SingleAsync();
         Assert.Multiple(async () => {

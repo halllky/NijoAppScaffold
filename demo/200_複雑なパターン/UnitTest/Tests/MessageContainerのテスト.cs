@@ -58,20 +58,20 @@ internal class MessageContainerのテスト {
     }
 
     [Test]
-    public void メッセージがないときのJSONは空になること() {
-        // ---------------------
-        // Arrange
+    public void メッセージがないときは取得結果がnullになること() {
         var context = new MessageContainer();
         var container = new 医療機器マスタSaveCommandMessages(new List<string> { "医療機器マスタ" }, context);
-        // メッセージを追加しない
 
-        // ---------------------
-        // Act
-        var json = ToJsonObject(context.Find([])!);
+        // メッセージを追加しない場合と、追加したメッセージをすべて移した後の場合
+        var empty = context.Find([]);
+        container.機器名.AddError("エラー");
+        container.MoveTo(new MessageSetter([], new MessageContainer()));
 
-        // ---------------------
-        // Assert
-        Assert.That(json.Count, Is.EqualTo(0));
+        Assert.Multiple(() => {
+            Assert.That(empty, Is.Null);
+            Assert.That(context.Find([]), Is.Null);
+            Assert.That(container.GetState(), Is.Null);
+        });
     }
 
     [Test]
@@ -259,6 +259,124 @@ internal class MessageContainerのテスト {
     /// メッセージの木構造を、確認しやすいように JSON に変換する。
     /// 各要素はメッセージがある種類（error, warn, info）と、子要素（children）だけを持つ。
     /// </summary>
+    #region 子の項目
+    [Test]
+    public void Childで型のメンバーに無い名前の項目を指せること() {
+        var context = new MessageContainer();
+        var container = new 保守計画SaveCommandMessages([], context);
+
+        container.Child("保守計画(P1)", "作業工程").AddError("エラー");
+        container.Child("保守計画(P1)").As<保守計画SaveCommandMessages>().計画名.AddError("型を指定して書いたエラー");
+
+        Assert.That(AllMessages(container), Is.EquivalentTo(new[] {
+            "保守計画(P1)/作業工程: エラー",
+            "保守計画(P1)/計画名: 型を指定して書いたエラー",
+        }));
+    }
+    #endregion 子の項目
+
+
+    #region 移動
+    [Test]
+    public void 移したメッセージは移し元から無くなり移し先の同じ名前のパスに入ること() {
+        var context = new MessageContainer();
+        var source = new 保守計画SaveCommandMessages(["移し元"], context);
+        var target = new 保守計画SaveCommandMessages(["移し先"], context);
+        source.AddError("自身のエラー");
+        source.計画名.AddWarn("計画名の警告");
+        source.作業工程[2].工程名.AddInfo("3行目の情報");
+
+        source.MoveTo(target);
+
+        Assert.Multiple(() => {
+            Assert.That(source.GetState(), Is.Null, "移し元には何も残らない");
+            Assert.That(AllMessages(target), Is.EquivalentTo(new[] {
+                "移し先: 自身のエラー",
+                "移し先/計画名: 計画名の警告",
+                "移し先/作業工程/2/工程名: 3行目の情報",
+            }), "行番号も含めて同じ位置に入る");
+        });
+    }
+
+    [Test]
+    public void 名前の違う項目へ移せること() {
+        var context = new MessageContainer();
+        var source = new 保守計画SaveCommandMessages(["移し元"], context);
+        var target = new 医療機器マスタSaveCommandMessages(["移し先"], context);
+        source.作業工程[1].工程名.AddError("エラー");
+
+        source.作業工程[1].工程名.MoveTo(target.機器詳細.付属品[4].付属品名);
+
+        Assert.That(AllMessages(target), Is.EqualTo(new[] { "移し先/機器詳細/付属品/4/付属品名: エラー" }));
+    }
+
+    [Test]
+    public void 移し先の型に無い名前の項目もそのパスに移ること() {
+        var context = new MessageContainer();
+        var source = new 保守計画SaveCommandMessages(["移し元"], context);
+        var target = new 医療機器マスタSaveCommandMessages(["移し先"], context);
+        source.計画名.AddError("エラー");
+
+        source.MoveTo(target);
+
+        Assert.That(AllMessages(target), Is.EqualTo(new[] { "移し先/計画名: エラー" }));
+    }
+
+    [Test]
+    public void 一部を先に移してから全体を移しても同じメッセージが2か所に入らないこと() {
+        var context = new MessageContainer();
+        var source = new 保守計画SaveCommandMessages(["移し元"], context);
+        var root = new MessageSetter([], context);
+        source.計画名.AddError("計画名のエラー");
+        source.作業工程[0].工程名.AddError("工程名のエラー");
+
+        source.計画名.MoveTo(root.Child("別の場所"));
+        source.MoveTo(root.Child("移し先"));
+
+        Assert.That(AllMessages(root), Is.EquivalentTo(new[] {
+            "別の場所: 計画名のエラー",
+            "移し先/作業工程/0/工程名: 工程名のエラー",
+        }));
+    }
+
+    [Test]
+    public void 移し元の内側へ移せること() {
+        var context = new MessageContainer();
+        var source = new 保守計画SaveCommandMessages([], context);
+        source.計画名.AddError("エラー");
+
+        source.MoveTo(source.Child("内側"));
+
+        Assert.That(AllMessages(source), Is.EqualTo(new[] { "内側/計画名: エラー" }), "移した直後のメッセージを再び移さない");
+    }
+
+    [Test]
+    public void 別のコンテナへ移せること() {
+        var source = new 保守計画SaveCommandMessages([], new MessageContainer());
+        var target = new MessageSetter([], new MessageContainer());
+        source.計画名.AddError("エラー");
+
+        source.MoveTo(target);
+
+        Assert.Multiple(() => {
+            Assert.That(source.GetState(), Is.Null);
+            Assert.That(AllMessages(target), Is.EqualTo(new[] { "計画名: エラー" }));
+        });
+    }
+
+    /// <summary>メッセージを「ルートからのパス: 文言」の形で列挙する。パスは「/」でつなぐ</summary>
+    private static IEnumerable<string> AllMessages(IMessageSetter messages) {
+        var state = messages.GetState();
+        if (state == null) yield break;
+        foreach (var node in state.DescendantsAndSelf()) {
+            foreach (var text in node.Errors.Concat(node.Warns).Concat(node.Infos)) {
+                yield return $"{string.Join("/", node.Path)}: {text}";
+            }
+        }
+    }
+    #endregion 移動
+
+
     private static JsonObject ToJsonObject(IReadOnlyMessageContainer messageContainer) {
         var result = new JsonObject();
         if (messageContainer.Errors.Any()) result["error"] = new JsonArray([.. messageContainer.Errors.Select(x => JsonValue.Create(x))]);

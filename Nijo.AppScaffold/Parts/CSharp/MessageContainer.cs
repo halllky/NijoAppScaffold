@@ -17,6 +17,14 @@ namespace Nijo.Parts.CSharp {
     /// <code>インスタンス.プロパティ名.AddError(メッセージ)</code> のように直感的に書ける、
     /// 無駄なペイロードを避けるためにメッセージが無いときはJSON化されない、といった性質を持つ。
     /// </summary>
+    /// <remarks>
+    /// 目的は次の3つ。仕様を見直すときは、これを満たし続けること。
+    /// <list type="bullet">
+    /// <item>エラーを、どの項目で起きたかの情報（パス）付きの構造で持つ。</item>
+    /// <item>必要なら、画面の任意の項目にエラーを出せる。</item>
+    /// <item>サーバーの処理を普通に書けば、特に意識しなくても、エラーが消えたり、関係のない項目に出たりしない。</item>
+    /// </list>
+    /// </remarks>
     internal static class MessageContainer {
 
         /// <summary>
@@ -220,7 +228,10 @@ namespace Nijo.Parts.CSharp {
                                         }
                                         current = child;
                                     }
-                                    return current;
+                                    // メッセージを移した後は、ルートなど、メッセージの無い項目が残ることがある
+                                    return current.DescendantsAndSelf().Any(n => n.Errors.Count > 0 || n.Warns.Count > 0 || n.Infos.Count > 0)
+                                        ? current
+                                        : null;
                                 }
 
                                 IReadOnlyList<string> IReadOnlyMessageContainer.Errors => Errors;
@@ -250,6 +261,56 @@ namespace Nijo.Parts.CSharp {
                                     }
                                     return GetRecursive(child, path.Skip(1).ToArray());
                                 }
+                            }
+
+                            /// <summary>
+                            /// 指定したパスの項目自身とその子孫のメッセージを、移動先のコンテナの指定したパスの下へ、相対的な位置を保ったまま移す。
+                            /// 移したメッセージはこのコンテナからは無くなる。
+                            /// </summary>
+                            internal void Move(string[] fromPath, {{CONTEXT_CLASS}} target, string[] toPath) {
+                                // 移動先が移動元の内側にあっても、移した直後のメッセージを再び移さないよう、先に木から切り離す
+                                var detached = Detach(fromPath);
+                                if (detached == null) return;
+
+                                foreach (var node in detached.DescendantsAndSelf()) {
+                                    var destination = target.Get([.. toPath, .. node.Path.Skip(fromPath.Length)]);
+                                    destination.Errors.AddRange(node.Errors);
+                                    destination.Warns.AddRange(node.Warns);
+                                    destination.Infos.AddRange(node.Infos);
+                                }
+                            }
+
+                            /// <summary>
+                            /// 指定したパスの項目を木から切り離して返す。
+                            /// メッセージの無い項目を木に残さないため、切り離した結果メッセージが無くなった祖先も取り除く。
+                            /// </summary>
+                            private MessageContainerStructure? Detach(string[] path) {
+                                if (path.Length == 0) {
+                                    var whole = new MessageContainerStructure { Path = [] };
+                                    whole.Errors.AddRange(_root.Errors);
+                                    whole.Warns.AddRange(_root.Warns);
+                                    whole.Infos.AddRange(_root.Infos);
+                                    foreach (var (key, child) in _root.Children) whole.Children.Add(key, child);
+                                    _root.Errors.Clear();
+                                    _root.Warns.Clear();
+                                    _root.Infos.Clear();
+                                    _root.Children.Clear();
+                                    return whole;
+                                }
+
+                                var ancestors = new List<MessageContainerStructure> { _root };
+                                foreach (var segment in path[..^1]) {
+                                    if (!ancestors[^1].Children.TryGetValue(segment, out var next)) return null;
+                                    ancestors.Add(next);
+                                }
+                                if (!ancestors[^1].Children.Remove(path[^1], out var detached)) return null;
+
+                                for (var i = ancestors.Count - 1; i > 0; i--) {
+                                    var ancestor = ancestors[i];
+                                    if (ancestor.Errors.Count > 0 || ancestor.Warns.Count > 0 || ancestor.Infos.Count > 0 || ancestor.Children.Count > 0) break;
+                                    ancestors[i - 1].Children.Remove(ancestor.Path[^1]);
+                                }
+                                return detached;
                             }
                             #endregion 内部状態
                         }
@@ -297,10 +358,17 @@ namespace Nijo.Parts.CSharp {
                             IReadOnlyMessageContainer? GetState();
 
                             /// <summary>
-                            /// この項目自身とその子孫のメッセージを、引数のオブジェクトの同名のパスにコピーします。
-                            /// 祖先のメッセージはコピーしません。
+                            /// この項目の下の、指定したパスの項目を返します。
+                            /// この型のメンバーに無い名前も指定できます。
                             /// </summary>
-                            void CopyTo({{SETTER_INTERFACE}} target);
+                            {{SETTER_INTERFACE}} Child(params string[] path);
+
+                            /// <summary>
+                            /// この項目自身とその子孫のメッセージを、引数の項目の下の同じ名前のパスへ移します。祖先のメッセージは移しません。
+                            /// 移したメッセージはこの項目からは無くなるので、内側の一部を先に別の場所へ移してから全体を移しても、同じメッセージが2か所に入ることはありません。
+                            /// 配列の行番号もそのまま引き継ぎます。移動先の型に同じ名前の項目が無くても、そのパスに移します。
+                            /// </summary>
+                            void MoveTo({{SETTER_INTERFACE}} target);
                         }
                         /// <inheritdoc cref="{{SETTER_INTERFACE}}">
                         public interface {{SETTER_INTERFACE_LIST}}<out T> : {{SETTER_INTERFACE}}, IReadOnlyList<T> where T : {{SETTER_INTERFACE}} {
@@ -339,18 +407,14 @@ namespace Nijo.Parts.CSharp {
                             }
 
                             /// <inheritdoc />
-                            public void CopyTo({{SETTER_INTERFACE}} target) {
-                                var state = GetState();
-                                if (state == null) return;
-                                if (target is not {{SETTER_CLASS}} targetSetter) throw new ArgumentException($"{target.GetType().Name} にはコピーできません。", nameof(target));
+                            public {{SETTER_INTERFACE}} Child(params string[] path) {
+                                return new {{SETTER_CLASS}}([.. _path, .. path], _underlyingContext);
+                            }
 
-                                var depth = _path.Count();
-                                foreach (var node in state.DescendantsAndSelf()) {
-                                    string[] path = [.. targetSetter._path, .. node.Path.Skip(depth)];
-                                    foreach (var message in node.Errors) targetSetter._underlyingContext.AddError(path, message);
-                                    foreach (var message in node.Warns) targetSetter._underlyingContext.AddWarn(path, message);
-                                    foreach (var message in node.Infos) targetSetter._underlyingContext.AddInfo(path, message);
-                                }
+                            /// <inheritdoc />
+                            public void MoveTo({{SETTER_INTERFACE}} target) {
+                                if (target is not {{SETTER_CLASS}} targetSetter) throw new ArgumentException($"{target.GetType().Name} には移せません。", nameof(target));
+                                _underlyingContext.Move(_path.ToArray(), targetSetter._underlyingContext, targetSetter._path.ToArray());
                             }
 
                             /// <inheritdoc />

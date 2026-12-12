@@ -44,12 +44,19 @@ internal static class ValidatedCommand {
                 /// 通常の業務ロジックでは保存処理に渡すだけで、メンバーを直接使うことはない。
                 /// </summary>
                 public abstract class {{CLASS_NAME}} {
-                    private protected {{CLASS_NAME}}(DbContext dbContext, {{USAGE_CLASS_NAME}} usage) {
+                    private protected {{CLASS_NAME}}(DbContext dbContext, {{USAGE_CLASS_NAME}} usage, {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} errorDestination) {
                         _dbContext = dbContext;
                         _usage = usage;
+                        ErrorDestination = errorDestination;
                     }
                     private readonly DbContext _dbContext;
                     private readonly {{USAGE_CLASS_NAME}} _usage;
+
+                    /// <summary>
+                    /// 検証のときに渡された、検証エラーの書き込み先。
+                    /// このコマンドで起きたことが分かっているエラーを、検証エラーと同じ場所に書き込むために使えます。
+                    /// </summary>
+                    public {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} ErrorDestination { get; }
 
                     /// <summary>
                     /// 監査項目と楽観排他のバージョンを設定し、エンティティの変更追跡を開始します。
@@ -84,7 +91,7 @@ internal static class ValidatedCommand {
                 /// <inheritdoc cref="{{CLASS_NAME}}"/>
                 /// <typeparam name="TUpdateCommand">保存後のデータを表す更新コマンドの型</typeparam>
                 public abstract class {{CLASS_NAME}}<TUpdateCommand> : {{CLASS_NAME}} where TUpdateCommand : class {
-                    private protected {{CLASS_NAME}}(DbContext dbContext, {{USAGE_CLASS_NAME}} usage) : base(dbContext, usage) {
+                    private protected {{CLASS_NAME}}(DbContext dbContext, {{USAGE_CLASS_NAME}} usage, {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} errorDestination) : base(dbContext, usage, errorDestination) {
                     }
 
                     /// <summary>保存後のデータを表す、このインスタンスとは別の更新コマンドを返します。削除の場合は null を返します。</summary>
@@ -97,7 +104,7 @@ internal static class ValidatedCommand {
                 /// </summary>
                 /// <typeparam name="TUpdateCommand">削除コマンドと同じ集約の更新コマンドの型</typeparam>
                 public abstract class {{DELETE_CLASS_NAME}}<TUpdateCommand> : {{CLASS_NAME}}<TUpdateCommand> where TUpdateCommand : class {
-                    private protected {{DELETE_CLASS_NAME}}(DbContext dbContext, {{USAGE_CLASS_NAME}} usage) : base(dbContext, usage) {
+                    private protected {{DELETE_CLASS_NAME}}(DbContext dbContext, {{USAGE_CLASS_NAME}} usage, {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} errorDestination) : base(dbContext, usage, errorDestination) {
                     }
 
                     /// <inheritdoc />
@@ -133,7 +140,7 @@ internal static class ValidatedCommand {
 
         return $$"""
             private sealed class {{IMPL_CLASS_NAME}} : {{CLASS_NAME}}<{{updateCommand.CsClassName}}> {
-                internal {{IMPL_CLASS_NAME}}({{createCommand.CsClassName}} command, {{efCoreEntity.CsClassName}} snapshot) : base(command.{{SaveCommand.FIELD_DBCONTEXT}}, command.{{SaveCommand.FIELD_USAGE}}) {
+                internal {{IMPL_CLASS_NAME}}({{createCommand.CsClassName}} command, {{efCoreEntity.CsClassName}} snapshot, {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} errorDestination) : base(command.{{SaveCommand.FIELD_DBCONTEXT}}, command.{{SaveCommand.FIELD_USAGE}}, errorDestination) {
                     {{FIELD_COMMAND}} = command;
                     {{FIELD_SNAPSHOT}} = snapshot;
                 }
@@ -162,7 +169,7 @@ internal static class ValidatedCommand {
 
         return $$"""
             private sealed class {{IMPL_CLASS_NAME}} : {{CLASS_NAME}}<{{updateCommand.CsClassName}}> {
-                internal {{IMPL_CLASS_NAME}}({{updateCommand.CsClassName}} command, {{efCoreEntity.CsClassName}} snapshot) : base(command.{{SaveCommand.FIELD_DBCONTEXT}}, command.{{SaveCommand.FIELD_USAGE}}) {
+                internal {{IMPL_CLASS_NAME}}({{updateCommand.CsClassName}} command, {{efCoreEntity.CsClassName}} snapshot, {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} errorDestination) : base(command.{{SaveCommand.FIELD_DBCONTEXT}}, command.{{SaveCommand.FIELD_USAGE}}, errorDestination) {
                     {{FIELD_COMMAND}} = command;
                     {{FIELD_SNAPSHOT}} = snapshot;
                 }
@@ -187,7 +194,7 @@ internal static class ValidatedCommand {
 
         return $$"""
             private sealed class {{IMPL_CLASS_NAME}} : {{DELETE_CLASS_NAME}}<{{updateCommand.CsClassName}}> {
-                internal {{IMPL_CLASS_NAME}}({{createCommand.CsDeleteClassName}} command) : base(command.{{SaveCommand.FIELD_DBCONTEXT}}, command.{{SaveCommand.FIELD_USAGE}}) {
+                internal {{IMPL_CLASS_NAME}}({{createCommand.CsDeleteClassName}} command, {{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} errorDestination) : base(command.{{SaveCommand.FIELD_DBCONTEXT}}, command.{{SaveCommand.FIELD_USAGE}}, errorDestination) {
                     {{FIELD_COMMAND}} = command;
                 }
                 private readonly {{createCommand.CsDeleteClassName}} {{FIELD_COMMAND}};
@@ -201,18 +208,37 @@ internal static class ValidatedCommand {
     }
 
     /// <summary>
+    /// TryValidate メソッドの先頭の、検証エラーの書き込み先を準備する部分をレンダリングします。
+    /// 引数 destination がレンダリング結果の挿入先のスコープに存在する前提。
+    /// 後続の処理は変数 errors に検証エラーを書き込む。
+    /// </summary>
+    /// <param name="messagesClassName">検証エラーの書き込み先の型</param>
+    internal static string RenderBeginTryValidate(string messagesClassName) {
+        return $$"""
+            var errors = destination.As<{{messagesClassName}}>();
+            // 書き込み先に元から入っていたエラーで失敗と判定しないよう、検証の前後のエラーの件数を比べる。
+            // 自動生成されない検証（手書きのフック）も errors に直接書き込むので、検証ごとの戻り値では判定できない
+            var errorCountBefore = CountErrors(errors);
+            """;
+    }
+
+    /// <summary>
     /// TryValidate メソッドの末尾の、検証結果に応じて検証済みコマンドを返す部分をレンダリングします。
-    /// 変数 validated と errors がレンダリング結果の挿入先のスコープに存在する前提。
+    /// <see cref="RenderBeginTryValidate"/> の後に置くこと。
     /// </summary>
     /// <param name="implConstructorArgs">実装クラスのコンストラクタの引数。検証時点の値を固定する式を含む。</param>
     internal static string RenderReturnFromTryValidate(string implConstructorArgs) {
         return $$"""
-            if (errors.GetState()?.DescendantsAndSelf().Any(c => c.Errors.Count > 0) == true) {
+            if (CountErrors(errors) > errorCountBefore) {
                 validated = null;
                 return false;
             }
-            validated = new {{IMPL_CLASS_NAME}}({{implConstructorArgs}});
+            validated = new {{IMPL_CLASS_NAME}}({{implConstructorArgs}}, destination);
             return true;
+
+            static int CountErrors({{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} errors) {
+                return errors.GetState()?.DescendantsAndSelf().Sum(c => c.Errors.Count) ?? 0;
+            }
             """;
     }
 }

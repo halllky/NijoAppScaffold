@@ -12,7 +12,8 @@ partial class DB接続あり_更新あり {
         var command = Create従業員(scope.App.DbContext);
         command.氏名 = string.Concat(Enumerable.Repeat(character, count)); // 氏名の MaxLength は 100
 
-        Assert.That(command.TryValidate(out _, out var errors), Is.EqualTo(isValid), string.Join(Environment.NewLine, errors.GetAllMessages()));
+        var errors = SaveResultAssertion.CreateMessages();
+        Assert.That(command.TryValidate(errors, out _), Is.EqualTo(isValid), string.Join(Environment.NewLine, errors.GetAllMessages()));
     }
 
     [Test]
@@ -22,7 +23,8 @@ partial class DB接続あり_更新あり {
         var command = Create従業員(scope.App.DbContext);
         command.氏名 = " 　";
 
-        Assert.That(command.TryValidate(out _, out var errors), Is.False);
+        var errors = SaveResultAssertion.CreateMessages();
+        Assert.That(command.TryValidate(errors, out _), Is.False);
         Assert.That(errors.GetAllMessages(), Has.Some.Contains("氏名 を入力してください。"));
     }
 

@@ -176,24 +176,22 @@ return LoginUser.From(employee).ToDisplayData();
 
 ## トランザクションとの組み合わせパターン
 
-[登録・更新・削除](../020300_DataStructures/020310_IsStored/020312_CRUDMethods.md) の部品は `messages` を受け取りません。
-検証結果や保存結果のメッセージは、コマンドの処理の中で `CopyTo` により `messages` へ移します。
+[登録・更新・削除](../020300_DataStructures/020310_IsStored/020312_CRUDMethods.md) の検証と保存は、エラーの書き込み先を引数で受け取ります。
+`messages` のうち、エラーを見せたい場所を渡します。
 
 ```csharp
 // 検証
 var header = DbContext.StartCreating入荷();
 header.入荷ID = newId;
-header.TryValidate(out var validatedHeader, out var headerErrors);
-headerErrors.CopyTo(messages);
+header.TryValidate(messages, out var validatedHeader);
 
 var details = new List<ValidatedCommand<入荷明細UpdateCommand>>();
 for (var i = 0; i < param.入荷商品一覧.Count; i++) {
     var detail = DbContext.StartCreating入荷明細();
     // ...
-    if (detail.TryValidate(out var validated, out var errors)) {
+    if (detail.TryValidate(messages.入荷商品一覧[i], out var validated)) {
         details.Add(validated);
     }
-    errors.CopyTo(messages.入荷商品一覧[i]);
 }
 
 if (validatedHeader == null || messages.HasError() || context.ValidationOnly) return null;
@@ -201,17 +199,12 @@ if (validatedHeader == null || messages.HasError() || context.ValidationOnly) re
 // 保存。コミットせずに return するだけでロールバックされる
 await using var tran = await BeginTransactionAsync();
 
-var headerResult = await DbContext.TrySaveAsync(validatedHeader);
-if (!headerResult.Success) {
-    headerResult.Errors.CopyTo(messages);
-    return null;
-}
+var headerResult = await DbContext.TrySaveAsync(validatedHeader, messages);
+if (!headerResult.Success) return null;
 
-var detailResult = await DbContext.TrySaveAsync(details);
-if (!detailResult.Success) {
-    detailResult.Errors.CopyTo(messages);
-    return null;
-}
+// 失敗した明細が分かれば、その明細の検証エラーの書き込み先（画面の行）にエラーが書き込まれる
+var detailResult = await DbContext.TrySaveAsync(details, messages);
+if (!detailResult.Success) return null;
 
 await tran.CommitAsync();
 messages.AddInfo("入荷登録が完了しました。");

@@ -11,7 +11,7 @@
 | ------------------------------- | -------------------------------------- | ---------------------------------------------------- |
 | `StartCreating{集約名}()`       | 自動生成（DbContext）                  | 新規登録コマンドの作成                               |
 | `LoadForEdit{集約名}Async(...)` など | 自動生成（DbContext）             | 更新コマンドの読み込み                               |
-| `TryValidate(...)`              | 自動生成（各コマンド）                 | スキーマ定義から導かれる検証と楽観排他のチェック。エラーが無ければ検証済みコマンドを返す |
+| `TryValidate(...)`              | 自動生成（各コマンド）                 | スキーマ定義から導かれる検証と楽観排他のチェック。エラーは引数の書き込み先に書き込み、エラーが無ければ検証済みコマンドを返す |
 | `ToDeleteCommand()`             | 自動生成（更新コマンド）               | 削除コマンドへの変換                                 |
 | `TrySaveAsync(...)`             | `Core/OverridedDbContext.TrySaveAsync.cs` | 保存の実行。**システムごとに書き換える前提の手書き** |
 
@@ -42,10 +42,10 @@ protected override async Task OnExecute売上一括更新Async(売上一括更�
             createCommand.Id = row.Id;
             createCommand.Amount = row.Amount;
 
-            if (createCommand.TryValidate(out var validatedCreate, out var createErrors)) {
+            // 検証エラーは画面の同じ行に書き込む
+            if (createCommand.TryValidate(message, out var validatedCreate)) {
                 saveCommands.Add(validatedCreate);
             }
-            createErrors.CopyTo(message);
             if (createCommand.Amount < 0m) message.AddError("売上は0以上");
             continue;
         }
@@ -61,19 +61,17 @@ protected override async Task OnExecute売上一括更新Async(売上一括更�
 
         // 削除
         if (row.WillBeDeleted) {
-            if (updateCommand.ToDeleteCommand().TryValidate(out var validatedDelete, out var deleteErrors)) {
+            if (updateCommand.ToDeleteCommand().TryValidate(message, out var validatedDelete)) {
                 saveCommands.Add(validatedDelete);
             }
-            deleteErrors.CopyTo(message);
             continue;
         }
 
         // 更新
         updateCommand.Amount = row.Amount;
-        if (updateCommand.TryValidate(out var validatedUpdate, out var updateErrors)) {
+        if (updateCommand.TryValidate(message, out var validatedUpdate)) {
             saveCommands.Add(validatedUpdate);
         }
-        updateErrors.CopyTo(message);
     }
 
     // いずれか1件でもエラーなら中断
@@ -88,9 +86,9 @@ protected override async Task OnExecute売上一括更新Async(売上一括更�
     // トランザクションの範囲はシステムによって異なるので明示的に書く
     await using var tran = await DbContext.Database.BeginTransactionAsync();
 
-    var result = await DbContext.TrySaveAsync(saveCommands);
+    // 保存に失敗したら、失敗した行が分かればその行に、分からなければ messages にエラーが書き込まれる
+    var result = await DbContext.TrySaveAsync(saveCommands, messages);
     if (!result.Success) {
-        result.Errors.CopyTo(messages);
         return; // コミットせずにスコープを抜けるとロールバックされる
     }
 
@@ -176,42 +174,58 @@ IReadOnlyList<売上UpdateCommand> commands = await DbContext.LoadLatestForEdit�
 `TryValidate` は [スキーマ定義から自動生成されるチェック](./020313_Validators.md) と、読み込み時点の楽観排他のチェックを行います。
 
 ```csharp
-bool TryValidate(out ValidatedCommand<売上UpdateCommand>? validated, out 売上SaveCommandMessages errors);
+bool TryValidate(IMessageSetter destination, out ValidatedCommand<売上UpdateCommand>? validated);
 ```
 
-- `errors`: 検証エラー。コマンドと同じ形のメッセージコンテナ。
+- `destination`: 検証エラーの書き込み先。コマンドの各項目のエラーは、`destination` の下の、コマンドと同じ名前のパスに書き込まれます。
 - `validated`: エラーが無い場合のみ得られる検証済みコマンド。`TrySaveAsync` はこれだけを受け取るので、検証していないコマンドの保存はコンパイルエラーになります。
+- 戻り値: この検証でエラーが書き込まれなければ true。`destination` に元から入っていたエラーの影響は受けません。
 
 検証済みコマンドは検証時点の値を保持します。検証後にコマンドを書き換えても保存される内容は変わりません。コマンド自身の状態は検証で変更されません。
+検証済みコマンドは書き込み先も覚えていて、`ErrorDestination` で参照できます。
 
-`CopyTo` で画面側のメッセージコンテナへコピーします。**同名のパスにそのままコピーする**ので、項目の階層や名前が違うときは対応する階層を渡してください。
+### 書き込み先の選び方
+
+画面などに返すメッセージの入れ物のうち、コマンドと形が同じ部分があれば、そこを渡します。
 
 ```csharp
-if (command.TryValidate(out var validated, out var errors)) {
+// 画面側は message.従業員.氏名 のように1階層深い場合
+if (command.TryValidate(message.従業員, out var validated)) {
     saveCommands.Add(validated);
 }
-
-// 画面側は message.従業員.氏名 のように1階層深い場合
-errors.CopyTo(message.従業員);
-
-// 画面側とデータモデルで項目名が違う場合
-errors.入荷数量.CopyTo(message.数量);
 ```
+
+項目の名前が違うときは、検証した後で `MoveTo` で移します。
+`MoveTo` は、その項目と子孫のメッセージを、移し先の項目の下の同じ名前のパスへ移します。移したメッセージは移し元から無くなり、配列の行番号はそのまま引き継がれます。
+
+```csharp
+detail.TryValidate(message, out var validated);
+// 画面側とデータモデルで項目名が違う場合
+message.As<入荷明細SaveCommandMessages>().入荷数量.MoveTo(message.数量);
+```
+
+明細の行の並びが違うなど、形が大きく違うときは、`Child` で画面に無い名前の項目を指して書き込み、行ごとに画面の行へ移します。
+移し忘れたエラーも、その名前の項目のエラーとして画面などに届くので、消えることはありません。
+
+```csharp
+var errors = messages.Child($"売上({param.売上SEQ})").As<売上SaveCommandMessages>();
+command.TryValidate(errors, out var validated);
+errors.売上明細[commandIndex].MoveTo(messages.売上明細[rowIndex]);
+errors.MoveTo(messages);
+```
+
+### 抜け方
 
 1件だけを保存する場合は、エラーがあればその場で抜けると `validated` が null でないことをコンパイラが判定できます。
 
 ```csharp
-if (!command.TryValidate(out var validated, out var errors)) {
-    errors.CopyTo(messages);
-    return;
-}
+if (!command.TryValidate(messages, out var validated)) return;
 ```
 
 ヘッダと明細のように他の検証も続けてからまとめて抜ける場合は、抜ける箇所で `validated` の null を確認します。
 
 ```csharp
-header.TryValidate(out var validatedHeader, out var headerErrors);
-headerErrors.CopyTo(messages);
+header.TryValidate(messages, out var validatedHeader);
 // ...明細の検証...
 if (validatedHeader == null || messages.HasError()) return;
 ```
@@ -230,9 +244,9 @@ if (validatedHeader == null || messages.HasError()) return;
 既定の実装には次のオーバーロードがあります。
 
 ```csharp
-Task<SaveResult<売上UpdateCommand>> TrySaveAsync(ValidatedCommand<売上UpdateCommand>);
-Task<SaveResult> TrySaveAsync(ValidatedDeleteCommand<売上UpdateCommand>);
-Task<SaveResult<IList<売上UpdateCommand>>> TrySaveAsync(ValidatedCommand<売上UpdateCommand> の配列やリスト);
+Task<SaveResult<売上UpdateCommand>> TrySaveAsync(ValidatedCommand<売上UpdateCommand>, IMessageSetter messages);
+Task<SaveResult> TrySaveAsync(ValidatedDeleteCommand<売上UpdateCommand>, IMessageSetter messages);
+Task<SaveResult<IList<売上UpdateCommand>>> TrySaveAsync(ValidatedCommand<売上UpdateCommand> の配列やリスト, IMessageSetter messages);
 ```
 
 既定の実装は次の順に処理します。
@@ -258,7 +272,15 @@ DB 接続エラーなど上記以外は例外がそのまま送出されます�
 運用担当者への通知は Error レベルのログとして出力されるので、通知先はログの出力先の設定で制御してください。
 EF Core が既定で Error レベルで出力する DB エラーのログは `OverridedDbContext` で Warning に引き下げているので、一意制約違反などで通知が飛ぶことはありません。
 
-エラーメッセージは項目ごとではなく保存処理全体の単位で `result.Errors` に入ります。キー重複を行単位で見せたいなどの場合は、検証の際に独自に確認してください。
+保存できなかったときのエラーメッセージの書き込み先は次のとおりです。
+
+| 保存の仕方 | 書き込み先 |
+| --- | --- |
+| 1件だけ保存する | 引数の `messages` |
+| 複数件をまとめて保存し、失敗の原因のコマンドが1つに特定できる | そのコマンドの `ErrorDestination`（検証エラーの書き込み先） |
+| 複数件をまとめて保存し、失敗の原因のコマンドが特定できない | 引数の `messages` |
+
+エラーメッセージは項目ごとではなく、コマンド全体に対するものとして書き込まれます。キー重複を項目ごとに見せたいなどの場合は、検証の際に独自に確認してください。
 
 ### 保存後のデータ
 
@@ -266,7 +288,7 @@ EF Core が既定で Error レベルで出力する DB エラーのログは `Ov
 一度 `TrySaveAsync` に渡した検証済みコマンドと、同じコマンドから作成された別の検証済みコマンドは再度使用できません。
 
 ```csharp
-var result = await DbContext.TrySaveAsync(validated);
+var result = await DbContext.TrySaveAsync(validated, messages);
 if (!result.Success) { ... }
 return new() { 売上SEQ = result.Updated.売上SEQ };
 ```
@@ -281,15 +303,13 @@ return new() { 売上SEQ = result.Updated.売上SEQ };
 
 ## 手書きのチェック
 
-スキーマ定義では表現できないチェックは、`TryValidate` の後で検証メッセージの入れ物（`売上SaveCommandMessages`）に追記します。
-自動生成のチェックのエラーと一緒に、`CopyTo` で画面に渡せます。
+スキーマ定義では表現できないチェックは、`TryValidate` の前後で、エラーを見せたい項目に直接書き込みます。
 
 ```csharp
-command.TryValidate(out var validated, out var errors);
+command.TryValidate(messages, out var validated);
 if (command.売上明細.Count == 0) {
-    errors.売上明細.AddError("売上明細は1件以上必要です。");
+    messages.売上明細.AddError("売上明細は1件以上必要です。");
 }
-errors.CopyTo(messages);
 
 if (validated == null || messages.HasError()) return;
 ```

@@ -20,7 +20,7 @@ partial class DB接続あり_更新あり {
 
         var validated = command.AssertValid();
         password[0] = 255;
-        (await db.TrySaveAsync(validated)).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(validated);
 
         var saved = await db.従業員DbSet.SingleAsync(x => x.従業員番号 == "E1");
         Assert.That(saved.パスワード, Is.EqualTo(new byte[] { 1, 2, 3 }));

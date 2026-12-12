@@ -107,9 +107,8 @@ partial class OverridedApplicationService {
         // 保存実行。全件まとめて成功か失敗かとする
         await using var tran = await BeginTransactionAsync();
 
-        var result = await DbContext.TrySaveAsync(saveCommands);
+        var result = await DbContext.TrySaveAsync(saveCommands, messages);
         if (!result.Success) {
-            result.Errors.CopyTo(messages);
             return;
         }
 

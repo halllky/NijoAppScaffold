@@ -110,6 +110,12 @@ partial class OverridedApplicationService {
             newStock.残数量 = delta;
             newStock.備考 = $"在庫調整（増加）: {param.在庫調整理由}";
             newStock.TryValidate(messages, out validatedNewStock);
+
+            // 入荷数量と残数量は利用者が入力した増減数か絶対数から決めているので、それらのエラーは入力された方に出す
+            var newStockErrors = messages.As<入荷明細SaveCommandMessages>();
+            var quantityMessages = param.増減数 != null ? messages.増減数 : messages.絶対数;
+            newStockErrors.入荷数量.MoveTo(quantityMessages);
+            newStockErrors.残数量.MoveTo(quantityMessages);
         }
 
         // 減少：既存の入荷明細の更新
@@ -124,23 +130,20 @@ partial class OverridedApplicationService {
         // 失敗した場合はコミットせずにトランザクションのスコープを抜けることでロールバックする。
         await using var tran = await BeginTransactionAsync();
 
-        var adjustmentResult = await DbContext.TrySaveAsync(validatedAdjustment);
+        var adjustmentResult = await DbContext.TrySaveAsync(validatedAdjustment, messages);
         if (!adjustmentResult.Success) {
-            adjustmentResult.Errors.CopyTo(messages);
             return;
         }
 
         if (validatedNewStock != null) {
-            var newStockResult = await DbContext.TrySaveAsync(validatedNewStock);
+            var newStockResult = await DbContext.TrySaveAsync(validatedNewStock, messages);
             if (!newStockResult.Success) {
-                newStockResult.Errors.CopyTo(messages);
                 return;
             }
         }
 
-        var stockResult = await DbContext.TrySaveAsync(stockCommands);
+        var stockResult = await DbContext.TrySaveAsync(stockCommands, messages);
         if (!stockResult.Success) {
-            stockResult.Errors.CopyTo(messages);
             return;
         }
         await Notify在庫数量Async([param.商品.商品SEQ]);

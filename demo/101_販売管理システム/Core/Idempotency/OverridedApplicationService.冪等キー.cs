@@ -28,13 +28,15 @@ partial class OverridedApplicationService {
 
         var command = DbContext.StartCreating冪等キー();
         command.キー = key;
-        if (!command.TryValidate(out var validated, out _)) {
+        // 利用者に見せるメッセージは無いので、エラーの内容は捨てる
+        var errors = new MessageSetter([], new MessageContainer());
+        if (!command.TryValidate(errors, out var validated)) {
             throw new InvalidOperationException($"冪等キーの値が不正です: {key}");
         }
 
         // 同じキーで並行して呼ばれた場合は、先に記録した側のトランザクションが終わるまで、DB の書き込みのロックで待たされる。
         // 先に記録した側がコミットすれば一意制約違反になり、取り消せばこちらが記録して処理を続ける
-        var result = await DbContext.TrySaveAsync(validated);
+        var result = await DbContext.TrySaveAsync(validated, errors);
         if (result.FailureKind == SaveFailureKind.UniqueConstraint) {
             Log.LogInformation("同じ冪等キーの操作が処理済みなので、処理を中断します。冪等キー: {Key}", key);
             throw new AlreadyExecutedException();

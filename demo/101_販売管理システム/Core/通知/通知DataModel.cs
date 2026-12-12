@@ -25,6 +25,7 @@ partial class OverridedApplicationService {
             throw new ArgumentException($"通知のリンク先は、このアプリケーションの中の URL のパスで指定してください: {リンク先}", nameof(リンク先));
         }
 
+        var errors = new MessageSetter([], new MessageContainer());
         var commands = new List<ValidatedCommand<通知UpdateCommand>>();
         foreach (var 宛先 in 宛先一覧.Distinct()) {
             var command = DbContext.StartCreating通知();
@@ -34,16 +35,16 @@ partial class OverridedApplicationService {
             command.リンク先 = リンク先;
 
             // 通知の内容は業務処理のプログラムが決めるので、保存できない内容は利用者の入力ではなくプログラムの誤り
-            if (!command.TryValidate(out var validated, out var errors)) {
+            if (!command.TryValidate(errors, out var validated)) {
                 throw new ArgumentException($"通知として保存できません: {string.Join(", ", errors.GetAllMessages())}");
             }
             commands.Add(validated);
         }
         if (commands.Count == 0) return;
 
-        var result = await DbContext.TrySaveAsync(commands);
+        var result = await DbContext.TrySaveAsync(commands, errors);
         if (!result.Success) {
-            throw new InvalidOperationException($"通知を保存できませんでした: {string.Join(", ", result.Errors.GetAllMessages())}");
+            throw new InvalidOperationException($"通知を保存できませんでした: {string.Join(", ", errors.GetAllMessages())}");
         }
     }
 

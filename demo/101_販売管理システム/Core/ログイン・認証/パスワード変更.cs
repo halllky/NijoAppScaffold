@@ -61,9 +61,8 @@ partial class OverridedApplicationService {
 
         await using var tran = await BeginTransactionAsync();
 
-        var result = await DbContext.TrySaveAsync(validated);
+        var result = await DbContext.TrySaveAsync(validated, messages);
         if (!result.Success) {
-            result.Errors.CopyTo(messages);
             return;
         }
 

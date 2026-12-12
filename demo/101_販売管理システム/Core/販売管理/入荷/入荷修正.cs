@@ -84,11 +84,9 @@ partial class OverridedApplicationService {
                 detail.残数量 = newQuantity - usedQuantity;
                 detail.備考 = inputItem.備考;
 
-                if (detail.TryValidate(out var validated, out var errors)) {
+                if (TryValidate入荷明細(detail, message, out var validated)) {
                     saveCommands.Add(validated);
                 }
-                errors.CopyTo(message);
-                errors.入荷数量.CopyTo(message.数量);
 
                 // 在庫数量が変化した場合は商品管理システムへの通知が必要
                 if (detail.残数量 != existingItem.残数量) {
@@ -108,11 +106,9 @@ partial class OverridedApplicationService {
                 detail.残数量 = inputItem.数量;
                 detail.備考 = inputItem.備考;
 
-                if (detail.TryValidate(out var validated, out var errors)) {
+                if (TryValidate入荷明細(detail, message, out var validated)) {
                     saveCommands.Add(validated);
                 }
-                errors.CopyTo(message);
-                errors.入荷数量.CopyTo(message.数量);
 
                 changedProducts.Add(detail.商品?.商品SEQ);
             }
@@ -131,7 +127,9 @@ partial class OverridedApplicationService {
                     continue;
                 }
 
-                if (detail.ToDeleteCommand().TryValidate(messages, out var validated)) {
+                // 画面から消した行なので、利用者が明細を見分けられる商品名を付けた場所に書き込む
+                var deletedRowMessages = messages.Child($"入荷明細({existingItem.商品?.商品名})");
+                if (detail.ToDeleteCommand().TryValidate(deletedRowMessages, out var validated)) {
                     saveCommands.Add(validated);
                 }
             }
@@ -148,15 +146,13 @@ partial class OverridedApplicationService {
         // トランザクションの範囲は入荷ヘッダ更新から入荷明細登録まで
         await using var tran = await BeginTransactionAsync();
 
-        var headerResult = await DbContext.TrySaveAsync(validatedHeader);
+        var headerResult = await DbContext.TrySaveAsync(validatedHeader, messages);
         if (!headerResult.Success) {
-            headerResult.Errors.CopyTo(messages);
             return;
         }
 
-        var detailResult = await DbContext.TrySaveAsync(saveCommands);
+        var detailResult = await DbContext.TrySaveAsync(saveCommands, messages);
         if (!detailResult.Success) {
-            detailResult.Errors.CopyTo(messages);
             return;
         }
         await Notify在庫数量Async(changedProducts);

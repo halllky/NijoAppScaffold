@@ -22,13 +22,15 @@ partial class OverridedApplicationService {
         if ((notification.既読日時 != null) == param.既読) return;
         notification.既読日時 = param.既読.Value ? CurrentTime : null;
 
-        if (!notification.TryValidate(messages, out var validated)) return;
+        var isValid = notification.TryValidate(messages, out var validated);
+        // 既読日時は画面で指定された既読か否かから決めているので、そのエラーは既読に出す
+        messages.As<通知SaveCommandMessages>().既読日時.MoveTo(messages.既読);
+        if (!isValid) return;
         if (context.ValidationOnly) return;
 
         await using var tran = await BeginTransactionAsync();
-        var result = await DbContext.TrySaveAsync(validated);
+        var result = await DbContext.TrySaveAsync(validated, messages);
         if (!result.Success) {
-            result.Errors.CopyTo(messages);
             return;
         }
         await tran.CommitAsync();

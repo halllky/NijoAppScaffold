@@ -144,22 +144,24 @@ namespace Nijo.DataStructures.IsStored {
                     /// 集約の種類を問わずにコマンドを扱う共通処理を書くときに使う。
                     /// </summary>
                     /// <typeparam name="TValidated">検証済みコマンドの型</typeparam>
-                    /// <typeparam name="TMessages">検証エラーのメッセージの入れ物の型</typeparam>
-                    public interface {{INTERFACE}}<TValidated, TMessages>
-                        where TValidated : {{ValidatedCommand.CLASS_NAME}}
-                        where TMessages : {{Parts.CSharp.MessageContainer.SETTER_CLASS}} {
+                    public interface {{INTERFACE}}<TValidated> where TValidated : {{ValidatedCommand.CLASS_NAME}} {
 
                         /// <summary>
                         /// このコマンドの現在の値を検証します。このコマンドの状態は変更しません。
                         /// 必須チェックなどスキーマ定義から自動生成されるチェックと、楽観排他のバージョンの食い違いのチェックが行なわれます。
                         /// </summary>
+                        /// <param name="destination">
+                        /// 検証エラーの書き込み先。このコマンドの各項目のエラーは、この項目の下の、コマンドと同じ名前のパスに書き込まれます。
+                        /// </param>
                         /// <param name="validated">
                         /// エラーが無い場合のみ、現時点の値を固定した検証済みコマンド。
                         /// 以降にこのコマンドを書き換えても影響を受けない。
                         /// </param>
-                        /// <param name="errors">検証エラー。エラーが無い場合は空。</param>
-                        /// <returns>エラーが無ければ true</returns>
-                        bool {{TRY_VALIDATE}}([NotNullWhen(true)] out TValidated? validated, out TMessages errors);
+                        /// <returns>
+                        /// この検証でエラーが書き込まれなければ true。
+                        /// <paramref name="destination"/> に元から入っていたエラーの影響は受けません。
+                        /// </returns>
+                        bool {{TRY_VALIDATE}}({{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} destination, [NotNullWhen(true)] out TValidated? validated);
                     }
                     """,
             };
@@ -224,7 +226,7 @@ namespace Nijo.DataStructures.IsStored {
                 /// {{Aggregate.DisplayName}} の新規登録コマンド
                 /// </summary>
                 {{NijoAttr.RenderAttributeValues(ctx, Aggregate)}}
-                public partial class {{CsClassName}} : {{CsBaseClassName}}, {{INTERFACE}}<{{validated}}, {{messages.CsClassName}}> {
+                public partial class {{CsClassName}} : {{CsBaseClassName}}, {{INTERFACE}}<{{validated}}> {
                     internal {{CsClassName}}({{ctx.Config.DbContextName}} dbContext) : base(dbContext) {
                     }
 
@@ -235,8 +237,8 @@ namespace Nijo.DataStructures.IsStored {
                     {{WithIndent(RenderToDbEntity(isCreate: true))}}
 
                     /// <inheritdoc />
-                    public bool {{TRY_VALIDATE}}([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out {{validated}}? validated, out {{messages.CsClassName}} errors) {
-                        errors = new([], new());
+                    public bool {{TRY_VALIDATE}}({{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} destination, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out {{validated}}? validated) {
+                        {{WithIndent(ValidatedCommand.RenderBeginTryValidate(messages.CsClassName))}}
                 {{ValidatorBase.EnumerateAll(ctx).SelectTextTemplate(validator => $$"""
                         {{validator.MethodName}}(errors);
                 """)}}
@@ -275,7 +277,7 @@ namespace Nijo.DataStructures.IsStored {
                 /// {{Aggregate.DisplayName}} の更新コマンド
                 /// </summary>
                 {{NijoAttr.RenderAttributeValues(ctx, Aggregate)}}
-                public partial class {{CsClassName}} : {{CsBaseClassName}}, {{INTERFACE}}<{{validated}}, {{messages.CsClassName}}> {
+                public partial class {{CsClassName}} : {{CsBaseClassName}}, {{INTERFACE}}<{{validated}}> {
                     private {{CsClassName}}({{ctx.Config.DbContextName}} dbContext, {{efCoreEntity.CsClassName}} loaded, int expectedVersion) : base(dbContext) {
                         {{FIELD_LOADED}} = loaded;
                         {{FIELD_EXPECTED_VERSION}} = expectedVersion;
@@ -307,8 +309,8 @@ namespace Nijo.DataStructures.IsStored {
                     }
 
                     /// <inheritdoc />
-                    public bool {{TRY_VALIDATE}}([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out {{validated}}? validated, out {{messages.CsClassName}} errors) {
-                        errors = new([], new());
+                    public bool {{TRY_VALIDATE}}({{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} destination, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out {{validated}}? validated) {
+                        {{WithIndent(ValidatedCommand.RenderBeginTryValidate(messages.CsClassName))}}
                         if ({{FIELD_LOADED}}.{{EFCoreEntity.VERSION}} != {{FIELD_EXPECTED_VERSION}}) {
                             errors.AddError({{FIELD_DBCONTEXT}}.{{CONCURRENCY_MESSAGE_HOOK}}());
                         }
@@ -396,7 +398,7 @@ namespace Nijo.DataStructures.IsStored {
                 /// <summary>
                 /// {{Aggregate.DisplayName}} の削除コマンド
                 /// </summary>
-                public partial class {{CsDeleteClassName}} : {{CsBaseClassName}}, {{INTERFACE}}<{{validated}}, {{messages.CsClassName}}> {
+                public partial class {{CsDeleteClassName}} : {{CsBaseClassName}}, {{INTERFACE}}<{{validated}}> {
                     internal {{CsDeleteClassName}}({{ctx.Config.DbContextName}} dbContext, {{efCoreEntity.CsClassName}} loaded, int expectedVersion) : base(dbContext) {
                         {{FIELD_LOADED}} = loaded;
                         {{FIELD_EXPECTED_VERSION}} = expectedVersion;
@@ -407,8 +409,8 @@ namespace Nijo.DataStructures.IsStored {
                     private readonly int {{FIELD_EXPECTED_VERSION}};
 
                     /// <inheritdoc />
-                    public bool {{TRY_VALIDATE}}([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out {{validated}}? validated, out {{messages.CsClassName}} errors) {
-                        errors = new([], new());
+                    public bool {{TRY_VALIDATE}}({{Parts.CSharp.MessageContainer.SETTER_INTERFACE}} destination, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out {{validated}}? validated) {
+                        {{WithIndent(ValidatedCommand.RenderBeginTryValidate(messages.CsClassName))}}
                         if ({{FIELD_LOADED}}.{{EFCoreEntity.VERSION}} != {{FIELD_EXPECTED_VERSION}}) {
                             errors.AddError({{FIELD_DBCONTEXT}}.{{CONCURRENCY_MESSAGE_HOOK}}());
                         }

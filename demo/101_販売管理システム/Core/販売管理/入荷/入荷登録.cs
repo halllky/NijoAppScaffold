@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 
 namespace MyApp;
 
@@ -40,11 +41,9 @@ partial class OverridedApplicationService {
             detail.残数量 = item.数量; // 入荷時は残数量＝入荷数量
             detail.備考 = item.備考;
 
-            if (detail.TryValidate(out var validated, out var errors)) {
+            if (TryValidate入荷明細(detail, message, out var validated)) {
                 details.Add(validated);
             }
-            errors.CopyTo(message);
-            errors.入荷数量.CopyTo(message.数量);
         }
 
         if (validatedHeader == null || messages.HasError() || context.ValidationOnly) return null;
@@ -52,15 +51,13 @@ partial class OverridedApplicationService {
         // ヘッダと明細で1つのトランザクション
         await using var tran = await BeginTransactionAsync();
 
-        var headerResult = await DbContext.TrySaveAsync(validatedHeader);
+        var headerResult = await DbContext.TrySaveAsync(validatedHeader, messages);
         if (!headerResult.Success) {
-            headerResult.Errors.CopyTo(messages);
             return null;
         }
 
-        var detailResult = await DbContext.TrySaveAsync(details);
+        var detailResult = await DbContext.TrySaveAsync(details, messages);
         if (!detailResult.Success) {
-            detailResult.Errors.CopyTo(messages);
             return null;
         }
         await Notify在庫数量Async(detailResult.Updated.Select(x => x.商品?.商品SEQ));
@@ -68,5 +65,23 @@ partial class OverridedApplicationService {
         await tran.CommitAsync();
         messages.AddInfo(MSG_DEMO101.ArrivalRegisteredInfo());
         return new() { 入荷ID = newId };
+    }
+
+    /// <summary>
+    /// 入荷明細のコマンドを検証し、検証エラーを画面の入荷商品一覧の行に書き込みます。
+    /// </summary>
+    private static bool TryValidate入荷明細(
+        ISaveCommand<ValidatedCommand<入荷明細UpdateCommand>> command,
+        入荷商品一覧Messages rowMessages,
+        [NotNullWhen(true)] out ValidatedCommand<入荷明細UpdateCommand>? validated) {
+
+        var isValid = command.TryValidate(rowMessages, out validated);
+
+        // 入荷数量と残数量は画面の数量から決めているので、それらのエラーは数量に出す
+        var errors = rowMessages.As<入荷明細SaveCommandMessages>();
+        errors.入荷数量.MoveTo(rowMessages.数量);
+        errors.残数量.MoveTo(rowMessages.数量);
+
+        return isValid;
     }
 }

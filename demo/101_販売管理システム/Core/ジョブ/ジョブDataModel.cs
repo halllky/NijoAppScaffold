@@ -42,12 +42,13 @@ partial class OverridedApplicationService {
         command.起動したユーザー = LoginUser?.従業員番号;
 
         // 登録内容は利用者の入力ではなくプログラムが決めるので、保存できない内容はプログラムの誤りとして例外にする
-        if (!command.TryValidate(out var validated, out var errors)) {
+        var errors = new MessageSetter([], new MessageContainer());
+        if (!command.TryValidate(errors, out var validated)) {
             throw new InvalidOperationException($"ジョブを登録できません: {string.Join(", ", errors.GetAllMessages())}");
         }
-        var result = await DbContext.TrySaveAsync(validated);
+        var result = await DbContext.TrySaveAsync(validated, errors);
         if (!result.Success) {
-            throw new InvalidOperationException($"ジョブを登録できませんでした: {string.Join(", ", result.Errors.GetAllMessages())}");
+            throw new InvalidOperationException($"ジョブを登録できませんでした: {string.Join(", ", errors.GetAllMessages())}");
         }
         return command.ジョブID;
     }
@@ -98,15 +99,16 @@ partial class OverridedApplicationService {
             candidate.状態 = ジョブの状態.実行中;
             candidate.開始日時 = CurrentTime;
             candidate.実行したサーバー = Environment.MachineName;
-            if (!candidate.TryValidate(out var validated, out var errors)) {
+            var errors = new MessageSetter([], new MessageContainer());
+            if (!candidate.TryValidate(errors, out var validated)) {
                 throw new InvalidOperationException($"ジョブを実行中にできません: {string.Join(", ", errors.GetAllMessages())}");
             }
 
             await using var tran = await BeginTransactionAsync();
-            var result = await DbContext.TrySaveAsync(validated);
+            var result = await DbContext.TrySaveAsync(validated, errors);
             if (result.FailureKind == SaveFailureKind.Concurrency) continue;
             if (!result.Success) {
-                throw new InvalidOperationException($"ジョブを実行中にできませんでした: {string.Join(", ", result.Errors.GetAllMessages())}");
+                throw new InvalidOperationException($"ジョブを実行中にできませんでした: {string.Join(", ", errors.GetAllMessages())}");
             }
             await tran.CommitAsync();
 
@@ -155,14 +157,15 @@ partial class OverridedApplicationService {
         job.状態 = 状態;
         job.終了日時 = CurrentTime;
         job.結果メッセージ = 結果メッセージ;
-        if (!job.TryValidate(out var validated, out var errors)) {
+        var errors = new MessageSetter([], new MessageContainer());
+        if (!job.TryValidate(errors, out var validated)) {
             throw new InvalidOperationException($"ジョブの結果を記録できません: {string.Join(", ", errors.GetAllMessages())}");
         }
 
         await using var tran = await BeginTransactionAsync();
-        var result = await DbContext.TrySaveAsync(validated);
+        var result = await DbContext.TrySaveAsync(validated, errors);
         if (!result.Success) {
-            throw new InvalidOperationException($"ジョブの結果を記録できませんでした: {string.Join(", ", result.Errors.GetAllMessages())}");
+            throw new InvalidOperationException($"ジョブの結果を記録できませんでした: {string.Join(", ", errors.GetAllMessages())}");
         }
         if (job.起動したユーザー != null) {
             var 本文 = 状態 == ジョブの状態.正常終了

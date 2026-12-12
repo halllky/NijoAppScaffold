@@ -67,8 +67,9 @@ partial class OverridedApplicationService {
         var loaded = await DbContext.LoadLatestForEdit商品WhereAsync(query => query.Where(x => x.外部システム側ID == item.ExternalId));
         var existing = loaded.SingleOrDefault();
 
+        // 取込の結果は利用者が CSV で見るので、エラーは1件ごとの入れ物に集めて文章にする
+        var errors = new MessageSetter([], new MessageContainer());
         ValidatedCommand<商品UpdateCommand>? validated;
-        商品SaveCommandMessages errors;
         if (existing == null) {
             // 新規登録
             var createCommand = DbContext.StartCreating商品();
@@ -76,22 +77,22 @@ partial class OverridedApplicationService {
             createCommand.商品名 = item.Name;
             createCommand.売値単価_税抜 = item.Price;
             createCommand.消費税区分 = taxType;
-            createCommand.TryValidate(out validated, out errors);
+            createCommand.TryValidate(errors, out validated);
 
         } else {
             // 更新
             existing.商品名 = item.Name;
             existing.売値単価_税抜 = item.Price;
             existing.消費税区分 = taxType;
-            existing.TryValidate(out validated, out errors);
+            existing.TryValidate(errors, out validated);
         }
         if (validated == null) return string.Join(" ", errors.GetAllMessages());
 
         // トランザクションの範囲は商品1件
         await using var tran = await BeginTransactionAsync();
 
-        var result = await DbContext.TrySaveAsync(validated);
-        if (!result.Success) return string.Join(" ", result.Errors.GetAllMessages());
+        var result = await DbContext.TrySaveAsync(validated, errors);
+        if (!result.Success) return string.Join(" ", errors.GetAllMessages());
 
         await tran.CommitAsync();
         return existing == null ? 取込結果_登録 : 取込結果_更新;

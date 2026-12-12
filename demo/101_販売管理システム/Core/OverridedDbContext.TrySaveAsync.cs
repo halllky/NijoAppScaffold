@@ -31,22 +31,24 @@ partial class OverridedDbContext {
     /// 成否にかかわらず再度このメソッドの引数として渡すことはできません。
     /// </para>
     /// <para>
-    /// 保存時に発生したエラーは例外ではなく戻り値で失敗を返します。
-    /// エラーメッセージは、どの行で起きたかの捕捉が難しいので、項目ごとではなく保存処理全体の単位で返ります。
-    /// キー重複を行単位で見せたいなどの場合は、検証の際に独自に確認してください。
+    /// 保存時に発生したエラーは例外ではなく戻り値で失敗を返し、エラーメッセージを <paramref name="messages"/> に書き込みます。
+    /// キー重複を項目ごとに見せたいなどの場合は、検証の際に独自に確認してください。
     /// </para>
     /// </remarks>
+    /// <param name="messages">保存できなかった場合のエラーメッセージの書き込み先</param>
     /// <returns>
-    /// 保存の成否、エラーメッセージ、保存後のデータ。
+    /// 保存の成否と保存後のデータ。
     /// 保存後のデータは検証前のコマンドとは別のインスタンスです。
     /// 保存時に採番されたシーケンスの参照や、続けて別の更新を行なうときに使えます。
     /// </returns>
     /// <exception cref="InvalidOperationException">トランザクションが開始されていない場合、保存処理の前に別の変更が行なわれている場合、および使用済みのコマンドを渡した場合</exception>
-    public async Task<SaveResult<TUpdateCommand>> TrySaveAsync<TUpdateCommand>(ValidatedCommand<TUpdateCommand> command, CancellationToken ct = default) where TUpdateCommand : class {
+    public async Task<SaveResult<TUpdateCommand>> TrySaveAsync<TUpdateCommand>(ValidatedCommand<TUpdateCommand> command, IMessageSetter messages, CancellationToken ct = default) where TUpdateCommand : class {
         var result = await TrySaveCoreAsync([command], ct).ConfigureAwait(false);
-        return result.Success
-            ? SaveResult<TUpdateCommand>.Succeeded(result.Errors, result.Updated[0])
-            : SaveResult<TUpdateCommand>.Failed(result.Errors, result.FailureKind);
+        if (result.Failure != null) {
+            messages.AddError(result.Failure.Message);
+            return SaveResult<TUpdateCommand>.Failed(result.Failure.Kind);
+        }
+        return SaveResult<TUpdateCommand>.Succeeded(result.Updated[0]);
     }
 
     /// <summary>
@@ -55,12 +57,18 @@ partial class OverridedDbContext {
     /// </summary>
     /// <remarks>
     /// 処理内容と、失敗時や例外時の挙動は新規登録・更新の場合と同じです。
-    /// <inheritdoc cref="TrySaveAsync{TUpdateCommand}(ValidatedCommand{TUpdateCommand}, CancellationToken)" path="/remarks/*"/>
+    /// <inheritdoc cref="TrySaveAsync{TUpdateCommand}(ValidatedCommand{TUpdateCommand}, IMessageSetter, CancellationToken)" path="/remarks/*"/>
     /// </remarks>
-    /// <returns>保存の成否、エラーメッセージ</returns>
+    /// <param name="messages">保存できなかった場合のエラーメッセージの書き込み先</param>
+    /// <returns>保存の成否</returns>
     /// <exception cref="InvalidOperationException">トランザクションが開始されていない場合、保存処理の前に別の変更が行なわれている場合、および使用済みのコマンドを渡した場合</exception>
-    public async Task<SaveResult> TrySaveAsync<TUpdateCommand>(ValidatedDeleteCommand<TUpdateCommand> command, CancellationToken ct = default) where TUpdateCommand : class {
-        return await TrySaveCoreAsync([command], ct).ConfigureAwait(false);
+    public async Task<SaveResult> TrySaveAsync<TUpdateCommand>(ValidatedDeleteCommand<TUpdateCommand> command, IMessageSetter messages, CancellationToken ct = default) where TUpdateCommand : class {
+        var result = await TrySaveCoreAsync([command], ct).ConfigureAwait(false);
+        if (result.Failure != null) {
+            messages.AddError(result.Failure.Message);
+            return SaveResult.Failed(result.Failure.Kind);
+        }
+        return SaveResult.Succeeded();
     }
 
     /// <summary>
@@ -69,6 +77,10 @@ partial class OverridedDbContext {
     /// </summary>
     /// <remarks>
     /// <para>
+    /// 失敗の原因になったコマンドが1つに特定できた場合、エラーメッセージはそのコマンドの <see cref="ValidatedCommand.ErrorDestination"/>
+    /// （検証エラーの書き込み先）に書き込みます。特定できない場合は <paramref name="messages"/> に書き込みます。
+    /// </para>
+    /// <para>
     /// 一部が失敗しても他はコミットさせたい場合は、コマンドの数だけループで回してこのメソッドを呼び、都度コミットしてください。
     /// </para>
     /// <para>
@@ -76,23 +88,27 @@ partial class OverridedDbContext {
     /// 同じキーの削除と新規登録を同時に行なうこともできないので、その場合はこのメソッドを2回に分けて呼んでください。
     /// </para>
     /// 処理内容と、失敗時や例外時の挙動は1件ずつ保存する場合と同じです。
-    /// <inheritdoc cref="TrySaveAsync{TUpdateCommand}(ValidatedCommand{TUpdateCommand}, CancellationToken)" path="/remarks/*"/>
+    /// <inheritdoc cref="TrySaveAsync{TUpdateCommand}(ValidatedCommand{TUpdateCommand}, IMessageSetter, CancellationToken)" path="/remarks/*"/>
     /// </remarks>
+    /// <param name="messages">保存できなかった原因のコマンドが特定できない場合の、エラーメッセージの書き込み先</param>
     /// <returns>
-    /// 保存の成否、エラーメッセージ、保存後のデータ。
+    /// 保存の成否と保存後のデータ。
     /// 保存後のデータの順番は引数の順番と対応します。削除されたものは含まれないので、削除を含む場合は要素の位置がその分ずれます。
     /// シーケンスが主キーの新規データは、保存前にはキーが決まっていないので、キーではなく順番で引き当ててください。
     /// </returns>
     /// <exception cref="InvalidOperationException">トランザクションが開始されていない場合、保存処理の前に別の変更が行なわれている場合、および使用済みのコマンドを渡した場合</exception>
-    public Task<SaveResult<IList<TUpdateCommand>>> TrySaveAsync<TUpdateCommand>(IReadOnlyList<ValidatedCommand<TUpdateCommand>> commands, CancellationToken ct = default) where TUpdateCommand : class {
-        return TrySaveCoreAsync(commands, ct);
+    public async Task<SaveResult<IList<TUpdateCommand>>> TrySaveAsync<TUpdateCommand>(IReadOnlyList<ValidatedCommand<TUpdateCommand>> commands, IMessageSetter messages, CancellationToken ct = default) where TUpdateCommand : class {
+        var result = await TrySaveCoreAsync(commands, ct).ConfigureAwait(false);
+        if (result.Failure != null) {
+            (result.Failure.Command?.ErrorDestination ?? messages).AddError(result.Failure.Message);
+            return SaveResult<IList<TUpdateCommand>>.Failed(result.Failure.Kind);
+        }
+        return SaveResult<IList<TUpdateCommand>>.Succeeded(result.Updated);
     }
 
-    private async Task<SaveResult<IList<TUpdateCommand>>> TrySaveCoreAsync<TUpdateCommand>(IReadOnlyList<ValidatedCommand<TUpdateCommand>> commands, CancellationToken ct) where TUpdateCommand : class {
+    /// <summary>保存処理の本体。エラーメッセージをどこに書き込むかは呼び出し元が決める</summary>
+    private async Task<(IList<TUpdateCommand> Updated, SaveFailure? Failure)> TrySaveCoreAsync<TUpdateCommand>(IReadOnlyList<ValidatedCommand<TUpdateCommand>> commands, CancellationToken ct) where TUpdateCommand : class {
         if (Database.CurrentTransaction == null) throw new InvalidOperationException("トランザクションが開始されていません。");
-
-        var errors = new MessageSetter([], new MessageContainer());
-        SaveResult<IList<TUpdateCommand>> Fail(SaveFailureKind kind) => SaveResult<IList<TUpdateCommand>>.Failed(errors, kind);
 
         // このメソッドの外で何らかのエンティティが変更されており、かつまだ SaveChanges が呼ばれていない場合、
         // このメソッドの保存によってそれらも巻き添えで保存されてしまう。そういった変更が無いかを調べる。
@@ -105,25 +121,27 @@ partial class OverridedDbContext {
             var key = command.GetKeyForDuplicateCheck();
             if (key == null || keys.Add(key)) continue;
 
-            errors.AddError(MSG.UniqueConstraintError());
             _logger.LogWarning("同時に保存しようとしたデータのキーが重複しています: {command}", ToLogString(command));
-            return Fail(SaveFailureKind.UniqueConstraint);
+            return ([], new(SaveFailureKind.UniqueConstraint, MSG.UniqueConstraintError(), command));
         }
 
+        // 例外の原因のエンティティから、どのコマンドで失敗したかを引き当てるため、コマンドごとに持つ
+        var trackedByCommand = new List<(ValidatedCommand Command, IReadOnlyList<object> Entities)>();
         var tracked = new List<object>();
         try {
             // 変更追跡を開始し、更新日時・更新者・更新後楽観排他バージョンを設定する
             foreach (var command in commands) {
-                tracked.AddRange(command.StartTracking());
+                var entities = command.StartTracking();
+                trackedByCommand.Add((command, entities));
+                tracked.AddRange(entities);
             }
 
             // 添付されたファイルを確かめ、一時保存や参照なしのファイルを確定の状態にする。
             // 業務のデータと同じ SaveChanges で保存するので、業務のデータの保存が失敗すればファイルの状態も変わらない
             var attachments = await Track添付ファイルの確定Async(ct).ConfigureAwait(false);
             if (attachments == null) {
-                errors.AddError(MSG.AttachmentNotAvailableError());
                 _logger.LogWarning("添付できないファイルが指定されました: {commands}", ToLogString(commands));
-                return Fail(SaveFailureKind.AttachmentNotAvailable);
+                return ([], new(SaveFailureKind.AttachmentNotAvailable, MSG.AttachmentNotAvailableError(), null));
             }
             tracked.AddRange(attachments);
 
@@ -132,23 +150,20 @@ partial class OverridedDbContext {
 
         } catch (DbUpdateConcurrencyException ex) {
             // 楽観排他エラー
-            errors.AddError(GetConcurrencyErrorMessage());
             _logger.LogWarning(ex, "楽観排他エラーが発生しました: {commands}", ToLogString(commands));
-            return Fail(SaveFailureKind.Concurrency);
+            return ([], new(SaveFailureKind.Concurrency, GetConcurrencyErrorMessage(), FindFailedCommand(ex)));
 
         } catch (DbUpdateException ex) when (IsUniqueConstraintViolation(ex)) {
             // 一意制約違反。
             // 他ユーザーとの操作競合の可能性が高いため、ハンドリング内容は楽観排他に準ずる。
-            errors.AddError(MSG.UniqueConstraintError());
             _logger.LogWarning(ex, "一意制約違反が発生しました: {commands}", ToLogString(commands));
-            return Fail(SaveFailureKind.UniqueConstraint);
+            return ([], new(SaveFailureKind.UniqueConstraint, MSG.UniqueConstraintError(), FindFailedCommand(ex)));
 
         } catch (DbUpdateException ex) {
             // 一般DBエラー。接続が切れた場合など色々。
             // 例外の内容は利用者に見せず、ログにだけ出す
-            errors.AddError(MSG.UnknownUpdateError());
             _logger.LogError(ex, "保存処理でエラーが発生しました: {commands}", ToLogString(commands));
-            return Fail(SaveFailureKind.DatabaseError);
+            return ([], new(SaveFailureKind.DatabaseError, MSG.UnknownUpdateError(), FindFailedCommand(ex)));
 
         } finally {
             // 後続処理に影響が出るのを防ぐためエンティティを解放
@@ -164,8 +179,22 @@ partial class OverridedDbContext {
             .Select(command => command.ToSavedCommand())
             .OfType<TUpdateCommand>()
             .ToList();
-        return SaveResult<IList<TUpdateCommand>>.Succeeded(errors, updated);
+        return (updated, null);
+
+        // 例外の原因のエンティティがすべて同じコマンドのものなら、そのコマンドを返す。
+        // データベースによっては一括で送った行がすべて原因として報告されるので、複数のコマンドにまたがる場合は特定できないものとする
+        ValidatedCommand? FindFailedCommand(DbUpdateException ex) {
+            var failed = ex.Entries
+                .Select(entry => trackedByCommand.FirstOrDefault(x => x.Entities.Contains(entry.Entity)).Command)
+                .Distinct()
+                .ToArray();
+            return failed.Length == 1 ? failed[0] : null;
+        }
     }
+
+    /// <summary>保存処理の失敗の内容</summary>
+    /// <param name="Command">失敗の原因になったコマンド。特定できない場合は null</param>
+    private sealed record SaveFailure(SaveFailureKind Kind, string Message, ValidatedCommand? Command);
 
     /// <summary>
     /// 楽観排他エラーのメッセージ。
@@ -206,28 +235,25 @@ partial class OverridedDbContext {
 /// 保存処理の結果
 /// </summary>
 public class SaveResult {
-    protected SaveResult(bool success, MessageSetter errors, SaveFailureKind? failureKind) {
+    protected SaveResult(bool success, SaveFailureKind? failureKind) {
         Success = success;
-        Errors = errors;
         FailureKind = failureKind;
     }
 
     /// <summary>保存に成功したか否か</summary>
     public bool Success { get; }
-    /// <summary>
-    /// エラーメッセージ。
-    /// どの行でエラーが起きたかの捕捉が難しいので、項目ごとではなく保存処理全体の単位で返ります。
-    /// </summary>
-    public MessageSetter Errors { get; }
     /// <summary>失敗の種類。成功した場合は null</summary>
     public SaveFailureKind? FailureKind { get; }
+
+    internal static SaveResult Succeeded() => new(true, null);
+    internal static SaveResult Failed(SaveFailureKind failureKind) => new(false, failureKind);
 }
 
 /// <summary>
 /// 保存処理の結果と保存後のデータ
 /// </summary>
 public sealed class SaveResult<T> : SaveResult {
-    private SaveResult(bool success, MessageSetter errors, SaveFailureKind? failureKind, T? updated) : base(success, errors, failureKind) {
+    private SaveResult(bool success, SaveFailureKind? failureKind, T? updated) : base(success, failureKind) {
         _updated = updated;
     }
     private readonly T? _updated;
@@ -241,8 +267,8 @@ public sealed class SaveResult<T> : SaveResult {
         ? _updated!
         : throw new InvalidOperationException("保存に失敗しているので保存後のデータはありません。");
 
-    internal static SaveResult<T> Succeeded(MessageSetter errors, T updated) => new(true, errors, null, updated);
-    internal static SaveResult<T> Failed(MessageSetter errors, SaveFailureKind? failureKind) => new(false, errors, failureKind, default);
+    internal static SaveResult<T> Succeeded(T updated) => new(true, null, updated);
+    internal static new SaveResult<T> Failed(SaveFailureKind failureKind) => new(false, failureKind, default);
 }
 
 /// <summary>

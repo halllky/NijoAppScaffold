@@ -105,15 +105,19 @@ partial class OverridedApplicationService {
             }).ToList(),
         }).ToList();
 
-        command.TryValidate(out var validated, out var errors);
+        // 明細はすべて画面と同じ並びでコマンドにしているので、検証エラーは画面の同じ行に付く
+        command.TryValidate(messages, out var validated);
+        var errors = messages.As<売上SaveCommandMessages>();
         for (var i = 0; i < command.売上明細.Count; i++) {
+            // 金額を利用者が入力できるのは手修正の列だけなので、金額のエラーはそこに出す
+            var rowMessages = messages.売上明細[i];
+            errors.売上明細[i].売上総額_税込.MoveTo(rowMessages.売上総額_税込_手修正);
+
             // 金額は手修正で負にできてしまうので、ここで弾く
             if (command.売上明細[i].売上総額_税込 < 0) {
-                errors.売上明細[i].売上総額_税込.AddError(MSG_DEMO101.SalesAmountNegativeError());
+                rowMessages.売上総額_税込_手修正.AddError(MSG_DEMO101.SalesAmountNegativeError());
             }
         }
-        errors.CopyTo(messages);
-        errors.売上明細.CopyTo(messages.売上明細);
 
         // 入荷明細の残数量更新
         // 読込時点から他者による更新がないことを保証するため、stockCacheにあるVersionを使用する。
@@ -133,15 +137,13 @@ partial class OverridedApplicationService {
         // 保存処理
         await using var tran = await BeginTransactionAsync();
 
-        var result = await DbContext.TrySaveAsync(validated);
+        var result = await DbContext.TrySaveAsync(validated, messages);
         if (!result.Success) {
-            result.Errors.CopyTo(messages);
             return null; // トランザクションはコミットされずに終了＝ロールバック
         }
 
-        var stockResult = await DbContext.TrySaveAsync(stockCommands);
+        var stockResult = await DbContext.TrySaveAsync(stockCommands, messages);
         if (!stockResult.Success) {
-            stockResult.Errors.CopyTo(messages);
             return null;
         }
         await Notify在庫数量Async(stockResult.Updated.Select(x => x.商品?.商品SEQ));

@@ -172,6 +172,7 @@ public static class OperationEndpoints {
     /// 例えば以下のオブジェクトで「項目A」「項目B」以外に「項目X」が存在するが、Xにはメッセージが発生していない場合、Xのプロパティは存在しません。
     /// </item>
     /// <item>ネストされたオブジェクトのメッセージも生成されます。（下記「子オブジェクトのメッセージ」）</item>
+    /// <item>項目の名前に含まれる「.」は全角の「．」に置き換えます。</item>
     /// <item>
     /// 配列は、配列インデックスをキーとしたオブジェクトになります。（下記「子配列のメッセージ」）
     /// 配列インデックスか否かは、 children 直下のオブジェクトのキーが半角整数のみから成るか否かで判定できます。
@@ -231,7 +232,8 @@ public static class OperationEndpoints {
         var children = new JsonObject();
         foreach (var child in messageContainer.Children) {
             var childJson = ToJsonObject(child.Value);
-            if (childJson != null) children[child.Key] = childJson;
+            // 画面側は項目の位置を名前を「.」でつないだ文字列で扱うので、名前に含まれる「.」は全角にする
+            if (childJson != null) children[child.Key.Replace('.', '．')] = childJson;
         }
         if (children.Count > 0) result["children"] = children;
 

@@ -46,7 +46,7 @@ partial class DB接続あり_更新あり {
         command.パスワード = [1];
         command.SALT = [1];
 
-        (await db.TrySaveAsync(command.AssertValid())).AssertSucceeded();
+        await db.SaveAndAssertSucceededAsync(command.AssertValid());
 
         return await db.従業員DbSet.SingleAsync(x => x.従業員番号 == "NEW_USER");
     }

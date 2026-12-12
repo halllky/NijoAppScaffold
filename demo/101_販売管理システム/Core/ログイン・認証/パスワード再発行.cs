@@ -34,14 +34,14 @@ partial class OverridedApplicationService {
         employee.パスワード = passwordHash.Hash;
         employee.SALT = passwordHash.Salt;
 
-        if (!employee.TryValidate(messages, out var validated)) return;
+        // 対象者のデータの検証なので、エラーは画面の対象者に出す
+        if (!employee.TryValidate(messages.対象者, out var validated)) return;
         if (context.ValidationOnly) return;
 
         await using var tran = await BeginTransactionAsync();
 
-        var result = await DbContext.TrySaveAsync(validated);
+        var result = await DbContext.TrySaveAsync(validated, messages.対象者);
         if (!result.Success) {
-            result.Errors.CopyTo(messages);
             return;
         }
 

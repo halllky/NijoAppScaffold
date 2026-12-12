@@ -15,12 +15,19 @@ namespace MyApp;
 /// 通常の業務ロジックでは保存処理に渡すだけで、メンバーを直接使うことはない。
 /// </summary>
 public abstract class ValidatedCommand {
-    private protected ValidatedCommand(DbContext dbContext, SaveCommandUsage usage) {
+    private protected ValidatedCommand(DbContext dbContext, SaveCommandUsage usage, IMessageSetter errorDestination) {
         _dbContext = dbContext;
         _usage = usage;
+        ErrorDestination = errorDestination;
     }
     private readonly DbContext _dbContext;
     private readonly SaveCommandUsage _usage;
+
+    /// <summary>
+    /// 検証のときに渡された、検証エラーの書き込み先。
+    /// このコマンドで起きたことが分かっているエラーを、検証エラーと同じ場所に書き込むために使えます。
+    /// </summary>
+    public IMessageSetter ErrorDestination { get; }
 
     /// <summary>
     /// 監査項目と楽観排他のバージョンを設定し、エンティティの変更追跡を開始します。
@@ -55,7 +62,7 @@ public abstract class ValidatedCommand {
 /// <inheritdoc cref="ValidatedCommand"/>
 /// <typeparam name="TUpdateCommand">保存後のデータを表す更新コマンドの型</typeparam>
 public abstract class ValidatedCommand<TUpdateCommand> : ValidatedCommand where TUpdateCommand : class {
-    private protected ValidatedCommand(DbContext dbContext, SaveCommandUsage usage) : base(dbContext, usage) {
+    private protected ValidatedCommand(DbContext dbContext, SaveCommandUsage usage, IMessageSetter errorDestination) : base(dbContext, usage, errorDestination) {
     }
 
     /// <summary>保存後のデータを表す、このインスタンスとは別の更新コマンドを返します。削除の場合は null を返します。</summary>
@@ -68,7 +75,7 @@ public abstract class ValidatedCommand<TUpdateCommand> : ValidatedCommand where 
 /// </summary>
 /// <typeparam name="TUpdateCommand">削除コマンドと同じ集約の更新コマンドの型</typeparam>
 public abstract class ValidatedDeleteCommand<TUpdateCommand> : ValidatedCommand<TUpdateCommand> where TUpdateCommand : class {
-    private protected ValidatedDeleteCommand(DbContext dbContext, SaveCommandUsage usage) : base(dbContext, usage) {
+    private protected ValidatedDeleteCommand(DbContext dbContext, SaveCommandUsage usage, IMessageSetter errorDestination) : base(dbContext, usage, errorDestination) {
     }
 
     /// <inheritdoc />
