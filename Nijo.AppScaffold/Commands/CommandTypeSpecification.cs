@@ -9,7 +9,7 @@ namespace Nijo.Commands;
 
 /// <summary>
 /// コマンドの <see cref="ParameterOption"/>, <see cref="ReturnValueOption"/> 属性の値。
-/// 「データ構造名:オブジェクトの種類」の形式で表される。種類は省略できない（理由は <see cref="DataStructures.ObjectKind"/> を参照）。
+/// 「データ構造名:オブジェクトの種類」の形式で表される。
 /// </summary>
 internal sealed record CommandTypeSpecification(string DataStructureName, string ObjectKind) {
 

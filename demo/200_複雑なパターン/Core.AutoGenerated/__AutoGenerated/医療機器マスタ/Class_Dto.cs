@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 医療機器マスタのDto
 /// </summary>
@@ -194,4 +194,4 @@ public partial class 在庫情報DtoVia在庫状況履歴 {
     public DateTime? 棚卸日時 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

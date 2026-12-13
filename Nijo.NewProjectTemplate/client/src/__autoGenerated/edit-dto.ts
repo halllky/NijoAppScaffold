@@ -6,9 +6,9 @@
 
 import type { QueryModelTypeAll } from "./model-types"
 
-/** EditDto型一覧 */
+/** 編集用DTO型一覧 */
 export interface TypeMap {
 }
-/** EditDto新規作成関数 */
+/** 編集用DTO新規作成関数 */
 export const create: { [K in QueryModelTypeAll]: (() => TypeMap[K]) } = {
 }

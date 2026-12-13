@@ -13,36 +13,36 @@ namespace Nijo.DataStructures;
 
 /// <summary>
 /// 編集画面の離脱チェックなどに用いられるディープイコール関数と、
-/// <see cref="EditablePresentationObject.WILL_BE_CHANGED_TS" /> のフラグ設定用の関数。
+/// <see cref="EditDto.WILL_BE_CHANGED_TS" /> のフラグ設定用の関数。
 /// </summary>
 internal class DeepEqualFunction {
 
-    internal DeepEqualFunction(EditablePresentationObject editDto) {
+    internal DeepEqualFunction(EditDto editDto) {
         _editDto = editDto;
     }
 
-    private readonly EditablePresentationObject _editDto;
+    private readonly EditDto _editDto;
 
     internal string FunctionName => "deepEqual";
 
     internal const string JSDOC = $$"""
         /**
-         * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+         * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
          *
          * * 以下は差があっても変更なしと判定します。
          *   * ネストされたオブジェクトや配列の参照等価性
-         *   * {{EditablePresentationObject.EXISTS_IN_DB_TS}} の差分
-         *   * {{EditablePresentationObject.WILL_BE_CHANGED_TS}} の差分
+         *   * {{EditDto.EXISTS_IN_DB_TS}} の差分
+         *   * {{EditDto.WILL_BE_CHANGED_TS}} の差分
          * * 以下は変更ありと判定します。
-         *   * 配列の要素の並び替え。 {{EditablePresentationObject.INSTANCE_ID_TS}} の順番で比較します。
-         *   * {{EditablePresentationObject.WILL_BE_DELETED_TS}} の差分
+         *   * 配列の要素の並び替え。 {{EditDto.INSTANCE_ID_TS}} の順番で比較します。
+         *   * {{EditDto.WILL_BE_DELETED_TS}} の差分
          * * 以下はオプションでルールを変更できます。
          *   * stringやnumberの値比較ルール。
          *     例えばnullとundefinedと空文字を同じとみなすかどうかなど。
          *     未指定の場合は Object.is が使用されます。
          *
          * @param left 比較対象のオブジェクト
-         * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの {{EditablePresentationObject.WILL_BE_CHANGED_TS}} を自動的に変更することもできます。
+         * @param right 比較対象のオブジェクト。オプションを指定すると、差分があるオブジェクトの {{EditDto.WILL_BE_CHANGED_TS}} を自動的に変更することもできます。
          * @param option 比較ルールのオプション
          */
         """;
@@ -129,7 +129,7 @@ internal class DeepEqualFunction {
                  */
                 export type {{TYPENAME}} = {
                   /**
-                   * 第2引数のオブジェクトの {{EditablePresentationObject.WILL_BE_CHANGED_TS}} を変更有無に従って true または false に変更します。
+                   * 第2引数のオブジェクトの {{EditDto.WILL_BE_CHANGED_TS}} を変更有無に従って true または false に変更します。
                    * 未指定の場合は比較だけを行います。
                    */
                   setRightObjectWillBeChanged?: boolean
@@ -171,12 +171,12 @@ internal class DeepEqualFunction {
         var varNameCounter = 1;
 
         // 関数内に宣言される比較関数
-        static string LocalCompareFunc(EditablePresentationObject disp) {
+        static string LocalCompareFunc(EditDto disp) {
             return disp.Aggregate is RootAggregate
                 ? $"areEqual{disp.Aggregate.PhysicalName}"
                 : $"areEqual{disp.Aggregate.EnumerateThisAndAncestors().Skip(1).Select(a => a.PhysicalName).Join("_")}";
         }
-        IEnumerable<EditablePresentationObject> CollectDescendants(EditablePresentationObject disp) {
+        IEnumerable<EditDto> CollectDescendants(EditDto disp) {
             yield return disp;
             foreach (var child in disp.GetChildMembers()) {
                 foreach (var descendant in CollectDescendants(child)) {
@@ -205,7 +205,7 @@ internal class DeepEqualFunction {
             //#endregion ディープイコール関数
             """;
 
-        string RenderAggregate(EditablePresentationObject disp, IInstancePropertyOwner leftInstance, IInstancePropertyOwner rightInstance) {
+        string RenderAggregate(EditDto disp, IInstancePropertyOwner leftInstance, IInstancePropertyOwner rightInstance) {
             var leftName = leftInstance.GetName(E_CsTs.TypeScript);
             var rightName = rightInstance.GetName(E_CsTs.TypeScript);
 
@@ -218,7 +218,7 @@ internal class DeepEqualFunction {
 
             // ルート, Child
             if (disp.Aggregate is RootAggregate
-             || disp is EditablePresentationObject.EditablePresentationObjectChildDescendant) {
+             || disp is EditDto.EditablePresentationObjectChildDescendant) {
                 var leftObj = disp.Aggregate is RootAggregate
                     ? leftName
                     : leftMembers[disp.Aggregate.ToMappingKey()].GetJoinedPathFromRoot(leftName, E_CsTs.TypeScript, ".");
@@ -229,9 +229,9 @@ internal class DeepEqualFunction {
                 return $$"""
                     // {{disp.Aggregate.DisplayName}} の等価比較
                     if ({{LocalCompareFunc(disp)}}({{leftObj}}, {{rightObj}}, compareFunction)) {
-                      if (option?.setRightObjectWillBeChanged) {{rightObj}}.{{EditablePresentationObject.WILL_BE_CHANGED_TS}} = false;
+                      if (option?.setRightObjectWillBeChanged) {{rightObj}}.{{EditDto.WILL_BE_CHANGED_TS}} = false;
                     } else {
-                      if (option?.setRightObjectWillBeChanged) {{rightObj}}.{{EditablePresentationObject.WILL_BE_CHANGED_TS}} = true;
+                      if (option?.setRightObjectWillBeChanged) {{rightObj}}.{{EditDto.WILL_BE_CHANGED_TS}} = true;
                       areEqual = false;
                     }
                     {{disp.GetChildMembers().SelectTextTemplate(child => $$"""
@@ -242,7 +242,7 @@ internal class DeepEqualFunction {
             }
 
             // Children
-            else if (disp is EditablePresentationObject.EditablePresentationObjectChildrenDescendant children) {
+            else if (disp is EditDto.EditablePresentationObjectChildrenDescendant children) {
                 var leftArr = leftMembers[children.ChildrenAggregate.ToMappingKey()].GetJoinedPathFromRoot(leftName, E_CsTs.TypeScript, "?.");
                 var rightArr = rightMembers[children.ChildrenAggregate.ToMappingKey()].GetJoinedPathFromRoot(rightName, E_CsTs.TypeScript, "?.");
                 var numX = varNameCounter++;
@@ -259,10 +259,10 @@ internal class DeepEqualFunction {
                     // {{disp.Aggregate.DisplayName}} の等価比較
                     // 以下いずれかに該当すれば変更ありと判定
                     // * 配列の長さが変わっている
-                    // * 要素の並び替えが発生している（{{EditablePresentationObject.INSTANCE_ID_TS}} 基準）
-                    // * 配列の要素を {{EditablePresentationObject.INSTANCE_ID_TS}} で突合しそれぞれの値を比較
-                    const {{leftIds}} = {{leftArr}}?.map(x => x.{{EditablePresentationObject.INSTANCE_ID_TS}}) ?? [];
-                    const {{rightIds}} = {{rightArr}}?.map(x => x.{{EditablePresentationObject.INSTANCE_ID_TS}}) ?? [];
+                    // * 要素の並び替えが発生している（{{EditDto.INSTANCE_ID_TS}} 基準）
+                    // * 配列の要素を {{EditDto.INSTANCE_ID_TS}} で突合しそれぞれの値を比較
+                    const {{leftIds}} = {{leftArr}}?.map(x => x.{{EditDto.INSTANCE_ID_TS}}) ?? [];
+                    const {{rightIds}} = {{rightArr}}?.map(x => x.{{EditDto.INSTANCE_ID_TS}}) ?? [];
                     if ({{leftIds}}.length !== {{rightIds}}.length) {
                       areEqual = false;
                     } else {
@@ -274,17 +274,17 @@ internal class DeepEqualFunction {
                       }
                     }
 
-                    const {{leftDict}} = new Map({{leftArr}}?.map(x => [x.{{EditablePresentationObject.INSTANCE_ID_TS}}, x]) ?? []);
-                    const {{rightDict}} = new Map({{rightArr}}?.map(x => [x.{{EditablePresentationObject.INSTANCE_ID_TS}}, x]) ?? []);
+                    const {{leftDict}} = new Map({{leftArr}}?.map(x => [x.{{EditDto.INSTANCE_ID_TS}}, x]) ?? []);
+                    const {{rightDict}} = new Map({{rightArr}}?.map(x => [x.{{EditDto.INSTANCE_ID_TS}}, x]) ?? []);
                     for (const {{instanceId}} of Array.from(new Set([...{{leftIds}}, ...{{rightIds}}]))) {
                       const {{leftInLoop.Name}} = {{leftDict}}.get({{instanceId}});
                       const {{rightInLoop.Name}} = {{rightDict}}.get({{instanceId}});
-                      if (!{{leftInLoop.Name}} && {{rightInLoop.Name}} && option?.setRightObjectWillBeChanged) {{rightInLoop.Name}}.{{EditablePresentationObject.WILL_BE_CHANGED_TS}} = true;
+                      if (!{{leftInLoop.Name}} && {{rightInLoop.Name}} && option?.setRightObjectWillBeChanged) {{rightInLoop.Name}}.{{EditDto.WILL_BE_CHANGED_TS}} = true;
                       if (!{{leftInLoop.Name}} || !{{rightInLoop.Name}}) continue;
                       if ({{LocalCompareFunc(children)}}({{leftInLoop.Name}}, {{rightInLoop.Name}}, compareFunction)) {
-                        if (option?.setRightObjectWillBeChanged) {{rightInLoop.Name}}.{{EditablePresentationObject.WILL_BE_CHANGED_TS}} = false;
+                        if (option?.setRightObjectWillBeChanged) {{rightInLoop.Name}}.{{EditDto.WILL_BE_CHANGED_TS}} = false;
                       } else {
-                        if (option?.setRightObjectWillBeChanged) {{rightInLoop.Name}}.{{EditablePresentationObject.WILL_BE_CHANGED_TS}} = true;
+                        if (option?.setRightObjectWillBeChanged) {{rightInLoop.Name}}.{{EditDto.WILL_BE_CHANGED_TS}} = true;
                         areEqual = false;
                       }
                     {{disp.GetChildMembers().SelectTextTemplate(child => $$"""
@@ -298,7 +298,7 @@ internal class DeepEqualFunction {
             }
         }
 
-        string RenderLocalCompareFunction(EditablePresentationObject disp) {
+        string RenderLocalCompareFunction(EditDto disp) {
             var left = new Variable("left", disp);
             var right = new Variable("right", disp);
 
@@ -314,7 +314,7 @@ internal class DeepEqualFunction {
                 {{disp.GetValueMembers().SelectMany(m => RenderMember(m, onlyKey: false)).SelectTextTemplate(sourceCode => $$"""
                   {{WithIndent(sourceCode)}}
                 """)}}
-                  if (({{left.Name}}.{{EditablePresentationObject.WILL_BE_DELETED_TS}} ?? false) !== ({{right.Name}}.{{EditablePresentationObject.WILL_BE_DELETED_TS}} ?? false)) return false;
+                  if (({{left.Name}}.{{EditDto.WILL_BE_DELETED_TS}} ?? false) !== ({{right.Name}}.{{EditDto.WILL_BE_DELETED_TS}} ?? false)) return false;
                   return true;
                 }
                 """;

@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 売上詳細のDto。
 /// </summary>
@@ -50,4 +50,4 @@ public partial class 売上詳細の売上明細Dto {
     [NijoAttr.IsCurrency]
     public int? 売上総額_税込_手修正 { get; set; }
 }
-#endregion Dto
+#endregion DTO

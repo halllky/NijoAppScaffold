@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// ジョブ一覧のEditDto。
+/// ジョブ一覧の編集用DTO。
 /// </summary>
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.ログインユーザー全員)]
 public partial class ジョブ一覧EditDto {
@@ -56,7 +56,7 @@ public partial class ジョブ一覧EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// スプールのファイルのEditDto。
+/// スプールのファイルの編集用DTO。
 /// </summary>
 public partial class スプールのファイルEditDto {
     /// <summary>
@@ -79,4 +79,4 @@ public partial class スプールのファイルEditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

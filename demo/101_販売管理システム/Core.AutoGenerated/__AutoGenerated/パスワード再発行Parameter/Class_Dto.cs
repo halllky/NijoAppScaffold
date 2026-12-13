@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// パスワード再発行ParameterのDto。
 /// </summary>
@@ -28,4 +28,4 @@ public partial class パスワード再発行ParameterDto {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.Dto)]
     public 従業員RefDto 対象者 { get; set; } = new();
 }
-#endregion Dto
+#endregion DTO

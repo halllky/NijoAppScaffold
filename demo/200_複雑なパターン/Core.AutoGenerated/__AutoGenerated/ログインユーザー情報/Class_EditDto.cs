@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// ログインユーザー情報のEditDto。
+/// ログインユーザー情報の編集用DTO。
 /// </summary>
 [NijoAttr.LatinName("Login User Information")]
 public partial class ログインユーザー情報EditDto {
@@ -61,7 +61,7 @@ public partial class ログインユーザー情報EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 所属情報のEditDto。
+/// 所属情報の編集用DTO。
 /// </summary>
 public partial class 所属情報EditDto {
     /// <summary>
@@ -88,7 +88,7 @@ public partial class 所属情報EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 権限一覧のEditDto。
+/// 権限一覧の編集用DTO。
 /// </summary>
 public partial class 権限一覧EditDto {
     /// <summary>
@@ -116,7 +116,7 @@ public partial class 権限一覧EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 操作一覧のEditDto。
+/// 操作一覧の編集用DTO。
 /// </summary>
 public partial class 操作一覧EditDto {
     /// <summary>
@@ -142,7 +142,7 @@ public partial class 操作一覧EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// セッション情報のEditDto。
+/// セッション情報の編集用DTO。
 /// </summary>
 public partial class セッション情報EditDto {
     /// <summary>
@@ -170,7 +170,7 @@ public partial class セッション情報EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// アクセス履歴のEditDto。
+/// アクセス履歴の編集用DTO。
 /// </summary>
 public partial class アクセス履歴EditDto {
     /// <summary>
@@ -197,7 +197,7 @@ public partial class アクセス履歴EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 設定情報のEditDto。
+/// 設定情報の編集用DTO。
 /// </summary>
 public partial class 設定情報EditDto {
     /// <summary>
@@ -224,7 +224,7 @@ public partial class 設定情報EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 通知設定一覧のEditDto。
+/// 通知設定一覧の編集用DTO。
 /// </summary>
 public partial class 通知設定一覧EditDto {
     /// <summary>
@@ -249,4 +249,4 @@ public partial class 通知設定一覧EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 通知既読設定ParameterのEditDto。
+/// 通知既読設定Parameterの編集用DTO。
 /// </summary>
 public partial class 通知既読設定ParameterEditDto {
     /// <summary>
@@ -49,4 +49,4 @@ public partial class 通知既読設定ParameterEditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

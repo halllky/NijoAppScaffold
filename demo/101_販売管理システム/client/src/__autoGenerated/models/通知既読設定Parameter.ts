@@ -8,15 +8,15 @@ import type * as Util from ".."
 import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
-//#region Dto
+//#region DTO
 /** 通知既読設定ParameterのDto */
 export type Dto = {
   通知ID: string | undefined
   既読: boolean | undefined
 }
-//#endregion Dto
+//#endregion DTO
 
-//#region Dto新規作成用関数
+//#region DTO新規作成用関数
 /** 通知既読設定ParameterのDtoの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
@@ -24,10 +24,10 @@ export function createNewDto(): Dto {
     既読: undefined,
   }
 }
-//#endregion Dto新規作成用関数
+//#endregion DTO新規作成用関数
 
-//#region EditDto
-/** 通知既読設定ParameterのEditDto。 */
+//#region 編集用DTO
+/** 通知既読設定Parameterの編集用DTO。 */
 export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -48,14 +48,14 @@ export type EditDto = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion EditDto
+//#endregion 編集用DTO
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region EditDto新規作成用関数
-/** 通知既読設定ParameterのEditDtoの新しいインスタンスを作成します。 */
+//#region 編集用DTO新規作成用関数
+/** 通知既読設定Parameterの編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -77,11 +77,11 @@ export function createNewEditDto(): EditDto {
     willBeDeleted: false,
   }
 }
-//#endregion EditDto新規作成用関数
+//#endregion 編集用DTO新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性

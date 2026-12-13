@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 医療従事者マスタのDto
 /// </summary>
@@ -86,4 +86,4 @@ public partial class 医療従事者マスタDtoVia権限 {
     public DateOnly? 退職日 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

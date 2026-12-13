@@ -10,7 +10,7 @@ import type * as EditDto from "./edit-dto"
 import type * as StructureModelEditDto from "./structure-model-edit-dto"
 
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性

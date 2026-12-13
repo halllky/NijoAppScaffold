@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 簡易診療登録ParameterのDto。
 /// </summary>
@@ -35,4 +35,4 @@ public partial class 使用機器一覧Dto {
     public string? 機器ID { get; set; }
     public int? 使用数量 { get; set; }
 }
-#endregion Dto
+#endregion DTO

@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 在庫調整ParameterのDto。
 /// </summary>
@@ -33,4 +33,4 @@ public partial class 在庫調整ParameterDto {
     public int? 絶対数 { get; set; }
     public string? 在庫調整理由 { get; set; }
 }
-#endregion Dto
+#endregion DTO

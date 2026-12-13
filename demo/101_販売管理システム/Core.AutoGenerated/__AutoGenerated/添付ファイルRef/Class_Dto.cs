@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 添付ファイルRefのDto
 /// </summary>
@@ -33,4 +33,4 @@ public partial class 添付ファイルRefDto {
     public string? 種類 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

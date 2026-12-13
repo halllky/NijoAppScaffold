@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 従業員マスタのDto
 /// </summary>
@@ -40,4 +40,4 @@ public partial class 従業員マスタの権限DtoVia従業員マスタ {
     public 権限区分? 権限区分 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

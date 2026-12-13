@@ -15,7 +15,7 @@ namespace Nijo.DataStructures;
 /// ユーザーが画面上で編集するオブジェクトをレンダリングするための基底クラス。
 /// ユーザーが編集するという特徴から、保存時に新規追加・更新・削除・変更なしのどの処理が実行されるかを表すフラグなどが含まれる。
 /// </summary>
-internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetadata, ICreatablePresentationLayerStructure {
+internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePresentationLayerStructure {
 
     /// <summary>このデータがDBに保存済みかどうか（C#）。つまり新規作成のときはfalse, 閲覧・更新・削除のときはtrue</summary>
     internal const string EXISTS_IN_DB_CS = "ExistsInDatabase";
@@ -42,7 +42,7 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
     /// <summary>楽観排他制御用のバージョニング情報をもつプロパティの名前（TypeScript側）</summary>
     internal const string VERSION_TS = "version";
 
-    protected EditablePresentationObject(AggregateBase aggregate) {
+    protected EditDto(AggregateBase aggregate) {
         Aggregate = aggregate;
     }
     internal AggregateBase Aggregate { get; }
@@ -106,7 +106,7 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
 
         return $$"""
             /// <summary>
-            /// {{Aggregate.DisplayName}}のEditDto。
+            /// {{Aggregate.DisplayName}}の編集用DTO。
             /// </summary>
             {{NijoAttr.RenderAttributeValues(ctx, Aggregate)}}
             public partial class {{CsClassName}} {
@@ -147,7 +147,7 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
 
     internal string RenderTypeScriptType(CodeRenderingContext ctx) {
         return $$"""
-            /** {{Aggregate.DisplayName}}のEditDto。 */
+            /** {{Aggregate.DisplayName}}の編集用DTO。 */
             export type {{TsTypeName}} = {
               /**
                * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -291,26 +291,26 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
     /// </summary>
     public string TsNewObjectFunction => $"createNew{TsTypeName}";
 
-    internal static string RenderTsNewObjectFunctionRecursively(EditablePresentationObject root, CodeRenderingContext ctx) {
-        var tree = new List<EditablePresentationObject>();
+    internal static string RenderTsNewObjectFunctionRecursively(EditDto root, CodeRenderingContext ctx) {
+        var tree = new List<EditDto>();
         tree.Add(root);
-        tree.AddRange(root.Aggregate.EnumerateDescendants().Select<AggregateBase, EditablePresentationObject>(agg => agg switch {
+        tree.AddRange(root.Aggregate.EnumerateDescendants().Select<AggregateBase, EditDto>(agg => agg switch {
             ChildAggregate child => new EditablePresentationObjectChildDescendant(child),
             ChildrenAggregate children => new EditablePresentationObjectChildrenDescendant(children),
             _ => throw new InvalidOperationException(),
         }));
 
         return $$"""
-            //#region EditDto新規作成用関数
+            //#region 編集用DTO新規作成用関数
             {{tree.SelectTextTemplate(disp => $$"""
             {{disp.RenderTypeScriptObjectCreationFunction(ctx)}}
             """)}}
-            //#endregion EditDto新規作成用関数
+            //#endregion 編集用DTO新規作成用関数
             """;
     }
     private string RenderTypeScriptObjectCreationFunction(CodeRenderingContext ctx) {
         return $$"""
-            /** {{Aggregate.DisplayName}}のEditDtoの新しいインスタンスを作成します。 */
+            /** {{Aggregate.DisplayName}}の編集用DTOの新しいインスタンスを作成します。 */
             export function {{TsNewObjectFunction}}(): {{TsTypeName}} {
               // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
               function generateRandomUniqueId(): string {
@@ -350,7 +350,7 @@ internal abstract class EditablePresentationObject : IInstancePropertyOwnerMetad
 
 
     #region Child, Children
-    internal abstract class EditablePresentationObjectDescendant : EditablePresentationObject {
+    internal abstract class EditablePresentationObjectDescendant : EditDto {
         internal EditablePresentationObjectDescendant(AggregateBase aggregate) : base(aggregate) { }
 
         internal string PhysicalName => Aggregate.PhysicalName;

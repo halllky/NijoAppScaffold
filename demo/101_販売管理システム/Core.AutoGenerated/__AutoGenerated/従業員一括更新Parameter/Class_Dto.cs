@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 従業員一括更新ParameterのDto。
 /// </summary>
@@ -34,4 +34,4 @@ public partial class 更新対象従業員一覧Dto {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.EditDto)]
     public 従業員マスタEditDto 従業員 { get; set; } = new();
 }
-#endregion Dto
+#endregion DTO

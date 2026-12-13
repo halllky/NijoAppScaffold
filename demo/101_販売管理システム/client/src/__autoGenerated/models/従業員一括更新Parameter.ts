@@ -9,7 +9,7 @@ import * as EnumDefs from "../enum-defs"
 import * as 従業員マスタ from "./従業員マスタ"
 
 //#region 型定義
-//#region Dto
+//#region DTO
 /** 従業員一括更新ParameterのDto */
 export type Dto = {
   更新対象従業員一覧: Dto_更新対象従業員一覧[]
@@ -18,9 +18,9 @@ export type Dto = {
 export type Dto_更新対象従業員一覧 = {
   従業員: 従業員マスタ.EditDto
 }
-//#endregion Dto
+//#endregion DTO
 
-//#region Dto新規作成用関数
+//#region DTO新規作成用関数
 /** 従業員一括更新ParameterのDtoの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
@@ -33,10 +33,10 @@ export function createNewDto_更新対象従業員一覧(): Dto_更新対象従�
     従業員: 従業員マスタ.createNewEditDto(),
   }
 }
-//#endregion Dto新規作成用関数
+//#endregion DTO新規作成用関数
 
-//#region EditDto
-/** 従業員一括更新ParameterのEditDto。 */
+//#region 編集用DTO
+/** 従業員一括更新Parameterの編集用DTO。 */
 export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -54,7 +54,7 @@ export type EditDto = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 更新対象従業員一覧のEditDto。 */
+/** 更新対象従業員一覧の編集用DTO。 */
 export type EditDto_更新対象従業員一覧 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -71,14 +71,14 @@ export type EditDto_更新対象従業員一覧 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion EditDto
+//#endregion 編集用DTO
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region EditDto新規作成用関数
-/** 従業員一括更新ParameterのEditDtoの新しいインスタンスを作成します。 */
+//#region 編集用DTO新規作成用関数
+/** 従業員一括更新Parameterの編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -99,7 +99,7 @@ export function createNewEditDto(): EditDto {
     更新対象従業員一覧: [],
   }
 }
-/** 更新対象従業員一覧のEditDtoの新しいインスタンスを作成します。 */
+/** 更新対象従業員一覧の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto_更新対象従業員一覧(): EditDto_更新対象従業員一覧 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -120,11 +120,11 @@ export function createNewEditDto_更新対象従業員一覧(): EditDto_更新�
     willBeDeleted: false,
   }
 }
-//#endregion EditDto新規作成用関数
+//#endregion 編集用DTO新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性

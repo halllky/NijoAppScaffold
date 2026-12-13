@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// パスワード変更ParameterのDto。
 /// </summary>
@@ -32,4 +32,4 @@ public partial class パスワード変更ParameterDto {
     [NijoAttr.CustomMaxLength("50"), NijoAttr.Masking, NijoAttr.StringNormalization(NijoAttr.StringNormalizationAttribute.E_Value.正規化しない)]
     public string? 新しいパスワード_確認用 { get; set; }
 }
-#endregion Dto
+#endregion DTO

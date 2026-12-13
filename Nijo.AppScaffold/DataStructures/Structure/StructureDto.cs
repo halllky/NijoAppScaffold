@@ -53,12 +53,12 @@ internal class StructureDto : IInstancePropertyOwnerMetadata, ICreatablePresenta
             .Select(agg => new StructureDescendantMember(agg));
 
         return $$"""
-            #region Dto
+            #region DTO
             {{new StructureDto(rootAggregate).RenderCSharpDeclaring(ctx)}}
             {{descendants.SelectTextTemplate(node => $$"""
             {{node.RenderCSharpDeclaring(ctx)}}
             """)}}
-            #endregion Dto
+            #endregion DTO
             """;
     }
 
@@ -71,12 +71,12 @@ internal class StructureDto : IInstancePropertyOwnerMetadata, ICreatablePresenta
             .Select(agg => new StructureDescendantMember(agg));
 
         return $$"""
-            //#region Dto新規作成用関数
+            //#region DTO新規作成用関数
             {{new StructureDto(rootAggregate).RenderTypeScriptObjectCreationFunction(ctx)}}
             {{descendants.SelectTextTemplate(node => $$"""
             {{node.RenderTypeScriptObjectCreationFunction(ctx)}}
             """)}}
-            //#endregion Dto新規作成用関数
+            //#endregion DTO新規作成用関数
             """;
     }
 
@@ -166,12 +166,12 @@ internal class StructureDto : IInstancePropertyOwnerMetadata, ICreatablePresenta
             .Select(agg => new StructureDescendantMember(agg));
 
         return $$"""
-            //#region Dto
+            //#region DTO
             {{new StructureDto(rootAggregate).RenderTypeScriptType(ctx)}}
             {{descendants.SelectTextTemplate(node => $$"""
             {{node.RenderTypeScriptType(ctx)}}
             """)}}
-            //#endregion Dto
+            //#endregion DTO
             """;
     }
 

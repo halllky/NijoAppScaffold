@@ -21,20 +21,20 @@ namespace Nijo.Parts.Common {
         /// 検索可能なデータ構造の種類をキーにした対応表のモジュールをレンダリングします。
         /// </summary>
         private static IEnumerable<SourceFile> RenderQueryModelModules(RenderingTargets targets) {
-            // EditDto
+            // 編集用DTO
             yield return new SourceFile {
                 FileName = $"{TS_EDIT_DTO}.ts",
                 Contents = $$"""
                     {{RenderTsModelTypesImport(QUERY_MODEL_TYPE_ALL)}}
                     {{RenderImports(targets.QueryModels, false)}}
 
-                    /** EditDto型一覧 */
+                    /** 編集用DTO型一覧 */
                     export interface TypeMap {
                     {{targets.QueryModelAggregates.SelectTextTemplate(agg => $$"""
                       '{{agg.EnumerateThisAndAncestors().Select(x => x.PhysicalName).Join("/")}}': {{Q(agg, new QueryableEditDto(agg).TsTypeName)}}
                     """)}}
                     }
-                    /** EditDto新規作成関数 */
+                    /** 編集用DTO新規作成関数 */
                     export const create: { [K in {{QUERY_MODEL_TYPE_ALL}}]: (() => TypeMap[K]) } = {
                     {{targets.QueryModelAggregates.SelectTextTemplate(agg => $$"""
                       '{{agg.EnumerateThisAndAncestors().Select(x => x.PhysicalName).Join("/")}}': {{Q(agg, new QueryableEditDto(agg).TsNewObjectFunction)}},
@@ -43,7 +43,7 @@ namespace Nijo.Parts.Common {
                     """,
             };
 
-            // Dto
+            // 純粋DTO
             yield return new SourceFile {
                 FileName = $"{TS_DTO}.ts",
                 Contents = $$"""
@@ -51,13 +51,13 @@ namespace Nijo.Parts.Common {
                     {{RenderTsModelTypesImport(REFERED_QUERY_MODEL_TYPE)}}
                     {{RenderImports(targets.ReferedRefEntries.Select(x => x.Aggregate), false)}}
 
-                    /** Dto型一覧 */
+                    /** DTO型一覧 */
                     export interface TypeMap {
                     {{targets.ReferedRefEntries.SelectTextTemplate(refEntry => $$"""
                       '{{refEntry.Aggregate.RefEntryName}}': {{Q(refEntry.Aggregate, refEntry.TsTypeName)}}
                     """)}}
                     }
-                    /** Dto新規作成関数 */
+                    /** DTO新規作成関数 */
                     export const create: { [K in {{REFERED_QUERY_MODEL_TYPE}}]: (() => TypeMap[K]) } = {
                     {{targets.ReferedRefEntries.SelectTextTemplate(refEntry => $$"""
                       '{{refEntry.Aggregate.RefEntryName}}': {{Q(refEntry.Aggregate, refEntry.TsNewObjectFunction)}},

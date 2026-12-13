@@ -34,7 +34,7 @@ import * as 通知一覧 from "./models/通知一覧"
 import * as 通知既読設定Parameter from "./models/通知既読設定Parameter"
 
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性

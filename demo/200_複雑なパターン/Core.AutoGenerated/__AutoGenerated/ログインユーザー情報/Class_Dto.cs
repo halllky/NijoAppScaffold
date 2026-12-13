@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// ログインユーザー情報のDto。
 /// </summary>
@@ -95,4 +95,4 @@ public partial class 通知設定一覧Dto {
     public string? メール通知 { get; set; }
     public string? プッシュ通知 { get; set; }
 }
-#endregion Dto
+#endregion DTO

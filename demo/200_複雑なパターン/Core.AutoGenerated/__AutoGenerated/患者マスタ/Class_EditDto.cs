@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 患者マスタのEditDto。
+/// 患者マスタの編集用DTO。
 /// </summary>
 [NijoAttr.LatinName("Patient Master"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 患者マスタEditDto {
@@ -67,7 +67,7 @@ public partial class 患者マスタEditDto {
     public int? Version { get; set; }
 }
 /// <summary>
-/// 住所のEditDto。
+/// 住所の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("CUSTOMER_ADDRESS")]
 public partial class 患者マスタの住所EditDto {
@@ -99,7 +99,7 @@ public partial class 患者マスタの住所EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 患者情報のEditDto。
+/// 患者情報の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("MEMBERSHIP")]
 public partial class 患者情報EditDto {
@@ -131,7 +131,7 @@ public partial class 患者情報EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 診療履歴のEditDto。
+/// 診療履歴の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("POINT_HISTORY")]
 public partial class 患者情報の診療履歴EditDto {
@@ -162,4 +162,4 @@ public partial class 患者情報の診療履歴EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

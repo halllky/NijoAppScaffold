@@ -21,7 +21,7 @@ namespace MyApp;
 
 
 /// <summary>
-/// 権限のEditDtoに、親のデータを加えたもの。
+/// 権限の編集用DTOに、親のデータを加えたもの。
 /// </summary>
 public partial class 権限EditDtoWithParent : 権限EditDto {
     /// <summary>

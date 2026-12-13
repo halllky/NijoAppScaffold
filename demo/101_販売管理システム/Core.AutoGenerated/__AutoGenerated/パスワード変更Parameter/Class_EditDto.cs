@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// パスワード変更ParameterのEditDto。
+/// パスワード変更Parameterの編集用DTO。
 /// </summary>
 public partial class パスワード変更ParameterEditDto {
     /// <summary>
@@ -53,4 +53,4 @@ public partial class パスワード変更ParameterEditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

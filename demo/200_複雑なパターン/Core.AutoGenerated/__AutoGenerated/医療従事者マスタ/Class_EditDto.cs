@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 医療従事者マスタのEditDto。
+/// 医療従事者マスタの編集用DTO。
 /// </summary>
 [NijoAttr.DbName("EMPLOYEE"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 医療従事者マスタEditDto {
@@ -61,7 +61,7 @@ public partial class 医療従事者マスタEditDto {
     public int? Version { get; set; }
 }
 /// <summary>
-/// 所属診療科のEditDto。
+/// 所属診療科の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("SHOZOKU")]
 public partial class 所属診療科EditDto {
@@ -89,7 +89,7 @@ public partial class 所属診療科EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 権限のEditDto。
+/// 権限の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("AUTHORITY")]
 public partial class 権限EditDto {
@@ -114,4 +114,4 @@ public partial class 権限EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

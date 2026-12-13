@@ -7,10 +7,10 @@
 import type * as Util from "./index"
 import type { ReferedQueryModelType } from "./model-types"
 
-/** Dto型一覧 */
+/** DTO型一覧 */
 export interface TypeMap {
 }
-/** Dto新規作成関数 */
+/** DTO新規作成関数 */
 export const create: { [K in ReferedQueryModelType]: (() => TypeMap[K]) } = {
 }
 /**

@@ -20,11 +20,11 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 入荷登録ReturnValueのDto。
 /// </summary>
 public partial class 入荷登録ReturnValueDto {
     public string? 入荷ID { get; set; }
 }
-#endregion Dto
+#endregion DTO

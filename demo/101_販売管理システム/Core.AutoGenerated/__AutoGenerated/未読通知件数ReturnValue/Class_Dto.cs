@@ -20,11 +20,11 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 未読通知件数ReturnValueのDto。
 /// </summary>
 public partial class 未読通知件数ReturnValueDto {
     public int? 件数 { get; set; }
 }
-#endregion Dto
+#endregion DTO

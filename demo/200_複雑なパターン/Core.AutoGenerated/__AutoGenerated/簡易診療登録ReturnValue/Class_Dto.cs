@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 簡易診療登録ReturnValueのDto。
 /// </summary>
@@ -28,4 +28,4 @@ public partial class 簡易診療登録ReturnValueDto {
     public string? 処理結果 { get; set; }
     public string? 診療番号 { get; set; }
 }
-#endregion Dto
+#endregion DTO

@@ -8,15 +8,15 @@ import type * as Util from ".."
 import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
-//#region Dto
+//#region DTO
 /** ログインParameterのDto */
 export type Dto = {
   従業員番号: string | undefined
   パスワード: string | undefined
 }
-//#endregion Dto
+//#endregion DTO
 
-//#region Dto新規作成用関数
+//#region DTO新規作成用関数
 /** ログインParameterのDtoの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
@@ -24,10 +24,10 @@ export function createNewDto(): Dto {
     パスワード: undefined,
   }
 }
-//#endregion Dto新規作成用関数
+//#endregion DTO新規作成用関数
 
-//#region EditDto
-/** ログインParameterのEditDto。 */
+//#region 編集用DTO
+/** ログインParameterの編集用DTO。 */
 export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -45,14 +45,14 @@ export type EditDto = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion EditDto
+//#endregion 編集用DTO
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region EditDto新規作成用関数
-/** ログインParameterのEditDtoの新しいインスタンスを作成します。 */
+//#region 編集用DTO新規作成用関数
+/** ログインParameterの編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -74,11 +74,11 @@ export function createNewEditDto(): EditDto {
     willBeDeleted: false,
   }
 }
-//#endregion EditDto新規作成用関数
+//#endregion 編集用DTO新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性

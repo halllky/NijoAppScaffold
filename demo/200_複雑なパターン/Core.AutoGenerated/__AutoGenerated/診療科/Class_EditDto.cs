@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 診療科のEditDto。
+/// 診療科の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("BUSHO"), NijoAttr.LatinName("Medical Department"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 診療科EditDto {
@@ -52,4 +52,4 @@ public partial class 診療科EditDto {
     [JsonPropertyName("version")]
     public int? Version { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

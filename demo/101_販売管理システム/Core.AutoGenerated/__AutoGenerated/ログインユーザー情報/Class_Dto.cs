@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// ログインユーザー情報のDto。
 /// </summary>
@@ -35,4 +35,4 @@ public partial class ログインユーザー情報Dto {
 public partial class ログインユーザー情報の権限Dto {
     public 権限区分? 権限区分 { get; set; }
 }
-#endregion Dto
+#endregion DTO

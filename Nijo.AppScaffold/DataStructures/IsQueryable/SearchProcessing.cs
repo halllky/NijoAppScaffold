@@ -486,12 +486,12 @@ namespace Nijo.DataStructures.IsQueryable {
             return $$"""
                 /// <summary>
                 /// {{_rootAggregate.DisplayName}}の検索結果型を画面表示用の型に変換する式を返します。
-                /// 検索条件には存在するがEditDtoには存在しない項目は、この式の結果に含まれません。
+                /// 検索条件には存在するが画面表示用の型には存在しない項目は、この式の結果に含まれません。
                 /// </summary>
                 protected virtual async Task<{{editDto.CsClassName}}[]> {{ToEditDto}}(IQueryable<{{searchResult.CsClassName}}> query) {
                 {{If(FILTER_ONLY_DISPLAY_MEMBERS, () => $$"""
 
-                    // クエリの項目のうちEditDtoに含まれるもののみを抽出
+                    // クエリの項目のうち画面表示用の型に含まれるもののみを抽出
                     var onlyExistsInEditDto = query.Select({{right.Name}} => new {
                         {{WithIndent(RenderBodyOfOnlyExistsInEditDto(searchResult, right, ctx))}}
                 {{If(editDto.HasVersion, () => $$"""
@@ -507,7 +507,7 @@ namespace Nijo.DataStructures.IsQueryable {
                     var searchResultList = await query.ToArrayAsync().ConfigureAwait(false);
                 """)}}
 
-                    // EditDtoへの変換はC#メモリ上で行なう
+                    // 画面表示用の型への変換はC#メモリ上で行なう
                     var editDtoList = searchResultList.Select({{right.Name}} => new {{editDto.CsClassName}}() {
                         {{WithIndent(RenderValueMembers(editDto, right))}}
                 {{editDto.GetChildMembers().SelectTextTemplate(child => $$"""
@@ -553,7 +553,7 @@ namespace Nijo.DataStructures.IsQueryable {
                 }
             }
 
-            static IEnumerable<string> RenderValueMembers(EditablePresentationObject left, IInstancePropertyOwner rightInstance) {
+            static IEnumerable<string> RenderValueMembers(EditDto left, IInstancePropertyOwner rightInstance) {
                 // 右辺
                 var rightMembers = rightInstance
                     .CreatePropertiesRecursively()
@@ -562,14 +562,14 @@ namespace Nijo.DataStructures.IsQueryable {
                     .ToDictionary(g => g.Key, g => g.OrderBy(x => x.GetPathFromInstance().Count()).First());
 
                 foreach (var member in left.GetValueMembers()) {
-                    if (member is EditablePresentationObject.EditablePresentationObjectValueMember vm) {
+                    if (member is EditDto.EditablePresentationObjectValueMember vm) {
                         var right = rightMembers[vm.Member.ToMappingKey()];
 
                         yield return $$"""
                             {{member.GetPropertyName(E_CsTs.CSharp)}} = {{vm.Member.Type.RenderCastToDomainType()}}{{right.GetJoinedPathFromInstance(E_CsTs.CSharp, "?.")}},
                             """;
 
-                    } else if (member is EditablePresentationObject.EditablePresentationObjectRefMember refTo) {
+                    } else if (member is EditDto.EditablePresentationObjectRefMember refTo) {
                         if (refTo.RefEntry is not QueryableDto.DtoBase dto) {
                             throw new InvalidOperationException("この分岐にくることは無い");
                         }
@@ -621,7 +621,7 @@ namespace Nijo.DataStructures.IsQueryable {
                 }
             }
 
-            static string RenderDescendantMember(EditablePresentationObject.EditablePresentationObjectDescendant editDto, IInstancePropertyOwner rightInstance) {
+            static string RenderDescendantMember(EditDto.EditablePresentationObjectDescendant editDto, IInstancePropertyOwner rightInstance) {
                 if (editDto.Aggregate is ChildAggregate child) {
 
                     var existsInDb = rightInstance.GetName(E_CsTs.CSharp) + "." + SearchResult.GetExistsInDbFlagName(child);
@@ -632,9 +632,9 @@ namespace Nijo.DataStructures.IsQueryable {
                         {{editDto.GetChildMembers().SelectTextTemplate(child => $$"""
                             {{WithIndent(RenderDescendantMember(child, rightInstance))}}
                         """)}}
-                            {{EditablePresentationObject.EXISTS_IN_DB_CS}} = {{existsInDb}},
-                            {{EditablePresentationObject.WILL_BE_CHANGED_CS}} = false,
-                            {{EditablePresentationObject.WILL_BE_DELETED_CS}} = false,
+                            {{EditDto.EXISTS_IN_DB_CS}} = {{existsInDb}},
+                            {{EditDto.WILL_BE_CHANGED_CS}} = false,
+                            {{EditDto.WILL_BE_DELETED_CS}} = false,
                         },
                         """;
 
@@ -652,9 +652,9 @@ namespace Nijo.DataStructures.IsQueryable {
                         {{editDto.GetChildMembers().SelectTextTemplate(child => $$"""
                             {{WithIndent(RenderDescendantMember(child, loopVar))}}
                         """)}}
-                            {{EditablePresentationObject.EXISTS_IN_DB_CS}} = true,
-                            {{EditablePresentationObject.WILL_BE_CHANGED_CS}} = false,
-                            {{EditablePresentationObject.WILL_BE_DELETED_CS}} = false,
+                            {{EditDto.EXISTS_IN_DB_CS}} = true,
+                            {{EditDto.WILL_BE_CHANGED_CS}} = false,
+                            {{EditDto.WILL_BE_DELETED_CS}} = false,
                         }).ToList(),
                         """;
 

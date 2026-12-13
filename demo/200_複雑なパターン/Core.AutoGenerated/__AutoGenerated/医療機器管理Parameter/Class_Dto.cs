@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 医療機器管理ParameterのDto。
 /// </summary>
@@ -58,4 +58,4 @@ public partial class 権限確認Dto {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.EditDto)]
     public 医療従事者マスタEditDto 承認者 { get; set; } = new();
 }
-#endregion Dto
+#endregion DTO

@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 機器分類マスタのEditDto。
+/// 機器分類マスタの編集用DTO。
 /// </summary>
 [NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 機器分類マスタEditDto {
@@ -52,4 +52,4 @@ public partial class 機器分類マスタEditDto {
     [JsonPropertyName("version")]
     public int? Version { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

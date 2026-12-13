@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 入荷詳細のEditDto。
+/// 入荷詳細の編集用DTO。
 /// </summary>
 public partial class 入荷詳細EditDto {
     /// <summary>
@@ -61,7 +61,7 @@ public partial class 入荷詳細EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 入荷商品一覧のEditDto。
+/// 入荷商品一覧の編集用DTO。
 /// </summary>
 public partial class 入荷商品一覧EditDto {
     /// <summary>
@@ -97,7 +97,7 @@ public partial class 入荷商品一覧EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 添付書類のEditDto。
+/// 添付書類の編集用DTO。
 /// </summary>
 [NijoAttr.DisplayName("添付書類")]
 public partial class 入荷詳細の添付書類EditDto {
@@ -127,4 +127,4 @@ public partial class 入荷詳細の添付書類EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

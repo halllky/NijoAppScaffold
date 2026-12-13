@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 機器分類マスタのDto
 /// </summary>
@@ -32,4 +32,4 @@ public partial class 機器分類マスタDto {
     public string? 機器分類名 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

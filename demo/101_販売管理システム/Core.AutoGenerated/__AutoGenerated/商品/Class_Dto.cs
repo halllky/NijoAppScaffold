@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 商品のDto
 /// </summary>
@@ -37,4 +37,4 @@ public partial class 商品Dto {
     public 消費税区分? 消費税区分 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

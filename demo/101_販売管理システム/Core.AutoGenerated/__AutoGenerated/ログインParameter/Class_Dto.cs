@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// ログインParameterのDto。
 /// </summary>
@@ -30,4 +30,4 @@ public partial class ログインParameterDto {
     [NijoAttr.CustomMaxLength("50"), NijoAttr.Masking, NijoAttr.StringNormalization(NijoAttr.StringNormalizationAttribute.E_Value.正規化しない)]
     public string? パスワード { get; set; }
 }
-#endregion Dto
+#endregion DTO

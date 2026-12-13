@@ -11,7 +11,7 @@ import * as 従業員Ref from "./従業員Ref"
 import * as 添付ファイルRef from "./添付ファイルRef"
 
 //#region 型定義
-//#region Dto
+//#region DTO
 /** 入荷詳細のDto */
 export type Dto = {
   入荷ID: string | undefined
@@ -38,9 +38,9 @@ export type Dto_添付書類 = {
   ファイル: 添付ファイルRef.Dto
   備考: string | undefined
 }
-//#endregion Dto
+//#endregion DTO
 
-//#region Dto新規作成用関数
+//#region DTO新規作成用関数
 /** 入荷詳細のDtoの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
@@ -73,10 +73,10 @@ export function createNewDto_添付書類(): Dto_添付書類 {
     備考: undefined,
   }
 }
-//#endregion Dto新規作成用関数
+//#endregion DTO新規作成用関数
 
-//#region EditDto
-/** 入荷詳細のEditDto。 */
+//#region 編集用DTO
+/** 入荷詳細の編集用DTO。 */
 export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -107,7 +107,7 @@ export type EditDto = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 入荷商品一覧のEditDto。 */
+/** 入荷商品一覧の編集用DTO。 */
 export type EditDto_入荷商品一覧 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -133,7 +133,7 @@ export type EditDto_入荷商品一覧 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 添付書類のEditDto。 */
+/** 添付書類の編集用DTO。 */
 export type EditDto_添付書類 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -155,14 +155,14 @@ export type EditDto_添付書類 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion EditDto
+//#endregion 編集用DTO
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region EditDto新規作成用関数
-/** 入荷詳細のEditDtoの新しいインスタンスを作成します。 */
+//#region 編集用DTO新規作成用関数
+/** 入荷詳細の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -189,7 +189,7 @@ export function createNewEditDto(): EditDto {
     添付書類: [],
   }
 }
-/** 入荷商品一覧のEditDtoの新しいインスタンスを作成します。 */
+/** 入荷商品一覧の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto_入荷商品一覧(): EditDto_入荷商品一覧 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -216,7 +216,7 @@ export function createNewEditDto_入荷商品一覧(): EditDto_入荷商品一�
     willBeDeleted: false,
   }
 }
-/** 添付書類のEditDtoの新しいインスタンスを作成します。 */
+/** 添付書類の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto_添付書類(): EditDto_添付書類 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -239,11 +239,11 @@ export function createNewEditDto_添付書類(): EditDto_添付書類 {
     willBeDeleted: false,
   }
 }
-//#endregion EditDto新規作成用関数
+//#endregion 編集用DTO新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性

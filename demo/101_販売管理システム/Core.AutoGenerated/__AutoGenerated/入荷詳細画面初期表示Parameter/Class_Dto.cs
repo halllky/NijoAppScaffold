@@ -20,11 +20,11 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 入荷詳細画面初期表示ParameterのDto。
 /// </summary>
 public partial class 入荷詳細画面初期表示ParameterDto {
     public string? 入荷ID { get; set; }
 }
-#endregion Dto
+#endregion DTO

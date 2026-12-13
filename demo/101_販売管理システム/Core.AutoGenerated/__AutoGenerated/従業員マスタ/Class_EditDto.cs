@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 従業員マスタのEditDto。
+/// 従業員マスタの編集用DTO。
 /// </summary>
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.権限で指定), NijoAttr.OperationAccessRole(global::MyApp.権限区分.システム管理者)]
 public partial class 従業員マスタEditDto {
@@ -55,7 +55,7 @@ public partial class 従業員マスタEditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 権限のEditDto。
+/// 権限の編集用DTO。
 /// </summary>
 public partial class 従業員マスタの権限EditDto {
     /// <summary>
@@ -78,4 +78,4 @@ public partial class 従業員マスタの権限EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

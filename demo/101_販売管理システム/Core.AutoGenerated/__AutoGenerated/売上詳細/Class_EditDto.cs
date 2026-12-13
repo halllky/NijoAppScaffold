@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 売上詳細のEditDto。
+/// 売上詳細の編集用DTO。
 /// </summary>
 public partial class 売上詳細EditDto {
     /// <summary>
@@ -64,7 +64,7 @@ public partial class 売上詳細EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 売上明細のEditDto。
+/// 売上明細の編集用DTO。
 /// </summary>
 public partial class 売上詳細の売上明細EditDto {
     /// <summary>
@@ -111,4 +111,4 @@ public partial class 売上詳細の売上明細EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

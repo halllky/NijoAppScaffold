@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 売上新規登録ReturnValueのEditDto。
+/// 売上新規登録ReturnValueの編集用DTO。
 /// </summary>
 public partial class 売上新規登録ReturnValueEditDto {
     /// <summary>
@@ -45,4 +45,4 @@ public partial class 売上新規登録ReturnValueEditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

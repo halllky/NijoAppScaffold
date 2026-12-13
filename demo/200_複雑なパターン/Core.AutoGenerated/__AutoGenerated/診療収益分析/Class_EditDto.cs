@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 診療収益分析のEditDto。
+/// 診療収益分析の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("V_診療収益分析"), NijoAttr.LatinName("Medical Revenue Analysis"), NijoAttr.IsQueryable, NijoAttr.MapToView]
 public partial class 診療収益分析EditDto {
@@ -60,7 +60,7 @@ public partial class 診療収益分析EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 機器分類別収益のEditDto。
+/// 機器分類別収益の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("V_機器分類別収益")]
 public partial class 機器分類別収益EditDto {
@@ -90,7 +90,7 @@ public partial class 機器分類別収益EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 機器別収益のEditDto。
+/// 機器別収益の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("V_機器別収益")]
 public partial class 機器別収益EditDto {
@@ -119,7 +119,7 @@ public partial class 機器別収益EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 時間帯別収益のEditDto。
+/// 時間帯別収益の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("V_時間帯別収益")]
 public partial class 時間帯別収益EditDto {
@@ -153,4 +153,4 @@ public partial class 時間帯別収益EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

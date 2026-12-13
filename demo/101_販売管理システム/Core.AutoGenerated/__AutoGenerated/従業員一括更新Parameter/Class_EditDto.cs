@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 従業員一括更新ParameterのEditDto。
+/// 従業員一括更新Parameterの編集用DTO。
 /// </summary>
 public partial class 従業員一括更新ParameterEditDto {
     /// <summary>
@@ -47,7 +47,7 @@ public partial class 従業員一括更新ParameterEditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 更新対象従業員一覧のEditDto。
+/// 更新対象従業員一覧の編集用DTO。
 /// </summary>
 public partial class 更新対象従業員一覧EditDto {
     /// <summary>
@@ -71,4 +71,4 @@ public partial class 更新対象従業員一覧EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

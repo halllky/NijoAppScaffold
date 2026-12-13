@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 従業員RefのDto
 /// </summary>
@@ -31,4 +31,4 @@ public partial class 従業員RefDto {
     public string? 氏名 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

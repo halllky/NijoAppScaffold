@@ -15,7 +15,7 @@ export const create: { [K in CommandModelType]: (() => TypeMap[K]) } = {
 }
 /**
  * Commandパラメータのメタデータ。引数なしの場合は null。
- * 引数が検索条件の場合は検索条件の表を、それ以外の場合は Dto の表を持つ。
+ * 引数が検索条件の場合は検索条件の表を、それ以外の場合は DTO の表を持つ。
  */
 export const metadata: { [K in CommandModelType]: { kind: 'dto' | 'edit-dto', entry: { dto: Util.AggregateMetadata.Table } } | { kind: 'search-condition', entry: { searchCondition: Util.AggregateMetadata.Table } } | null } = {
 }

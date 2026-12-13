@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 通知既読設定ParameterのDto。
 /// </summary>
@@ -28,4 +28,4 @@ public partial class 通知既読設定ParameterDto {
     public string? 通知ID { get; set; }
     public bool? 既読 { get; set; }
 }
-#endregion Dto
+#endregion DTO

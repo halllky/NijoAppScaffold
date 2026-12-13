@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 医療機器マスタのEditDto。
+/// 医療機器マスタの編集用DTO。
 /// </summary>
 [NijoAttr.LatinName("Medical Equipment Master"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 医療機器マスタEditDto {
@@ -63,7 +63,7 @@ public partial class 医療機器マスタEditDto {
     public int? Version { get; set; }
 }
 /// <summary>
-/// 機器詳細のEditDto。
+/// 機器詳細の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("PRODUCT_DETAIL")]
 public partial class 機器詳細EditDto {
@@ -93,7 +93,7 @@ public partial class 機器詳細EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 機器仕様のEditDto。
+/// 機器仕様の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("PRODUCT_SPEC")]
 public partial class 機器仕様EditDto {
@@ -121,7 +121,7 @@ public partial class 機器仕様EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// サイズのEditDto。
+/// サイズの編集用DTO。
 /// </summary>
 [NijoAttr.DbName("SIZE")]
 public partial class サイズEditDto {
@@ -151,7 +151,7 @@ public partial class サイズEditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 付属品のEditDto。
+/// 付属品の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("ACCESSORIES")]
 public partial class 付属品EditDto {
@@ -181,7 +181,7 @@ public partial class 付属品EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 在庫情報のEditDto。
+/// 在庫情報の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("INVENTORY")]
 public partial class 在庫情報EditDto {
@@ -213,7 +213,7 @@ public partial class 在庫情報EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 在庫状況履歴のEditDto。
+/// 在庫状況履歴の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("STOCK_HISTORY")]
 public partial class 在庫状況履歴EditDto {
@@ -246,4 +246,4 @@ public partial class 在庫状況履歴EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

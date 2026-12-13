@@ -19,7 +19,7 @@ namespace Nijo.DataStructures.IsQueryable;
 /// Dto の子孫が Parent を持つのと同じ理由で、EditDto にも Parent を持たせる。
 /// </para>
 /// <para>
-/// ツリーの中に埋め込まれる子孫の EditDto（<see cref="EditablePresentationObject.EditablePresentationObjectDescendant"/>）は
+/// ツリーの中に埋め込まれる子孫の EditDto（<see cref="EditDto.EditablePresentationObjectDescendant"/>）は
 /// 親がすぐ外側にあるので Parent を持たない。そのため型を分ける。
 /// </para>
 /// <para>
@@ -82,7 +82,7 @@ internal sealed class QueryableEditDtoWithParent : ICreatablePresentationLayerSt
     internal string RenderCSharp(CodeRenderingContext ctx) {
         return $$"""
             /// <summary>
-            /// {{Aggregate.DisplayName}}のEditDtoに、親のデータを加えたもの。
+            /// {{Aggregate.DisplayName}}の編集用DTOに、親のデータを加えたもの。
             /// </summary>
             public partial class {{CsClassName}} : {{_editDto.CsClassName}} {
                 /// <summary>
@@ -95,7 +95,7 @@ internal sealed class QueryableEditDtoWithParent : ICreatablePresentationLayerSt
 
     internal string RenderTypeScriptType() {
         return $$"""
-            /** {{Aggregate.DisplayName}}のEditDtoに、親のデータを加えたもの。 */
+            /** {{Aggregate.DisplayName}}の編集用DTOに、親のデータを加えたもの。 */
             export type {{TsTypeName}} = {{_editDto.TsTypeName}} & {
               /** 親のデータ。参照のためだけに持たせる読み取り専用のデータで、フレームワークはこの値を解釈しない。 */
               readonly {{_parent.PhysicalName}}: {{_dto.TsTypeName}}['{{_parent.PhysicalName}}']

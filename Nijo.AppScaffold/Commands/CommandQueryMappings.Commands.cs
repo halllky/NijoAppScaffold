@@ -17,13 +17,13 @@ namespace Nijo.Parts.Common {
         /// <summary>
         /// コマンド の引数・戻り値の構造体のメタデータ。
         /// 検索条件とそれ以外とで、使うメタデータの表が異なる。
-        /// Dto と EditDto はメンバーの構成が同じなので、同じ表を使う。
+        /// 通常のDTOと編集用DTOはメンバーの構成が同じなので、同じ表を使う。
         /// </summary>
         private static string RenderCommandStructureMetadata(ICreatablePresentationLayerStructure? structure) {
             return structure switch {
                 null => "null",
                 SearchCondition.Entry => $"{{ kind: 'search-condition', entry: {Q(structure.Aggregate, AggregateMetadata.CONST_NAME)} }}",
-                EditablePresentationObject => $"{{ kind: 'edit-dto', entry: {Q(structure.Aggregate, AggregateMetadata.CONST_NAME)} }}",
+                EditDto => $"{{ kind: 'edit-dto', entry: {Q(structure.Aggregate, AggregateMetadata.CONST_NAME)} }}",
                 _ => $"{{ kind: 'dto', entry: {Q(structure.Aggregate, AggregateMetadata.CONST_NAME)} }}",
             };
         }
@@ -62,7 +62,7 @@ namespace Nijo.Parts.Common {
                     }
                     /**
                      * Commandパラメータのメタデータ。引数なしの場合は null。
-                     * 引数が検索条件の場合は検索条件の表を、それ以外の場合は Dto の表を持つ。
+                     * 引数が検索条件の場合は検索条件の表を、それ以外の場合は DTO の表を持つ。
                      */
                     export const metadata: { [K in {{COMMAND_MODEL_TYPE}}]: {{TS_COMMAND_STRUCTURE_METADATA}} } = {
                     {{commandParams.SelectTextTemplate(x => $$"""
@@ -94,7 +94,7 @@ namespace Nijo.Parts.Common {
                     }
                     /**
                      * Command戻り値のメタデータ。戻り値なしの場合は null。
-                     * 戻り値が検索条件の場合は検索条件の表を、それ以外の場合は Dto の表を持つ。
+                     * 戻り値が検索条件の場合は検索条件の表を、それ以外の場合は DTO の表を持つ。
                      */
                     export const metadata: { [K in {{COMMAND_MODEL_TYPE}}]: {{TS_COMMAND_STRUCTURE_METADATA}} } = {
                     {{commandReturnValues.SelectTextTemplate(x => $$"""

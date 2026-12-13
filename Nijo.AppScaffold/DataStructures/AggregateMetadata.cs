@@ -78,7 +78,7 @@ internal class AggregateMetadata : ISharedSourceFile<CodeRenderingContext> {
                   export type {{TYPE_ENTRY}} = {
                     /** ルート集約自身のメタデータ */
                     root: {{TYPE_ROOT}}
-                    /** Dto と EditDto のメタデータ。両者はメンバーの構成が同じなので共通 */
+                    /** DTO と 編集用DTO のメタデータ。両者はメンバーの構成が同じなので共通 */
                     dto?: {{TYPE_TABLE}}
                     /** 検索条件の絞り込み条件のメタデータ。キーは絞り込み条件のプロパティ名を除いたパス */
                     searchCondition?: {{TYPE_TABLE}}

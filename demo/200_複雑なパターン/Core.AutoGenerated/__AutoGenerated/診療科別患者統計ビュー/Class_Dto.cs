@@ -20,5 +20,5 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
-#endregion Dto
+#region DTO
+#endregion DTO

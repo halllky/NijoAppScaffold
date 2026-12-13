@@ -16,7 +16,7 @@ import * as 従業員マスタ from "./models/従業員マスタ"
 import * as 添付ファイルRef from "./models/添付ファイルRef"
 import * as 通知一覧 from "./models/通知一覧"
 
-/** EditDto型一覧 */
+/** 編集用DTO型一覧 */
 export interface TypeMap {
   '商品': 商品.EditDto
   '従業員Ref': 従業員Ref.EditDto
@@ -32,7 +32,7 @@ export interface TypeMap {
   'ジョブ一覧/スプールのファイル': ジョブ一覧.EditDto_スプールのファイル
   '添付ファイルRef': 添付ファイルRef.EditDto
 }
-/** EditDto新規作成関数 */
+/** 編集用DTO新規作成関数 */
 export const create: { [K in QueryModelTypeAll]: (() => TypeMap[K]) } = {
   '商品': 商品.createNewEditDto,
   '従業員Ref': 従業員Ref.createNewEditDto,

@@ -36,8 +36,8 @@ export function getSortableMember(): SortableMember[] {
   ]
 }
 
-//#region EditDto
-/** 従業員マスタのEditDto。 */
+//#region 編集用DTO
+/** 従業員マスタの編集用DTO。 */
 export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -61,7 +61,7 @@ export type EditDto = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 権限のEditDto。 */
+/** 権限の編集用DTO。 */
 export type EditDto_権限 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -78,9 +78,9 @@ export type EditDto_権限 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion EditDto
+//#endregion 編集用DTO
 
-//#region Dto
+//#region DTO
 /**
  * 従業員マスタのDto
  */
@@ -93,7 +93,7 @@ export type Dto = {
   Version?: string
 }
 
-//#endregion Dto
+//#endregion DTO
 
 //#endregion 型定義
 
@@ -116,8 +116,8 @@ export function createNewSearchCondition(): SearchCondition {
   }
 }
 
-//#region EditDto新規作成用関数
-/** 従業員マスタのEditDtoの新しいインスタンスを作成します。 */
+//#region 編集用DTO新規作成用関数
+/** 従業員マスタの編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -141,7 +141,7 @@ export function createNewEditDto(): EditDto {
     権限: [],
   }
 }
-/** 権限のEditDtoの新しいインスタンスを作成します。 */
+/** 権限の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto_権限(): EditDto_権限 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -162,11 +162,11 @@ export function createNewEditDto_権限(): EditDto_権限 {
     willBeDeleted: false,
   }
 }
-//#endregion EditDto新規作成用関数
+//#endregion 編集用DTO新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -249,7 +249,7 @@ export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDe
 }
 //#endregion ディープイコール関数
 
-//#region Dto新規作成関数
+//#region DTO新規作成関数
 /** 従業員マスタDtoを新規作成します。 */
 export function createNewDto(): Dto {
   return {
@@ -260,7 +260,7 @@ export function createNewDto(): Dto {
   }
 }
 
-//#endregion Dto新規作成関数
+//#endregion DTO新規作成関数
 
 //#region メタデータ
 

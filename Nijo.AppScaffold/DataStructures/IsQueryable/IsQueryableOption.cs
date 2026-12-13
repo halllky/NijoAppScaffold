@@ -120,7 +120,7 @@ internal sealed class IsQueryableOption : FeatureOption {
         var editDto = new QueryableEditDto(rootAggregate);
         aggregateFile.AddCSharpClass(QueryableEditDto.RenderCSharpRecursively(rootAggregate, ctx), "Class_EditDto");
         aggregateFile.AddTypeScriptTypeDef(QueryableEditDto.RenderTypeScriptRecursively(rootAggregate, ctx));
-        aggregateFile.AddTypeScriptFunction(EditablePresentationObject.RenderTsNewObjectFunctionRecursively(editDto, ctx));
+        aggregateFile.AddTypeScriptFunction(EditDto.RenderTsNewObjectFunctionRecursively(editDto, ctx));
         aggregateFile.AddTypeScriptFunction(new DeepEqualFunction(editDto).Render(ctx));
 
         // データ型: EditDto, Dto に対するメッセージ

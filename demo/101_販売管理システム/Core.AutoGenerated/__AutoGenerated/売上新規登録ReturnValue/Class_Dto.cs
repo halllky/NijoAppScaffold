@@ -20,11 +20,11 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 売上新規登録ReturnValueのDto。
 /// </summary>
 public partial class 売上新規登録ReturnValueDto {
     public int? 売上SEQ { get; set; }
 }
-#endregion Dto
+#endregion DTO

@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 診療科マスタのDto
 /// </summary>
@@ -66,4 +66,4 @@ public partial class 診療時間DtoVia診療科マスタ {
     public string? 終了時間 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

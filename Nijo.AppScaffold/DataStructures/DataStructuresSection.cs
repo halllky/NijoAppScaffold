@@ -210,7 +210,7 @@ internal sealed class DataStructuresSection : Section {
         var editDto = new StructureEditDto(rootAggregate);
         aggregateFile.AddCSharpClass(StructureEditDto.RenderCSharpRecursively(rootAggregate, ctx), "Class_EditDto");
         aggregateFile.AddTypeScriptTypeDef(StructureEditDto.RenderTypeScriptRecursively(rootAggregate, ctx));
-        aggregateFile.AddTypeScriptFunction(EditablePresentationObject.RenderTsNewObjectFunctionRecursively(editDto, ctx));
+        aggregateFile.AddTypeScriptFunction(EditDto.RenderTsNewObjectFunctionRecursively(editDto, ctx));
         aggregateFile.AddTypeScriptFunction(new DeepEqualFunction(editDto).Render(ctx));
 
         // メッセージ

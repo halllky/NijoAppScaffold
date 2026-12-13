@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 診療科別患者統計ビューのEditDto。
+/// 診療科別患者統計ビューの編集用DTO。
 /// </summary>
 [NijoAttr.DbName("V_PATIENT_STATS_BY_DEPT"), NijoAttr.LatinName("Patient Statistics By Department View"), NijoAttr.IsQueryable, NijoAttr.MapToView]
 public partial class 診療科別患者統計ビューEditDto {
@@ -57,4 +57,4 @@ public partial class 診療科別患者統計ビューEditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

@@ -10,7 +10,7 @@ import * as 商品 from "./商品"
 import * as 従業員Ref from "./従業員Ref"
 
 //#region 型定義
-//#region Dto
+//#region DTO
 /** 売上詳細のDto */
 export type Dto = {
   売上SEQ: string | undefined
@@ -30,9 +30,9 @@ export type Dto_売上明細 = {
   売上総額_税込_自動計算: string | undefined
   売上総額_税込_手修正: string | undefined
 }
-//#endregion Dto
+//#endregion DTO
 
-//#region Dto新規作成用関数
+//#region DTO新規作成用関数
 /** 売上詳細のDtoの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
@@ -56,10 +56,10 @@ export function createNewDto_売上明細(): Dto_売上明細 {
     売上総額_税込_手修正: undefined,
   }
 }
-//#endregion Dto新規作成用関数
+//#endregion DTO新規作成用関数
 
-//#region EditDto
-/** 売上詳細のEditDto。 */
+//#region 編集用DTO
+/** 売上詳細の編集用DTO。 */
 export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -92,7 +92,7 @@ export type EditDto = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 売上明細のEditDto。 */
+/** 売上明細の編集用DTO。 */
 export type EditDto_売上明細 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -129,14 +129,14 @@ export type EditDto_売上明細 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion EditDto
+//#endregion 編集用DTO
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region EditDto新規作成用関数
-/** 売上詳細のEditDtoの新しいインスタンスを作成します。 */
+//#region 編集用DTO新規作成用関数
+/** 売上詳細の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -163,7 +163,7 @@ export function createNewEditDto(): EditDto {
     売上明細: [],
   }
 }
-/** 売上明細のEditDtoの新しいインスタンスを作成します。 */
+/** 売上明細の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto_売上明細(): EditDto_売上明細 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -189,11 +189,11 @@ export function createNewEditDto_売上明細(): EditDto_売上明細 {
     willBeDeleted: false,
   }
 }
-//#endregion EditDto新規作成用関数
+//#endregion 編集用DTO新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性

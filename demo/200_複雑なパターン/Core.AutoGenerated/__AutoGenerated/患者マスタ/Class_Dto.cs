@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 患者マスタのDto
 /// </summary>
@@ -91,4 +91,4 @@ public partial class 患者情報の診療履歴DtoVia患者情報 {
     public string? 診療内容 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

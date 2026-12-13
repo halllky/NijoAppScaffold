@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 対応措置のDto
 /// </summary>
@@ -63,4 +63,4 @@ public partial class 機器点検報告DtoVia対応措置 {
     public string? 写真URL { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

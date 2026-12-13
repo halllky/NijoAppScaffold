@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 医療機器管理ReturnValueのDto。
 /// </summary>
@@ -59,4 +59,4 @@ public partial class 承認情報Dto {
     public DateTime? 承認日時 { get; set; }
     public string? コメント { get; set; }
 }
-#endregion Dto
+#endregion DTO

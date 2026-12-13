@@ -36,8 +36,8 @@ export function getSortableMember(): SortableMember[] {
   ]
 }
 
-//#region EditDto
-/** 添付ファイルRefのEditDto。 */
+//#region 編集用DTO
+/** 添付ファイルRefの編集用DTO。 */
 export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -57,9 +57,9 @@ export type EditDto = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion EditDto
+//#endregion 編集用DTO
 
-//#region Dto
+//#region DTO
 /**
  * 添付ファイルRefのDto
  */
@@ -70,7 +70,7 @@ export type Dto = {
   種類?: string
 }
 
-//#endregion Dto
+//#endregion DTO
 
 //#endregion 型定義
 
@@ -91,8 +91,8 @@ export function createNewSearchCondition(): SearchCondition {
   }
 }
 
-//#region EditDto新規作成用関数
-/** 添付ファイルRefのEditDtoの新しいインスタンスを作成します。 */
+//#region 編集用DTO新規作成用関数
+/** 添付ファイルRefの編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -116,11 +116,11 @@ export function createNewEditDto(): EditDto {
     willBeDeleted: false,
   }
 }
-//#endregion EditDto新規作成用関数
+//#endregion 編集用DTO新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -165,7 +165,7 @@ export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDe
 }
 //#endregion ディープイコール関数
 
-//#region Dto新規作成関数
+//#region DTO新規作成関数
 /** 添付ファイルRefDtoを新規作成します。 */
 export function createNewDto(): Dto {
   return {
@@ -176,7 +176,7 @@ export function createNewDto(): Dto {
   }
 }
 
-//#endregion Dto新規作成関数
+//#endregion DTO新規作成関数
 
 //#region メタデータ
 

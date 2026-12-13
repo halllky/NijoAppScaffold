@@ -13,7 +13,7 @@ namespace Nijo.DataStructures.IsQueryable {
     /// <summary>
     /// 検索可能なデータ構造の EditDto。画面で編集するための状態を持つ。
     /// </summary>
-    internal class QueryableEditDto : EditablePresentationObject {
+    internal class QueryableEditDto : EditDto {
 
         internal QueryableEditDto(AggregateBase aggregate) : base(aggregate) { }
 
@@ -32,7 +32,7 @@ namespace Nijo.DataStructures.IsQueryable {
         internal static string RenderCSharpRecursively(RootAggregate rootAggregate, CodeRenderingContext ctx) {
             var tree = rootAggregate
                 .EnumerateThisAndDescendants()
-                .Select<AggregateBase, EditablePresentationObject>(agg => agg switch {
+                .Select<AggregateBase, EditDto>(agg => agg switch {
                     RootAggregate root => new QueryableEditDto(root),
                     ChildAggregate child => new EditablePresentationObjectChildDescendant(child),
                     ChildrenAggregate children => new EditablePresentationObjectChildrenDescendant(children),
@@ -40,17 +40,17 @@ namespace Nijo.DataStructures.IsQueryable {
                 });
 
             return $$"""
-                #region EditDto
+                #region 編集用DTO
                 {{tree.SelectTextTemplate(disp => $$"""
                 {{disp.RenderCSharpDeclaring(ctx)}}
                 """)}}
-                #endregion EditDto
+                #endregion 編集用DTO
                 """;
         }
         internal static string RenderTypeScriptRecursively(RootAggregate rootAggregate, CodeRenderingContext ctx) {
             var tree = rootAggregate
                 .EnumerateThisAndDescendants()
-                .Select<AggregateBase, EditablePresentationObject>(agg => agg switch {
+                .Select<AggregateBase, EditDto>(agg => agg switch {
                     RootAggregate root => new QueryableEditDto(root),
                     ChildAggregate child => new EditablePresentationObjectChildDescendant(child),
                     ChildrenAggregate children => new EditablePresentationObjectChildrenDescendant(children),
@@ -58,11 +58,11 @@ namespace Nijo.DataStructures.IsQueryable {
                 });
 
             return $$"""
-                //#region EditDto
+                //#region 編集用DTO
                 {{tree.SelectTextTemplate(disp => $$"""
                 {{disp.RenderTypeScriptType(ctx)}}
                 """)}}
-                //#endregion EditDto
+                //#endregion 編集用DTO
                 """;
         }
         #endregion レンダリング

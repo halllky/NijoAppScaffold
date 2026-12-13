@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 診療収益分析のDto
 /// </summary>
@@ -76,4 +76,4 @@ public partial class 時間帯別収益DtoVia診療収益分析 {
     public int? 平均患者単価 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

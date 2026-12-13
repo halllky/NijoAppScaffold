@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 診療科のDto
 /// </summary>
@@ -32,4 +32,4 @@ public partial class 診療科Dto {
     public string? 診療科名 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

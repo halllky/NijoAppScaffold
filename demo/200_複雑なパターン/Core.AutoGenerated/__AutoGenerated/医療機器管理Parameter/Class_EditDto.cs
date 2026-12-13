@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 医療機器管理ParameterのEditDto。
+/// 医療機器管理Parameterの編集用DTO。
 /// </summary>
 public partial class 医療機器管理ParameterEditDto {
     /// <summary>
@@ -57,7 +57,7 @@ public partial class 医療機器管理ParameterEditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 管理機器リストのEditDto。
+/// 管理機器リストの編集用DTO。
 /// </summary>
 public partial class 管理機器リストEditDto {
     /// <summary>
@@ -88,7 +88,7 @@ public partial class 管理機器リストEditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 権限確認のEditDto。
+/// 権限確認の編集用DTO。
 /// </summary>
 public partial class 権限確認EditDto {
     /// <summary>
@@ -114,4 +114,4 @@ public partial class 権限確認EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

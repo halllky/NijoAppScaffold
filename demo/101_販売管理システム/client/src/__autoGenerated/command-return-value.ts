@@ -59,7 +59,7 @@ export const create: { [K in CommandModelType]: (() => TypeMap[K]) } = {
 }
 /**
  * Command戻り値のメタデータ。戻り値なしの場合は null。
- * 戻り値が検索条件の場合は検索条件の表を、それ以外の場合は Dto の表を持つ。
+ * 戻り値が検索条件の場合は検索条件の表を、それ以外の場合は DTO の表を持つ。
  */
 export const metadata: { [K in CommandModelType]: { kind: 'dto' | 'edit-dto', entry: { dto: Util.AggregateMetadata.Table } } | { kind: 'search-condition', entry: { searchCondition: Util.AggregateMetadata.Table } } | null } = {
   '入荷登録': { kind: 'edit-dto', entry: 入荷登録ReturnValue.metadata },

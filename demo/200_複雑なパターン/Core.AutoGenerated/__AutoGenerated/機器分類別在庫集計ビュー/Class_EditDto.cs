@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 機器分類別在庫集計ビューのEditDto。
+/// 機器分類別在庫集計ビューの編集用DTO。
 /// </summary>
 [NijoAttr.DbName("V_INVENTORY_BY_CATEGORY"), NijoAttr.LatinName("Inventory By Category View"), NijoAttr.IsQueryable, NijoAttr.MapToView]
 public partial class 機器分類別在庫集計ビューEditDto {
@@ -56,7 +56,7 @@ public partial class 機器分類別在庫集計ビューEditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 保管庫別在庫のEditDto。
+/// 保管庫別在庫の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("WAREHOUSE_INVENTORY")]
 public partial class 保管庫別在庫EditDto {
@@ -85,4 +85,4 @@ public partial class 保管庫別在庫EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

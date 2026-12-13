@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 在庫調整ParameterのEditDto。
+/// 在庫調整Parameterの編集用DTO。
 /// </summary>
 public partial class 在庫調整ParameterEditDto {
     /// <summary>
@@ -51,4 +51,4 @@ public partial class 在庫調整ParameterEditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

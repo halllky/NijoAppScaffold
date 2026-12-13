@@ -19,11 +19,11 @@ export type EditDtoModule<
 > = {
   /** 集約のメタデータ */
   metadata: { dto: TTable }
-  /** EditDtoの新しいインスタンスを作成する関数 */
+  /** 編集用DTOの新しいインスタンスを作成する関数 */
   createNewEditDto: () => TEditDto
 }
 
-/** EditDtoが必ず持つプロパティ */
+/** 編集用DTOが必ず持つプロパティ */
 export type EditDtoBase = RHF.FieldValues & {
   instanceId: string
 }
@@ -68,7 +68,7 @@ export type UseEditDtoFormReturn<
 }
 
 /**
- * EditDtoを編集するフォームを作るフック。
+ * 編集用データ構造（EditDto）を編集するフォームを作るフック。
  * 入力コンポーネント・ラベル・メッセージ表示・グリッドを、自動生成されたメタデータと結びつけた状態で返す。
  * 画面側は項目のパスを指定するだけで、表示名や入力制約を個別に指定せずに画面を組み立てられる。
  *

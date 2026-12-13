@@ -48,8 +48,8 @@ export function getSortableMember(): SortableMember[] {
   ]
 }
 
-//#region EditDto
-/** 商品在庫増減履歴のEditDto。 */
+//#region 編集用DTO
+/** 商品在庫増減履歴の編集用DTO。 */
 export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -92,7 +92,7 @@ export type EditDto = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 増減履歴引当元売上一覧のEditDto。 */
+/** 増減履歴引当元売上一覧の編集用DTO。 */
 export type EditDto_増減履歴引当元売上一覧 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -112,10 +112,10 @@ export type EditDto_増減履歴引当元売上一覧 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion EditDto
+//#endregion 編集用DTO
 
-//#region Dto
-//#endregion Dto
+//#region DTO
+//#endregion DTO
 
 //#endregion 型定義
 
@@ -142,8 +142,8 @@ export function createNewSearchCondition(): SearchCondition {
   }
 }
 
-//#region EditDto新規作成用関数
-/** 商品在庫増減履歴のEditDtoの新しいインスタンスを作成します。 */
+//#region 編集用DTO新規作成用関数
+/** 商品在庫増減履歴の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -171,7 +171,7 @@ export function createNewEditDto(): EditDto {
     増減履歴引当元売上一覧: [],
   }
 }
-/** 増減履歴引当元売上一覧のEditDtoの新しいインスタンスを作成します。 */
+/** 増減履歴引当元売上一覧の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto_増減履歴引当元売上一覧(): EditDto_増減履歴引当元売上一覧 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -192,11 +192,11 @@ export function createNewEditDto_増減履歴引当元売上一覧(): EditDto_�
     willBeDeleted: false,
   }
 }
-//#endregion EditDto新規作成用関数
+//#endregion 編集用DTO新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性
@@ -283,8 +283,8 @@ export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDe
 }
 //#endregion ディープイコール関数
 
-//#region Dto新規作成関数
-//#endregion Dto新規作成関数
+//#region DTO新規作成関数
+//#endregion DTO新規作成関数
 
 //#region メタデータ
 

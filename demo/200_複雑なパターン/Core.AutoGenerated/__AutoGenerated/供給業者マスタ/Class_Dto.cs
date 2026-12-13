@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 供給業者マスタのDto
 /// </summary>
@@ -38,4 +38,4 @@ public partial class 供給業者マスタDto {
     public string? メールアドレス { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

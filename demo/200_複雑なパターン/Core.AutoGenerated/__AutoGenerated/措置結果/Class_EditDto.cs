@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 措置結果のEditDto。
+/// 措置結果の編集用DTO。
 /// </summary>
 [NijoAttr.LatinName("Action Result"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 措置結果EditDto {
@@ -65,7 +65,7 @@ public partial class 措置結果EditDto {
     public int? Version { get; set; }
 }
 /// <summary>
-/// 添付資料のEditDto。
+/// 添付資料の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("ATTACHMENTS")]
 public partial class 添付資料EditDto {
@@ -99,7 +99,7 @@ public partial class 添付資料EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 次回措置のEditDto。
+/// 次回措置の編集用DTO。
 /// </summary>
 [NijoAttr.DbName("NEXT_ACTION")]
 public partial class 次回措置EditDto {
@@ -130,4 +130,4 @@ public partial class 次回措置EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

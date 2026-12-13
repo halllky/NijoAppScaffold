@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 供給業者マスタのEditDto。
+/// 供給業者マスタの編集用DTO。
 /// </summary>
 [NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 供給業者マスタEditDto {
@@ -58,4 +58,4 @@ public partial class 供給業者マスタEditDto {
     [JsonPropertyName("version")]
     public int? Version { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

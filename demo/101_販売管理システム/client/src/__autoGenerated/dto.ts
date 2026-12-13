@@ -11,14 +11,14 @@ import * as 従業員Ref from "./models/従業員Ref"
 import * as 従業員マスタ from "./models/従業員マスタ"
 import * as 添付ファイルRef from "./models/添付ファイルRef"
 
-/** Dto型一覧 */
+/** DTO型一覧 */
 export interface TypeMap {
   'ref-to:商品': 商品.Dto
   'ref-to:従業員Ref': 従業員Ref.Dto
   'ref-to:従業員マスタ': 従業員マスタ.Dto
   'ref-to:添付ファイルRef': 添付ファイルRef.Dto
 }
-/** Dto新規作成関数 */
+/** DTO新規作成関数 */
 export const create: { [K in ReferedQueryModelType]: (() => TypeMap[K]) } = {
   'ref-to:商品': 商品.createNewDto,
   'ref-to:従業員Ref': 従業員Ref.createNewDto,

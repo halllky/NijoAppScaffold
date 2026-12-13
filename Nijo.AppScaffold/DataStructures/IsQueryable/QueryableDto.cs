@@ -56,7 +56,7 @@ namespace Nijo.DataStructures.IsQueryable {
             var (entries, notEntries) = GetReferedMembersRecursively(rootAggregate);
 
             return $$"""
-                #region Dto
+                #region DTO
                 {{entries.SelectTextTemplate(entry => $$"""
                 {{entry.RenderCsClass(ctx)}}
 
@@ -65,7 +65,7 @@ namespace Nijo.DataStructures.IsQueryable {
                 {{parent.RenderCsClass(ctx)}}
 
                 """)}}
-                #endregion Dto
+                #endregion DTO
                 """;
         }
         /// <summary>
@@ -75,12 +75,12 @@ namespace Nijo.DataStructures.IsQueryable {
             var (entries, _) = GetReferedMembersRecursively(rootAggregate);
 
             return $$"""
-                //#region Dto
+                //#region DTO
                 {{entries.SelectTextTemplate(entry => $$"""
                 {{entry.RenderTypeScriptTypeDef(ctx)}}
 
                 """)}}
-                //#endregion Dto
+                //#endregion DTO
                 """;
         }
 
@@ -88,12 +88,12 @@ namespace Nijo.DataStructures.IsQueryable {
             var (entries, _) = GetReferedMembersRecursively(rootAggregate);
 
             return $$"""
-                //#region Dto新規作成関数
+                //#region DTO新規作成関数
                 {{entries.SelectTextTemplate(entry => $$"""
                 {{entry.RenderTypeScriptObjectCreationFunction(ctx)}}
 
                 """)}}
-                //#endregion Dto新規作成関数
+                //#endregion DTO新規作成関数
                 """;
         }
         #endregion レンダリング

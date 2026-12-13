@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 売上詳細画面初期表示ParameterのDto。
 /// </summary>
@@ -28,4 +28,4 @@ public partial class 売上詳細画面初期表示ParameterDto {
     public bool? 新規登録モード { get; set; }
     public int? 売上SEQ { get; set; }
 }
-#endregion Dto
+#endregion DTO

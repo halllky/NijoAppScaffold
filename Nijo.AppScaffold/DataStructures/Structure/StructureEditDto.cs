@@ -12,7 +12,7 @@ namespace Nijo.DataStructures.Structure;
 /// 構造体がコマンドの引数になる場合の、画面上での編集用オブジェクト。
 /// 単なるデータだけでなく、保存時に削除するかどうかのフラグなど、編集のための仕組みも持つ。
 /// </summary>
-internal class StructureEditDto : EditablePresentationObject {
+internal class StructureEditDto : EditDto {
     internal StructureEditDto(AggregateBase aggregate) : base(aggregate) { }
 
     internal override string CsClassName => $"{Aggregate.TypePhysicalName}EditDto";
@@ -23,7 +23,7 @@ internal class StructureEditDto : EditablePresentationObject {
     internal static string RenderCSharpRecursively(RootAggregate rootAggregate, CodeRenderingContext ctx) {
         var tree = rootAggregate
             .EnumerateThisAndDescendants()
-            .Select<AggregateBase, EditablePresentationObject>(agg => agg switch {
+            .Select<AggregateBase, EditDto>(agg => agg switch {
                 RootAggregate root => new StructureEditDto(root),
                 ChildAggregate child => new EditablePresentationObjectChildDescendant(child),
                 ChildrenAggregate children => new EditablePresentationObjectChildrenDescendant(children),
@@ -31,17 +31,17 @@ internal class StructureEditDto : EditablePresentationObject {
             });
 
         return $$"""
-            #region EditDto
+            #region 編集用DTO
             {{tree.SelectTextTemplate(disp => $$"""
             {{disp.RenderCSharpDeclaring(ctx)}}
             """)}}
-            #endregion EditDto
+            #endregion 編集用DTO
             """;
     }
     internal static string RenderTypeScriptRecursively(RootAggregate rootAggregate, CodeRenderingContext ctx) {
         var tree = rootAggregate
             .EnumerateThisAndDescendants()
-            .Select<AggregateBase, EditablePresentationObject>(agg => agg switch {
+            .Select<AggregateBase, EditDto>(agg => agg switch {
                 RootAggregate root => new StructureEditDto(root),
                 ChildAggregate child => new EditablePresentationObjectChildDescendant(child),
                 ChildrenAggregate children => new EditablePresentationObjectChildrenDescendant(children),
@@ -49,11 +49,11 @@ internal class StructureEditDto : EditablePresentationObject {
             });
 
         return $$"""
-            //#region EditDto
+            //#region 編集用DTO
             {{tree.SelectTextTemplate(disp => $$"""
             {{disp.RenderTypeScriptType(ctx)}}
             """)}}
-            //#endregion EditDto
+            //#endregion 編集用DTO
             """;
     }
     #endregion レンダリング

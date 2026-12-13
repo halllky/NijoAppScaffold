@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region Dto
+#region DTO
 /// <summary>
 /// 保管庫マスタのDto
 /// </summary>
@@ -51,4 +51,4 @@ public partial class 保管庫マスタの住所DtoVia保管庫マスタ {
     public string? 番地建物名 { get; set; }
 }
 
-#endregion Dto
+#endregion DTO

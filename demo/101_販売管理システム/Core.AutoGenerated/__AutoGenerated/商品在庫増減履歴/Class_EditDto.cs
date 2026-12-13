@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 商品在庫増減履歴のEditDto。
+/// 商品在庫増減履歴の編集用DTO。
 /// </summary>
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.権限で指定), NijoAttr.OperationAccessRole(global::MyApp.権限区分.入荷担当, global::MyApp.権限区分.販売担当)]
 public partial class 商品在庫増減履歴EditDto {
@@ -75,7 +75,7 @@ public partial class 商品在庫増減履歴EditDto {
     public bool WillBeDeleted { get; set; }
 }
 /// <summary>
-/// 増減履歴引当元売上一覧のEditDto。
+/// 増減履歴引当元売上一覧の編集用DTO。
 /// </summary>
 public partial class 増減履歴引当元売上一覧EditDto {
     /// <summary>
@@ -101,4 +101,4 @@ public partial class 増減履歴引当元売上一覧EditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO

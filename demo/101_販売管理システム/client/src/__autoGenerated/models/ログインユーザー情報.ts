@@ -8,7 +8,7 @@ import type * as Util from ".."
 import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
-//#region Dto
+//#region DTO
 /** ログインユーザー情報のDto */
 export type Dto = {
   従業員番号: string | undefined
@@ -19,9 +19,9 @@ export type Dto = {
 export type Dto_権限 = {
   権限区分: EnumDefs.権限区分 | undefined
 }
-//#endregion Dto
+//#endregion DTO
 
-//#region Dto新規作成用関数
+//#region DTO新規作成用関数
 /** ログインユーザー情報のDtoの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
@@ -36,10 +36,10 @@ export function createNewDto_権限(): Dto_権限 {
     権限区分: undefined,
   }
 }
-//#endregion Dto新規作成用関数
+//#endregion DTO新規作成用関数
 
-//#region EditDto
-/** ログインユーザー情報のEditDto。 */
+//#region 編集用DTO
+/** ログインユーザー情報の編集用DTO。 */
 export type EditDto = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -59,7 +59,7 @@ export type EditDto = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-/** 権限のEditDto。 */
+/** 権限の編集用DTO。 */
 export type EditDto_権限 = {
   /**
    * 画面初期表示から保存までの間でこのインスタンスを識別する番号。
@@ -76,14 +76,14 @@ export type EditDto_権限 = {
   /** このデータが更新確定時に削除されるかどうか */
   willBeDeleted: boolean
 }
-//#endregion EditDto
+//#endregion 編集用DTO
 
 //#endregion 型定義
 
 
 //#region 関数
-//#region EditDto新規作成用関数
-/** ログインユーザー情報のEditDtoの新しいインスタンスを作成します。 */
+//#region 編集用DTO新規作成用関数
+/** ログインユーザー情報の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -106,7 +106,7 @@ export function createNewEditDto(): EditDto {
     権限: [],
   }
 }
-/** 権限のEditDtoの新しいインスタンスを作成します。 */
+/** 権限の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto_権限(): EditDto_権限 {
   // タイムスタンプ(ミリ秒) + ランダム文字列 で一意のIDを生成
   function generateRandomUniqueId(): string {
@@ -127,11 +127,11 @@ export function createNewEditDto_権限(): EditDto_権限 {
     willBeDeleted: false,
   }
 }
-//#endregion EditDto新規作成用関数
+//#endregion 編集用DTO新規作成用関数
 
 //#region ディープイコール関数
 /**
- * 2つのEditDtoをディープイコールで比較し、等しい場合はtrueを返す関数。
+ * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
  *
  * * 以下は差があっても変更なしと判定します。
  *   * ネストされたオブジェクトや配列の参照等価性

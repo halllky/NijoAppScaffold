@@ -20,9 +20,9 @@ using Microsoft.Extensions.Logging;
 namespace MyApp;
 
 
-#region EditDto
+#region 編集用DTO
 /// <summary>
-/// 入荷詳細画面初期表示ParameterのEditDto。
+/// 入荷詳細画面初期表示Parameterの編集用DTO。
 /// </summary>
 public partial class 入荷詳細画面初期表示ParameterEditDto {
     /// <summary>
@@ -45,4 +45,4 @@ public partial class 入荷詳細画面初期表示ParameterEditDto {
     [JsonPropertyName("willBeDeleted")]
     public bool WillBeDeleted { get; set; }
 }
-#endregion EditDto
+#endregion 編集用DTO
