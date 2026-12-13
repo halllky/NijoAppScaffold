@@ -175,7 +175,7 @@ internal class AggregateMetadata : ISharedSourceFile<CodeRenderingContext> {
     /// ルート集約のメタデータの定数をレンダリングする。
     /// </summary>
     /// <param name="root">ルート集約</param>
-    /// <param name="dto">Dto と EditDto のメンバーの定義元。両者はメンバーの構成が同じなので、どちらを渡してもよい。生成されない場合は null</param>
+    /// <param name="dto">DTOと編集用DTOのメンバーの定義元。両者はメンバーの構成が同じなので、どちらを渡してもよい。生成されない場合は null</param>
     /// <param name="searchConditionFilter">検索条件の絞り込み条件部分。生成されない場合は null</param>
     internal static string RenderTsConstant(
         RootAggregate root,

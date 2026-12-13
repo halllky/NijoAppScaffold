@@ -61,7 +61,7 @@ export type EditDto = {
 
 //#region DTO
 /**
- * 添付ファイルRefのDto
+ * 添付ファイルRefのDTO
  */
 export type Dto = {
   識別子?: string

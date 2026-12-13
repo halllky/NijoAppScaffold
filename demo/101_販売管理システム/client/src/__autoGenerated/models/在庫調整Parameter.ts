@@ -10,7 +10,7 @@ import * as 商品 from "./商品"
 
 //#region 型定義
 //#region DTO
-/** 在庫調整ParameterのDto */
+/** 在庫調整ParameterのDTO */
 export type Dto = {
   商品: 商品.Dto
   増減数: string | undefined
@@ -20,7 +20,7 @@ export type Dto = {
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** 在庫調整ParameterのDtoの新しいインスタンスを作成します。 */
+/** 在庫調整ParameterのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     商品: 商品.createNewDto(),

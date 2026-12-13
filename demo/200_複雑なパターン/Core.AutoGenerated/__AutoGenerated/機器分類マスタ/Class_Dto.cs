@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 機器分類マスタのDto
+/// 機器分類マスタのDTO
 /// </summary>
 [NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 機器分類マスタDto {

@@ -76,6 +76,7 @@ namespace Nijo.DataStructures.IsQueryable {
             var searchCondition = new SearchCondition.Entry(root);
             var searchConditionMessage = new SearchConditionMessageContainer(root);
             var dto = new QueryableDto.Entry(_entryAggregate);
+            var searchResult = new SearchResult(root);
 
             var isDtoArray = _entryAggregate.EnumerateThisAndAncestors().Any(agg => agg is ChildrenAggregate);
 
@@ -112,18 +113,15 @@ namespace Nijo.DataStructures.IsQueryable {
                             query = query.Take(searchCondition.{{SearchCondition.Entry.TAKE_CS}}.Value);
                         }
 
-                        // 画面表示用の型への変換
-                        var converted = query.{{(isDtoArray ? "SelectMany" : "Select")}}({{ToDto}}());
-
                         // 検索処理実行
-                        {{dto.CsClassName}}[] loaded;
+                        {{searchResult.CsClassName}}[] searchResults;
                         int totalCount;
                         try {
                             // トータル件数取得と、ページングされたデータの取得を直列で行う。
                             // 並列で行うと、DbContextが前の処理の完了前に次の処理を開始したとしてエラーになるリスクがあるのと、
                             // ネットワークやコネクションの負荷が高まる可能性があるため。
                             totalCount = await filtered.CountAsync().ConfigureAwait(false);
-                            loaded = await converted.ToArrayAsync().ConfigureAwait(false);
+                            searchResults = await query.ToArrayAsync().ConfigureAwait(false);
                         } catch {
                             Log.LogDebug("{{_entryAggregate.DisplayName.Replace("\"", "\\\"")}} エラー発生時検索条件: {data}", {{ApplicationService.SERIALIZE_FOR_LOG}}(searchCondition));
                             try {
@@ -133,6 +131,10 @@ namespace Nijo.DataStructures.IsQueryable {
                             }
                             throw;
                         }
+
+                        // DTOへの変換はC#メモリ上で行なう。
+                        // DTOの子配列の中身への変換は、EF Core が SQL に翻訳できないため。
+                        var loaded = searchResults.{{(isDtoArray ? "SelectMany" : "Select")}}({{ToDto}}).ToArray();
 
                         // C#メモリ上での任意のカスタマイズ処理がある場合はこの中で実施
                         var currentPageItems = {{OnAfterLoadMethod}}(loaded, searchCondition, context).ToArray();
@@ -171,7 +173,7 @@ namespace Nijo.DataStructures.IsQueryable {
 
         /// <summary>
         /// ルート集約の <see cref="SearchResult"/> を、
-        /// ルート集約または子孫集約の <see cref="QueryableDto"/> に変換する式をレンダリングする
+        /// ルート集約または子孫集約の <see cref="QueryableDto"/> に変換するメソッドをレンダリングする
         /// </summary>
         private string RenderConvertToDto() {
             // ルート集約をエントリーとしてレンダリングしたほうが都合がよいので
@@ -245,10 +247,10 @@ namespace Nijo.DataStructures.IsQueryable {
 
                 return $$"""
                     /// <summary>
-                    /// {{thisAggregateAsNotEntry.DisplayName}}の参照検索結果型を画面表示用の型に変換する式を返します。
+                    /// {{thisAggregateAsNotEntry.DisplayName}}の検索結果をDTOに変換します。
                     /// </summary>
-                    protected virtual Expression<Func<{{searchResult.CsClassName}}, {{dto.CsClassName}}>> {{ToDto}}() {
-                        return {{sr.Name}} => new {{dto.CsClassName}}() {
+                    protected virtual {{dto.CsClassName}} {{ToDto}}({{searchResult.CsClassName}} {{sr.Name}}) {
+                        return new {{dto.CsClassName}}() {
                             {{WithIndent(RenderBody(left))}}
                         };
                     }
@@ -278,10 +280,10 @@ namespace Nijo.DataStructures.IsQueryable {
 
                 return $$"""
                     /// <summary>
-                    /// {{thisAggregateAsNotEntry.DisplayName}}の参照検索結果型を画面表示用の型に変換する式を返します。
+                    /// {{thisAggregateAsNotEntry.DisplayName}}の検索結果をDTOに変換します。
                     /// </summary>
-                    protected virtual Expression<Func<{{searchResult.CsClassName}}, IEnumerable<{{dto.CsClassName}}>>> {{ToDto}}() {
-                        return {{sr.Name}} => {{arrayPath}}.Select({{loopVar.Name}} => new {{dto.CsClassName}}() {
+                    protected virtual IEnumerable<{{dto.CsClassName}}> {{ToDto}}({{searchResult.CsClassName}} {{sr.Name}}) {
+                        return {{arrayPath}}.Select({{loopVar.Name}} => new {{dto.CsClassName}}() {
                             {{WithIndent(RenderBody(left))}}
                         });
                     }

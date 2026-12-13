@@ -11,7 +11,7 @@ using Nijo.DataStructures;
 
 namespace Nijo.DataStructures.IsQueryable {
     /// <summary>
-    /// 検索可能なデータ構造の EditDto。画面で編集するための状態を持つ。
+    /// 検索可能なデータ構造の編集用DTO。画面で編集するための状態を持つ。
     /// </summary>
     internal class QueryableEditDto : EditDto {
 

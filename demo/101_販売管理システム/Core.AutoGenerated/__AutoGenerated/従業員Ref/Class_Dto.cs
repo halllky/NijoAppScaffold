@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 従業員RefのDto
+/// 従業員RefのDTO
 /// </summary>
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.ログインユーザー全員)]
 public partial class 従業員RefDto {

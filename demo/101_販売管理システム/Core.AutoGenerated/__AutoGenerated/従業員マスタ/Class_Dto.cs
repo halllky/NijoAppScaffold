@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 従業員マスタのDto
+/// 従業員マスタのDTO
 /// </summary>
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.権限で指定), NijoAttr.OperationAccessRole(global::MyApp.権限区分.システム管理者)]
 public partial class 従業員マスタDto {
@@ -34,7 +34,7 @@ public partial class 従業員マスタDto {
 }
 
 /// <summary>
-/// 従業員マスタのDtoの、権限の部分の型
+/// 従業員マスタのDTOの、権限の部分の型
 /// </summary>
 public partial class 従業員マスタの権限DtoVia従業員マスタ {
     public 権限区分? 権限区分 { get; set; }

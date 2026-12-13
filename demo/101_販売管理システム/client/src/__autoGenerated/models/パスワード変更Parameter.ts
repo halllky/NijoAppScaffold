@@ -9,7 +9,7 @@ import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
 //#region DTO
-/** パスワード変更ParameterのDto */
+/** パスワード変更ParameterのDTO */
 export type Dto = {
   現在のパスワード: string | undefined
   新しいパスワード: string | undefined
@@ -18,7 +18,7 @@ export type Dto = {
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** パスワード変更ParameterのDtoの新しいインスタンスを作成します。 */
+/** パスワード変更ParameterのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     現在のパスワード: undefined,

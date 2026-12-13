@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 入荷詳細のDto。
+/// 入荷詳細のDTO。
 /// </summary>
 public partial class 入荷詳細Dto {
     public string? 入荷ID { get; set; }
@@ -36,7 +36,7 @@ public partial class 入荷詳細Dto {
     public List<入荷詳細の添付書類Dto> 添付書類 { get; set; } = new();
 }
 /// <summary>
-/// 入荷商品一覧のDto。
+/// 入荷商品一覧のDTO。
 /// </summary>
 public partial class 入荷商品一覧Dto {
     public string? 入荷明細ID { get; set; }
@@ -51,7 +51,7 @@ public partial class 入荷商品一覧Dto {
     public int? Version { get; set; }
 }
 /// <summary>
-/// 添付書類のDto。
+/// 添付書類のDTO。
 /// </summary>
 [NijoAttr.DisplayName("添付書類")]
 public partial class 入荷詳細の添付書類Dto {

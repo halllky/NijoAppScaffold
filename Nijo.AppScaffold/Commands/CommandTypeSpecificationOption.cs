@@ -1,4 +1,5 @@
 using Nijo.DataStructures;
+using Nijo.DataStructures.IsQueryable;
 using Nijo.DataStructures.IsStored;
 using Nijo.SchemaParsing;
 using System.Linq;
@@ -36,8 +37,11 @@ internal abstract class CommandTypeSpecificationOption : NodeOption {
         if (available.Count == 0) {
             ctx.AddError($"「{specification.DataStructureName}」からはDB用のコードしか自動生成されないため引数や戻り値に指定できません。"
                 + $"{IsStoredOption.ATTRIBUTE_NAME} が指定されていないデータ構造を指定してください。");
+        } else if (specification.ObjectKind == ObjectKind.SEARCH_CONDITION && !available.Contains(ObjectKind.SEARCH_CONDITION)) {
+            ctx.AddError($"「{specification.DataStructureName}」には{IsQueryableOption.ATTRIBUTE_NAME}属性が指定されていないため検索条件が自動生成されず、{ObjectKind.SEARCH_CONDITION}は指定できません。"
+                + $"指定できる種類は {string.Join(", ", available)} です。");
         } else if (!available.Contains(specification.ObjectKind)) {
-            ctx.AddError($"データ構造「{specification.DataStructureName}」に指定できる種類は {string.Join(", ", available)} です。");
+            ctx.AddError($"種類「{specification.ObjectKind}」はありません。指定できる種類は {string.Join(", ", available)} です。");
         }
     }
 }

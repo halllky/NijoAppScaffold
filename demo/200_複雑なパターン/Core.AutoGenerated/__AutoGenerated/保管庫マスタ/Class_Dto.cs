@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 保管庫マスタのDto
+/// 保管庫マスタのDTO
 /// </summary>
 [NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 保管庫マスタDto {
@@ -37,7 +37,7 @@ public partial class 保管庫マスタDto {
 }
 
 /// <summary>
-/// 保管庫マスタのDtoの、住所の部分の型
+/// 保管庫マスタのDTOの、住所の部分の型
 /// </summary>
 [NijoAttr.DbName("WAREHOUSE_ADDRESS")]
 public partial class 保管庫マスタの住所DtoVia保管庫マスタ {

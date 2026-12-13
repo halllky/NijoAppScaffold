@@ -32,7 +32,7 @@ export function TextBox<TValues extends RHF.FieldValues>(props: WithFormBinding<
   const formPath = binding.toFormPath(name)
   const member = assertValueMember(findMemberMetadata(binding.metadata, name), name, 'TextBox', isWordMember)
 
-  // EditDtoと、範囲指定でない検索条件では1つの入力欄
+  // 編集用DTOと、範囲指定でない検索条件では1つの入力欄
   if (binding.kind === 'edit-dto' || member.stringSearchBehavior !== STRING_SEARCH_BEHAVIOR_RANGE) {
     return (
       <WordInput

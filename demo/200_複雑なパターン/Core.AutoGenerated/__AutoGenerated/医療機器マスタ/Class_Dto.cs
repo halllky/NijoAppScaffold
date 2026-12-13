@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 医療機器マスタのDto
+/// 医療機器マスタのDTO
 /// </summary>
 [NijoAttr.LatinName("Medical Equipment Master"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 医療機器マスタDto {
@@ -43,7 +43,7 @@ public partial class 医療機器マスタDto {
 }
 
 /// <summary>
-/// 在庫情報のDto
+/// 在庫情報のDTO
 /// </summary>
 [NijoAttr.DbName("INVENTORY")]
 public partial class 在庫情報Dto {
@@ -60,7 +60,7 @@ public partial class 在庫情報Dto {
 }
 
 /// <summary>
-/// 在庫状況履歴のDto
+/// 在庫状況履歴のDTO
 /// </summary>
 [NijoAttr.DbName("STOCK_HISTORY")]
 public partial class 在庫状況履歴Dto {
@@ -79,7 +79,7 @@ public partial class 在庫状況履歴Dto {
 }
 
 /// <summary>
-/// 在庫状況履歴のDtoの、機器詳細の部分の型
+/// 在庫状況履歴のDTOの、機器詳細の部分の型
 /// </summary>
 [NijoAttr.DbName("PRODUCT_DETAIL")]
 public partial class 機器詳細DtoVia医療機器マスタ {
@@ -92,7 +92,7 @@ public partial class 機器詳細DtoVia医療機器マスタ {
 }
 
 /// <summary>
-/// 在庫状況履歴のDtoの、機器仕様の部分の型
+/// 在庫状況履歴のDTOの、機器仕様の部分の型
 /// </summary>
 [NijoAttr.DbName("PRODUCT_SPEC")]
 public partial class 機器仕様DtoVia機器詳細 {
@@ -103,7 +103,7 @@ public partial class 機器仕様DtoVia機器詳細 {
 }
 
 /// <summary>
-/// 在庫状況履歴のDtoの、サイズの部分の型
+/// 在庫状況履歴のDTOの、サイズの部分の型
 /// </summary>
 [NijoAttr.DbName("SIZE")]
 public partial class サイズDtoVia機器仕様 {
@@ -116,7 +116,7 @@ public partial class サイズDtoVia機器仕様 {
 }
 
 /// <summary>
-/// 在庫状況履歴のDtoの、付属品の部分の型
+/// 在庫状況履歴のDTOの、付属品の部分の型
 /// </summary>
 [NijoAttr.DbName("ACCESSORIES")]
 public partial class 付属品DtoVia機器詳細 {
@@ -129,7 +129,7 @@ public partial class 付属品DtoVia機器詳細 {
 }
 
 /// <summary>
-/// 医療機器マスタのDtoの、在庫情報の部分の型
+/// 医療機器マスタのDTOの、在庫情報の部分の型
 /// </summary>
 [NijoAttr.DbName("INVENTORY")]
 public partial class 在庫情報DtoVia医療機器マスタ {
@@ -144,7 +144,7 @@ public partial class 在庫情報DtoVia医療機器マスタ {
 }
 
 /// <summary>
-/// 在庫情報のDtoの、在庫状況履歴の部分の型
+/// 在庫情報のDTOの、在庫状況履歴の部分の型
 /// </summary>
 [NijoAttr.DbName("STOCK_HISTORY")]
 public partial class 在庫状況履歴DtoVia在庫情報 {
@@ -161,7 +161,7 @@ public partial class 在庫状況履歴DtoVia在庫情報 {
 }
 
 /// <summary>
-/// 在庫状況履歴のDtoの、医療機器マスタの部分の型
+/// 在庫状況履歴のDTOの、医療機器マスタの部分の型
 /// </summary>
 [NijoAttr.LatinName("Medical Equipment Master"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 医療機器マスタDtoVia在庫情報 {
@@ -180,7 +180,7 @@ public partial class 医療機器マスタDtoVia在庫情報 {
 }
 
 /// <summary>
-/// 在庫状況履歴のDtoの、在庫情報の部分の型
+/// 在庫状況履歴のDTOの、在庫情報の部分の型
 /// </summary>
 [NijoAttr.DbName("INVENTORY")]
 public partial class 在庫情報DtoVia在庫状況履歴 {

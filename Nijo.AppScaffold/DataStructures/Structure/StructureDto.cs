@@ -11,7 +11,7 @@ using Nijo.DataStructures;
 namespace Nijo.DataStructures.Structure;
 
 /// <summary>
-/// 構造体の Dto。<see cref="StructureEditDto"/> から編集用の状態を除いた、データだけのオブジェクト。
+/// 構造体のDTO。<see cref="StructureEditDto"/> から編集用の状態を除いた、データだけのオブジェクト。
 /// メンバーはスキーマ定義のとおり。
 /// </summary>
 internal class StructureDto : IInstancePropertyOwnerMetadata, ICreatablePresentationLayerStructure {
@@ -85,7 +85,7 @@ internal class StructureDto : IInstancePropertyOwnerMetadata, ICreatablePresenta
     /// </summary>
     private string RenderTypeScriptObjectCreationFunction(CodeRenderingContext ctx) {
         return $$"""
-            /** {{Aggregate.DisplayName}}のDtoの新しいインスタンスを作成します。 */
+            /** {{Aggregate.DisplayName}}のDTOの新しいインスタンスを作成します。 */
             export function {{TsNewObjectFunction}}(): {{TsTypeName}} {
               return {{WithIndent(RenderTsNewObjectFunctionBody(), "  ")}}
             }
@@ -124,7 +124,7 @@ internal class StructureDto : IInstancePropertyOwnerMetadata, ICreatablePresenta
 
         return $$"""
             /// <summary>
-            /// {{Aggregate.DisplayName}}のDto。
+            /// {{Aggregate.DisplayName}}のDTO。
             /// </summary>
             {{NijoAttr.RenderAttributeValues(ctx, Aggregate)}}
             public partial class {{CsClassName}} {
@@ -179,7 +179,7 @@ internal class StructureDto : IInstancePropertyOwnerMetadata, ICreatablePresenta
         var members = ((IInstancePropertyOwnerMetadata)this).GetMembers().ToArray();
 
         return $$"""
-            /** {{Aggregate.DisplayName}}のDto */
+            /** {{Aggregate.DisplayName}}のDTO */
             export type {{TsTypeName}} = {
             {{members.SelectTextTemplate(member => $$"""
               {{WithIndent(RenderMemberTs(member, ctx))}}

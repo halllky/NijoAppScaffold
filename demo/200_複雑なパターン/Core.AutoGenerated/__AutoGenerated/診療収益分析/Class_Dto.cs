@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 診療収益分析のDto
+/// 診療収益分析のDTO
 /// </summary>
 [NijoAttr.DbName("V_診療収益分析"), NijoAttr.LatinName("Medical Revenue Analysis"), NijoAttr.IsQueryable, NijoAttr.MapToView]
 public partial class 診療収益分析Dto {
@@ -40,7 +40,7 @@ public partial class 診療収益分析Dto {
 }
 
 /// <summary>
-/// 診療収益分析のDtoの、機器分類別収益の部分の型
+/// 診療収益分析のDTOの、機器分類別収益の部分の型
 /// </summary>
 [NijoAttr.DbName("V_機器分類別収益")]
 public partial class 機器分類別収益DtoVia診療収益分析 {
@@ -53,7 +53,7 @@ public partial class 機器分類別収益DtoVia診療収益分析 {
 }
 
 /// <summary>
-/// 診療収益分析のDtoの、機器別収益の部分の型
+/// 診療収益分析のDTOの、機器別収益の部分の型
 /// </summary>
 [NijoAttr.DbName("V_機器別収益")]
 public partial class 機器別収益DtoVia機器分類別収益 {
@@ -65,7 +65,7 @@ public partial class 機器別収益DtoVia機器分類別収益 {
 }
 
 /// <summary>
-/// 診療収益分析のDtoの、時間帯別収益の部分の型
+/// 診療収益分析のDTOの、時間帯別収益の部分の型
 /// </summary>
 [NijoAttr.DbName("V_時間帯別収益")]
 public partial class 時間帯別収益DtoVia診療収益分析 {

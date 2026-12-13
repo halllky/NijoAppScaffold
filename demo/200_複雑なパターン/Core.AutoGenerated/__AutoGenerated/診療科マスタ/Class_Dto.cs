@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 診療科マスタのDto
+/// 診療科マスタのDTO
 /// </summary>
 [NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 診療科マスタDto {
@@ -41,7 +41,7 @@ public partial class 診療科マスタDto {
 }
 
 /// <summary>
-/// 診療科マスタのDtoの、住所の部分の型
+/// 診療科マスタのDTOの、住所の部分の型
 /// </summary>
 [NijoAttr.DbName("STORE_ADDRESS")]
 public partial class 診療科マスタの住所DtoVia診療科マスタ {
@@ -56,7 +56,7 @@ public partial class 診療科マスタの住所DtoVia診療科マスタ {
 }
 
 /// <summary>
-/// 診療科マスタのDtoの、診療時間の部分の型
+/// 診療科マスタのDTOの、診療時間の部分の型
 /// </summary>
 [NijoAttr.DbName("BUSINESS_HOURS")]
 public partial class 診療時間DtoVia診療科マスタ {

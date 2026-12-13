@@ -304,7 +304,7 @@ namespace Nijo.Parts.Common {
             internal RootAggregate[] StructureModels { get; }
             /// <summary>検索可能なデータ構造のルート集約だけでなくツリー全部</summary>
             internal AggregateBase[] QueryModelAggregates { get; }
-            /// <summary>Dto 関連モジュールは、ほかの集約またはコマンドから参照されているもののみ使用可能</summary>
+            /// <summary>DTO 関連モジュールは、ほかの集約またはコマンドから参照されているもののみ使用可能</summary>
             internal QueryableDto.Entry[] ReferedRefEntries { get; }
         }
         internal CommandQueryMappings AddQueryModel(RootAggregate rootAggregate) {

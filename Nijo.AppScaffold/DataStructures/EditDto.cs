@@ -238,7 +238,7 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
         /// <summary>
         /// 外部参照のメンバーの型。
         /// 構造体からの参照は、参照先の種類に関係なく RefToObject 属性の指定だけで決まる。
-        /// 永続化されるデータ構造や検索可能なデータ構造からの参照は、既存データを選んで指すだけなので、参照先の編集しない形になる。
+        /// 永続化されるデータ構造や検索可能なデータ構造からの参照は、既存データを選んで指すだけなので、参照先のDTOになる。
         /// </summary>
         private static ICreatablePresentationLayerStructure GetRefEntry(RefToMember refTo) {
             var ownerRoot = refTo.Owner.GetRoot();

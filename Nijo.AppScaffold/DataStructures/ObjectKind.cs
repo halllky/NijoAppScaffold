@@ -39,8 +39,8 @@ internal static class ObjectKind {
     /// 引数のデータ構造をコマンドの引数・戻り値にするときに指定できる種類を返します。
     /// </summary>
     /// <remarks>
-    /// 構造体にも検索可能なデータ構造にも、編集しない形と編集する形の両方を用意する。
-    /// 例えば外部システムから呼ぶコマンドなら編集しない形を、画面のフォームから呼ぶコマンドなら編集する形を選ぶ。
+    /// 構造体にも検索可能なデータ構造にも、DTOと編集用DTOの両方を用意する。
+    /// 例えば外部システムから呼ぶコマンドならDTOを、画面のフォームから呼ぶコマンドなら編集用DTOを選ぶ。
     /// 永続化されるだけのデータ構造（IsStored のみ）は画面向けのオブジェクトを持たないので、指定できない。
     /// </remarks>
     internal static IReadOnlyList<string> GetAvailableForCommand(XElement rootAggregateElement) {

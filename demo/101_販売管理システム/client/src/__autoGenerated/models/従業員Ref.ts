@@ -53,7 +53,7 @@ export type EditDto = {
 
 //#region DTO
 /**
- * 従業員RefのDto
+ * 従業員RefのDTO
  */
 export type Dto = {
   従業員番号?: string

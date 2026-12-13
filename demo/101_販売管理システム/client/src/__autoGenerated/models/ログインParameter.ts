@@ -9,7 +9,7 @@ import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
 //#region DTO
-/** ログインParameterのDto */
+/** ログインParameterのDTO */
 export type Dto = {
   従業員番号: string | undefined
   パスワード: string | undefined
@@ -17,7 +17,7 @@ export type Dto = {
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** ログインParameterのDtoの新しいインスタンスを作成します。 */
+/** ログインParameterのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     従業員番号: undefined,

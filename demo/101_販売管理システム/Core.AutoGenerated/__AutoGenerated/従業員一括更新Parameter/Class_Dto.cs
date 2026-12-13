@@ -22,13 +22,13 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 従業員一括更新ParameterのDto。
+/// 従業員一括更新ParameterのDTO。
 /// </summary>
 public partial class 従業員一括更新ParameterDto {
     public List<更新対象従業員一覧Dto> 更新対象従業員一覧 { get; set; } = new();
 }
 /// <summary>
-/// 更新対象従業員一覧のDto。
+/// 更新対象従業員一覧のDTO。
 /// </summary>
 public partial class 更新対象従業員一覧Dto {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.EditDto)]

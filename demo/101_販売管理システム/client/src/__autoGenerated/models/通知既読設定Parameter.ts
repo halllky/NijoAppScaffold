@@ -9,7 +9,7 @@ import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
 //#region DTO
-/** 通知既読設定ParameterのDto */
+/** 通知既読設定ParameterのDTO */
 export type Dto = {
   通知ID: string | undefined
   既読: boolean | undefined
@@ -17,7 +17,7 @@ export type Dto = {
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** 通知既読設定ParameterのDtoの新しいインスタンスを作成します。 */
+/** 通知既読設定ParameterのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     通知ID: undefined,

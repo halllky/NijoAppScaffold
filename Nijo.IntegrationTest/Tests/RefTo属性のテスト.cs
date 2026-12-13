@@ -184,7 +184,7 @@ public class RefTo属性のテスト {
               </DataStructures>
             </NijoAppScaffold>
             """);
-        Assert.That(await EnumerateErrorMessagesAsync(project2), Does.Contain("IsStored属性もIsQueryable属性も指定されていないデータ構造から外部参照する場合、RefToObject属性を指定する必要があります。"));
+        Assert.That(await EnumerateErrorMessagesAsync(project2), Has.Some.StartsWith("RefToObject属性を指定してください。"));
     }
 
     [Test]
@@ -203,7 +203,7 @@ public class RefTo属性のテスト {
               </DataStructures>
             </NijoAppScaffold>
             """);
-        Assert.That(await EnumerateErrorMessagesAsync(project), Has.Some.StartsWith("IsStored属性もIsQueryable属性も指定されていないデータ構造の子孫は参照できません。"));
+        Assert.That(await EnumerateErrorMessagesAsync(project), Has.Some.StartsWith("「Struct1」の子孫の「Child1」は参照できません。"));
     }
 
     [Test]
@@ -236,7 +236,7 @@ public class RefTo属性のテスト {
               </DataStructures>
             </NijoAppScaffold>
             """);
-        Assert.That(await EnumerateErrorMessagesAsync(project2), Does.Contain("IsStored属性もIsQueryable属性も指定されていないデータ構造から外部参照する場合、RefToObject属性を指定する必要があります。"));
+        Assert.That(await EnumerateErrorMessagesAsync(project2), Has.Some.StartsWith("RefToObject属性を指定してください。"));
     }
 
     [Test]
@@ -256,8 +256,8 @@ public class RefTo属性のテスト {
               </DataStructures>
             </NijoAppScaffold>
             """);
-        Assert.That(await EnumerateErrorMessagesAsync(stored), Does.Contain("外部参照が循環しています。データ構造の間の外部参照は、必須かどうかに関係なく循環させることができません。循環: DataA -> DataB -> DataA"));
-        Assert.That(await EnumerateErrorMessagesAsync(stored), Does.Contain("外部参照が循環しています。データ構造の間の外部参照は、必須かどうかに関係なく循環させることができません。循環: DataB -> DataA -> DataB"));
+        Assert.That(await EnumerateErrorMessagesAsync(stored), Has.Some.StartsWith("外部参照が循環しています（DataA -> DataB -> DataA）。"));
+        Assert.That(await EnumerateErrorMessagesAsync(stored), Has.Some.StartsWith("外部参照が循環しています（DataB -> DataA -> DataB）。"));
 
         // 永続化される検索可能なデータ構造の循環
         using var storedQueryable = await NijoTestUtil.CreateNewProjectAsync($$"""
@@ -274,7 +274,7 @@ public class RefTo属性のテスト {
               </DataStructures>
             </NijoAppScaffold>
             """);
-        Assert.That(await EnumerateErrorMessagesAsync(storedQueryable), Has.Some.StartsWith("外部参照が循環しています。"));
+        Assert.That(await EnumerateErrorMessagesAsync(storedQueryable), Has.Some.StartsWith("外部参照が循環しています（DataA -> DataB -> DataA）。"));
 
         // 構造体の3つ以上のデータ構造にまたがる循環
         using var structure = await NijoTestUtil.CreateNewProjectAsync($$"""
@@ -292,7 +292,7 @@ public class RefTo属性のテスト {
               </DataStructures>
             </NijoAppScaffold>
             """);
-        Assert.That(await EnumerateErrorMessagesAsync(structure), Does.Contain("外部参照が循環しています。データ構造の間の外部参照は、必須かどうかに関係なく循環させることができません。循環: StructA -> StructB -> StructC -> StructA"));
+        Assert.That(await EnumerateErrorMessagesAsync(structure), Has.Some.StartsWith("外部参照が循環しています（StructA -> StructB -> StructC -> StructA）。"));
     }
 
     [Test]
@@ -336,9 +336,9 @@ public class RefTo属性のテスト {
     [Test]
     public async Task 複雑な参照関係_QueryModelとStructureModel() {
 
-        // * 構造体から、検索可能なデータ構造のルートと子孫を Dto, EditDto の両方で参照している
+        // * 構造体から、検索可能なデータ構造のルートと子孫を DTO と編集用DTOの両方で参照している
         // * 構造体から構造体を参照している
-        // * コマンドの引数・戻り値に、検索可能なデータ構造の Dto を指定している（ほかの集約からは参照されていない）
+        // * コマンドの引数・戻り値に、検索可能なデータ構造の DTO を指定している（ほかの集約からは参照されていない）
 
         using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -408,6 +408,7 @@ public class RefTo属性のテスト {
             """);
         var errors = await project.EnumerateValidationErrorsAsync();
         Assert.That(errors.Select(e => e.XElement.Name.LocalName), Is.SupersetOf(new[] { "CommandA", "CommandB" }));
+        Assert.That(await EnumerateErrorMessagesAsync(project), Has.Some.StartsWith("「Struct1」にはIsQueryable属性が指定されていないため検索条件が自動生成されず、SearchConditionは指定できません。"));
     }
 
     private static async Task<IEnumerable<string>> EnumerateErrorMessagesAsync(NijoTestUtil.GeneratedProjectWithTestUtil project) {

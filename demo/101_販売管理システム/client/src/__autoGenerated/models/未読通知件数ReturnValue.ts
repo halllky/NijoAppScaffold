@@ -9,14 +9,14 @@ import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
 //#region DTO
-/** 未読通知件数ReturnValueのDto */
+/** 未読通知件数ReturnValueのDTO */
 export type Dto = {
   件数: string | undefined
 }
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** 未読通知件数ReturnValueのDtoの新しいインスタンスを作成します。 */
+/** 未読通知件数ReturnValueのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     件数: undefined,

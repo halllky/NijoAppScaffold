@@ -9,20 +9,20 @@ import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
 //#region DTO
-/** ログインユーザー情報のDto */
+/** ログインユーザー情報のDTO */
 export type Dto = {
   従業員番号: string | undefined
   氏名: string | undefined
   権限: Dto_権限[]
 }
-/** 権限のDto */
+/** 権限のDTO */
 export type Dto_権限 = {
   権限区分: EnumDefs.権限区分 | undefined
 }
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** ログインユーザー情報のDtoの新しいインスタンスを作成します。 */
+/** ログインユーザー情報のDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     従業員番号: undefined,
@@ -30,7 +30,7 @@ export function createNewDto(): Dto {
     権限: [],
   }
 }
-/** 権限のDtoの新しいインスタンスを作成します。 */
+/** 権限のDTOの新しいインスタンスを作成します。 */
 export function createNewDto_権限(): Dto_権限 {
   return {
     権限区分: undefined,

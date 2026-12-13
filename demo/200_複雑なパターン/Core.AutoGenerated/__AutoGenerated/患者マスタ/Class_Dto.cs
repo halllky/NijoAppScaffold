@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 患者マスタのDto
+/// 患者マスタのDTO
 /// </summary>
 [NijoAttr.LatinName("Patient Master"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 患者マスタDto {
@@ -47,7 +47,7 @@ public partial class 患者マスタDto {
 }
 
 /// <summary>
-/// 患者マスタのDtoの、住所の部分の型
+/// 患者マスタのDTOの、住所の部分の型
 /// </summary>
 [NijoAttr.DbName("CUSTOMER_ADDRESS")]
 public partial class 患者マスタの住所DtoVia患者マスタ {
@@ -62,7 +62,7 @@ public partial class 患者マスタの住所DtoVia患者マスタ {
 }
 
 /// <summary>
-/// 患者マスタのDtoの、患者情報の部分の型
+/// 患者マスタのDTOの、患者情報の部分の型
 /// </summary>
 [NijoAttr.DbName("MEMBERSHIP")]
 public partial class 患者情報DtoVia患者マスタ {
@@ -77,7 +77,7 @@ public partial class 患者情報DtoVia患者マスタ {
 }
 
 /// <summary>
-/// 患者マスタのDtoの、診療履歴の部分の型
+/// 患者マスタのDTOの、診療履歴の部分の型
 /// </summary>
 [NijoAttr.DbName("POINT_HISTORY")]
 public partial class 患者情報の診療履歴DtoVia患者情報 {

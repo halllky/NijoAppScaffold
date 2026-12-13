@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 売上詳細画面初期表示ParameterのDto。
+/// 売上詳細画面初期表示ParameterのDTO。
 /// </summary>
 public partial class 売上詳細画面初期表示ParameterDto {
     public bool? 新規登録モード { get; set; }

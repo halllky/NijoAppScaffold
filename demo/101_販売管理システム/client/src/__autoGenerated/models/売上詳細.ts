@@ -11,7 +11,7 @@ import * as 従業員Ref from "./従業員Ref"
 
 //#region 型定義
 //#region DTO
-/** 売上詳細のDto */
+/** 売上詳細のDTO */
 export type Dto = {
   売上SEQ: string | undefined
   Version: string | undefined
@@ -21,7 +21,7 @@ export type Dto = {
   合計金額: string | undefined
   売上明細: Dto_売上明細[]
 }
-/** 売上明細のDto */
+/** 売上明細のDTO */
 export type Dto_売上明細 = {
   明細ID: string | undefined
   商品: 商品.Dto
@@ -33,7 +33,7 @@ export type Dto_売上明細 = {
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** 売上詳細のDtoの新しいインスタンスを作成します。 */
+/** 売上詳細のDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     売上SEQ: undefined,
@@ -45,7 +45,7 @@ export function createNewDto(): Dto {
     売上明細: [],
   }
 }
-/** 売上明細のDtoの新しいインスタンスを作成します。 */
+/** 売上明細のDTOの新しいインスタンスを作成します。 */
 export function createNewDto_売上明細(): Dto_売上明細 {
   return {
     明細ID: undefined,

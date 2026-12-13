@@ -21,10 +21,10 @@ namespace Nijo.DataStructures.IsQueryable {
     ///
     /// <para>
     /// 検索条件のプロパティはChildやRefといった親と1対1のリレーションについては
-    /// EditDto等のネストされたオブジェクトではなく"_"で接続されたフラットな構造になる（以下例）。
+    /// DTO等のネストされたオブジェクトではなく"_"で接続されたフラットな構造になる（以下例）。
     /// こうなっている理由は、もしパフォーマンスに問題が出た場合に、EFCoreのLINQ to Entity からSQLへ実装を変更しやすい余地を残すため。
     /// <code>
-    /// // EditDtoなどのネストされたオブジェクトにおける親と1対1対応のオブジェクトの構造
+    /// // DTOなどのネストされたオブジェクトにおける親と1対1対応のオブジェクトの構造
     /// var editDto = new なんらかのQueryableEditDto {
     ///     親のID = "xxx",
     ///     子 = new() {
@@ -155,10 +155,10 @@ namespace Nijo.DataStructures.IsQueryable {
                         // aggregateが参照先の場合、かつ子から親へ辿られたとき、循環参照を防ぐ
                         if (aggregate.PreviousNode == (ISchemaPathNode)children) continue;
 
-                        // Parent の Children は Dto に含まれないので、検索結果にも含めない
+                        // Parent の Children はDTOに含まれないので、検索結果にも含めない
                         if (aggregate.IsReachedFromChild()) continue;
 
-                        yield return new SearchResultChildrenMember(children, isOutOfEntryTree);
+                        yield return new SearchResultChildrenMember(children, isOutOfEntryTree, isNotMappedToView: entryIsView && isOutOfEntryTree);
 
                     } else if (member is ChildAggregate child) {
                         // aggregateが参照先の場合、かつ子から親へ辿られたとき、循環参照を防ぐ
@@ -494,14 +494,27 @@ namespace Nijo.DataStructures.IsQueryable {
         }
 
         internal class SearchResultChildrenMember : SearchResult, ISearchResultMember, IInstanceStructurePropertyMetadata {
-            internal SearchResultChildrenMember(ChildrenAggregate children, bool isOutOfEntryTree) : base(children) {
+            internal SearchResultChildrenMember(ChildrenAggregate children, bool isOutOfEntryTree, bool isNotMappedToView = false) : base(children) {
                 Aggregate = children;
                 IsOutOfEntryTree = isOutOfEntryTree;
+                IsNotMappedToView = isNotMappedToView;
             }
             internal new ChildrenAggregate Aggregate { get; }
             private string? _physicalName;
 
             public bool IsOutOfEntryTree { get; }
+
+            /// <summary>
+            /// ビューにマッピングされる検索結果型が持つ、外部参照先の Children か否か。
+            /// </summary>
+            /// <remarks>
+            /// ビューの1行は列の並びなので、外部参照先の Children のような配列を列として持てない。
+            /// 一方で DTO の形は参照元によらず同じでなければならない（参照元ごとに形が変わると、同じ型を使い回せない）ため、
+            /// 検索結果型からこのメンバーを除くことはできない。
+            /// そこで EF Core のマッピング対象からだけ外し、ビューから読み込んだ直後は空の配列とする。
+            /// 値が必要な場合はアプリケーション側で読み込み後に設定する。
+            /// </remarks>
+            internal bool IsNotMappedToView { get; }
 
             NavigationProperty? ISearchResultMember.NavigationProperty => MapToEFCoreEntity
                 ? new NavigationProperty.NavigationOfParentChild(Aggregate.GetParent() ?? throw new InvalidOperationException($"{Aggregate.DisplayName}の親が無い"), Aggregate)
@@ -524,6 +537,17 @@ namespace Nijo.DataStructures.IsQueryable {
                         /// <summary>{{Aggregate.DisplayName}}</summary>
                         {{NijoAttr.RenderAttributeValues(ctx, Aggregate)}}
                         public virtual {{p.GetOtherSideCsTypeName(true)}} {{p.OtherSidePhysicalName}} { get; set; }{{p.GetInitializerStatement()}}
+                        """;
+
+                } else if (IsNotMappedToView) {
+                    return $$"""
+                        /// <summary>
+                        /// {{Aggregate.DisplayName}}。
+                        /// ビューの列には配列を持てないため、ビューからは読み込まれず空の配列になる。値が必要な場合は読み込み後に設定すること。
+                        /// </summary>
+                        {{NijoAttr.RenderAttributeValues(ctx, Aggregate)}}
+                        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+                        public List<{{CsClassName}}> {{GetPropertyName(E_CsTs.CSharp)}} { get; set; } = new();
                         """;
 
                 } else {

@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 対応措置のDto
+/// 対応措置のDTO
 /// </summary>
 [NijoAttr.DbName("ACTIONS")]
 public partial class 対応措置Dto {
@@ -43,7 +43,7 @@ public partial class 対応措置Dto {
 }
 
 /// <summary>
-/// 対応措置のDtoの、機器点検報告の部分の型
+/// 対応措置のDTOの、機器点検報告の部分の型
 /// </summary>
 [NijoAttr.LatinName("Equipment Inspection Report"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 機器点検報告DtoVia対応措置 {

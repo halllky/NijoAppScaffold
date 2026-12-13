@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 入荷登録ReturnValueのDto。
+/// 入荷登録ReturnValueのDTO。
 /// </summary>
 public partial class 入荷登録ReturnValueDto {
     public string? 入荷ID { get; set; }

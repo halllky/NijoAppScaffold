@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// パスワード変更ParameterのDto。
+/// パスワード変更ParameterのDTO。
 /// </summary>
 public partial class パスワード変更ParameterDto {
     [NijoAttr.CustomMaxLength("50"), NijoAttr.Masking, NijoAttr.StringNormalization(NijoAttr.StringNormalizationAttribute.E_Value.正規化しない)]

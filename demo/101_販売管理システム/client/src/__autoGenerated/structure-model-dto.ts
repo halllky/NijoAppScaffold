@@ -20,7 +20,7 @@ import * as 従業員一括更新Parameter from "./models/従業員一括更新P
 import * as 未読通知件数ReturnValue from "./models/未読通知件数ReturnValue"
 import * as 通知既読設定Parameter from "./models/通知既読設定Parameter"
 
-/** StructureModelのDto型一覧 */
+/** StructureModelのDTO型一覧 */
 export interface TypeMap {
   '入荷詳細': 入荷詳細.Dto
   'パスワード再発行Parameter': パスワード再発行Parameter.Dto
@@ -37,7 +37,7 @@ export interface TypeMap {
   '売上新規登録ReturnValue': 売上新規登録ReturnValue.Dto
   '入荷登録ReturnValue': 入荷登録ReturnValue.Dto
 }
-/** StructureModelのDto新規作成関数 */
+/** StructureModelのDTO新規作成関数 */
 export const create: { [K in StructureModelType]: (() => TypeMap[K]) } = {
   '入荷詳細': 入荷詳細.createNewDto,
   'パスワード再発行Parameter': パスワード再発行Parameter.createNewDto,

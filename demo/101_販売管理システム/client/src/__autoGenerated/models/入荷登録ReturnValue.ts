@@ -9,14 +9,14 @@ import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
 //#region DTO
-/** 入荷登録ReturnValueのDto */
+/** 入荷登録ReturnValueのDTO */
 export type Dto = {
   入荷ID: string | undefined
 }
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** 入荷登録ReturnValueのDtoの新しいインスタンスを作成します。 */
+/** 入荷登録ReturnValueのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     入荷ID: undefined,

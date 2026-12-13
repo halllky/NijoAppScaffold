@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// ログインユーザー情報のDto。
+/// ログインユーザー情報のDTO。
 /// </summary>
 public partial class ログインユーザー情報Dto {
     public string? 従業員番号 { get; set; }
@@ -30,7 +30,7 @@ public partial class ログインユーザー情報Dto {
     public List<ログインユーザー情報の権限Dto> 権限 { get; set; } = new();
 }
 /// <summary>
-/// 権限のDto。
+/// 権限のDTO。
 /// </summary>
 public partial class ログインユーザー情報の権限Dto {
     public 権限区分? 権限区分 { get; set; }

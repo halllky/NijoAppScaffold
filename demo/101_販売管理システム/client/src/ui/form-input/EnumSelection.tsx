@@ -28,7 +28,7 @@ export function EnumSelection<TValues extends RHF.FieldValues>(props: WithFormBi
   const formPath = binding.toFormPath(name)
   const options = enumOptionsOf(findMemberMetadata(binding.metadata, name), name)
 
-  // EditDtoではドロップダウン
+  // 編集用DTOではドロップダウン
   if (binding.kind === 'edit-dto') {
     return (
       <EnumDropDown

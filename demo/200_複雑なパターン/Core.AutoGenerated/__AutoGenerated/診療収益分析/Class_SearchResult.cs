@@ -66,11 +66,19 @@ public partial class 診療収益分析SearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 診療科_科長_氏名カナ { get; set; }
-    /// <summary>所属診療科</summary>
+    /// <summary>
+    /// 所属診療科。
+    /// ビューの列には配列を持てないため、ビューからは読み込まれず空の配列になる。値が必要な場合は読み込み後に設定すること。
+    /// </summary>
     [NijoAttr.DbName("SHOZOKU")]
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
     public List<所属診療科SearchResult> 診療科_科長_所属診療科 { get; set; } = new();
-    /// <summary>権限</summary>
+    /// <summary>
+    /// 権限。
+    /// ビューの列には配列を持てないため、ビューからは読み込まれず空の配列になる。値が必要な場合は読み込み後に設定すること。
+    /// </summary>
     [NijoAttr.DbName("AUTHORITY")]
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
     public List<権限SearchResult> 診療科_科長_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]
@@ -183,11 +191,19 @@ public partial class 機器別収益SearchResult {
     /// <summary>奥行</summary>
     [NijoAttr.DbName("DEPTH"), NijoAttr.TotalDigit(16)]
     public int? 医療機器_機器詳細_機器仕様_サイズ_奥行 { get; set; }
-    /// <summary>付属品</summary>
+    /// <summary>
+    /// 付属品。
+    /// ビューの列には配列を持てないため、ビューからは読み込まれず空の配列になる。値が必要な場合は読み込み後に設定すること。
+    /// </summary>
     [NijoAttr.DbName("ACCESSORIES")]
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
     public List<付属品SearchResult> 医療機器_機器詳細_付属品 { get; set; } = new();
-    /// <summary>在庫情報</summary>
+    /// <summary>
+    /// 在庫情報。
+    /// ビューの列には配列を持てないため、ビューからは読み込まれず空の配列になる。値が必要な場合は読み込み後に設定すること。
+    /// </summary>
     [NijoAttr.DbName("INVENTORY")]
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
     public List<在庫情報SearchResult> 医療機器_在庫情報 { get; set; } = new();
     /// <summary>診療収益</summary>
     public int? 診療収益 { get; set; }

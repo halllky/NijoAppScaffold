@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 予約のDto
+/// 予約のDTO
 /// </summary>
 [NijoAttr.LatinName("Reservation"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 予約Dto {

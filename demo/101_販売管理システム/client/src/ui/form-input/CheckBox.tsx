@@ -29,7 +29,7 @@ export function CheckBox<TValues extends RHF.FieldValues>(props: WithFormBinding
   const formPath = binding.toFormPath(name)
   assertValueMember(findMemberMetadata(binding.metadata, name), name, 'CheckBox', member => member.type === 'bool')
 
-  // EditDtoでは1つのチェックボックス
+  // 編集用DTOでは1つのチェックボックス
   if (binding.kind === 'edit-dto') {
     return (
       <div className={`flex items-center min-h-6 ${className ?? ''}`}>

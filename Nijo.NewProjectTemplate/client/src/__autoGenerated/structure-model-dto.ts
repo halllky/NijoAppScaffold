@@ -6,9 +6,9 @@
 
 import type { StructureModelType } from "./model-types"
 
-/** StructureModelのDto型一覧 */
+/** StructureModelのDTO型一覧 */
 export interface TypeMap {
 }
-/** StructureModelのDto新規作成関数 */
+/** StructureModelのDTO新規作成関数 */
 export const create: { [K in StructureModelType]: (() => TypeMap[K]) } = {
 }

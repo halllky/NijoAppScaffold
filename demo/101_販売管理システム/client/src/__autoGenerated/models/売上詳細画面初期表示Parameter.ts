@@ -9,7 +9,7 @@ import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
 //#region DTO
-/** 売上詳細画面初期表示ParameterのDto */
+/** 売上詳細画面初期表示ParameterのDTO */
 export type Dto = {
   新規登録モード: boolean | undefined
   売上SEQ: string | undefined
@@ -17,7 +17,7 @@ export type Dto = {
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** 売上詳細画面初期表示ParameterのDtoの新しいインスタンスを作成します。 */
+/** 売上詳細画面初期表示ParameterのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     新規登録モード: undefined,

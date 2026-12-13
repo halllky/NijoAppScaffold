@@ -11,7 +11,7 @@ import { AutoFieldGroups, AutoValueInput } from "./AutoFieldGroups"
 import { entriesOf, isReachableOnlyThroughChild, valueInputKindOf, type TableEntry } from "./metadataTable"
 
 export type AutoEditDtoFieldsProps = {
-  /** EditDtoのメタデータの表 */
+  /** DTOのメタデータの表 */
   table: AggregateMetadata.Table
   /** useEditDtoForm の戻り値 */
   form: Pick<UseEditDtoFormReturn<EditDtoBase>, 'formMethods' | 'Input' | 'FieldLabel' | 'useEditableGrid'>
@@ -20,7 +20,7 @@ export type AutoEditDtoFieldsProps = {
 }
 
 /**
- * EditDtoの入力欄を、メタデータの表から機械的に組み立てる。
+ * 編集用DTOの入力欄を、メタデータの表から機械的に組み立てる。
  * 保存ボタンなどは含まない。useEditDtoForm のフォームの中に置くこと。
  *
  * - 値項目は、値の型に合った入力欄になる。子集約（1対1）の中の値項目も同じ。

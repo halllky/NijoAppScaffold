@@ -21,7 +21,7 @@ import { createTextCellEditor, defineCellColumn, findCellMemberMetadata, toCellF
  * - コードと名称は文字列型の項目だけを想定する。数値や日付など、検索条件で範囲指定になる型の項目は扱えない。
  * - 検索ダイアログのアイテムの型が、この項目の値の型と一致するかはコンパイル時に確かめない。利用側で一致させること。
  *
- * ## EditDtoのフォームとグリッド
+ * ## 編集用DTOのフォームとグリッド
  * 項目の値は、参照先のデータそのもの。
  *
  * - 名称は表示だけで、手入力できない。
@@ -87,7 +87,7 @@ export function RefTo<
     : <RefToForSearchCondition {...commonProps} />
 }
 
-/** RefTo の、EditDto用と検索条件用の実体が共通で受け取る props */
+/** RefTo の、編集用DTO用と検索条件用の実体が共通で受け取る props */
 type RefToBodyProps = {
   formMethods: RHF.UseFormReturn<RHF.FieldValues>
   formPath: string
@@ -98,7 +98,7 @@ type RefToBodyProps = {
   className: string | undefined
 }
 
-/** EditDtoの外部参照の入力欄。コードを手入力したら照合する */
+/** 編集用DTOの外部参照の入力欄。コードを手入力したら照合する */
 function RefToForEditDto({ formMethods, formPath, dialog, params, isReadOnly, rules, className }: RefToBodyProps) {
   const openDialogInHost = useOpenDialogInHost()
   const [codeMatching] = React.useState(() => createCodeMatching(dialog, formMethods))

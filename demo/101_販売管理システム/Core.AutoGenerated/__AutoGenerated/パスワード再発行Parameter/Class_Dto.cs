@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// パスワード再発行ParameterのDto。
+/// パスワード再発行ParameterのDTO。
 /// </summary>
 public partial class パスワード再発行ParameterDto {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.Dto)]

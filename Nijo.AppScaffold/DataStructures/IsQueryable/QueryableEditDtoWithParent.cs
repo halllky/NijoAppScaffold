@@ -11,19 +11,19 @@ namespace Nijo.DataStructures.IsQueryable;
 
 /// <summary>
 /// 検索可能なデータ構造の子孫の <see cref="QueryableEditDto"/> に、親のデータ（Parent）を加えたもの。
-/// 構造体が検索可能なデータ構造の子孫を EditDto で参照するときの型。
+/// 構造体が検索可能なデータ構造の子孫を編集用DTOとして参照するときの型。
 /// </summary>
 /// <remarks>
 /// <para>
 /// 子孫だけを取り出すと、それがどの親に属するのかが分からなくなる。
-/// Dto の子孫が Parent を持つのと同じ理由で、EditDto にも Parent を持たせる。
+/// DTOの子孫が Parent を持つのと同じ理由で、編集用DTOにも Parent を持たせる。
 /// </para>
 /// <para>
-/// ツリーの中に埋め込まれる子孫の EditDto（<see cref="EditDto.EditablePresentationObjectDescendant"/>）は
+/// ツリーの中に埋め込まれる子孫の編集用DTO（<see cref="EditDto.EditablePresentationObjectDescendant"/>）は
 /// 親がすぐ外側にあるので Parent を持たない。そのため型を分ける。
 /// </para>
 /// <para>
-/// Parent は参照のためだけのデータで、読み取り専用とする。型は Dto の Parent と同じで、親の Children は含まない
+/// Parent は参照のためだけのデータで、読み取り専用とする。型はDTOの Parent と同じで、親の Children は含まない
 /// （理由は <see cref="SchemaPathNodeExtensions.IsReachedFromChild"/> を参照）。
 /// 親のデータの読み込みや、編集状態のフラグの扱いは利用者に任せる。フレームワークはこの型の値を解釈しない。
 /// </para>
@@ -68,7 +68,7 @@ internal sealed class QueryableEditDtoWithParent : ICreatablePresentationLayerSt
 
     #region レンダリング
     /// <summary>
-    /// 引数のツリーのうち、構造体から EditDto で参照されている子孫を列挙します。
+    /// 引数のツリーのうち、構造体から編集用DTOとして参照されている子孫を列挙します。
     /// </summary>
     internal static IEnumerable<QueryableEditDtoWithParent> EnumerateReferred(RootAggregate rootAggregate) {
         return rootAggregate

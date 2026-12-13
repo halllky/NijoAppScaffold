@@ -23,10 +23,10 @@
 IsStored だけが指定されたデータ構造は、画面向けのオブジェクトを持たないので指定できません。
 
 :::note 種類を省略できない理由
-構造体にも検索可能なデータ構造にも、編集しない形（Dto）と編集する形（EditDto）の両方があります。
+構造体にも検索可能なデータ構造にも、DTO（`Dto`）と編集用DTO（`EditDto`）の両方があります。
 省略したときにどちらかを推論する仕組みは、スキーマを GUI から編集する限り書く手間をほとんど減らさず、
 「何も書かないと何になるか」という暗黙の決まりを覚えることになるため、常に明示する仕様にしています。
-詳細は [Dto と EditDto](../020300_DataStructures/020340_DtoAndEditDto.md) を参照してください。
+詳細は [DTO と編集用DTO](../020300_DataStructures/020340_DtoAndEditDto.md) を参照してください。
 :::
 
 ## XML での指定方法
@@ -72,7 +72,7 @@ protected abstract Task OnExecute受注一括処理Async(
     TOperationContext context);
 ```
 
-### パターン3: 検索可能なデータ構造の EditDto を戻り値にする
+### パターン3: 検索可能なデータ構造の編集用DTOを戻り値にする
 
 ```xml
 <受注詳細取得 DisplayName="受注詳細取得"

@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 在庫調整ParameterのDto。
+/// 在庫調整ParameterのDTO。
 /// </summary>
 public partial class 在庫調整ParameterDto {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.Dto)]

@@ -12,7 +12,7 @@ import { createFormMessages } from "../message/FormMessages"
  * ui フォルダ内部でのみ使用する。画面側はこの型を意識しない。
  *
  * TValues は、各コンポーネントの name の起点となるオブジェクトの型。
- * EditDtoのフォームではフォーム全体の値、検索条件のフォームでは絞り込み条件のオブジェクトになる。
+ * 編集用DTOのフォームではフォーム全体の値、検索条件のフォームでは絞り込み条件のオブジェクトになる。
  * name をメタデータの表のキーと同じ形にそろえるため、起点をフォーム全体の値とは限らないものにしている。
  *
  * ## 参照の不変性
@@ -136,7 +136,7 @@ export function useFormBinding<TValues extends RHF.FieldValues>(params: {
   metadata: AggregateMetadata.Table
   /**
    * name の起点の、フォーム全体の値から見たパス。
-   * EditDtoのフォームでは空文字、検索条件のフォームでは絞り込み条件のプロパティ名。
+   * 編集用DTOのフォームでは空文字、検索条件のフォームでは絞り込み条件のプロパティ名。
    */
   nameRoot: string
 }): {

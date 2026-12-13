@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 医療従事者マスタのDto
+/// 医療従事者マスタのDTO
 /// </summary>
 [NijoAttr.DbName("EMPLOYEE"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 医療従事者マスタDto {
@@ -41,7 +41,7 @@ public partial class 医療従事者マスタDto {
 }
 
 /// <summary>
-/// 権限のDto
+/// 権限のDTO
 /// </summary>
 [NijoAttr.DbName("AUTHORITY")]
 public partial class 権限Dto {
@@ -52,7 +52,7 @@ public partial class 権限Dto {
 }
 
 /// <summary>
-/// 医療従事者マスタのDtoの、所属診療科の部分の型
+/// 医療従事者マスタのDTOの、所属診療科の部分の型
 /// </summary>
 [NijoAttr.DbName("SHOZOKU")]
 public partial class 所属診療科DtoVia医療従事者マスタ {
@@ -63,7 +63,7 @@ public partial class 所属診療科DtoVia医療従事者マスタ {
 }
 
 /// <summary>
-/// 医療従事者マスタのDtoの、権限の部分の型
+/// 医療従事者マスタのDTOの、権限の部分の型
 /// </summary>
 [NijoAttr.DbName("AUTHORITY")]
 public partial class 権限DtoVia医療従事者マスタ {
@@ -72,7 +72,7 @@ public partial class 権限DtoVia医療従事者マスタ {
 }
 
 /// <summary>
-/// 権限のDtoの、医療従事者マスタの部分の型
+/// 権限のDTOの、医療従事者マスタの部分の型
 /// </summary>
 [NijoAttr.DbName("EMPLOYEE"), NijoAttr.IsStored, NijoAttr.IsQueryable]
 public partial class 医療従事者マスタDtoVia権限 {

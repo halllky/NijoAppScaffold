@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// ログインユーザー情報のDto。
+/// ログインユーザー情報のDTO。
 /// </summary>
 [NijoAttr.LatinName("Login User Information")]
 public partial class ログインユーザー情報Dto {
@@ -36,7 +36,7 @@ public partial class ログインユーザー情報Dto {
     public 設定情報Dto 設定情報 { get; set; } = new();
 }
 /// <summary>
-/// 所属情報のDto。
+/// 所属情報のDTO。
 /// </summary>
 public partial class 所属情報Dto {
     public string? 診療科コード { get; set; }
@@ -45,7 +45,7 @@ public partial class 所属情報Dto {
     public DateOnly? 入職日 { get; set; }
 }
 /// <summary>
-/// 権限一覧のDto。
+/// 権限一覧のDTO。
 /// </summary>
 public partial class 権限一覧Dto {
     public string? 権限コード { get; set; }
@@ -54,7 +54,7 @@ public partial class 権限一覧Dto {
     public List<操作一覧Dto> 操作一覧 { get; set; } = new();
 }
 /// <summary>
-/// 操作一覧のDto。
+/// 操作一覧のDTO。
 /// </summary>
 public partial class 操作一覧Dto {
     public string? 操作コード { get; set; }
@@ -62,7 +62,7 @@ public partial class 操作一覧Dto {
     public string? 説明 { get; set; }
 }
 /// <summary>
-/// セッション情報のDto。
+/// セッション情報のDTO。
 /// </summary>
 public partial class セッション情報Dto {
     public string? セッションID { get; set; }
@@ -71,7 +71,7 @@ public partial class セッション情報Dto {
     public List<アクセス履歴Dto> アクセス履歴 { get; set; } = new();
 }
 /// <summary>
-/// アクセス履歴のDto。
+/// アクセス履歴のDTO。
 /// </summary>
 public partial class アクセス履歴Dto {
     public DateTime? アクセス日時 { get; set; }
@@ -80,7 +80,7 @@ public partial class アクセス履歴Dto {
     public string? ユーザーエージェント { get; set; }
 }
 /// <summary>
-/// 設定情報のDto。
+/// 設定情報のDTO。
 /// </summary>
 public partial class 設定情報Dto {
     public string? 言語設定 { get; set; }
@@ -88,7 +88,7 @@ public partial class 設定情報Dto {
     public List<通知設定一覧Dto> 通知設定一覧 { get; set; } = new();
 }
 /// <summary>
-/// 通知設定一覧のDto。
+/// 通知設定一覧のDTO。
 /// </summary>
 public partial class 通知設定一覧Dto {
     public string? 通知種別 { get; set; }

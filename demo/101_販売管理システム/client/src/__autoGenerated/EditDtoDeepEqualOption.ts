@@ -37,7 +37,7 @@ export interface DeepEqualValueMemberTypeMap {
 }
 
 /**
- * QueryableEditDto のディープイコール関数のオプション
+ * 編集用DTOのディープイコール関数のオプション
  */
 export type EditDtoDeepEqualOption = {
   /**

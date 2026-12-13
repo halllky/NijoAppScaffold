@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 医療機器管理ParameterのDto。
+/// 医療機器管理ParameterのDTO。
 /// </summary>
 public partial class 医療機器管理ParameterDto {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.EditDto)]
@@ -37,7 +37,7 @@ public partial class 医療機器管理ParameterDto {
     public 診療収益分析EditDto 診療データ { get; set; } = new();
 }
 /// <summary>
-/// 管理機器リストのDto。
+/// 管理機器リストのDTO。
 /// </summary>
 public partial class 管理機器リストDto {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.EditDto)]
@@ -50,7 +50,7 @@ public partial class 管理機器リストDto {
     public 在庫状況履歴Dto 過去履歴 { get; set; } = new();
 }
 /// <summary>
-/// 権限確認のDto。
+/// 権限確認のDTO。
 /// </summary>
 public partial class 権限確認Dto {
     [NijoAttr.RefToObject(NijoAttr.RefToObjectAttribute.E_Value.EditDto)]

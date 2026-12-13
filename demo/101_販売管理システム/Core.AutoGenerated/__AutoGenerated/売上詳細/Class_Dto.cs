@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 売上詳細のDto。
+/// 売上詳細のDTO。
 /// </summary>
 public partial class 売上詳細Dto {
     public int? 売上SEQ { get; set; }
@@ -36,7 +36,7 @@ public partial class 売上詳細Dto {
     public List<売上詳細の売上明細Dto> 売上明細 { get; set; } = new();
 }
 /// <summary>
-/// 売上明細のDto。
+/// 売上明細のDTO。
 /// </summary>
 public partial class 売上詳細の売上明細Dto {
     public string? 明細ID { get; set; }

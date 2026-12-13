@@ -25,7 +25,7 @@ internal sealed class IsQueryableOption : FeatureOption {
     public override E_NodeOptionType Type => E_NodeOptionType.Boolean;
     public override string HelpText => $$"""
         このデータ構造が画面や帳票から検索・照会されることを表します。
-        検索条件、検索処理、画面で編集するためのオブジェクト（EditDto）などが生成されます。
+        検索条件、検索処理、編集用DTOなどが生成されます。
         {{IsStoredOption.ATTRIBUTE_NAME}} が指定されていない場合、各項目をどのテーブルから取得するかを定義する処理は手動で実装する必要があります。
         {{IsStoredOption.ATTRIBUTE_NAME}} と同時に指定した場合の挙動は {{IsStoredOption.ATTRIBUTE_NAME}} の説明を参照してください。
         """;
@@ -111,11 +111,11 @@ internal sealed class IsQueryableOption : FeatureOption {
             ctx.Use<DbContextClass>().AddEntities(searchResult.EnumerateThisAndChildren());
         }
 
-        // データ型: 編集する形 EditDto
+        // データ型: 編集用DTO
         // - 定義(CS, TS): 値 + 状態(existsInDB, willBeChanged, willBeDeleted)
         // - ディープイコール関数
         // - TS側オブジェクト作成関数
-        // - 変換処理: SearchResult => EditDto
+        // - 変換処理: SearchResult => 編集用DTO
         // 一覧検索の結果として必要なので、どこから参照されているかに関係なく常に生成する
         var editDto = new QueryableEditDto(rootAggregate);
         aggregateFile.AddCSharpClass(QueryableEditDto.RenderCSharpRecursively(rootAggregate, ctx), "Class_EditDto");
@@ -123,7 +123,7 @@ internal sealed class IsQueryableOption : FeatureOption {
         aggregateFile.AddTypeScriptFunction(EditDto.RenderTsNewObjectFunctionRecursively(editDto, ctx));
         aggregateFile.AddTypeScriptFunction(new DeepEqualFunction(editDto).Render(ctx));
 
-        // データ型: EditDto, Dto に対するメッセージ
+        // データ型: 編集用DTOとDTOに対するメッセージ
         var messages = new QueryableMessageContainer(rootAggregate);
         aggregateFile.AddCSharpClass(QueryableMessageContainer.RenderCSharpRecursively(rootAggregate), "Class_Messages");
         ctx.Use<MessageContainer.BaseClass>().Register(messages.CsClassName, messages.CsClassName);
@@ -138,7 +138,7 @@ internal sealed class IsQueryableOption : FeatureOption {
         var searchProcessing = new SearchProcessing(rootAggregate);
         aggregateFile.AddAppSrvMethod(searchProcessing.RenderAppSrvMethods(ctx), "検索処理");
 
-        // データ型: 編集しない形 Dto と、その参照検索処理
+        // データ型: DTOと、その参照検索処理
         // - データ型
         // - TS側オブジェクト作成関数
         // - 参照検索処理
@@ -147,7 +147,7 @@ internal sealed class IsQueryableOption : FeatureOption {
         aggregateFile.AddTypeScriptFunction(QueryableDto.RenderTypeScriptFunctionsRecursively(rootAggregate, ctx));
         aggregateFile.AddAppSrvMethod(SearchProcessingRefs.RenderAppSrvMethodRecursively(rootAggregate, ctx), "参照検索処理");
 
-        // データ型: 構造体から子孫を EditDto で参照するときの、親のデータを加えた EditDto
+        // データ型: 構造体から子孫を編集用DTOとして参照するときの、親のデータを加えた編集用DTO
         foreach (var editDtoWithParent in QueryableEditDtoWithParent.EnumerateReferred(rootAggregate)) {
             aggregateFile.AddCSharpClass(editDtoWithParent.RenderCSharp(ctx), "Class_EditDtoWithParent");
             aggregateFile.AddTypeScriptTypeDef(editDtoWithParent.RenderTypeScriptType());
@@ -166,7 +166,7 @@ internal sealed class IsQueryableOption : FeatureOption {
         }
 
         // UI用モジュール
-        // - EditDto等のマッピングオブジェクト
+        // - 編集用DTO等のマッピングオブジェクト
         // - React Router のURL定義
         // - ナビゲーション用関数
         // など

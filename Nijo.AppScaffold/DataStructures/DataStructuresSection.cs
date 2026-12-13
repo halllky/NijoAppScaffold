@@ -195,18 +195,18 @@ internal sealed class DataStructuresSection : Section {
     /// サーバー(C#)とクライアント(TypeScript)の双方で共有するための入れ子可能なオブジェクトの定義が生成されます。
     /// </summary>
     /// <remarks>
-    /// 編集しない形・編集する形・メッセージは、どこから参照されているかに関係なく常に生成する。
+    /// DTO・編集用DTO・メッセージは、どこから参照されているかに関係なく常に生成する。
     /// 「参照されているときだけ生成する」とすると、参照の有無の判定に漏れがあったときに生成物がビルドできなくなる
     /// （例えば、構造体Aが構造体Bを参照し、Aだけがコマンドの引数のとき、Bのメッセージが無くてビルドが失敗していた）。
     /// また、スキーマを書き換えるたびに生成されるクラスが増えたり減ったりして、利用者のコードが急にコンパイルできなくなる。
     /// </remarks>
     private static void RenderStructure(CodeRenderingContext ctx, RootAggregate rootAggregate, SourceFileBySectionRoot aggregateFile) {
-        // 編集しない形
+        // DTO
         aggregateFile.AddCSharpClass(StructureDto.RenderCSharpRecursively(rootAggregate, ctx), "Class_Dto");
         aggregateFile.AddTypeScriptTypeDef(StructureDto.RenderTypeScriptRecursively(rootAggregate, ctx));
         aggregateFile.AddTypeScriptTypeDef(StructureDto.RenderTsNewObjectFunctionRecursively(rootAggregate, ctx));
 
-        // 編集する形
+        // 編集用DTO
         var editDto = new StructureEditDto(rootAggregate);
         aggregateFile.AddCSharpClass(StructureEditDto.RenderCSharpRecursively(rootAggregate, ctx), "Class_EditDto");
         aggregateFile.AddTypeScriptTypeDef(StructureEditDto.RenderTypeScriptRecursively(rootAggregate, ctx));
@@ -231,11 +231,13 @@ internal sealed class DataStructuresSection : Section {
     private static void ValidateStructureRefTo(XElement rootAggregateElement, SchemaParseContext context, SchemaValidationErrors errors) {
         foreach (var (refElement, refTo, refToRoot) in context.EnumerateRefsToOtherTrees(rootAggregateElement)) {
             var refToIsQueryable = refToRoot.IsQueryable();
+            var refToRootName = context.GetTypePhysicalName(refToRoot);
 
             // 検索可能なデータ構造または構造体しか参照できない。
             // 永続化されるだけのデータ構造は画面向けのオブジェクトを持たないため。
             if (refToRoot.IsStored() && !refToIsQueryable) {
-                errors.Add(refElement, $"{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造からは、{IsQueryableOption.ATTRIBUTE_NAME}属性が指定されたデータ構造、または{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造しか参照できません。");
+                errors.Add(refElement, $"「{refToRootName}」からはDB用のコードしか自動生成されず、ここに埋め込むDTOが無いため参照できません。"
+                    + $"「{refToRootName}」に{IsQueryableOption.ATTRIBUTE_NAME}属性を指定するか、{IsStoredOption.ATTRIBUTE_NAME}属性が指定されていないデータ構造を参照してください。");
                 continue;
             }
 
@@ -244,13 +246,17 @@ internal sealed class DataStructuresSection : Section {
             // しかし構造体には既存のデータが無く、Parent に入れるべき親のデータが存在しないため、Parent に意味が無い。
             // 構造体の一部の形だけを使い回したいなら、その部分を別の構造体として定義し、それを参照すればよい。
             if (refToRoot.IsStructure() && refTo != refToRoot) {
-                errors.Add(refElement, $"{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造の子孫は参照できません。ルートを参照してください。" +
-                    $"構造体には既存のデータが無く、子孫を参照しても親のデータを持たせられないためです。一部の形だけを使い回したい場合は、その部分を別の構造体として定義してください。");
+                errors.Add(refElement, $"「{refToRootName}」の子孫の「{refTo.Name.LocalName}」は参照できません。"
+                    + $"子孫を参照すると、どの親の子孫なのかを示すために親のデータも一緒に持たせます。"
+                    + $"しかし{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造はDBに既存のデータが無いので、持たせる親のデータがありません。"
+                    + $"「{refToRootName}」そのものを参照するか、使い回したい部分を別のデータ構造として定義して、そちらを参照してください。");
             }
 
             // 参照先が構造体でも検索可能なデータ構造でも、どのオブジェクトを参照するかを明示する（理由は ObjectKind を参照）
             if (refElement.Attribute(RefToObjectOption.ATTRIBUTE_NAME) == null) {
-                errors.Add(refElement, $"{IsStoredOption.ATTRIBUTE_NAME}属性も{IsQueryableOption.ATTRIBUTE_NAME}属性も指定されていないデータ構造から外部参照する場合、{RefToObjectOption.ATTRIBUTE_NAME}属性を指定する必要があります。");
+                errors.Add(refElement, $"{RefToObjectOption.ATTRIBUTE_NAME}属性を指定してください。"
+                    + $"参照先をDTO（{ObjectKind.DTO}）として埋め込むか、DBに存在するかや削除予定かなどの編集用の状態を持つ編集用DTO（{ObjectKind.EDIT_DTO}）として埋め込むかで、生成される型が変わります。"
+                    + $"nijo が推測で決めると、生成されたソースを見るまでどちらの型になるか分からないため、明示が必要です。");
             }
         }
     }
@@ -268,7 +274,7 @@ internal sealed class DataStructuresSection : Section {
     /// <item>何階層まで展開するかを指定させる方法もあるが、どの種類にも効く仕組みにすると生成処理全体が複雑になり、
     /// 利用者にとっても「どこで展開が打ち切られるか」という覚えることが増える。</item>
     /// </list>
-    /// 循環が必要に見える場合は、片方の向きの参照を、参照専用の別のデータ構造にするなどして断ち切る。
+    /// 循環が必要に見える場合は、循環の中のどこか1か所の参照をやめて、参照先のキーの値だけを持つ項目にする。
     /// </remarks>
     private static void ValidateNoCircularReferences(IReadOnlyList<XElement> rootAggregateElements, SchemaParseContext context, SchemaValidationErrors errors) {
         var graph = rootAggregateElements.ToDictionary(
@@ -280,7 +286,11 @@ internal sealed class DataStructuresSection : Section {
             if (cycle == null) continue;
 
             var path = cycle.Select(context.GetTypePhysicalName).Join(" -> ");
-            errors.Add(start, $"外部参照が循環しています。データ構造の間の外部参照は、必須かどうかに関係なく循環させることができません。循環: {path}");
+            errors.Add(start, $"外部参照が循環しています（{path}）。"
+                + $"参照先の項目はDTOや検索結果のクラスの中に展開されるため、循環していると展開が終わらず、ソースを生成できません。"
+                + $"必須でない参照でも、クラスの形は値の有無と関係なく決まるので同じです。"
+                + $"また、データを登録する順番も決められなくなります。"
+                + $"循環の中のどこか1か所の参照をやめて、参照先のキーの値だけを持つ項目にしてください。");
         }
 
         // start から出て start に戻る最短の経路を幅優先探索で探す。経路は start で始まり start で終わる。

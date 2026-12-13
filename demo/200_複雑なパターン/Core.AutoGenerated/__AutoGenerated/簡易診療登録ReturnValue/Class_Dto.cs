@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 簡易診療登録ReturnValueのDto。
+/// 簡易診療登録ReturnValueのDTO。
 /// </summary>
 public partial class 簡易診療登録ReturnValueDto {
     public string? 処理結果 { get; set; }

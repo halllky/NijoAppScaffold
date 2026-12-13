@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 入荷詳細画面初期表示ParameterのDto。
+/// 入荷詳細画面初期表示ParameterのDTO。
 /// </summary>
 public partial class 入荷詳細画面初期表示ParameterDto {
     public string? 入荷ID { get; set; }

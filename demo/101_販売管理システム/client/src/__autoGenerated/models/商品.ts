@@ -78,7 +78,7 @@ export type EditDto = {
 
 //#region DTO
 /**
- * 商品のDto
+ * 商品のDTO
  */
 export type Dto = {
   商品SEQ?: string

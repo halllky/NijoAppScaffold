@@ -123,7 +123,7 @@ namespace Nijo.Commands {
 
         /// <summary>
         /// 処理パラメータに対するメッセージの型。メッセージの形はパラメータの形に沿う。
-        /// 編集しない形と編集する形は項目が同じなので、メッセージの型も同じものを使う。
+        /// DTOと編集用DTOは項目が同じなので、メッセージの型も同じものを使う。
         /// </summary>
         private static string GetMessagesCsType(ICreatablePresentationLayerStructure? paramStructure) {
             return paramStructure switch {

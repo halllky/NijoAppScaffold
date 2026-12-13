@@ -22,14 +22,14 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 簡易診療登録ParameterのDto。
+/// 簡易診療登録ParameterのDTO。
 /// </summary>
 public partial class 簡易診療登録ParameterDto {
     public string? 患者ID { get; set; }
     public List<使用機器一覧Dto> 使用機器一覧 { get; set; } = new();
 }
 /// <summary>
-/// 使用機器一覧のDto。
+/// 使用機器一覧のDTO。
 /// </summary>
 public partial class 使用機器一覧Dto {
     public string? 機器ID { get; set; }

@@ -24,7 +24,7 @@ internal sealed class IsStoredOption : FeatureOption {
     public override string HelpText => $$"""
         このデータ構造がデータベースに永続化されることを表します。
         RDBMSのテーブル定義やEntity Framework Coreのエンティティ、新規登録・更新・削除に使うコマンドが生成されます。
-        {{IsQueryableOption.ATTRIBUTE_NAME}} と同時に指定した場合、テーブルと全く同じ形の検索処理やEditDtoも生成されます。
+        {{IsQueryableOption.ATTRIBUTE_NAME}} と同時に指定した場合、テーブルと全く同じ形の検索処理や編集用DTOも生成されます。
         これはきわめて単純なマスタデータなど、データベース上のデータ構造とそれを表示・編集する画面のデータ構造が完全一致する場合を想定しています。
         """;
 
@@ -62,7 +62,7 @@ internal sealed class IsStoredOption : FeatureOption {
                 continue;
             }
 
-            // 検索可能かつ永続化されるデータ構造から、検索可能でない永続化されるデータ構造への参照を禁止。Dtoなどが生成されないので
+            // 検索可能かつ永続化されるデータ構造から、検索可能でない永続化されるデータ構造への参照を禁止。DTOなどが生成されないので
             if (isQueryable && refToIsStored && !refToIsQueryable) {
                 errors.Add(refElement, $"{ATTRIBUTE_NAME}属性と{IsQueryableOption.ATTRIBUTE_NAME}属性が両方指定されたデータ構造からは、{ATTRIBUTE_NAME}属性のみが指定されたデータ構造を参照できません。");
             }

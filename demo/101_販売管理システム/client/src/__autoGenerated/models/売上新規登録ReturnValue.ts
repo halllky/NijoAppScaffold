@@ -9,14 +9,14 @@ import * as EnumDefs from "../enum-defs"
 
 //#region 型定義
 //#region DTO
-/** 売上新規登録ReturnValueのDto */
+/** 売上新規登録ReturnValueのDTO */
 export type Dto = {
   売上SEQ: string | undefined
 }
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** 売上新規登録ReturnValueのDtoの新しいインスタンスを作成します。 */
+/** 売上新規登録ReturnValueのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     売上SEQ: undefined,

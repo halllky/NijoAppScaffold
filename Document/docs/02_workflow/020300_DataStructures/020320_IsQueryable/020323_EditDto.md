@@ -3,11 +3,11 @@ sidebar_label: 検索結果
 
 ---
 
-# 検索結果（EditDto）
+# 検索結果（編集用DTO）
 
-検索可能なデータ構造の検索処理は、内部的に **SearchResult** と **EditDto** という2つのクラスを経由して結果を返します。
+検索可能なデータ構造の検索処理は、内部的に **SearchResult** と**編集用DTO**という2つのクラスを経由して結果を返します。
 
-## SearchResult と EditDto の役割分担
+## SearchResult と編集用DTOの役割分担
 
 | クラス               | 役割                                                                    | 構造                                                                  |
 | -------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -15,9 +15,9 @@ sidebar_label: 検索結果
 | `{Name}EditDto`      | フロントエンドに返す、画面で編集するための状態を持つクラス              | **階層構造**（Child / Children はネストしたオブジェクト）             |
 
 SearchResult がフラット構造になっている理由は、EF Core の LINQ to Entity から直接 SQL にチューニングしやすくするためです。
-開発者が直接扱うのは EditDto であり、SearchResult を直接操作することは通常ありません。
+開発者が直接扱うのは編集用DTOであり、SearchResult を直接操作することは通常ありません。
 
-## EditDto クラスの構造
+## 編集用DTOのクラスの構造
 
 ```csharp
 public class OrderQueryEditDto {
@@ -62,7 +62,7 @@ public class OrderQueryEditDto {
 `ExistsInDatabase`・`WillBeDeleted`・`WillBeChanged` はUIでの編集状態を追跡するフラグです。
 生成されたコードは初期値を入れたり差分を判定したりするだけで、フレームワークがその値の意味を解釈することはありません。どう使うかは利用者が決めます。
 
-編集用の状態を持たない Dto との違いは [Dto と EditDto](../020340_DtoAndEditDto.md) を参照してください。
+編集用の状態を持たない DTO との違いは [DTO と編集用DTO](../020340_DtoAndEditDto.md) を参照してください。
 
 ## ページネーションレスポンス
 
@@ -75,7 +75,7 @@ Util.SearchProcessingResult<OrderQueryEditDto>
 
 | フィールド   | 説明                                         |
 | ------------ | -------------------------------------------- |
-| `Items`      | 現在ページの EditDto の配列                  |
+| `Items`      | 現在ページの編集用DTOの配列                  |
 | `TotalCount` | フィルタ後の全件数（ページネーション表示用） |
 
 TypeScript 側では `Operation.ReturnType` で型を参照できます。

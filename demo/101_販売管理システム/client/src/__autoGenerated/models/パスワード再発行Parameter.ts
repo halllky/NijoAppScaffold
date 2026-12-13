@@ -10,14 +10,14 @@ import * as 従業員Ref from "./従業員Ref"
 
 //#region 型定義
 //#region DTO
-/** パスワード再発行ParameterのDto */
+/** パスワード再発行ParameterのDTO */
 export type Dto = {
   対象者: 従業員Ref.Dto
 }
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** パスワード再発行ParameterのDtoの新しいインスタンスを作成します。 */
+/** パスワード再発行ParameterのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     対象者: 従業員Ref.createNewDto(),

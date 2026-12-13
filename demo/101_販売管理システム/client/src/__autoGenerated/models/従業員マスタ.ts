@@ -82,7 +82,7 @@ export type EditDto_権限 = {
 
 //#region DTO
 /**
- * 従業員マスタのDto
+ * 従業員マスタのDTO
  */
 export type Dto = {
   従業員番号?: string

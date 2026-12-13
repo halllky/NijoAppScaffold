@@ -10,24 +10,24 @@ import * as 従業員マスタ from "./従業員マスタ"
 
 //#region 型定義
 //#region DTO
-/** 従業員一括更新ParameterのDto */
+/** 従業員一括更新ParameterのDTO */
 export type Dto = {
   更新対象従業員一覧: Dto_更新対象従業員一覧[]
 }
-/** 更新対象従業員一覧のDto */
+/** 更新対象従業員一覧のDTO */
 export type Dto_更新対象従業員一覧 = {
   従業員: 従業員マスタ.EditDto
 }
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** 従業員一括更新ParameterのDtoの新しいインスタンスを作成します。 */
+/** 従業員一括更新ParameterのDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     更新対象従業員一覧: [],
   }
 }
-/** 更新対象従業員一覧のDtoの新しいインスタンスを作成します。 */
+/** 更新対象従業員一覧のDTOの新しいインスタンスを作成します。 */
 export function createNewDto_更新対象従業員一覧(): Dto_更新対象従業員一覧 {
   return {
     従業員: 従業員マスタ.createNewEditDto(),

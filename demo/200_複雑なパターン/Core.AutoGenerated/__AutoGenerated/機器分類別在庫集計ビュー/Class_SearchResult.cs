@@ -85,11 +85,19 @@ public partial class 保管庫別在庫SearchResult {
     /// <summary>氏名カナ</summary>
     [NijoAttr.DbName("NAME_KANA"), NijoAttr.MaxLength(40)]
     public string? 保管庫_管理責任者_氏名カナ { get; set; }
-    /// <summary>所属診療科</summary>
+    /// <summary>
+    /// 所属診療科。
+    /// ビューの列には配列を持てないため、ビューからは読み込まれず空の配列になる。値が必要な場合は読み込み後に設定すること。
+    /// </summary>
     [NijoAttr.DbName("SHOZOKU")]
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
     public List<所属診療科SearchResult> 保管庫_管理責任者_所属診療科 { get; set; } = new();
-    /// <summary>権限</summary>
+    /// <summary>
+    /// 権限。
+    /// ビューの列には配列を持てないため、ビューからは読み込まれず空の配列になる。値が必要な場合は読み込み後に設定すること。
+    /// </summary>
     [NijoAttr.DbName("AUTHORITY")]
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
     public List<権限SearchResult> 保管庫_管理責任者_権限 { get; set; } = new();
     /// <summary>退職日</summary>
     [NijoAttr.DbName("TAISHOKU")]

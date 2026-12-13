@@ -12,12 +12,12 @@ DB への永続化やキーは不要で、**C# と TypeScript のデータクラ
 
 ## 自動生成されるモジュール
 
-構造体からは、どこから参照されているかに関係なく、次のものが常に生成されます（理由は [Dto と EditDto](../020340_DtoAndEditDto.md) を参照）。
+構造体からは、どこから参照されているかに関係なく、次のものが常に生成されます（理由は [DTO と編集用DTO](../020340_DtoAndEditDto.md) を参照）。
 
 | モジュール       | C#                            | TypeScript                                          |
 | ---------------- | ----------------------------- | --------------------------------------------------- |
-| Dto              | `{Name}Dto` クラス            | `Dto` 型、`createNewDto()` 関数                     |
-| EditDto          | `{Name}EditDto` クラス        | `EditDto` 型、`createNewEditDto()` 関数、`deepEqual` 関数 |
+| DTO              | `{Name}Dto` クラス            | `Dto` 型、`createNewDto()` 関数                     |
+| 編集用DTO        | `{Name}EditDto` クラス        | `EditDto` 型、`createNewEditDto()` 関数、`deepEqual` 関数 |
 | メッセージ       | `{Name}Messages` クラス       | -                                                   |
 | メタデータ       | -                             | `metadata` 定数                                     |
 
@@ -77,12 +77,12 @@ public partial class OrderFormEditDto {
 ```
 
 外部参照のメンバーの型は、`RefToObject` 属性の指定だけで決まります。
-上の例では `RefToObject="Dto"` なので、Dto でも EditDto でも `CustomerDto` になります。
+上の例では `RefToObject="Dto"` なので、DTO でも編集用DTOでも `CustomerDto` になります。
 
 ## コマンドの引数・戻り値にする場合
 
 コマンドの `Parameter`, `ReturnValue` 属性に `構造体名:Dto` または `構造体名:EditDto` と書きます。
-画面のフォームから呼ぶコマンドなら EditDto を、外部システムやバッチから呼ぶコマンドなら Dto を選びます。
+画面のフォームから呼ぶコマンドなら編集用DTO（`EditDto`）を、外部システムやバッチから呼ぶコマンドなら DTO（`Dto`）を選びます。
 
 詳細は [引数・戻り値の型定義](../../020500_Commands/020501_Parameters.md) を参照してください。
 

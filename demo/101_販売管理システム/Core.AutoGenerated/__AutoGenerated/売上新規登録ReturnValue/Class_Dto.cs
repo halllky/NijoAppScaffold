@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 売上新規登録ReturnValueのDto。
+/// 売上新規登録ReturnValueのDTO。
 /// </summary>
 public partial class 売上新規登録ReturnValueDto {
     public int? 売上SEQ { get; set; }

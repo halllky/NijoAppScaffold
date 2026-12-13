@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 未読通知件数ReturnValueのDto。
+/// 未読通知件数ReturnValueのDTO。
 /// </summary>
 public partial class 未読通知件数ReturnValueDto {
     public int? 件数 { get; set; }

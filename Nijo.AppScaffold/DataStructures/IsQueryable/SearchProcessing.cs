@@ -336,9 +336,15 @@ namespace Nijo.DataStructures.IsQueryable {
             var queryVar = new Variable("query", searchResult);
             var scVar = new Variable("searchCondition", searchCondition);
 
-            var queryVarMemberes = queryVar
+            // ビューから読み込まれない項目は SQL の条件にできないので、絞り込みの対象から外す
+            var allQueryVarMembers = queryVar
                 .CreatePropertiesRecursively()
                 .OfType<InstanceValueProperty>()
+                .ToLookup(p => p.GetPathFromInstance().Any(x => x.Metadata is SearchResult.SearchResultChildrenMember { IsNotMappedToView: true }));
+            var notMappedToViewKeys = allQueryVarMembers[true]
+                .Select(p => p.Metadata.SchemaPathNode.ToMappingKey())
+                .ToHashSet();
+            var queryVarMemberes = allQueryVarMembers[false]
                 .GroupBy(p => p.Metadata.SchemaPathNode.ToMappingKey())
                 // ビューにマッピングされる場合、子が親のキーを持つ都合上、同じキーが複数登場するため、最も浅いパスのものを採用する
                 .ToDictionary(g => g.Key, g => g.OrderBy(x => x.GetPathFromInstance().Count()).First());
@@ -362,12 +368,13 @@ namespace Nijo.DataStructures.IsQueryable {
                 var query = queryVarMemberes.GetValueOrDefault(prop.Metadata.SchemaPathNode.ToMappingKey());
 
                 if (query == null) {
+                    // SearchConditionと対応するSearchResultのメンバーが無い場合
                     var message = prop.Metadata is SearchCondition.FilterValueMember fvm && fvm.Member.OnlySearchCondition
                         ? "このメンバーの絞り込み処理は自動生成されません。クエリ定義メソッド内で実装してください。"
+                        : notMappedToViewKeys.Contains(prop.Metadata.SchemaPathNode.ToMappingKey())
+                        ? "このメンバーはビューの列に無いため、絞り込み処理は自動生成されません。必要な場合はこのメソッドをオーバーライドして実装してください。"
                         : "このメンバーの検索条件は無視されます。";
 
-                    // SearchConditionと対応するSearchResultのメンバーが無い場合
-                    // （このメンバーが参照先のChildrenの場合）
                     return $$"""
                         // 絞り込み: {{prop.Metadata.DisplayName}}
                         // {{message}}
@@ -525,7 +532,7 @@ namespace Nijo.DataStructures.IsQueryable {
                 }
                 """;
 
-            // TODO: EditDtoに含まれるメンバーのみにする
+            // TODO: 編集用DTOに含まれるメンバーのみにする
             static IEnumerable<string> RenderBodyOfOnlyExistsInEditDto(SearchResult right, IInstancePropertyOwner rightInstance, CodeRenderingContext ctx) {
                 var rightMembers = rightInstance
                     .CreatePropertiesRecursively()

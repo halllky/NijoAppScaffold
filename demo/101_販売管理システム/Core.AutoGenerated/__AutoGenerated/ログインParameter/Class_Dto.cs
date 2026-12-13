@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// ログインParameterのDto。
+/// ログインParameterのDTO。
 /// </summary>
 public partial class ログインParameterDto {
     [NijoAttr.CustomMaxLength("100"), NijoAttr.StringNormalization(NijoAttr.StringNormalizationAttribute.E_Value.NFKC)]

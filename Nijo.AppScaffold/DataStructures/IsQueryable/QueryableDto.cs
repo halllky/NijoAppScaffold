@@ -11,8 +11,8 @@ using Nijo.Commands;
 
 namespace Nijo.DataStructures.IsQueryable {
     /// <summary>
-    /// 検索可能なデータ構造の Dto。<see cref="QueryableEditDto"/> から編集用の状態を除いた、データだけのオブジェクト。
-    /// 他の集約から参照されるときと、コマンドの引数・戻り値に Dto が指定されたときに使う。
+    /// 検索可能なデータ構造のDTO。<see cref="QueryableEditDto"/> から編集用の状態を除いた、データだけのオブジェクト。
+    /// 他の集約から参照されるときと、コマンドの引数・戻り値の種類に Dto が指定されたときに使う。
     /// </summary>
     internal static class QueryableDto {
 
@@ -137,7 +137,7 @@ namespace Nijo.DataStructures.IsQueryable {
                     } else if (member is ChildrenAggregate children && Aggregate.PreviousNode != (ISchemaPathNode)children) {
 
                         // Parent の Children は生成しない（理由は IsReachedFromChild を参照）。
-                        // それ以外の Children は、EditDto とメンバーの構成をそろえるため常に生成する。
+                        // それ以外の Children は、編集用DTOとメンバーの構成をそろえるため常に生成する。
                         // 読み込むデータが多すぎる場合は、参照専用の検索可能なデータ構造を定義して対処する想定。
                         if (Aggregate.IsReachedFromChild()) continue;
 
@@ -147,13 +147,13 @@ namespace Nijo.DataStructures.IsQueryable {
             }
 
             /// <summary>
-            /// 型のコメント。エントリー以外の型は、どのエントリーの Dto の一部なのかを示す。
+            /// 型のコメント。エントリー以外の型は、どのエントリーのDTOの一部なのかを示す。
             /// </summary>
             protected string RenderTypeComment() {
                 var entry = (AggregateBase)Aggregate.GetEntry();
                 return entry.XElement == Aggregate.XElement
-                    ? $"{entry.DisplayName}のDto"
-                    : $"{entry.DisplayName}のDtoの、{Aggregate.DisplayName}の部分の型";
+                    ? $"{entry.DisplayName}のDTO"
+                    : $"{entry.DisplayName}のDTOの、{Aggregate.DisplayName}の部分の型";
             }
 
             internal string RenderCsClass(CodeRenderingContext ctx) {

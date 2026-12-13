@@ -12,7 +12,7 @@ import * as 添付ファイルRef from "./添付ファイルRef"
 
 //#region 型定義
 //#region DTO
-/** 入荷詳細のDto */
+/** 入荷詳細のDTO */
 export type Dto = {
   入荷ID: string | undefined
   入荷日時: string | undefined
@@ -22,7 +22,7 @@ export type Dto = {
   入荷商品一覧: Dto_入荷商品一覧[]
   添付書類: Dto_添付書類[]
 }
-/** 入荷商品一覧のDto */
+/** 入荷商品一覧のDTO */
 export type Dto_入荷商品一覧 = {
   入荷明細ID: string | undefined
   商品: 商品.Dto
@@ -32,7 +32,7 @@ export type Dto_入荷商品一覧 = {
   備考: string | undefined
   Version: string | undefined
 }
-/** 添付書類のDto */
+/** 添付書類のDTO */
 export type Dto_添付書類 = {
   添付書類ID: string | undefined
   ファイル: 添付ファイルRef.Dto
@@ -41,7 +41,7 @@ export type Dto_添付書類 = {
 //#endregion DTO
 
 //#region DTO新規作成用関数
-/** 入荷詳細のDtoの新しいインスタンスを作成します。 */
+/** 入荷詳細のDTOの新しいインスタンスを作成します。 */
 export function createNewDto(): Dto {
   return {
     入荷ID: undefined,
@@ -53,7 +53,7 @@ export function createNewDto(): Dto {
     添付書類: [],
   }
 }
-/** 入荷商品一覧のDtoの新しいインスタンスを作成します。 */
+/** 入荷商品一覧のDTOの新しいインスタンスを作成します。 */
 export function createNewDto_入荷商品一覧(): Dto_入荷商品一覧 {
   return {
     入荷明細ID: undefined,
@@ -65,7 +65,7 @@ export function createNewDto_入荷商品一覧(): Dto_入荷商品一覧 {
     Version: undefined,
   }
 }
-/** 添付書類のDtoの新しいインスタンスを作成します。 */
+/** 添付書類のDTOの新しいインスタンスを作成します。 */
 export function createNewDto_添付書類(): Dto_添付書類 {
   return {
     添付書類ID: undefined,

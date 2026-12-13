@@ -9,7 +9,7 @@ import * as サンプル伝票 from "./mocks/サンプル伝票"
 
 /**
  * ui の動作確認画面のうち、詳細画面を想定したもの。
- * EditDtoのフォームを、モックの集約モジュールを使って組み立てる。
+ * 編集用DTOのフォームを、モックの集約モジュールを使って組み立てる。
  * nijo.xml のデータ構造定義には依存しないので、どのプロジェクトでもそのまま動作確認に使える。
  */
 export default function EditDtoFormSamplePage() {
@@ -21,7 +21,7 @@ export default function EditDtoFormSamplePage() {
   )
 }
 
-/** EditDtoのフォームの動作確認 */
+/** 編集用DTOのフォームの動作確認 */
 function EditDtoFormSample() {
 
   // 動作確認用の切り替え

@@ -11,9 +11,9 @@ import { ui動作確認用_優先度 } from "./サンプル列挙体"
  * 列挙体はプロジェクトごとに定義が異なり、実在の型名を書くとデータ構造定義に依存してしまうので、動作確認用の列挙体を使う。
  */
 
-//#region EditDto
+//#region 編集用DTO
 
-/** サンプル伝票のEditDto */
+/** サンプル伝票の編集用DTO */
 export type EditDto = {
   instanceId: string
   伝票ID?: string | null
@@ -36,7 +36,7 @@ export type EditDto = {
   willBeDeleted: boolean
 }
 
-/** 明細のEditDto */
+/** 明細の編集用DTO */
 export type EditDto_明細 = {
   instanceId: string
   品名?: string | null
@@ -53,7 +53,7 @@ export type EditDto_明細 = {
   willBeDeleted: boolean
 }
 
-/** サンプル伝票のEditDtoの新しいインスタンスを作成します。 */
+/** サンプル伝票の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto(): EditDto {
   return {
     instanceId: generateRandomUniqueId(),
@@ -77,7 +77,7 @@ export function createNewEditDto(): EditDto {
   }
 }
 
-/** 明細のEditDtoの新しいインスタンスを作成します。 */
+/** 明細の編集用DTOの新しいインスタンスを作成します。 */
 export function createNewEditDto_明細(): EditDto_明細 {
   return {
     instanceId: generateRandomUniqueId(),
@@ -95,7 +95,7 @@ export function createNewEditDto_明細(): EditDto_明細 {
   }
 }
 
-//#endregion EditDto
+//#endregion 編集用DTO
 
 //#region 検索条件
 

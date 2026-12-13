@@ -125,7 +125,7 @@ internal class DeepEqualFunction {
                 }
 
                 /**
-                 * QueryableEditDto のディープイコール関数のオプション
+                 * 編集用DTOのディープイコール関数のオプション
                  */
                 export type {{TYPENAME}} = {
                   /**

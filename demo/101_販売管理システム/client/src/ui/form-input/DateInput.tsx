@@ -26,7 +26,7 @@ export function DateInput<TValues extends RHF.FieldValues>(props: WithFormBindin
   const formPath = binding.toFormPath(name)
   const kind = dateKindOf(findMemberMetadata(binding.metadata, name), name)
 
-  // EditDtoでは1つの入力欄
+  // 編集用DTOでは1つの入力欄
   if (binding.kind === 'edit-dto') {
     return (
       <NativeDateInput

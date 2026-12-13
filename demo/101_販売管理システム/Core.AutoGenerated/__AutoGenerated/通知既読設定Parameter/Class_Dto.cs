@@ -22,7 +22,7 @@ namespace MyApp;
 
 #region DTO
 /// <summary>
-/// 通知既読設定ParameterのDto。
+/// 通知既読設定ParameterのDTO。
 /// </summary>
 public partial class 通知既読設定ParameterDto {
     public string? 通知ID { get; set; }

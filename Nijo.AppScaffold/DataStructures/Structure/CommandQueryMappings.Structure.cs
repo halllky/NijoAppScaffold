@@ -16,8 +16,8 @@ namespace Nijo.Parts.Common {
         /// 構造体の種類をキーにした対応表のモジュールをレンダリングします。
         /// </summary>
         private static IEnumerable<SourceFile> RenderStructureModelModules(RenderingTargets targets) {
-            yield return RenderModule(TS_STRUCTURE_MODEL_DTO, "Dto", agg => new StructureDto(agg));
-            yield return RenderModule(TS_STRUCTURE_MODEL_EDIT_DTO, "EditDto", agg => new StructureEditDto(agg));
+            yield return RenderModule(TS_STRUCTURE_MODEL_DTO, "DTO", agg => new StructureDto(agg));
+            yield return RenderModule(TS_STRUCTURE_MODEL_EDIT_DTO, "編集用DTO", agg => new StructureEditDto(agg));
 
             SourceFile RenderModule(string fileName, string objectKindName, Func<RootAggregate, ICreatablePresentationLayerStructure> createStructure) => new() {
                 FileName = $"{fileName}.ts",
