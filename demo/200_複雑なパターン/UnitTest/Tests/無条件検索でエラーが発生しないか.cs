@@ -11,17 +11,6 @@ namespace MyApp.UnitTest;
 
 partial class DB接続あり_更新なし {
 
-    /// <summary>
-    /// LINQ式をSQLに変換できないときはこの例外メッセージになる
-    /// </summary>
-    private const string CANNOT_TRANSRATE_TO_SQL = @"could not be translated. Either rewrite the query in a form that can be translated, or switch to client evaluation explicitly by inserting a call to 'AsEnumerable', 'AsAsyncEnumerable', 'ToList', or 'ToListAsync'. See https://go.microsoft.com/fwlink/?linkid=2101038 for more information.";
-
-    /// <summary>
-    /// 式が複雑すぎてSQLに変換できないが（EFCoreの制約）、
-    /// 自動生成されたコードでコンパイルエラーが出ないことを確認したいので、あえて残しているクエリの名前
-    /// </summary>
-    private static readonly HashSet<string> CANNOT_TRANSLATE_TO_SQL_QUERIES = ["アクション結果", "在庫調査報告", "ref-to:アクション"];
-
     [Category("無条件検索でエラーが発生しないか")]
     [TestCaseSource(typeof(MetadataBasedTestCases), nameof(MetadataBasedTestCases.無条件検索テストケース))]
     public async Task 無条件検索でエラーが発生しないか(
@@ -35,21 +24,8 @@ partial class DB接続あり_更新なし {
         await generator.GenerateAsync(scope.App);
 
         // 無条件検索を実行
-        try {
-            var result = await test(scope.App);
-            scope.App.Log.LogDebug("取得したデータ: {0}", scope.App.SerializeForLog(result));
-            Assert.Pass("例外発生せず");
-
-        } catch (InvalidOperationException ex) when (ex.Message.Contains(CANNOT_TRANSRATE_TO_SQL)) {
-            if (CANNOT_TRANSLATE_TO_SQL_QUERIES.Contains(queryName)) {
-                Assert.Inconclusive(
-                    "この集約は式が複雑すぎてSQLに変換できないが（EFCoreの制約）、" +
-                    "自動生成されたコードでコンパイルエラーが出ないことを確認したいので、あえて残している。" +
-                    "通常の運用では、参照経路が深くなりすぎないよう、RefTo用のQueryModelを別途定義し、それを参照させることで回避する。");
-            } else {
-                throw;
-            }
-        }
+        var result = await test(scope.App);
+        scope.App.Log.LogDebug("取得したデータ: {0}", scope.App.SerializeForLog(result));
     }
 }
 

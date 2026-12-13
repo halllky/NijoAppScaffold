@@ -48,9 +48,6 @@ namespace Nijo.DataStructures.ValueMemberTypes {
                 var fullpathNullable = ctx.SearchCondition.GetJoinedPathFromInstance(E_CsTs.CSharp, "?.");
                 var fullpathNotNull = ctx.SearchCondition.GetJoinedPathFromInstance(E_CsTs.CSharp, "!.");
 
-                var queryFullPath = ctx.Query.GetFlattenArrayPath(E_CsTs.CSharp, out var isMany);
-                var queryOwnerFullPath = queryFullPath.SkipLast(1);
-
                 var searchBehavior = ctx.Query.Metadata is IInstanceValuePropertyMetadata vm
                     && vm.SchemaPathNode.XElement.Attribute(StringSearchBehaviorOption.ATTRIBUTE_NAME)?.Value is string s
                     ? s
@@ -71,11 +68,7 @@ namespace Nijo.DataStructures.ValueMemberTypes {
                     {{If(searchBehavior != StringSearchBehaviorOption.EXACT, () => $$"""
                         var escaped = trimmed.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
                     """)}}
-                    {{If(isMany, () => $$"""
-                        {{query}} = {{query}}.Where(x => x.{{queryOwnerFullPath.Join("!.")}}!.Any(y => {{GetComparison($"y.{ctx.Query.Metadata.GetPropertyName(E_CsTs.CSharp)}!")}}));
-                    """).Else(() => $$"""
-                        {{query}} = {{query}}.Where(x => {{GetComparison($"x.{queryFullPath.Join("!.")}!")}});
-                    """)}}
+                        {{query}} = {{query}}.Where(x => {{ctx.RenderQueryCondition(target => GetComparison($"{target}!"))}});
                     }
                     """;
             },

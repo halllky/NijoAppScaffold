@@ -287,6 +287,8 @@ public partial class 在庫状況履歴DbEntity {
     public virtual 在庫情報DbEntity? Parent { get; set; }
     [NijoAttr.DbName("STAFF_ID")]
     public virtual 医療従事者マスタDbEntity? 担当者 { get; set; }
+    [NijoAttr.DbName("REF_HISTORY")]
+    public virtual ICollection<評価明細DbEntity> RefFrom評価明細_参照履歴 { get; set; } = [];
 
     /// <summary>このオブジェクトと比較対象のオブジェクトの主キーが一致するかを返します。</summary>
     public bool KeyEquals(在庫状況履歴DbEntity entity) {

@@ -24,7 +24,7 @@ namespace MyApp;
 /// <summary>
 /// 論理削除された保守計画の Entity Framework Core エンティティ型。RDBMSのテーブル定義と対応。
 /// </summary>
-[NijoAttr.LatinName("Maintenance Plan"), NijoAttr.IsStored, NijoAttr.UseSoftDelete]
+[NijoAttr.LatinName("Maintenance Plan"), NijoAttr.IsStored, NijoAttr.IsQueryable, NijoAttr.UseSoftDelete]
 public partial class 保守計画DeletedDbEntity {
     /// <summary>論理削除UUID</summary>
     public Guid? DeletedUuid { get; set; }
@@ -83,7 +83,7 @@ public partial class 作業工程DeletedDbEntity {
     /// <summary>データを更新したユーザー</summary>
     public string? UpdateUser { get; set; }
 
-    [NijoAttr.LatinName("Maintenance Plan"), NijoAttr.IsStored, NijoAttr.UseSoftDelete]
+    [NijoAttr.LatinName("Maintenance Plan"), NijoAttr.IsStored, NijoAttr.IsQueryable, NijoAttr.UseSoftDelete]
     public virtual 保守計画DeletedDbEntity? Parent { get; set; }
     [NijoAttr.DbName("PROCEDURE")]
     public virtual ICollection<作業手順DeletedDbEntity> 作業手順 { get; set; } = [];
@@ -171,6 +171,8 @@ public partial class 確認項目DeletedDbEntity {
 
     [NijoAttr.DbName("PROCEDURE")]
     public virtual 作業手順DeletedDbEntity? Parent { get; set; }
+    [NijoAttr.DbName("CRITERION")]
+    public virtual ICollection<判定基準DeletedDbEntity> 判定基準 { get; set; } = [];
 
     /// <summary>このオブジェクトと比較対象のオブジェクトの主キーが一致するかを返します。</summary>
     public bool KeyEquals(確認項目DeletedDbEntity entity) {
@@ -178,6 +180,109 @@ public partial class 確認項目DeletedDbEntity {
         if (entity.Parent_Parent_工程番号 != this.Parent_Parent_工程番号) return false;
         if (entity.Parent_手順番号 != this.Parent_手順番号) return false;
         if (entity.確認項目番号 != this.確認項目番号) return false;
+        return true;
+    }
+}
+/// <summary>
+/// 論理削除された判定基準の Entity Framework Core エンティティ型。RDBMSのテーブル定義と対応。
+/// </summary>
+[NijoAttr.DbName("CRITERION")]
+public partial class 判定基準DeletedDbEntity {
+    /// <summary>論理削除UUID</summary>
+    public Guid? DeletedUuid { get; set; }
+    /// <summary>保守計画ID</summary>
+    [NijoAttr.DbName("PLAN_ID"), NijoAttr.IsKey, NijoAttr.IsNotNull, NijoAttr.MaxLength(20)]
+    public string? Parent_Parent_Parent_Parent_保守計画ID { get; set; }
+    /// <summary>工程番号</summary>
+    [NijoAttr.DbName("PROCESS_NO"), NijoAttr.IsKey]
+    public int? Parent_Parent_Parent_工程番号 { get; set; }
+    /// <summary>手順番号</summary>
+    [NijoAttr.DbName("PROCEDURE_NO"), NijoAttr.IsKey]
+    public int? Parent_Parent_手順番号 { get; set; }
+    /// <summary>確認項目番号</summary>
+    [NijoAttr.DbName("CHECK_ITEM_NO"), NijoAttr.IsKey]
+    public int? Parent_確認項目番号 { get; set; }
+    /// <summary>判定基準番号</summary>
+    [NijoAttr.DbName("CRITERION_NO"), NijoAttr.IsKey]
+    public int? 判定基準番号 { get; set; }
+    /// <summary>基準値</summary>
+    [NijoAttr.DbName("THRESHOLD")]
+    public decimal? 基準値 { get; set; }
+    /// <summary>データが新規作成された日時</summary>
+    public DateTime? CreatedAt { get; set; }
+    /// <summary>データが更新された日時</summary>
+    public DateTime? UpdatedAt { get; set; }
+    /// <summary>データを新規作成したユーザー</summary>
+    public string? CreateUser { get; set; }
+    /// <summary>データを更新したユーザー</summary>
+    public string? UpdateUser { get; set; }
+
+    [NijoAttr.DbName("CHECK_ITEM")]
+    public virtual 確認項目DeletedDbEntity? Parent { get; set; }
+    [NijoAttr.DbName("CRITERION_BASIS")]
+    public virtual ICollection<判定根拠DeletedDbEntity> 判定根拠 { get; set; } = [];
+
+    /// <summary>このオブジェクトと比較対象のオブジェクトの主キーが一致するかを返します。</summary>
+    public bool KeyEquals(判定基準DeletedDbEntity entity) {
+        if (entity.DeletedUuid != this.DeletedUuid) return false;
+        if (entity.Parent_Parent_Parent_工程番号 != this.Parent_Parent_Parent_工程番号) return false;
+        if (entity.Parent_Parent_手順番号 != this.Parent_Parent_手順番号) return false;
+        if (entity.Parent_確認項目番号 != this.Parent_確認項目番号) return false;
+        if (entity.判定基準番号 != this.判定基準番号) return false;
+        return true;
+    }
+}
+/// <summary>
+/// 論理削除された判定根拠の Entity Framework Core エンティティ型。RDBMSのテーブル定義と対応。
+/// </summary>
+[NijoAttr.DbName("CRITERION_BASIS")]
+public partial class 判定根拠DeletedDbEntity {
+    /// <summary>論理削除UUID</summary>
+    public Guid? DeletedUuid { get; set; }
+    /// <summary>保守計画ID</summary>
+    [NijoAttr.DbName("PLAN_ID"), NijoAttr.IsKey, NijoAttr.IsNotNull, NijoAttr.MaxLength(20)]
+    public string? Parent_Parent_Parent_Parent_Parent_保守計画ID { get; set; }
+    /// <summary>工程番号</summary>
+    [NijoAttr.DbName("PROCESS_NO"), NijoAttr.IsKey]
+    public int? Parent_Parent_Parent_Parent_工程番号 { get; set; }
+    /// <summary>手順番号</summary>
+    [NijoAttr.DbName("PROCEDURE_NO"), NijoAttr.IsKey]
+    public int? Parent_Parent_Parent_手順番号 { get; set; }
+    /// <summary>確認項目番号</summary>
+    [NijoAttr.DbName("CHECK_ITEM_NO"), NijoAttr.IsKey]
+    public int? Parent_Parent_確認項目番号 { get; set; }
+    /// <summary>判定基準番号</summary>
+    [NijoAttr.DbName("CRITERION_NO"), NijoAttr.IsKey]
+    public int? Parent_判定基準番号 { get; set; }
+    /// <summary>根拠番号</summary>
+    [NijoAttr.DbName("BASIS_NO"), NijoAttr.IsKey]
+    public int? 根拠番号 { get; set; }
+    /// <summary>根拠文書</summary>
+    [NijoAttr.DbName("BASIS_DOCUMENT"), NijoAttr.MaxLength(100)]
+    public string? 根拠文書 { get; set; }
+    /// <summary>医療従事者ID</summary>
+    [NijoAttr.DbName("ID"), NijoAttr.IsKey, NijoAttr.IsNotNull]
+    public string? 確認者_医療従事者ID { get; set; }
+    /// <summary>データが新規作成された日時</summary>
+    public DateTime? CreatedAt { get; set; }
+    /// <summary>データが更新された日時</summary>
+    public DateTime? UpdatedAt { get; set; }
+    /// <summary>データを新規作成したユーザー</summary>
+    public string? CreateUser { get; set; }
+    /// <summary>データを更新したユーザー</summary>
+    public string? UpdateUser { get; set; }
+
+    [NijoAttr.DbName("CRITERION")]
+    public virtual 判定基準DeletedDbEntity? Parent { get; set; }
+
+    /// <summary>このオブジェクトと比較対象のオブジェクトの主キーが一致するかを返します。</summary>
+    public bool KeyEquals(判定根拠DeletedDbEntity entity) {
+        if (entity.DeletedUuid != this.DeletedUuid) return false;
+        if (entity.Parent_Parent_Parent_Parent_工程番号 != this.Parent_Parent_Parent_Parent_工程番号) return false;
+        if (entity.Parent_Parent_Parent_手順番号 != this.Parent_Parent_Parent_手順番号) return false;
+        if (entity.Parent_Parent_確認項目番号 != this.Parent_Parent_確認項目番号) return false;
+        if (entity.Parent_判定基準番号 != this.Parent_判定基準番号) return false;
+        if (entity.根拠番号 != this.根拠番号) return false;
         return true;
     }
 }
@@ -516,6 +621,169 @@ partial class AutoGeneratedDbContext {
                 .HasColumnName("UpdateUser")
                 .IsRequired(false)
                 .HasColumnOrder(9);
+    
+            entity.HasMany(e => e.判定基準)
+                .WithOne(e => e.Parent)
+                .HasForeignKey(e => new {
+                    e.DeletedUuid,
+                    e.Parent_Parent_Parent_工程番号,
+                    e.Parent_Parent_手順番号,
+                    e.Parent_確認項目番号,
+                })
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_DELETED_CHECK_ITEM_CRITERION");
+        });
+    }
+    /// <summary>
+    /// テーブルやカラムの詳細を定義します。
+    /// 参考: "Fluent API" （Entity FrameWork Core の仕組み）
+    /// </summary>
+    protected virtual void OnModelCreating判定基準Deleted(ModelBuilder modelBuilder) {
+        modelBuilder.Entity<判定基準DeletedDbEntity>(entity => {
+            entity.ToTable("CRITERION_DELETED");
+    
+            entity.HasKey(e => new {
+                e.DeletedUuid,
+                e.Parent_Parent_Parent_工程番号,
+                e.Parent_Parent_手順番号,
+                e.Parent_確認項目番号,
+                e.判定基準番号,
+            })
+            .HasName("PK_CRITERION_DELETED");
+    
+            entity.Property(e => e.DeletedUuid)
+                .HasColumnName("DeletedUuid")
+                .IsRequired(true)
+                .HasColumnOrder(0);
+            entity.Property(e => e.Parent_Parent_Parent_Parent_保守計画ID)
+                .HasColumnName("Parent_Parent_Parent_Parent_PLAN_ID")
+                .HasMaxLength(20)
+                .IsRequired(false)
+                .HasColumnOrder(1);
+            entity.Property(e => e.Parent_Parent_Parent_工程番号)
+                .HasColumnName("Parent_Parent_Parent_PROCESS_NO")
+                .IsRequired(true)
+                .HasColumnOrder(2);
+            entity.Property(e => e.Parent_Parent_手順番号)
+                .HasColumnName("Parent_Parent_PROCEDURE_NO")
+                .IsRequired(true)
+                .HasColumnOrder(3);
+            entity.Property(e => e.Parent_確認項目番号)
+                .HasColumnName("Parent_CHECK_ITEM_NO")
+                .IsRequired(true)
+                .HasColumnOrder(4);
+            entity.Property(e => e.判定基準番号)
+                .HasColumnName("CRITERION_NO")
+                .IsRequired(true)
+                .HasColumnOrder(5);
+            entity.Property(e => e.基準値)
+                .HasColumnName("THRESHOLD")
+                .IsRequired(false)
+                .HasColumnOrder(6);
+            entity.Property(e => e.CreatedAt)
+                .HasColumnName("CreatedAt")
+                .IsRequired(false)
+                .HasColumnOrder(7);
+            entity.Property(e => e.CreateUser)
+                .HasColumnName("CreateUser")
+                .IsRequired(false)
+                .HasColumnOrder(8);
+            entity.Property(e => e.UpdatedAt)
+                .HasColumnName("UpdatedAt")
+                .IsRequired(false)
+                .HasColumnOrder(9);
+            entity.Property(e => e.UpdateUser)
+                .HasColumnName("UpdateUser")
+                .IsRequired(false)
+                .HasColumnOrder(10);
+    
+            entity.HasMany(e => e.判定根拠)
+                .WithOne(e => e.Parent)
+                .HasForeignKey(e => new {
+                    e.DeletedUuid,
+                    e.Parent_Parent_Parent_Parent_工程番号,
+                    e.Parent_Parent_Parent_手順番号,
+                    e.Parent_Parent_確認項目番号,
+                    e.Parent_判定基準番号,
+                })
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_DELETED_CRITERION_CRITERION_BASIS");
+        });
+    }
+    /// <summary>
+    /// テーブルやカラムの詳細を定義します。
+    /// 参考: "Fluent API" （Entity FrameWork Core の仕組み）
+    /// </summary>
+    protected virtual void OnModelCreating判定根拠Deleted(ModelBuilder modelBuilder) {
+        modelBuilder.Entity<判定根拠DeletedDbEntity>(entity => {
+            entity.ToTable("CRITERION_BASIS_DELETED");
+    
+            entity.HasKey(e => new {
+                e.DeletedUuid,
+                e.Parent_Parent_Parent_Parent_工程番号,
+                e.Parent_Parent_Parent_手順番号,
+                e.Parent_Parent_確認項目番号,
+                e.Parent_判定基準番号,
+                e.根拠番号,
+            })
+            .HasName("PK_CRITERION_BASIS_DELETED");
+    
+            entity.Property(e => e.DeletedUuid)
+                .HasColumnName("DeletedUuid")
+                .IsRequired(true)
+                .HasColumnOrder(0);
+            entity.Property(e => e.Parent_Parent_Parent_Parent_Parent_保守計画ID)
+                .HasColumnName("Parent_Parent_Parent_Parent_Parent_PLAN_ID")
+                .HasMaxLength(20)
+                .IsRequired(false)
+                .HasColumnOrder(1);
+            entity.Property(e => e.Parent_Parent_Parent_Parent_工程番号)
+                .HasColumnName("Parent_Parent_Parent_Parent_PROCESS_NO")
+                .IsRequired(true)
+                .HasColumnOrder(2);
+            entity.Property(e => e.Parent_Parent_Parent_手順番号)
+                .HasColumnName("Parent_Parent_Parent_PROCEDURE_NO")
+                .IsRequired(true)
+                .HasColumnOrder(3);
+            entity.Property(e => e.Parent_Parent_確認項目番号)
+                .HasColumnName("Parent_Parent_CHECK_ITEM_NO")
+                .IsRequired(true)
+                .HasColumnOrder(4);
+            entity.Property(e => e.Parent_判定基準番号)
+                .HasColumnName("Parent_CRITERION_NO")
+                .IsRequired(true)
+                .HasColumnOrder(5);
+            entity.Property(e => e.根拠番号)
+                .HasColumnName("BASIS_NO")
+                .IsRequired(true)
+                .HasColumnOrder(6);
+            entity.Property(e => e.根拠文書)
+                .HasColumnName("BASIS_DOCUMENT")
+                .HasMaxLength(100)
+                .IsRequired(false)
+                .HasColumnOrder(7);
+            entity.Property(e => e.確認者_医療従事者ID)
+                .HasColumnName("確認者_ID")
+                .IsRequired(false)
+                .HasColumnOrder(8);
+            entity.Property(e => e.CreatedAt)
+                .HasColumnName("CreatedAt")
+                .IsRequired(false)
+                .HasColumnOrder(9);
+            entity.Property(e => e.CreateUser)
+                .HasColumnName("CreateUser")
+                .IsRequired(false)
+                .HasColumnOrder(10);
+            entity.Property(e => e.UpdatedAt)
+                .HasColumnName("UpdatedAt")
+                .IsRequired(false)
+                .HasColumnOrder(11);
+            entity.Property(e => e.UpdateUser)
+                .HasColumnName("UpdateUser")
+                .IsRequired(false)
+                .HasColumnOrder(12);
         });
     }
     /// <summary>

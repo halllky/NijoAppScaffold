@@ -118,6 +118,8 @@ public partial class 添付資料DbEntity {
 
     [NijoAttr.LatinName("Action Result"), NijoAttr.IsStored, NijoAttr.IsQueryable]
     public virtual 措置結果DbEntity? Parent { get; set; }
+    [NijoAttr.DbName("EVAL_DOCUMENT"), NijoAttr.IsKey]
+    public virtual 措置評価DbEntity? RefFrom措置評価_評価対象資料 { get; set; }
 
     /// <summary>このオブジェクトと比較対象のオブジェクトの主キーが一致するかを返します。</summary>
     public bool KeyEquals(添付資料DbEntity entity) {

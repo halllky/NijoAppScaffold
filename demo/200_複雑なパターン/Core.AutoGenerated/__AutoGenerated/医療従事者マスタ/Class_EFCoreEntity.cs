@@ -55,6 +55,8 @@ public partial class 医療従事者マスタDbEntity {
     public virtual ICollection<権限DbEntity> 権限 { get; set; } = [];
     [NijoAttr.DbName("STAFF_ID")]
     public virtual ICollection<在庫状況履歴DbEntity> RefFrom在庫状況履歴_担当者 { get; set; } = [];
+    [NijoAttr.DbName("CONFIRMED_BY")]
+    public virtual ICollection<判定根拠DbEntity> RefFrom判定根拠_確認者 { get; set; } = [];
     [NijoAttr.DbName("STAFF_ID")]
     public virtual ICollection<診療履歴DbEntity> RefFrom診療履歴_担当医 { get; set; } = [];
     [NijoAttr.DbName("EMPLOYEE_ID"), NijoAttr.IsKey]
@@ -75,6 +77,12 @@ public partial class 医療従事者マスタDbEntity {
     public virtual ICollection<措置結果DbEntity> RefFrom措置結果_結果担当者 { get; set; } = [];
     [NijoAttr.DbName("NEXT_STAFF_ID")]
     public virtual ICollection<次回措置DbEntity> RefFrom次回措置_担当者 { get; set; } = [];
+    [NijoAttr.DbName("EVAL_STAFF_ID")]
+    public virtual ICollection<措置評価DbEntity> RefFrom措置評価_評価者 { get; set; } = [];
+    [NijoAttr.DbName("STAFF_ID")]
+    public virtual ICollection<段5明細DbEntity> RefFrom段5明細_担当者 { get; set; } = [];
+    [NijoAttr.DbName("STAFF_ID")]
+    public virtual ICollection<段6明細DbEntity> RefFrom段6明細_担当者 { get; set; } = [];
 
     /// <summary>このオブジェクトと比較対象のオブジェクトの主キーが一致するかを返します。</summary>
     public bool KeyEquals(医療従事者マスタDbEntity entity) {

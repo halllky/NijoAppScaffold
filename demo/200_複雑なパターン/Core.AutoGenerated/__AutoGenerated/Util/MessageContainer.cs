@@ -291,10 +291,15 @@ public partial class MessageSetter : IMessageSetter {
         if (type == typeof(供給業者マスタMessages)) return new 供給業者マスタMessages(path, context);
         if (type == typeof(供給業者マスタSaveCommandMessages)) return new 供給業者マスタSaveCommandMessages(path, context);
         if (type == typeof(供給業者マスタSearchConditionMessages)) return new 供給業者マスタSearchConditionMessages(path, context);
+        if (type == typeof(保守計画Messages)) return new 保守計画Messages(path, context);
         if (type == typeof(保守計画SaveCommandMessages)) return new 保守計画SaveCommandMessages(path, context);
+        if (type == typeof(保守計画SearchConditionMessages)) return new 保守計画SearchConditionMessages(path, context);
         if (type == typeof(保管庫マスタMessages)) return new 保管庫マスタMessages(path, context);
         if (type == typeof(保管庫マスタSaveCommandMessages)) return new 保管庫マスタSaveCommandMessages(path, context);
         if (type == typeof(保管庫マスタSearchConditionMessages)) return new 保管庫マスタSearchConditionMessages(path, context);
+        if (type == typeof(判定根拠参照Messages)) return new 判定根拠参照Messages(path, context);
+        if (type == typeof(判定根拠参照SaveCommandMessages)) return new 判定根拠参照SaveCommandMessages(path, context);
+        if (type == typeof(判定根拠参照SearchConditionMessages)) return new 判定根拠参照SearchConditionMessages(path, context);
         if (type == typeof(勤務スケジュールSaveCommandMessages)) return new 勤務スケジュールSaveCommandMessages(path, context);
         if (type == typeof(医療従事者プロフィールSaveCommandMessages)) return new 医療従事者プロフィールSaveCommandMessages(path, context);
         if (type == typeof(医療従事者マスタMessages)) return new 医療従事者マスタMessages(path, context);
@@ -311,6 +316,9 @@ public partial class MessageSetter : IMessageSetter {
         if (type == typeof(措置結果Messages)) return new 措置結果Messages(path, context);
         if (type == typeof(措置結果SaveCommandMessages)) return new 措置結果SaveCommandMessages(path, context);
         if (type == typeof(措置結果SearchConditionMessages)) return new 措置結果SearchConditionMessages(path, context);
+        if (type == typeof(措置評価Messages)) return new 措置評価Messages(path, context);
+        if (type == typeof(措置評価SaveCommandMessages)) return new 措置評価SaveCommandMessages(path, context);
+        if (type == typeof(措置評価SearchConditionMessages)) return new 措置評価SearchConditionMessages(path, context);
         if (type == typeof(機器分類マスタMessages)) return new 機器分類マスタMessages(path, context);
         if (type == typeof(機器分類マスタSaveCommandMessages)) return new 機器分類マスタSaveCommandMessages(path, context);
         if (type == typeof(機器分類マスタSearchConditionMessages)) return new 機器分類マスタSearchConditionMessages(path, context);
@@ -333,6 +341,15 @@ public partial class MessageSetter : IMessageSetter {
         if (type == typeof(診療科マスタSearchConditionMessages)) return new 診療科マスタSearchConditionMessages(path, context);
         if (type == typeof(診療科別患者統計ビューMessages)) return new 診療科別患者統計ビューMessages(path, context);
         if (type == typeof(診療科別患者統計ビューSearchConditionMessages)) return new 診療科別患者統計ビューSearchConditionMessages(path, context);
+        if (type == typeof(連鎖段5Messages)) return new 連鎖段5Messages(path, context);
+        if (type == typeof(連鎖段5SaveCommandMessages)) return new 連鎖段5SaveCommandMessages(path, context);
+        if (type == typeof(連鎖段5SearchConditionMessages)) return new 連鎖段5SearchConditionMessages(path, context);
+        if (type == typeof(連鎖段6Messages)) return new 連鎖段6Messages(path, context);
+        if (type == typeof(連鎖段6SaveCommandMessages)) return new 連鎖段6SaveCommandMessages(path, context);
+        if (type == typeof(連鎖段6SearchConditionMessages)) return new 連鎖段6SearchConditionMessages(path, context);
+        if (type == typeof(連鎖段7Messages)) return new 連鎖段7Messages(path, context);
+        if (type == typeof(連鎖段7SaveCommandMessages)) return new 連鎖段7SaveCommandMessages(path, context);
+        if (type == typeof(連鎖段7SearchConditionMessages)) return new 連鎖段7SearchConditionMessages(path, context);
 
         // メッセージのリストの場合
         if (type.IsGenericType && (type.GetGenericTypeDefinition() == typeof(IMessageSetterList<>)
@@ -348,10 +365,15 @@ public partial class MessageSetter : IMessageSetter {
             if (itemType == typeof(供給業者マスタMessages)) return new MessageSetterList<供給業者マスタMessages>(path, index => new 供給業者マスタMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(供給業者マスタSaveCommandMessages)) return new MessageSetterList<供給業者マスタSaveCommandMessages>(path, index => new 供給業者マスタSaveCommandMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(供給業者マスタSearchConditionMessages)) return new MessageSetterList<供給業者マスタSearchConditionMessages>(path, index => new 供給業者マスタSearchConditionMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(保守計画Messages)) return new MessageSetterList<保守計画Messages>(path, index => new 保守計画Messages([.. path, index.ToString()], context), context);
             if (itemType == typeof(保守計画SaveCommandMessages)) return new MessageSetterList<保守計画SaveCommandMessages>(path, index => new 保守計画SaveCommandMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(保守計画SearchConditionMessages)) return new MessageSetterList<保守計画SearchConditionMessages>(path, index => new 保守計画SearchConditionMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(保管庫マスタMessages)) return new MessageSetterList<保管庫マスタMessages>(path, index => new 保管庫マスタMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(保管庫マスタSaveCommandMessages)) return new MessageSetterList<保管庫マスタSaveCommandMessages>(path, index => new 保管庫マスタSaveCommandMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(保管庫マスタSearchConditionMessages)) return new MessageSetterList<保管庫マスタSearchConditionMessages>(path, index => new 保管庫マスタSearchConditionMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(判定根拠参照Messages)) return new MessageSetterList<判定根拠参照Messages>(path, index => new 判定根拠参照Messages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(判定根拠参照SaveCommandMessages)) return new MessageSetterList<判定根拠参照SaveCommandMessages>(path, index => new 判定根拠参照SaveCommandMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(判定根拠参照SearchConditionMessages)) return new MessageSetterList<判定根拠参照SearchConditionMessages>(path, index => new 判定根拠参照SearchConditionMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(勤務スケジュールSaveCommandMessages)) return new MessageSetterList<勤務スケジュールSaveCommandMessages>(path, index => new 勤務スケジュールSaveCommandMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(医療従事者プロフィールSaveCommandMessages)) return new MessageSetterList<医療従事者プロフィールSaveCommandMessages>(path, index => new 医療従事者プロフィールSaveCommandMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(医療従事者マスタMessages)) return new MessageSetterList<医療従事者マスタMessages>(path, index => new 医療従事者マスタMessages([.. path, index.ToString()], context), context);
@@ -368,6 +390,9 @@ public partial class MessageSetter : IMessageSetter {
             if (itemType == typeof(措置結果Messages)) return new MessageSetterList<措置結果Messages>(path, index => new 措置結果Messages([.. path, index.ToString()], context), context);
             if (itemType == typeof(措置結果SaveCommandMessages)) return new MessageSetterList<措置結果SaveCommandMessages>(path, index => new 措置結果SaveCommandMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(措置結果SearchConditionMessages)) return new MessageSetterList<措置結果SearchConditionMessages>(path, index => new 措置結果SearchConditionMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(措置評価Messages)) return new MessageSetterList<措置評価Messages>(path, index => new 措置評価Messages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(措置評価SaveCommandMessages)) return new MessageSetterList<措置評価SaveCommandMessages>(path, index => new 措置評価SaveCommandMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(措置評価SearchConditionMessages)) return new MessageSetterList<措置評価SearchConditionMessages>(path, index => new 措置評価SearchConditionMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(機器分類マスタMessages)) return new MessageSetterList<機器分類マスタMessages>(path, index => new 機器分類マスタMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(機器分類マスタSaveCommandMessages)) return new MessageSetterList<機器分類マスタSaveCommandMessages>(path, index => new 機器分類マスタSaveCommandMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(機器分類マスタSearchConditionMessages)) return new MessageSetterList<機器分類マスタSearchConditionMessages>(path, index => new 機器分類マスタSearchConditionMessages([.. path, index.ToString()], context), context);
@@ -390,6 +415,15 @@ public partial class MessageSetter : IMessageSetter {
             if (itemType == typeof(診療科マスタSearchConditionMessages)) return new MessageSetterList<診療科マスタSearchConditionMessages>(path, index => new 診療科マスタSearchConditionMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(診療科別患者統計ビューMessages)) return new MessageSetterList<診療科別患者統計ビューMessages>(path, index => new 診療科別患者統計ビューMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(診療科別患者統計ビューSearchConditionMessages)) return new MessageSetterList<診療科別患者統計ビューSearchConditionMessages>(path, index => new 診療科別患者統計ビューSearchConditionMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(連鎖段5Messages)) return new MessageSetterList<連鎖段5Messages>(path, index => new 連鎖段5Messages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(連鎖段5SaveCommandMessages)) return new MessageSetterList<連鎖段5SaveCommandMessages>(path, index => new 連鎖段5SaveCommandMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(連鎖段5SearchConditionMessages)) return new MessageSetterList<連鎖段5SearchConditionMessages>(path, index => new 連鎖段5SearchConditionMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(連鎖段6Messages)) return new MessageSetterList<連鎖段6Messages>(path, index => new 連鎖段6Messages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(連鎖段6SaveCommandMessages)) return new MessageSetterList<連鎖段6SaveCommandMessages>(path, index => new 連鎖段6SaveCommandMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(連鎖段6SearchConditionMessages)) return new MessageSetterList<連鎖段6SearchConditionMessages>(path, index => new 連鎖段6SearchConditionMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(連鎖段7Messages)) return new MessageSetterList<連鎖段7Messages>(path, index => new 連鎖段7Messages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(連鎖段7SaveCommandMessages)) return new MessageSetterList<連鎖段7SaveCommandMessages>(path, index => new 連鎖段7SaveCommandMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(連鎖段7SearchConditionMessages)) return new MessageSetterList<連鎖段7SearchConditionMessages>(path, index => new 連鎖段7SearchConditionMessages([.. path, index.ToString()], context), context);
         }
 
         throw new InvalidOperationException($"{type.Name} には既定のメッセージコンテナクラスが存在しません。");

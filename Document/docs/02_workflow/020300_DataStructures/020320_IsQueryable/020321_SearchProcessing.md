@@ -90,6 +90,9 @@ protected override IQueryable<OrderQuerySearchResult> CreateQuerySource(
 | `StaticEnum`                 | チェックされた値の IN 条件                   |
 | `OnlySearchCondition="true"` | 自動生成なし（開発者が実装）                 |
 
+Children の中の属性による条件は、子配列の要素のうち1つでも条件を満たせば、その行を検索結果に残します。
+Children が何段入れ子になっていても、`x.Details.Any(y => y.SubDetails.Any(z => ...))` のように段ごとに `Any` を入れ子にした式で絞り込むため、SQL の `EXISTS` に変換されます。
+
 ### オーバーライドして条件を追加する
 
 ```csharp

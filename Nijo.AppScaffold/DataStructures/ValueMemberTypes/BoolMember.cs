@@ -45,23 +45,12 @@ internal class BoolMember : IValueMemberType {
             var fullpathNullable = ctx.SearchCondition.GetJoinedPathFromInstance(E_CsTs.CSharp, "?.");
             var fullpathNotNull = ctx.SearchCondition.GetJoinedPathFromInstance(E_CsTs.CSharp, ".");
 
-            var queryFullPath = ctx.Query.GetFlattenArrayPath(E_CsTs.CSharp, out var isMany);
-            var queryOwnerFullPath = queryFullPath.SkipLast(1);
-
             return $$"""
                 if ({{fullpathNullable}}?.AnyChecked() == true) {
                     if ({{fullpathNotNull}}.Trueのみ) {
-                {{If(isMany, () => $$"""
-                        {{query}} = {{query}}.Where(x => x.{{queryOwnerFullPath.Join(".")}}.Any(y => y.{{ctx.Query.Metadata.GetPropertyName(E_CsTs.CSharp)}} == true));
-                """).Else(() => $$"""
-                        {{query}} = {{query}}.Where(x => x.{{queryFullPath.Join(".")}} == true);
-                """)}}
+                        {{query}} = {{query}}.Where(x => {{ctx.RenderQueryCondition(target => $"{target} == true")}});
                     } else {
-                {{If(isMany, () => $$"""
-                        {{query}} = {{query}}.Where(x => x.{{queryOwnerFullPath.Join(".")}}.Any(y => y.{{ctx.Query.Metadata.GetPropertyName(E_CsTs.CSharp)}} != true));
-                """).Else(() => $$"""
-                        {{query}} = {{query}}.Where(x => x.{{queryFullPath.Join(".")}} != true);
-                """)}}
+                        {{query}} = {{query}}.Where(x => {{ctx.RenderQueryCondition(target => $"{target} != true")}});
                     }
                 }
                 """;

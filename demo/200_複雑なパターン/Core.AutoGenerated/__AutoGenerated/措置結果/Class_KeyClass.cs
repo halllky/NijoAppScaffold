@@ -93,6 +93,89 @@ public partial class 措置結果Key {
 }
 
 /// <summary>
+/// 添付資料 のキー
+/// </summary>
+[NijoAttr.DbName("ATTACHMENTS")]
+public partial class 添付資料Key {
+    /// <summary>措置結果</summary>
+    [NijoAttr.LatinName("Action Result"), NijoAttr.IsStored, NijoAttr.IsQueryable]
+    public required 措置結果Key? 措置結果 { get; set; }
+    /// <summary>資料ID</summary>
+    [NijoAttr.DbName("DOCUMENT_ID"), NijoAttr.IsKey, NijoAttr.MaxLength(20)]
+    public required string? 資料ID { get; set; }
+
+    /// <summary>
+    /// <see cref="措置結果CreateCommand"/> を <see cref="添付資料Key"> のインスタンス複数個に変換します。
+    /// </summary>
+    public static IEnumerable<添付資料Key> FromCreateCommand(措置結果CreateCommand createCommand) {
+        foreach (var x in createCommand.添付資料) {
+            yield return new 添付資料Key {
+                措置結果 = new() {
+                    対象措置 = new() {
+                        機器点検報告 = new() {
+                            対象機器 = new() {
+                                医療機器マスタ = new() {
+                                    機器ID = createCommand.対象措置?.機器点検報告?.対象機器?.医療機器マスタ?.機器ID,
+                                },
+                                保管庫 = new() {
+                                    保管庫ID = createCommand.対象措置?.機器点検報告?.対象機器?.保管庫?.保管庫ID,
+                                },
+                            },
+                        },
+                        措置ID = createCommand.対象措置?.措置ID,
+                    },
+                },
+                資料ID = x.資料ID,
+            };
+        }
+    }
+    /// <summary>
+    /// <see cref="添付資料DbEntity"/> を <see cref="添付資料Key"> に変換します。
+    /// </summary>
+    public static 添付資料Key FromDbEntity(添付資料DbEntity entity) {
+        return new 添付資料Key {
+            措置結果 = new() {
+                対象措置 = new() {
+                    機器点検報告 = new() {
+                        対象機器 = new() {
+                            医療機器マスタ = new() {
+                                機器ID = entity.Parent_対象措置_Parent_対象機器_Parent_機器ID,
+                            },
+                            保管庫 = new() {
+                                保管庫ID = entity.Parent_対象措置_Parent_対象機器_保管庫_保管庫ID,
+                            },
+                        },
+                    },
+                    措置ID = entity.Parent_対象措置_措置ID,
+                },
+            },
+            資料ID = entity.資料ID,
+        };
+    }
+    /// <summary>
+    /// <see cref="措置結果DbEntity"/> からこのクラスのインスタンスを取り出します。
+    /// </summary>
+    public static IEnumerable<添付資料Key> FromRootDbEntity(措置結果DbEntity root) {
+        return root.添付資料.Select(x => FromDbEntity(x));
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(object? obj) {
+        return obj is 添付資料Key other
+            && object.Equals(this.措置結果, other.措置結果)
+            && this.資料ID == other.資料ID
+            ;
+    }
+    /// <inheritdoc />
+    public override int GetHashCode() {
+        var hash = new HashCode();
+        hash.Add(this.措置結果);
+        hash.Add(this.資料ID);
+        return hash.ToHashCode();
+    }
+}
+
+/// <summary>
 /// 措置結果 のキーと、楽観排他制御で期待するバージョン
 /// </summary>
 public partial class 措置結果KeyWithVersion : 措置結果Key {

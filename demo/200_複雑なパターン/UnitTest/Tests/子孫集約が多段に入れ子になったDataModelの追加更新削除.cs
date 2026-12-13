@@ -27,7 +27,19 @@ partial class DB接続あり_更新あり {
                     new() {
                         手順番号 = 1,
                         手順内容 = "外観を確認する",
-                        確認項目 = [new() { 確認項目番号 = 1, 確認内容 = "破損がないこと" }],
+                        確認項目 = [
+                            new() {
+                                確認項目番号 = 1,
+                                確認内容 = "破損がないこと",
+                                判定基準 = [
+                                    new() {
+                                        判定基準番号 = 1,
+                                        基準値 = 0,
+                                        判定根拠 = [new() { 根拠番号 = 1, 根拠文書 = "点検手順書", 確認者 = null }],
+                                    },
+                                ],
+                            },
+                        ],
                     },
                 ],
                 作業体制 = new() {
@@ -62,9 +74,11 @@ partial class DB接続あり_更新あり {
             Assert.That(scope.App.DbContext.保守計画DbSet.Any(), Is.False);
             Assert.That(scope.App.DbContext.作業工程DbSet.Any(), Is.False);
             Assert.That(scope.App.DbContext.作業者DbSet.Any(), Is.False);
+            Assert.That(scope.App.DbContext.判定根拠DbSet.Any(), Is.False);
             Assert.That(scope.App.DbContext.保守計画DeletedDbSet.Count(), Is.EqualTo(1));
             Assert.That(scope.App.DbContext.作業工程DeletedDbSet.Count(), Is.EqualTo(2));
             Assert.That(scope.App.DbContext.作業者DeletedDbSet.Count(), Is.EqualTo(1));
+            Assert.That(scope.App.DbContext.判定根拠DeletedDbSet.Count(), Is.EqualTo(1));
         });
     }
 }

@@ -88,12 +88,53 @@ public class 確認項目SaveCommandMessages : MessageSetter {
     public 確認項目SaveCommandMessages(IEnumerable<string> path, MessageContainer context) : base(path, context) {
         this.確認項目番号 = new MessageSetter([.. path, "確認項目番号"], context);
         this.確認内容 = new MessageSetter([.. path, "確認内容"], context);
+        this.判定基準 = new MessageSetterList<判定基準SaveCommandMessages>([.. path, "判定基準"], rowIndex => {
+            return new 判定基準SaveCommandMessages([.. path, "判定基準", rowIndex.ToString()], context);
+        }, context);
     }
 
     /// <summary>確認項目番号に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 確認項目番号 { get; }
     /// <summary>確認内容に対して発生したメッセージの入れ物</summary>
     public IMessageSetter 確認内容 { get; }
+    /// <summary>判定基準に対して発生したメッセージの入れ物</summary>
+    public IMessageSetterList<判定基準SaveCommandMessages> 判定基準 { get; }
+}
+/// <summary>
+/// 判定基準 のデータ構造と対応したメッセージの入れ物
+/// </summary>
+public class 判定基準SaveCommandMessages : MessageSetter {
+    public 判定基準SaveCommandMessages(IEnumerable<string> path, MessageContainer context) : base(path, context) {
+        this.判定基準番号 = new MessageSetter([.. path, "判定基準番号"], context);
+        this.基準値 = new MessageSetter([.. path, "基準値"], context);
+        this.判定根拠 = new MessageSetterList<判定根拠SaveCommandMessages>([.. path, "判定根拠"], rowIndex => {
+            return new 判定根拠SaveCommandMessages([.. path, "判定根拠", rowIndex.ToString()], context);
+        }, context);
+    }
+
+    /// <summary>判定基準番号に対して発生したメッセージの入れ物</summary>
+    public IMessageSetter 判定基準番号 { get; }
+    /// <summary>基準値に対して発生したメッセージの入れ物</summary>
+    public IMessageSetter 基準値 { get; }
+    /// <summary>判定根拠に対して発生したメッセージの入れ物</summary>
+    public IMessageSetterList<判定根拠SaveCommandMessages> 判定根拠 { get; }
+}
+/// <summary>
+/// 判定根拠 のデータ構造と対応したメッセージの入れ物
+/// </summary>
+public class 判定根拠SaveCommandMessages : MessageSetter {
+    public 判定根拠SaveCommandMessages(IEnumerable<string> path, MessageContainer context) : base(path, context) {
+        this.根拠番号 = new MessageSetter([.. path, "根拠番号"], context);
+        this.根拠文書 = new MessageSetter([.. path, "根拠文書"], context);
+        this.確認者 = new MessageSetter([.. path, "確認者"], context);
+    }
+
+    /// <summary>根拠番号に対して発生したメッセージの入れ物</summary>
+    public IMessageSetter 根拠番号 { get; }
+    /// <summary>根拠文書に対して発生したメッセージの入れ物</summary>
+    public IMessageSetter 根拠文書 { get; }
+    /// <summary>確認者に対して発生したメッセージの入れ物</summary>
+    public IMessageSetter 確認者 { get; }
 }
 /// <summary>
 /// 作業体制 のデータ構造と対応したメッセージの入れ物

@@ -25,19 +25,10 @@ namespace Nijo.DataStructures.IsQueryable {
             var fullpathNullable = ctx.SearchCondition.GetJoinedPathFromInstance(E_CsTs.CSharp, "?.");
             var fullpathNotNull = ctx.SearchCondition.GetJoinedPathFromInstance(E_CsTs.CSharp, ".");
 
-            var queryFullPath = ctx.Query.GetFlattenArrayPath(E_CsTs.CSharp, out var isMany);
-            var queryOwnerFullPath = queryFullPath.SkipLast(1);
-
-            var manyTarget = $"y.{ctx.Query.Metadata.GetPropertyName(E_CsTs.CSharp)}";
-            var singleTarget = $"x.{queryFullPath.Join(".")}";
-
             var toOperator = includeWholeMinuteOfTo ? "<" : "<=";
-            var manyFromToCondition = RenderComparison(manyTarget, ">=", "from") + " && " + RenderComparison(manyTarget, toOperator, "to");
-            var singleFromToCondition = RenderComparison(singleTarget, ">=", "from") + " && " + RenderComparison(singleTarget, toOperator, "to");
-            var manyFromCondition = RenderComparison(manyTarget, ">=", "from");
-            var singleFromCondition = RenderComparison(singleTarget, ">=", "from");
-            var manyToCondition = RenderComparison(manyTarget, toOperator, "to");
-            var singleToCondition = RenderComparison(singleTarget, toOperator, "to");
+            var fromToCondition = ctx.RenderQueryCondition(target => RenderComparison(target, ">=", "from") + " && " + RenderComparison(target, toOperator, "to"));
+            var fromCondition = ctx.RenderQueryCondition(target => RenderComparison(target, ">=", "from"));
+            var toCondition = ctx.RenderQueryCondition(target => RenderComparison(target, toOperator, "to"));
             var toDeclaration = includeWholeMinuteOfTo
                 ? $$"""
                     // 指定した分の終わりまで含めるよう、次の分の始まり「未満」で比べる
@@ -50,25 +41,13 @@ namespace Nijo.DataStructures.IsQueryable {
                 if ({{fullpathNullable}}?.From != null && {{fullpathNullable}}?.To != null) {
                     var from = {{cast}}{{fullpathNotNull}}!.From;
                     {{WithIndent(toDeclaration)}}
-                {{If(isMany, () => $$"""
-                    {{query}} = {{query}}.Where(x => x.{{queryOwnerFullPath.Join(".")}}.Any(y => {{manyFromToCondition}}));
-                """).Else(() => $$"""
-                    {{query}} = {{query}}.Where(x => {{singleFromToCondition}});
-                """)}}
+                    {{query}} = {{query}}.Where(x => {{fromToCondition}});
                 } else if ({{fullpathNullable}}?.From != null) {
                     var from = {{cast}}{{fullpathNotNull}}!.From;
-                {{If(isMany, () => $$"""
-                    {{query}} = {{query}}.Where(x => x.{{queryOwnerFullPath.Join(".")}}.Any(y => {{manyFromCondition}}));
-                """).Else(() => $$"""
-                    {{query}} = {{query}}.Where(x => {{singleFromCondition}});
-                """)}}
+                    {{query}} = {{query}}.Where(x => {{fromCondition}});
                 } else if ({{fullpathNullable}}?.To != null) {
                     {{WithIndent(toDeclaration)}}
-                {{If(isMany, () => $$"""
-                    {{query}} = {{query}}.Where(x => x.{{queryOwnerFullPath.Join(".")}}.Any(y => {{manyToCondition}}));
-                """).Else(() => $$"""
-                    {{query}} = {{query}}.Where(x => {{singleToCondition}});
-                """)}}
+                    {{query}} = {{query}}.Where(x => {{toCondition}});
                 }
                 """;
 

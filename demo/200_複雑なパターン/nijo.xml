@@ -140,8 +140,9 @@
         </在庫状況履歴>
       </在庫情報>
     </医療機器マスタ>
-    <!-- 子孫集約が多段に入れ子になったデータモデル。Children の中の Children の中の Children と、Children の中の Child の中の Children を持つ -->
+    <!-- 子孫集約が多段に入れ子になったデータモデル。Children を5段入れ子にした部分と、Children の中の Child の中の Children を持つ -->
     <保守計画
+      IsQueryable="True"
       IsStored="True"
       UseSoftDelete="True"
       LatinName="Maintenance Plan"
@@ -200,6 +201,39 @@
               MaxLength="100"
               Type="word"
               UniqueId="ec4534e6-5d7b-44b3-950f-82977739f09a" />
+            <判定基準
+              DbName="CRITERION"
+              Type="children"
+              UniqueId="9a75533d-ba93-4b04-8689-6f125b0710b2">
+              <判定基準番号
+                DbName="CRITERION_NO"
+                IsKey="True"
+                Type="int"
+                UniqueId="f1ce2bfd-6215-4993-ab60-acaea8cd19d7" />
+              <基準値
+                DbName="THRESHOLD"
+                Type="decimal"
+                UniqueId="57db68c4-9dd6-4301-99ad-5ca0826fc812" />
+              <判定根拠
+                DbName="CRITERION_BASIS"
+                Type="children"
+                UniqueId="99b22226-a7fa-49c4-ad97-3f80fe21ea24">
+                <根拠番号
+                  DbName="BASIS_NO"
+                  IsKey="True"
+                  Type="int"
+                  UniqueId="1ad82818-e257-4e1f-af8f-8e23d8891d8e" />
+                <根拠文書
+                  DbName="BASIS_DOCUMENT"
+                  MaxLength="100"
+                  Type="word"
+                  UniqueId="b0f5be6f-ec91-4d1a-a612-cbc62a232d88" />
+                <確認者
+                  DbName="CONFIRMED_BY"
+                  Type="ref-to:医療従事者マスタ"
+                  UniqueId="dc7104ed-ea13-4980-bc7a-99389f447fb5" />
+              </判定根拠>
+            </判定基準>
           </確認項目>
         </作業手順>
         <作業体制
@@ -1307,6 +1341,157 @@
           UniqueId="e84743ba-ac50-47ba-a8a4-64a27e06a346" />
       </次回措置>
     </措置結果>
+    <!-- Childrenへの参照をキーに含むデータモデルの連鎖をどこまで深くできるかを確かめる。機器点検報告、措置結果、措置評価、連鎖段5～7 の順に、前の段の Children への参照をキーに含む -->
+    <措置評価
+      DbName="ACTION_EVALUATION"
+      IsQueryable="True"
+      IsStored="True"
+      LatinName="Action Evaluation"
+      UniqueId="001416c6-9a49-4e11-9491-3f0cc8d5e5d4">
+      <評価対象資料
+        DbName="EVAL_DOCUMENT"
+        IsKey="True"
+        Type="ref-to:措置結果/添付資料"
+        UniqueId="09303ac3-294e-4c35-8cd8-4893b795a0f3" />
+      <評価日
+        DbName="EVAL_DATE"
+        Type="date"
+        UniqueId="eb151018-2f86-4e07-82ed-5ec64b500563" />
+      <評価者
+        DbName="EVAL_STAFF_ID"
+        Type="ref-to:医療従事者マスタ"
+        UniqueId="147836fc-77bc-4e5e-a699-835a8c6b0cd3" />
+      <評価明細
+        DbName="EVAL_DETAILS"
+        Type="children"
+        UniqueId="7cc69e5d-7dfa-440b-91d9-d452aa31e6e9">
+        <明細番号
+          DbName="DETAIL_NO"
+          IsKey="True"
+          Type="int"
+          UniqueId="673cde4e-7b50-4cb8-9a50-9eacf3d132e2" />
+        <参照履歴
+          DbName="REF_HISTORY"
+          Type="ref-to:医療機器マスタ/在庫情報/在庫状況履歴"
+          UniqueId="e9196e48-4006-47c2-afb2-5281f9a01777" />
+        <点数
+          DbName="SCORE"
+          Type="int"
+          UniqueId="07e6c110-9287-4c45-8171-5457695c2816" />
+      </評価明細>
+    </措置評価>
+    <連鎖段5
+      DbName="CHAIN_5"
+      IsQueryable="True"
+      IsStored="True"
+      LatinName="Chain Level 5"
+      UniqueId="520109b4-0e05-4b98-9905-e8b5ff7aa6d4">
+      <前段明細
+        DbName="PREV_DETAIL"
+        IsKey="True"
+        Type="ref-to:措置評価/評価明細"
+        UniqueId="59b6451e-3959-4781-a51f-dbd225406851" />
+      <備考
+        DbName="NOTE"
+        MaxLength="100"
+        Type="word"
+        UniqueId="26df830e-0889-44d9-92e9-23f8645f61bf" />
+      <段5明細
+        DbName="CHAIN_5_DETAILS"
+        Type="children"
+        UniqueId="d2e3961a-778c-446f-b545-94d0e6f43e5a">
+        <明細番号
+          DbName="DETAIL_NO"
+          IsKey="True"
+          Type="int"
+          UniqueId="102214cc-0e01-4efa-9b82-5f511d50a182" />
+        <担当者
+          DbName="STAFF_ID"
+          Type="ref-to:医療従事者マスタ"
+          UniqueId="afbafc35-1a30-43aa-83eb-f460a849515d" />
+      </段5明細>
+    </連鎖段5>
+    <連鎖段6
+      DbName="CHAIN_6"
+      IsQueryable="True"
+      IsStored="True"
+      LatinName="Chain Level 6"
+      UniqueId="637769c6-616b-46b0-b438-be0e76967389">
+      <前段明細
+        DbName="PREV_DETAIL"
+        IsKey="True"
+        Type="ref-to:連鎖段5/段5明細"
+        UniqueId="da252c9f-4d3b-4f26-8c87-b112fd987bc6" />
+      <備考
+        DbName="NOTE"
+        MaxLength="100"
+        Type="word"
+        UniqueId="1801e6a3-65b0-4550-a3f6-97e0937cc058" />
+      <段6明細
+        DbName="CHAIN_6_DETAILS"
+        Type="children"
+        UniqueId="6e9e6596-4280-4032-b877-0a9ff0058779">
+        <明細番号
+          DbName="DETAIL_NO"
+          IsKey="True"
+          Type="int"
+          UniqueId="f5812d65-0559-4e41-a75f-c3bc14e1d4d9" />
+        <担当者
+          DbName="STAFF_ID"
+          Type="ref-to:医療従事者マスタ"
+          UniqueId="d9221c93-b51b-47b8-aba6-c50410fa5415" />
+      </段6明細>
+    </連鎖段6>
+    <!--
+      連鎖の最後の段。ここが実行できる限界。
+      連鎖段7 に Children を1つでも足すと（キーしか持たない Children でも）、連鎖段7 の検索が
+      SQLite の「1つの SELECT で結合できるテーブルは64個まで」という上限を超えて失敗する（EF Core 10.0.12 で確認）。
+      SQLite の上限は変えられないが、SELECT 1つに入るテーブルの数は EF Core が組み立てる SQL で決まるため、EF Core の版によっては通るようになりうる。
+    -->
+    <連鎖段7
+      DbName="CHAIN_7"
+      IsQueryable="True"
+      IsStored="True"
+      LatinName="Chain Level 7"
+      UniqueId="1d68a80d-752e-4eae-bcdf-d11903395c9d">
+      <前段明細
+        DbName="PREV_DETAIL"
+        IsKey="True"
+        Type="ref-to:連鎖段6/段6明細"
+        UniqueId="10c3ffb9-3326-4ee6-a59f-62685c94c4c2" />
+      <備考
+        DbName="NOTE"
+        MaxLength="100"
+        Type="word"
+        UniqueId="67480baf-beea-43f6-bf7d-21c7b3fb2c19" />
+    </連鎖段7>
+    <!-- 5段入れ子になった Children の末端への参照をキーに含むデータモデル -->
+    <判定根拠参照
+      DbName="CRITERION_BASIS_REFERENCE"
+      IsQueryable="True"
+      IsStored="True"
+      LatinName="Criterion Basis Reference"
+      UniqueId="a84ddc7d-654d-44ac-880e-9ca042f0c261">
+      <参照先根拠
+        DbName="BASIS"
+        IsKey="True"
+        Type="ref-to:保守計画/作業工程/作業手順/確認項目/判定基準/判定根拠"
+        UniqueId="33203353-84bb-46f5-91cb-abb301901c24" />
+      <参照明細
+        DbName="REFERENCE_DETAILS"
+        Type="children"
+        UniqueId="6617bcce-f740-44f4-bd4b-2f0fe7a8ca7e">
+        <明細番号
+          DbName="DETAIL_NO"
+          IsKey="True"
+          Type="int"
+          UniqueId="c0cfe190-60b7-46e7-83d3-4146e762bf80" />
+        <関連措置評価
+          DbName="EVALUATION"
+          Type="ref-to:措置評価/評価明細"
+          UniqueId="902dd311-650f-482e-99c8-7242db2a0ef0" />
+      </参照明細>
+    </判定根拠参照>
     <!-- ログインユーザー情報の構造体定義 -->
     <ログインユーザー情報
       LatinName="Login User Information"

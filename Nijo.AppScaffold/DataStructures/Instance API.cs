@@ -400,69 +400,12 @@ public static partial class CodeGeneratingHelperExtensions {
     /// <summary>
     /// 大元の変数より後ろのパスをフラットな配列にして返す。
     /// C#はLinqの Select, SelectMany を使う。TypeScriptはmap, flatMapを使う。
-    ///
-    /// <code>
-    /// // C#の場合の戻り値の例のイメージ
-    /// .Child1.Child2.Children3.Select(x => x.Child4).SelectMany(x => x.Children5)
-    ///
-    /// // TypeScriptの場合の戻り値の例のイメージ
-    /// .Child1.Child2.Children3.map(x => x.Child4).flatMap(x => x.Children5)
-    /// </code>
-    /// </summary>
-    /// <param name="csts">C# or TypeScript</param>
-    /// <param name="isMany">大元の変数との多重度。パスの途中にChildrenが含まれていたか否か。</param>
-    public static string[] GetFlattenArrayPath(this IInstanceProperty property, E_CsTs csts, out bool isMany) {
-        var path = new List<string>();
-        isMany = false;
-
-        // パスを構築
-        foreach (var prop in property.GetPathFromInstance()) {
-
-            // 配列の場合は多重度を考慮
-            if (prop.Metadata is IInstanceStructurePropertyMetadata structMeta && structMeta.IsArray) {
-
-                if (isMany) {
-                    path.Add(csts == E_CsTs.CSharp
-                        ? $"SelectMany(x => x.{prop.Metadata.GetPropertyName(csts)})"
-                        : $"flatMap(x => x.{prop.Metadata.GetPropertyName(csts)})");
-                } else {
-                    path.Add(prop.Metadata.GetPropertyName(csts));
-                }
-
-                isMany = true;
-
-            } else if (isMany) {
-                // 単一のプロパティかつここまでに配列が登場している場合
-                path.Add(csts == E_CsTs.CSharp
-                    ? $"Select(x => x.{prop.Metadata.GetPropertyName(csts)})"
-                    : $"map(x => x.{prop.Metadata.GetPropertyName(csts)})");
-
-            } else {
-                // 単一のプロパティかつここまでに配列が登場していない場合
-                path.Add(prop.Metadata.GetPropertyName(csts));
-            }
-        }
-
-        return path.ToArray();
-    }
-    /// <inheritdoc cref="GetFlattenArrayPath(IInstanceProperty, E_CsTs, out bool)"/>
-    public static string[] GetFlattenArrayPath(this IInstancePropertyOwner owner, E_CsTs csts, out bool isMany) {
-        if (owner is IInstanceProperty prop) {
-            return prop.GetFlattenArrayPath(csts, out isMany);
-        } else {
-            // ownerがVariableの場合
-            isMany = false;
-            return [];
-        }
-    }
-
-    /// <summary>
-    /// 大元の変数より後ろのパスをフラットな配列にして返す。
-    /// <see cref="InstancePropertyPath"/> を使う軽量列挙向けのオーバーロード。
     /// メモリ上のオブジェクトの走査に使う想定で、配列の要素から辿った単一のプロパティが null の場合、その先の要素は結果に含まれない。
     /// null 条件演算子を含みうるため、式ツリーの中では使えない。
     /// 末尾が単一のプロパティの場合、結果の配列に null が含まれうる。
     /// </summary>
+    /// <param name="csts">C# or TypeScript</param>
+    /// <param name="isMany">大元の変数との多重度。パスの途中にChildrenが含まれていたか否か。</param>
     public static string[] GetFlattenArrayPath(this InstancePropertyPath path, E_CsTs csts, out bool isMany) {
         var flattened = new List<string>();
         isMany = false;

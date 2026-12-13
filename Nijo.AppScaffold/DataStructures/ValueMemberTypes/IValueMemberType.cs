@@ -122,6 +122,38 @@ namespace Nijo.DataStructures.ValueMemberTypes {
         public required InstanceValueProperty SearchCondition { get; init; }
         /// <inheritdoc cref="CodeGenerating.CodeRenderingContext"/>
         public required CodeRenderingContext CodeRenderingContext { get; init; }
+
+        /// <summary>
+        /// 検索結果の値についての条件式を、<c>x =&gt;</c> に続くラムダ式の本体としてレンダリングする。
+        /// 値が子配列の中にあるときは、子配列の段ごとに Any を入れ子にして、いずれかの要素が条件を満たすかを判定する。
+        /// </summary>
+        /// <remarks>
+        /// SelectMany で平坦化してから Any をとる書き方は、子配列が3段入れ子になると EF Core が SQL に変換できない（EF Core 10.0.12 で確認）。
+        /// Any の入れ子なら、段の数によらず EXISTS の入れ子に変換される。
+        /// </remarks>
+        /// <param name="renderCondition">検索結果の値を参照する式（例: <c>x.金額</c>、<c>y.数量</c>）を受け取り、条件式を返す関数</param>
+        public string RenderQueryCondition(Func<string, string> renderCondition) {
+            var opening = new StringBuilder();
+            var closing = new StringBuilder();
+            var variable = "x";
+            var members = new List<string>();
+            var depth = 0;
+
+            foreach (var prop in Query.GetPathFromInstance()) {
+                members.Add(prop.Metadata.GetPropertyName(E_CsTs.CSharp));
+
+                if (prop.Metadata is IInstanceStructurePropertyMetadata { IsArray: true }) {
+                    depth++;
+                    var element = depth == 1 ? "y" : $"y{depth}";
+                    opening.Append($"{variable}.{string.Join(".", members)}.Any({element} => ");
+                    closing.Append(')');
+                    variable = element;
+                    members.Clear();
+                }
+            }
+
+            return $"{opening}{renderCondition($"{variable}.{string.Join(".", members)}")}{closing}";
+        }
     }
 }
 

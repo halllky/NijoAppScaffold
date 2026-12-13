@@ -49,20 +49,13 @@ namespace Nijo.DataStructures.ValueMemberTypes {
                 var fullpathNullable = ctx.SearchCondition.GetJoinedPathFromInstance(E_CsTs.CSharp, "?.");
                 var fullpathNotNull = ctx.SearchCondition.GetJoinedPathFromInstance(E_CsTs.CSharp, ".");
 
-                var queryFullPath = ctx.Query.GetFlattenArrayPath(E_CsTs.CSharp, out var isMany);
-                var queryOwnerFullPath = queryFullPath.SkipLast(1);
-
                 return $$"""
                     if ({{fullpathNullable}}?.{{StaticEnumSearchCondition.ANY_CHECKED}}() == true) {
                         var array = new List<{{CsPrimitiveTypeName}}>();
                     {{_staticEnum.GetValues().Select(v => v.PhysicalName).SelectTextTemplate(physicalName => $$"""
                         if ({{fullpathNotNull}}!.{{physicalName}}) array.Add({{CsPrimitiveTypeName}}.{{physicalName}});
                     """)}}
-                    {{If(isMany, () => $$"""
-                        {{query}} = {{query}}.Where(x => x.{{queryOwnerFullPath.Join("!.")}}.Any(y => y.{{ctx.Query.Metadata.GetPropertyName(E_CsTs.CSharp)}} != null && array.Contains(y.{{ctx.Query.Metadata.GetPropertyName(E_CsTs.CSharp)}}.Value)));
-                    """).Else(() => $$"""
-                        {{query}} = {{query}}.Where(x => x.{{queryFullPath.Join("!.")}} != null && array.Contains(x.{{queryFullPath.Join("!.")}}.Value));
-                    """)}}
+                        {{query}} = {{query}}.Where(x => {{ctx.RenderQueryCondition(target => $"{target} != null && array.Contains({target}.Value)")}});
                     }
                     """;
             }
