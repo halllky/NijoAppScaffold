@@ -218,7 +218,7 @@ internal class DeepEqualFunction {
 
             // ルート, Child
             if (disp.Aggregate is RootAggregate
-             || disp is EditDto.EditablePresentationObjectChildDescendant) {
+             || disp is EditDto.EditDtoChildMember) {
                 var leftObj = disp.Aggregate is RootAggregate
                     ? leftName
                     : leftMembers[disp.Aggregate.ToMappingKey()].GetJoinedPathFromRoot(leftName, E_CsTs.TypeScript, ".");
@@ -242,7 +242,7 @@ internal class DeepEqualFunction {
             }
 
             // Children
-            else if (disp is EditDto.EditablePresentationObjectChildrenDescendant children) {
+            else if (disp is EditDto.EditDtoChildrenMember children) {
                 var leftArr = leftMembers[children.ChildrenAggregate.ToMappingKey()].GetJoinedPathFromRoot(leftName, E_CsTs.TypeScript, "?.");
                 var rightArr = rightMembers[children.ChildrenAggregate.ToMappingKey()].GetJoinedPathFromRoot(rightName, E_CsTs.TypeScript, "?.");
                 var numX = varNameCounter++;
@@ -294,7 +294,7 @@ internal class DeepEqualFunction {
                     }
                     """;
             } else {
-                throw new Exception($"Unknown EditablePresentationObject type: {disp.GetType()}");
+                throw new Exception($"Unknown EditDto type: {disp.GetType()}");
             }
         }
 
@@ -366,7 +366,7 @@ internal class DeepEqualFunction {
                     //   仕様の複雑化を招くのを避けた。
                     // * ただ「RefToされる Query / Structure はキー必須」を nijo.xml 定義時のバリデーションに含めれば
                     //   利用者がそれほど迷うこともないか？
-                    // var isRefEntry = structureMember is EditablePresentationObject.EditablePresentationObjectRefMember;
+                    // var isRefEntry = structureMember is EditDto.EditDtoRefMember;
 
                     foreach (var member2 in structureMember.GetMembers()) {
                         foreach (var sourceCode in RenderMember(member2, onlyKey /*|| isRefEntry */)) {

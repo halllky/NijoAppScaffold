@@ -19,7 +19,7 @@ namespace Nijo.DataStructures.IsQueryable;
 /// DTOの子孫が Parent を持つのと同じ理由で、編集用DTOにも Parent を持たせる。
 /// </para>
 /// <para>
-/// ツリーの中に埋め込まれる子孫の編集用DTO（<see cref="EditDto.EditablePresentationObjectDescendant"/>）は
+/// ツリーの中に埋め込まれる子孫の編集用DTO（<see cref="EditDto.EditDtoDescendant"/>）は
 /// 親がすぐ外側にあるので Parent を持たない。そのため型を分ける。
 /// </para>
 /// <para>

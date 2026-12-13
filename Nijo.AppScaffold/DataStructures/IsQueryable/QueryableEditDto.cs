@@ -34,8 +34,8 @@ namespace Nijo.DataStructures.IsQueryable {
                 .EnumerateThisAndDescendants()
                 .Select<AggregateBase, EditDto>(agg => agg switch {
                     RootAggregate root => new QueryableEditDto(root),
-                    ChildAggregate child => new EditablePresentationObjectChildDescendant(child),
-                    ChildrenAggregate children => new EditablePresentationObjectChildrenDescendant(children),
+                    ChildAggregate child => new EditDtoChildMember(child),
+                    ChildrenAggregate children => new EditDtoChildrenMember(children),
                     _ => throw new InvalidOperationException(),
                 });
 
@@ -52,8 +52,8 @@ namespace Nijo.DataStructures.IsQueryable {
                 .EnumerateThisAndDescendants()
                 .Select<AggregateBase, EditDto>(agg => agg switch {
                     RootAggregate root => new QueryableEditDto(root),
-                    ChildAggregate child => new EditablePresentationObjectChildDescendant(child),
-                    ChildrenAggregate children => new EditablePresentationObjectChildrenDescendant(children),
+                    ChildAggregate child => new EditDtoChildMember(child),
+                    ChildrenAggregate children => new EditDtoChildrenMember(children),
                     _ => throw new InvalidOperationException(),
                 });
 

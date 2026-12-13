@@ -569,14 +569,14 @@ namespace Nijo.DataStructures.IsQueryable {
                     .ToDictionary(g => g.Key, g => g.OrderBy(x => x.GetPathFromInstance().Count()).First());
 
                 foreach (var member in left.GetValueMembers()) {
-                    if (member is EditDto.EditablePresentationObjectValueMember vm) {
+                    if (member is EditDto.EditDtoValueMember vm) {
                         var right = rightMembers[vm.Member.ToMappingKey()];
 
                         yield return $$"""
                             {{member.GetPropertyName(E_CsTs.CSharp)}} = {{vm.Member.Type.RenderCastToDomainType()}}{{right.GetJoinedPathFromInstance(E_CsTs.CSharp, "?.")}},
                             """;
 
-                    } else if (member is EditDto.EditablePresentationObjectRefMember refTo) {
+                    } else if (member is EditDto.EditDtoRefMember refTo) {
                         if (refTo.RefEntry is not QueryableDto.DtoBase dto) {
                             throw new InvalidOperationException("この分岐にくることは無い");
                         }
@@ -628,7 +628,7 @@ namespace Nijo.DataStructures.IsQueryable {
                 }
             }
 
-            static string RenderDescendantMember(EditDto.EditablePresentationObjectDescendant editDto, IInstancePropertyOwner rightInstance) {
+            static string RenderDescendantMember(EditDto.EditDtoDescendant editDto, IInstancePropertyOwner rightInstance) {
                 if (editDto.Aggregate is ChildAggregate child) {
 
                     var existsInDb = rightInstance.GetName(E_CsTs.CSharp) + "." + SearchResult.GetExistsInDbFlagName(child);

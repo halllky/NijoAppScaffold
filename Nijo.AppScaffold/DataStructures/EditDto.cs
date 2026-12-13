@@ -64,13 +64,13 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
     /// <summary>
     /// 子要素を列挙する。
     /// </summary>
-    internal IEnumerable<EditablePresentationObjectDescendant> GetChildMembers() {
+    internal IEnumerable<EditDtoDescendant> GetChildMembers() {
         foreach (var member in Aggregate.GetMembers()) {
             if (member is ChildAggregate child) {
-                yield return new EditablePresentationObjectChildDescendant(child);
+                yield return new EditDtoChildMember(child);
 
             } else if (member is ChildrenAggregate children) {
-                yield return new EditablePresentationObjectChildrenDescendant(children);
+                yield return new EditDtoChildrenMember(children);
 
             }
         }
@@ -89,13 +89,13 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
         }
     }
 
-    internal IEnumerable<IEditablePresentationObjectValueOrRefMember> GetValueMembers() {
+    internal IEnumerable<IEditDtoValueOrRefMember> GetValueMembers() {
         foreach (var member in Aggregate.GetMembers()) {
             if (member is ValueMember vm && !vm.OnlySearchCondition) {
-                yield return new EditablePresentationObjectValueMember(vm);
+                yield return new EditDtoValueMember(vm);
 
             } else if (member is RefToMember refTo) {
-                yield return new EditablePresentationObjectRefMember(refTo);
+                yield return new EditDtoRefMember(refTo);
 
             }
         }
@@ -183,7 +183,7 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
     /// <summary>
     /// ValueMember or RefTo
     /// </summary>
-    internal interface IEditablePresentationObjectValueOrRefMember : IInstancePropertyMetadata {
+    internal interface IEditDtoValueOrRefMember : IInstancePropertyMetadata {
         string RenderCsDeclaration(CodeRenderingContext ctx);
         string RenderTsDeclaration();
 
@@ -192,8 +192,8 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
     /// <summary>
     /// ValueMember
     /// </summary>
-    internal class EditablePresentationObjectValueMember : IEditablePresentationObjectValueOrRefMember, IInstanceValuePropertyMetadata {
-        internal EditablePresentationObjectValueMember(ValueMember vm) {
+    internal class EditDtoValueMember : IEditDtoValueOrRefMember, IInstanceValuePropertyMetadata {
+        internal EditDtoValueMember(ValueMember vm) {
             Member = vm;
         }
         internal ValueMember Member { get; }
@@ -230,8 +230,8 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
     /// <summary>
     /// RefTo
     /// </summary>
-    internal class EditablePresentationObjectRefMember : IEditablePresentationObjectValueOrRefMember, IInstanceStructurePropertyMetadata {
-        internal EditablePresentationObjectRefMember(RefToMember refTo) {
+    internal class EditDtoRefMember : IEditDtoValueOrRefMember, IInstanceStructurePropertyMetadata {
+        internal EditDtoRefMember(RefToMember refTo) {
             Member = refTo;
             RefEntry = GetRefEntry(refTo);
         }
@@ -295,8 +295,8 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
         var tree = new List<EditDto>();
         tree.Add(root);
         tree.AddRange(root.Aggregate.EnumerateDescendants().Select<AggregateBase, EditDto>(agg => agg switch {
-            ChildAggregate child => new EditablePresentationObjectChildDescendant(child),
-            ChildrenAggregate children => new EditablePresentationObjectChildrenDescendant(children),
+            ChildAggregate child => new EditDtoChildMember(child),
+            ChildrenAggregate children => new EditDtoChildrenMember(children),
             _ => throw new InvalidOperationException(),
         }));
 
@@ -350,8 +350,8 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
 
 
     #region Child, Children
-    internal abstract class EditablePresentationObjectDescendant : EditDto {
-        internal EditablePresentationObjectDescendant(AggregateBase aggregate) : base(aggregate) { }
+    internal abstract class EditDtoDescendant : EditDto {
+        internal EditDtoDescendant(AggregateBase aggregate) : base(aggregate) { }
 
         internal string PhysicalName => Aggregate.PhysicalName;
         internal string DisplayName => Aggregate.DisplayName;
@@ -364,8 +364,8 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
         internal abstract string RenderNewObjectCreation();
     }
 
-    internal class EditablePresentationObjectChildDescendant : EditablePresentationObjectDescendant, IInstanceStructurePropertyMetadata {
-        internal EditablePresentationObjectChildDescendant(ChildAggregate child) : base(child) {
+    internal class EditDtoChildMember : EditDtoDescendant, IInstanceStructurePropertyMetadata {
+        internal EditDtoChildMember(ChildAggregate child) : base(child) {
             _child = child;
         }
         private readonly ChildAggregate _child;
@@ -383,8 +383,8 @@ internal abstract class EditDto : IInstancePropertyOwnerMetadata, ICreatablePres
         string IInstanceStructurePropertyMetadata.GetTypeName(E_CsTs csts) => csts == E_CsTs.CSharp ? CsClassName : TsTypeName;
     }
 
-    internal class EditablePresentationObjectChildrenDescendant : EditablePresentationObjectDescendant, IInstanceStructurePropertyMetadata {
-        internal EditablePresentationObjectChildrenDescendant(ChildrenAggregate children) : base(children) {
+    internal class EditDtoChildrenMember : EditDtoDescendant, IInstanceStructurePropertyMetadata {
+        internal EditDtoChildrenMember(ChildrenAggregate children) : base(children) {
             ChildrenAggregate = children;
         }
 
