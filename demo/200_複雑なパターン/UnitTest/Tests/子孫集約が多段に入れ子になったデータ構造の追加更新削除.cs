@@ -5,7 +5,7 @@ namespace MyApp.UnitTest;
 partial class DB接続あり_更新あり {
 
     /// <summary>
-    /// Children の中の Child の中の Children のように、子孫集約が多段に入れ子になったデータモデルで、
+    /// Children の中の Child の中の Children のように、子孫集約が多段に入れ子になったデータ構造で、
     /// 途中の Child が存在しない行が混在していても新規登録・更新・論理削除が正常に動作するかを確認する。
     /// </summary>
     [Test]
