@@ -8,7 +8,7 @@
 
 ## 使いどころ
 
-MapToView を指定しない場合は `CreateQuerySource` メソッドで、永続化されるデータ構造から IQueryable を組み立てます。
+MapToView を指定しない場合は `CreateQuerySource` メソッドで、DBに保存するデータ構造から IQueryable を組み立てます。
 以下のケースでは DB View へのマッピングが有効です。
 
 - 複数テーブルを JOIN した集計結果（売上合計、在庫数など）が必要な場合

@@ -6,7 +6,7 @@ using Nijo.DataStructures.ValueMemberTypes;
 namespace Nijo.DataStructures.IsQueryable;
 
 /// <summary>
-/// 検索可能なデータ構造の文字列項目の検索方法を指定する属性
+/// 画面から検索するデータ構造の文字列項目の検索方法を指定する属性
 /// </summary>
 internal sealed class StringSearchBehaviorOption : NodeOption {
     internal const string ATTRIBUTE_NAME = "StringSearchBehavior";

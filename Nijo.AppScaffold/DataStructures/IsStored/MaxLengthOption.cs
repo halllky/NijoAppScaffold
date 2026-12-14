@@ -5,7 +5,7 @@ using System.Linq;
 namespace Nijo.DataStructures.IsStored;
 
 /// <summary>
-/// 永続化されるデータ構造の文字列項目の最大長を指定する属性
+/// DBに保存するデータ構造の文字列項目の最大長を指定する属性
 /// </summary>
 internal sealed class MaxLengthOption : NodeOption {
     internal const string ATTRIBUTE_NAME = "MaxLength";

@@ -71,7 +71,7 @@ namespace Nijo.DataStructures.ValueMemberTypes {
         void RenderStaticSources(CodeRenderingContext ctx);
 
         /// <summary>
-        /// 検索可能なデータ構造での検索時の振る舞い。
+        /// 画面から検索するデータ構造での検索時の振る舞い。
         /// パスワードなど検索条件に指定することができない型の場合はこれがnullになる。
         /// </summary>
         ValueMemberSearchBehavior? SearchBehavior { get; }
@@ -86,7 +86,7 @@ namespace Nijo.DataStructures.ValueMemberTypes {
 
 
     /// <summary>
-    /// 検索可能なデータ構造で検索条件に指定することが可能な <see cref="IValueMemberType"/> について、検索の振る舞い。
+    /// 画面から検索するデータ構造で検索条件に指定することが可能な <see cref="IValueMemberType"/> について、検索の振る舞い。
     /// </summary>
     public class ValueMemberSearchBehavior {
         /// <summary>
@@ -109,7 +109,7 @@ namespace Nijo.DataStructures.ValueMemberTypes {
     }
 
     /// <summary>
-    /// 検索可能なデータ構造の検索条件による絞り込み処理のレンダリングに渡されるコンテキスト情報
+    /// 画面から検索するデータ構造の検索条件による絞り込み処理のレンダリングに渡されるコンテキスト情報
     /// </summary>
     public class FilterStatementRenderingContext {
         /// <summary>

@@ -11,7 +11,7 @@ namespace Nijo.CodeGenerating;
 /// </summary>
 public class CodeRenderingOptions {
     /// <summary>
-    /// 検索可能なデータ構造の検索処理など、必ず実装しなければならないメソッドは通常abstractでレンダリングされるが、
+    /// 画面から検索するデータ構造の検索処理など、必ず実装しなければならないメソッドは通常abstractでレンダリングされるが、
     /// コンパイルエラーの確認などのためにあえてvirtualでレンダリングするなど、未実装を許す設定。
     /// </summary>
     public required bool AllowNotImplemented { get; init; }

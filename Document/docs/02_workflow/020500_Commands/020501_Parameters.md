@@ -16,14 +16,14 @@
 | 指定なし                                     | なし                    | 引数・戻り値が不要な処理                               |
 | `{構造体名}:EditDto`                         | `{Name}EditDto`         | 画面のフォームから呼ぶ処理の入力、画面に返すデータ     |
 | `{構造体名}:Dto`                             | `{Name}Dto`             | 外部システムやバッチから呼ぶ処理の入出力               |
-| `{検索可能なデータ構造名}:EditDto`           | `{Name}EditDto`         | 検索結果を画面で編集する処理                           |
-| `{検索可能なデータ構造名}:Dto`               | `{Name}Dto`             | 検索結果と同じ形のデータを、編集用の状態なしで受け渡す処理 |
-| `{検索可能なデータ構造名}:SearchCondition`   | `{Name}SearchCondition` | 検索条件を引数にする処理                               |
+| `{画面から検索するデータ構造名}:EditDto`           | `{Name}EditDto`         | 検索結果を画面で編集する処理                           |
+| `{画面から検索するデータ構造名}:Dto`               | `{Name}Dto`             | 検索結果と同じ形のデータを、編集用の状態なしで受け渡す処理 |
+| `{画面から検索するデータ構造名}:SearchCondition`   | `{Name}SearchCondition` | 検索条件を引数にする処理                               |
 
 IsStored だけが指定されたデータ構造は、画面向けのオブジェクトを持たないので指定できません。
 
 :::note 種類を省略できない理由
-構造体にも検索可能なデータ構造にも、DTO（`Dto`）と編集用DTO（`EditDto`）の両方があります。
+構造体にも画面から検索するデータ構造にも、DTO（`Dto`）と編集用DTO（`EditDto`）の両方があります。
 省略したときにどちらかを推論する仕組みは、スキーマを GUI から編集する限り書く手間をほとんど減らさず、
 「何も書かないと何になるか」という暗黙の決まりを覚えることになるため、常に明示する仕様にしています。
 詳細は [DTO と編集用DTO](../020300_DataStructures/020340_DtoAndEditDto.md) を参照してください。
@@ -57,7 +57,7 @@ protected abstract Task OnExecute受注登録Async(
     TOperationContext context);
 ```
 
-### パターン2: 検索可能なデータ構造の SearchCondition を引数にする
+### パターン2: 画面から検索するデータ構造の SearchCondition を引数にする
 
 ```xml
 <受注一括処理 DisplayName="受注一括処理"
@@ -72,7 +72,7 @@ protected abstract Task OnExecute受注一括処理Async(
     TOperationContext context);
 ```
 
-### パターン3: 検索可能なデータ構造の編集用DTOを戻り値にする
+### パターン3: 画面から検索するデータ構造の編集用DTOを戻り値にする
 
 ```xml
 <受注詳細取得 DisplayName="受注詳細取得"

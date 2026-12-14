@@ -32,7 +32,7 @@ internal class ByteArrayMember : IValueMemberType {
     }
 
     void IValueMemberType.Validate(XElement element, SchemaParseContext context, Action<XElement, string> addError) {
-        // バイト配列を画面や帳票で用いることはできないため、永続化されるが検索されないデータ構造にしか定義できない
+        // バイト配列を画面や帳票で用いることはできないため、DBに保存し、画面から検索しないデータ構造にしか定義できない
         if (!element.IsStored()) {
             addError(element, $"バイト配列を画面や帳票で用いることはできないため、{SchemaTypeName}は{IsStoredOption.ATTRIBUTE_NAME}属性が指定されたデータ構造にしか定義できません。");
 

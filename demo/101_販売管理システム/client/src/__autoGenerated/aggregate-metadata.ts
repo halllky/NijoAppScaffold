@@ -21,9 +21,9 @@ export namespace AggregateMetadata {
   /** ルート集約のメタデータ */
   export type Root = NodeOptions & {
     kind: 'root'
-    /** 永続化されるデータ構造かどうか */
+    /** DBに保存するデータ構造かどうか */
     isStored: boolean
-    /** 検索可能なデータ構造かどうか */
+    /** 画面から検索するデータ構造かどうか */
     isQueryable: boolean
     /** XMLスキーマ上でこの要素を示す一意なID */
     uniqueId: string

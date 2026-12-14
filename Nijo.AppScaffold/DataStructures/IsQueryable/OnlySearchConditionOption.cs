@@ -6,7 +6,7 @@ using System.Linq;
 namespace Nijo.DataStructures.IsQueryable;
 
 /// <summary>
-/// 検索可能なデータ構造の値メンバーを、検索条件にのみ生成することを表す属性
+/// 画面から検索するデータ構造の値メンバーを、検索条件にのみ生成することを表す属性
 /// </summary>
 internal sealed class OnlySearchConditionOption : NodeOption {
     internal const string ATTRIBUTE_NAME = "OnlySearchCondition";

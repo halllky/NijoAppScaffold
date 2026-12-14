@@ -34,7 +34,7 @@
 
 ## XML での有効化方法
 
-永続化されるデータ構造のルート集約に `UseSoftDelete="true"` を追加します。
+DBに保存するデータ構造のルート集約に `UseSoftDelete="true"` を追加します。
 
 ```xml
 <!-- UseSoftDelete を付与するだけで論理削除に切り替わる -->

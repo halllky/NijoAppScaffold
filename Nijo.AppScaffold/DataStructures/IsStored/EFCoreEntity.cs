@@ -201,7 +201,7 @@ namespace Nijo.DataStructures.IsStored {
             if (IsDeletedTable) yield break;
 
             foreach (var refFrom in Aggregate.GetRefFroms()) {
-                // DBの実体をもたない検索可能なデータ構造やコマンドから参照された場合はナビゲーションプロパティを張らない
+                // DBの実体をもたない、画面から検索するデータ構造やコマンドから参照された場合はナビゲーションプロパティを張らない
                 var refFromRoot = refFrom.Owner.GetRoot();
                 var hasDbEntity = refFromRoot.IsStored || refFromRoot.IsView;
 

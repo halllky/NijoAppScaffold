@@ -87,9 +87,9 @@ internal class AggregateMetadata : ISharedSourceFile<CodeRenderingContext> {
                   /** ルート集約のメタデータ */
                   export type {{TYPE_ROOT}} = {{TYPE_NODE_OPTIONS}} & {
                     kind: '{{KIND_ROOT}}'
-                    /** 永続化されるデータ構造かどうか */
+                    /** DBに保存するデータ構造かどうか */
                     {{IsStoredOption.ATTRIBUTE_NAME.ToCamelCase()}}: boolean
-                    /** 検索可能なデータ構造かどうか */
+                    /** 画面から検索するデータ構造かどうか */
                     {{IsQueryableOption.ATTRIBUTE_NAME.ToCamelCase()}}: boolean
                     /** XMLスキーマ上でこの要素を示す一意なID */
                     uniqueId: string

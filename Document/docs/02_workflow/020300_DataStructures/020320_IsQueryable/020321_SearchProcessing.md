@@ -4,7 +4,7 @@
 
 # 一覧検索処理
 
-検索可能なデータ構造の中核となる検索処理の実装方法を説明します。
+画面から検索するデータ構造の中核となる検索処理の実装方法を説明します。
 `CreateQuerySource` でクエリの基盤を定義し、フレームワークが WHERE 句・ORDER BY 句・ページングを自動付加します。
 
 ## 処理の全体フロー
@@ -43,7 +43,7 @@ protected abstract IQueryable<OrderQuerySearchResult> CreateQuerySource(
     OrderQuerySearchCondition searchCondition, TOperationContext context);
 ```
 
-### 実装例：永続化されるデータ構造から射影する
+### 実装例：DBに保存するデータ構造から射影する
 
 ```csharp
 protected override IQueryable<OrderQuerySearchResult> CreateQuerySource(

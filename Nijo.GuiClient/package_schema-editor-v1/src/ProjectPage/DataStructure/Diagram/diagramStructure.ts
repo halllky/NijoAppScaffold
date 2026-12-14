@@ -227,7 +227,7 @@ function collectMentionEdges(comment: string | null | undefined, sourceId: strin
 
 /**
  * コマンドの引数・戻り値属性が指す要素を関連として収集する。
- * 属性値は「物理名」または「物理名:付加情報」（QueryModelを参照する場合の表示データ名など）の書式。
+ * 属性値は「物理名」または「物理名:付加情報」（画面から検索するデータ構造を参照する場合の表示データ名など）の書式。
  */
 function collectParamReturnEdges(
   owner: EditingRootAggregate | EditingMember,

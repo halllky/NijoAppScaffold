@@ -37,7 +37,7 @@ public partial class 通知一覧EditDto {
     public string? 通知ID { get; set; }
     public string? 本文 { get; set; }
     /// <summary>
-    /// データモデル「通知」のリンク先と同じ形式。
+    /// データ構造「通知」のリンク先と同じ形式。
     /// </summary>
     public string? リンク先 { get; set; }
     public DateTime? 既読日時 { get; set; }

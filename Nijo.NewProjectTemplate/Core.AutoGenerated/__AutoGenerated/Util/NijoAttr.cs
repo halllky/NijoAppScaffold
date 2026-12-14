@@ -85,7 +85,7 @@ public sealed class IsNotNullAttribute : System.Attribute {
 }
 
 /// <summary>
-/// 永続化する
+/// DBに保存する
 /// <para>
 /// この Attribute は自動生成後のアプリケーションの共通処理内部でリフレクションを使用して動的な処理を行う際に使われることを想定しています。
 /// 自動生成されたソースコード自体がこの Attribute を使用することはありません。
@@ -96,7 +96,7 @@ public sealed class IsStoredAttribute : System.Attribute {
 }
 
 /// <summary>
-/// 検索可能
+/// 画面から検索する
 /// <para>
 /// この Attribute は自動生成後のアプリケーションの共通処理内部でリフレクションを使用して動的な処理を行う際に使われることを想定しています。
 /// 自動生成されたソースコード自体がこの Attribute を使用することはありません。

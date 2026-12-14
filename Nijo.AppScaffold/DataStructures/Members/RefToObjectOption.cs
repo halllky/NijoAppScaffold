@@ -5,7 +5,7 @@ namespace Nijo.DataStructures.Members;
 
 /// <summary>
 /// 構造体から外部参照するときに、参照先から生成されるオブジェクトのうちどれをメンバーの型にするかを指定する属性。
-/// 参照先が構造体でも検索可能なデータ構造でも指定が必須（理由は <see cref="ObjectKind"/> を参照）。
+/// 参照先が構造体でも画面から検索するデータ構造でも指定が必須（理由は <see cref="ObjectKind"/> を参照）。
 /// </summary>
 internal sealed class RefToObjectOption : NodeOption {
     internal const string ATTRIBUTE_NAME = "RefToObject";

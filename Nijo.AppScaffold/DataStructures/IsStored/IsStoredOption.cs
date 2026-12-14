@@ -13,16 +13,16 @@ using Nijo.DataStructures.Aggregates;
 namespace Nijo.DataStructures.IsStored;
 
 /// <summary>
-/// データ構造がデータベースに永続化されることを表す属性
+/// データ構造をDBに保存することを表す属性
 /// </summary>
 internal sealed class IsStoredOption : FeatureOption {
     internal const string ATTRIBUTE_NAME = "IsStored";
 
     public override string AttributeName => ATTRIBUTE_NAME;
-    public override string DisplayName => "永続化する";
+    public override string DisplayName => "DBに保存する";
     public override E_NodeOptionType Type => E_NodeOptionType.Boolean;
     public override string HelpText => $$"""
-        このデータ構造がデータベースに永続化されることを表します。
+        このデータ構造をDBに保存することを表します。
         RDBMSのテーブル定義やEntity Framework Coreのエンティティ、新規登録・更新・削除に使うコマンドが生成されます。
         {{IsQueryableOption.ATTRIBUTE_NAME}} と同時に指定した場合、テーブルと全く同じ形の検索処理や編集用DTOも生成されます。
         これはきわめて単純なマスタデータなど、データベース上のデータ構造とそれを表示・編集する画面のデータ構造が完全一致する場合を想定しています。
@@ -47,7 +47,7 @@ internal sealed class IsStoredOption : FeatureOption {
     }
 
     /// <summary>
-    /// 永続化されるデータ構造からの外部参照の制約を検証します。
+    /// DBに保存するデータ構造からの外部参照の制約を検証します。
     /// </summary>
     private static void ValidateRefTo(XElement rootAggregateElement, SchemaParseContext context, SchemaValidationErrors errors) {
         var isQueryable = rootAggregateElement.IsQueryable();
@@ -56,13 +56,13 @@ internal sealed class IsStoredOption : FeatureOption {
             var refToIsQueryable = refToRoot.IsQueryable();
             var refToIsView = refToRoot.Attribute(MapToViewOption.ATTRIBUTE_NAME) != null;
 
-            // 永続化されるデータ構造からは、永続化されるデータ構造またはビューにマッピングされるデータ構造しか参照できない
+            // DBに保存するデータ構造からは、DBに保存するデータ構造またはビューにマッピングされるデータ構造しか参照できない
             if (!refToIsStored && !(refToIsQueryable && refToIsView)) {
                 errors.Add(refElement, $"{ATTRIBUTE_NAME}属性が指定されたデータ構造からは、{ATTRIBUTE_NAME}属性が指定されたデータ構造、またはビューにマッピングされるデータ構造しか参照できません。");
                 continue;
             }
 
-            // 検索可能かつ永続化されるデータ構造から、検索可能でない永続化されるデータ構造への参照を禁止。DTOなどが生成されないので
+            // DBに保存し、画面からも検索するデータ構造から、画面から検索しない、DBに保存するデータ構造への参照を禁止。DTOなどが生成されないので
             if (isQueryable && refToIsStored && !refToIsQueryable) {
                 errors.Add(refElement, $"{ATTRIBUTE_NAME}属性と{IsQueryableOption.ATTRIBUTE_NAME}属性が両方指定されたデータ構造からは、{ATTRIBUTE_NAME}属性のみが指定されたデータ構造を参照できません。");
             }

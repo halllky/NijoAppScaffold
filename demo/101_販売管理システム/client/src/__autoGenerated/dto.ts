@@ -26,7 +26,7 @@ export const create: { [K in ReferedQueryModelType]: (() => TypeMap[K]) } = {
   'ref-to:添付ファイルRef': 添付ファイルRef.createNewDto,
 }
 /**
- * 参照先のクエリモデルのメタデータ。
+ * 参照先の、画面から検索するデータ構造のメタデータ。
  * 子孫集約への参照は、メタデータの表のキーがルート集約から見たパスになっていて参照先から見たパスと一致しないため含まない。
  */
 export const metadata: { [K in ReferedQueryModelType]?: { dto: Util.AggregateMetadata.Table, searchCondition: Util.AggregateMetadata.Table } } = {

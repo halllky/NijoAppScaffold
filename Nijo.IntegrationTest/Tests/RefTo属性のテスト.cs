@@ -241,7 +241,7 @@ public class RefTo属性のテスト {
 
     [Test]
     public async Task 循環参照は種類や必須かどうかに関係なくエラーになる() {
-        // 必須でない参照どうしの、永続化されるデータ構造の循環
+        // 必須でない参照どうしの、DBに保存するデータ構造の循環
         using var stored = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
@@ -259,7 +259,7 @@ public class RefTo属性のテスト {
         Assert.That(await EnumerateErrorMessagesAsync(stored), Has.Some.StartsWith("外部参照が循環しています（DataA -> DataB -> DataA）。"));
         Assert.That(await EnumerateErrorMessagesAsync(stored), Has.Some.StartsWith("外部参照が循環しています（DataB -> DataA -> DataB）。"));
 
-        // 永続化される検索可能なデータ構造の循環
+        // DBに保存し、画面からも検索するデータ構造の循環
         using var storedQueryable = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
@@ -336,9 +336,9 @@ public class RefTo属性のテスト {
     [Test]
     public async Task 複雑な参照関係_QueryModelとStructureModel() {
 
-        // * 構造体から、検索可能なデータ構造のルートと子孫を DTO と編集用DTOの両方で参照している
+        // * 構造体から、画面から検索するデータ構造のルートと子孫を DTO と編集用DTOの両方で参照している
         // * 構造体から構造体を参照している
-        // * コマンドの引数・戻り値に、検索可能なデータ構造の DTO を指定している（ほかの集約からは参照されていない）
+        // * コマンドの引数・戻り値に、画面から検索するデータ構造の DTO を指定している（ほかの集約からは参照されていない）
 
         using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>

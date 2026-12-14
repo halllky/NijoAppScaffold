@@ -65,7 +65,7 @@ namespace Nijo.Parts.Common {
             internal required E_Kind Kind { get; init; }
             /// <summary>
             /// メタデータのカスタム属性を読み取るXML要素。
-            /// 参照検索の場合は参照先のクエリモデルのルート要素で、一覧検索の宣言を引き継ぐ。
+            /// 参照検索の場合は参照先のデータ構造のルート要素で、一覧検索の宣言を引き継ぐ。
             /// </summary>
             internal required XElement MetadataSource { get; init; }
             /// <summary>この処理を呼び出すアプリケーションサービスの公開メソッド名</summary>
@@ -166,7 +166,7 @@ namespace Nijo.Parts.Common {
 
         /// <summary>
         /// メタデータに載せるカスタム属性と、それがすべての処理で指定されているか。
-        /// クエリモデルとコマンドのルート要素に1つでも指定されているカスタム属性を載せる。
+        /// 画面から検索するデータ構造とコマンドのルート要素に1つでも指定されているカスタム属性を載せる。
         /// メンバーにだけ指定されるカスタム属性（マスキングなど）まで載せると、処理のメタデータとして意味の無いプロパティが並ぶため。
         /// </summary>
         private static (NijoXmlCustomAttribute Attribute, bool IsAlwaysSpecified)[] GetMetadataAttributes(CodeRenderingContext ctx, Definition[] definitions) {
@@ -262,8 +262,8 @@ namespace Nijo.Parts.Common {
 
                     /// <summary>
                     /// クエリまたはコマンドについて、nijo.xml に定義された情報。
-                    /// クエリモデルとコマンドのルート要素に指定されたカスタム属性がプロパティになる。
-                    /// 参照検索は、参照先のクエリモデルのルート要素に指定された値を引き継ぐ。
+                    /// 画面から検索するデータ構造とコマンドのルート要素に指定されたカスタム属性がプロパティになる。
+                    /// 参照検索は、参照先のデータ構造のルート要素に指定された値を引き継ぐ。
                     /// </summary>
                     public sealed class {{CS_METADATA}} {
                         /// <summary>表示用名称</summary>
@@ -390,8 +390,8 @@ namespace Nijo.Parts.Common {
 
                     /**
                      * クエリまたはコマンドについて、nijo.xml に定義された情報の型。
-                     * クエリモデルとコマンドのルート要素に指定されたカスタム属性がプロパティになる。
-                     * 参照検索は、参照先のクエリモデルのルート要素に指定された値を引き継ぐ。
+                     * 画面から検索するデータ構造とコマンドのルート要素に指定されたカスタム属性がプロパティになる。
+                     * 参照検索は、参照先のデータ構造のルート要素に指定された値を引き継ぐ。
                      */
                     export type Metadata = {
                       /** 表示用名称 */

@@ -106,7 +106,7 @@ var restored = JsonSerializer.Deserialize<Order>(json);
 // → restored.CustomerId は CustomerId 型のまま
 ```
 
-## 永続化されるデータ構造での使用方法
+## DBに保存するデータ構造での使用方法
 
 ValueObject はデータ構造などのメンバーの型として使用できます。
 
@@ -114,7 +114,7 @@ ValueObject はデータ構造などのメンバーの型として使用でき�
 <!-- ValueObject の定義 -->
 <CustomerId DisplayName="得意先コード" />
 
-<!-- 永続化されるデータ構造でキーとして使用 -->
+<!-- DBに保存するデータ構造でキーとして使用 -->
 <Customer IsStored="True" DisplayName="得意先">
   <Id   IsKey="true" Type="value-object:CustomerId" DisplayName="得意先コード" />
   <Name IsNotNull="true"                             DisplayName="得意先名" />

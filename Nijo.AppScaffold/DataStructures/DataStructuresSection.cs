@@ -55,7 +55,7 @@ internal sealed class DataStructuresSection : Section {
     }
 
     /// <summary>
-    /// 永続化されるデータ構造のテーブル名は、データ構造全体で一意でなければならない
+    /// DBに保存するデータ構造のテーブル名は、データ構造全体で一意でなければならない
     /// </summary>
     private static void ValidateTableNames(IEnumerable<XElement> rootAggregateElements, SchemaParseContext context, SchemaValidationErrors errors) {
         var tableNameGroups = rootAggregateElements
@@ -233,8 +233,8 @@ internal sealed class DataStructuresSection : Section {
             var refToIsQueryable = refToRoot.IsQueryable();
             var refToRootName = context.GetTypePhysicalName(refToRoot);
 
-            // 検索可能なデータ構造または構造体しか参照できない。
-            // 永続化されるだけのデータ構造は画面向けのオブジェクトを持たないため。
+            // 画面から検索するデータ構造または構造体しか参照できない。
+            // DBに保存するだけのデータ構造は画面向けのオブジェクトを持たないため。
             if (refToRoot.IsStored() && !refToIsQueryable) {
                 errors.Add(refElement, $"「{refToRootName}」からはDB用のコードしか自動生成されず、ここに埋め込むDTOが無いため参照できません。"
                     + $"「{refToRootName}」に{IsQueryableOption.ATTRIBUTE_NAME}属性を指定するか、{IsStoredOption.ATTRIBUTE_NAME}属性が指定されていないデータ構造を参照してください。");
@@ -242,7 +242,7 @@ internal sealed class DataStructuresSection : Section {
             }
 
             // 構造体の子孫は参照できず、参照できるのはルートだけ。
-            // 子孫を参照すると、検索可能なデータ構造の子孫と同じように、親をたどるための Parent を持たせることになる。
+            // 子孫を参照すると、画面から検索するデータ構造の子孫と同じように、親をたどるための Parent を持たせることになる。
             // しかし構造体には既存のデータが無く、Parent に入れるべき親のデータが存在しないため、Parent に意味が無い。
             // 構造体の一部の形だけを使い回したいなら、その部分を別の構造体として定義し、それを参照すればよい。
             if (refToRoot.IsStructure() && refTo != refToRoot) {
@@ -252,7 +252,7 @@ internal sealed class DataStructuresSection : Section {
                     + $"「{refToRootName}」そのものを参照するか、使い回したい部分を別のデータ構造として定義して、そちらを参照してください。");
             }
 
-            // 参照先が構造体でも検索可能なデータ構造でも、どのオブジェクトを参照するかを明示する（理由は ObjectKind を参照）
+            // 参照先が構造体でも画面から検索するデータ構造でも、どのオブジェクトを参照するかを明示する（理由は ObjectKind を参照）
             if (refElement.Attribute(RefToObjectOption.ATTRIBUTE_NAME) == null) {
                 errors.Add(refElement, $"{RefToObjectOption.ATTRIBUTE_NAME}属性を指定してください。"
                     + $"参照先をDTO（{ObjectKind.DTO}）として埋め込むか、DBに存在するかや削除予定かなどの編集用の状態を持つ編集用DTO（{ObjectKind.EDIT_DTO}）として埋め込むかで、生成される型が変わります。"
@@ -270,7 +270,7 @@ internal sealed class DataStructuresSection : Section {
     /// <list type="bullet">
     /// <item>生成されるクラスや検索処理は参照先のメンバーを型として展開するため、循環があると展開が終わらない。
     /// 必須でない参照でも、型の展開は値の有無と関係なく起きるので同じである。</item>
-    /// <item>永続化されるデータ構造の登録順など、データ構造の間のデータの流れも決められなくなる。</item>
+    /// <item>DBに保存するデータ構造の登録順など、データ構造の間のデータの流れも決められなくなる。</item>
     /// <item>何階層まで展開するかを指定させる方法もあるが、どの種類にも効く仕組みにすると生成処理全体が複雑になり、
     /// 利用者にとっても「どこで展開が打ち切られるか」という覚えることが増える。</item>
     /// </list>

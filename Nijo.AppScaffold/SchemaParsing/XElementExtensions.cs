@@ -71,7 +71,7 @@ internal static class SchemaParseContextExtensions {
     }
 
     /// <summary>
-    /// 要素のルート集約が、永続化されるデータ構造（IsStored 属性が付与されたもの）かを返します
+    /// 要素のルート集約が、DBに保存するデータ構造（IsStored 属性が付与されたもの）かを返します
     /// </summary>
     internal static bool IsStored(this XElement element) {
         return element.IsInDataStructuresSection()
@@ -79,7 +79,7 @@ internal static class SchemaParseContextExtensions {
     }
 
     /// <summary>
-    /// 要素のルート集約が、検索可能なデータ構造（IsQueryable 属性が付与されたもの）かを返します
+    /// 要素のルート集約が、画面から検索するデータ構造（IsQueryable 属性が付与されたもの）かを返します
     /// </summary>
     internal static bool IsQueryable(this XElement element) {
         return element.IsInDataStructuresSection()

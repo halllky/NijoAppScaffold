@@ -140,7 +140,7 @@
         </在庫状況履歴>
       </在庫情報>
     </医療機器マスタ>
-    <!-- 子孫集約が多段に入れ子になったデータモデル。Children を5段入れ子にした部分と、Children の中の Child の中の Children を持つ -->
+    <!-- 子孫集約が多段に入れ子になったデータ構造。Children を5段入れ子にした部分と、Children の中の Child の中の Children を持つ -->
     <保守計画
       IsQueryable="True"
       IsStored="True"
@@ -263,7 +263,7 @@
         </作業体制>
       </作業工程>
     </保守計画>
-    <!-- IsQueryable でない複雑なデータ構造を持つデータモデル -->
+    <!-- IsQueryable でない複雑なデータ構造を持つデータ構造 -->
     <診療履歴
       IsStored="True"
       LatinName="Treatment History"
@@ -536,7 +536,7 @@
         </診療履歴>
       </患者情報>
     </患者マスタ>
-    <!-- 主キーが外部参照1個だけから構成されるデータモデル -->
+    <!-- 主キーが外部参照1個だけから構成されるデータ構造 -->
     <医療従事者プロフィール
       IsStored="True"
       LatinName="Medical Staff Profile"
@@ -581,7 +581,7 @@
           UniqueId="4eb7fb95-6736-4b19-b575-7c1c50b4dd42" />
       </医療資格>
     </医療従事者プロフィール>
-    <!-- 主キーが外部参照複数個から構成されるデータモデル -->
+    <!-- 主キーが外部参照複数個から構成されるデータ構造 -->
     <勤務スケジュール
       IsStored="True"
       LatinName="Work Schedule"
@@ -1180,7 +1180,7 @@
         Type="ref-to:医療従事者マスタ"
         UniqueId="2d777b3a-09b2-4e3f-9b04-51ab5d097c53" />
     </診療科マスタ>
-    <!-- Childrenへの参照をキーに含むデータモデル -->
+    <!-- Childrenへの参照をキーに含むデータ構造 -->
     <機器点検報告
       IsQueryable="True"
       IsStored="True"
@@ -1253,7 +1253,7 @@
           UniqueId="2a372724-06c5-4441-b570-a2fe6ee7ef94" />
       </対応措置>
     </機器点検報告>
-    <!-- Childrenへの参照をキーに含むデータモデルのChildrenへの参照をキーに含むデータモデル -->
+    <!-- Childrenへの参照をキーに含むデータ構造のChildrenへの参照をキーに含むデータ構造 -->
     <措置結果
       IsQueryable="True"
       IsStored="True"
@@ -1341,7 +1341,7 @@
           UniqueId="e84743ba-ac50-47ba-a8a4-64a27e06a346" />
       </次回措置>
     </措置結果>
-    <!-- Childrenへの参照をキーに含むデータモデルの連鎖をどこまで深くできるかを確かめる。機器点検報告、措置結果、措置評価、連鎖段5～7 の順に、前の段の Children への参照をキーに含む -->
+    <!-- Childrenへの参照をキーに含むデータ構造の連鎖をどこまで深くできるかを確かめる。機器点検報告、措置結果、措置評価、連鎖段5～7 の順に、前の段の Children への参照をキーに含む -->
     <措置評価
       DbName="ACTION_EVALUATION"
       IsQueryable="True"
@@ -1465,7 +1465,7 @@
         Type="word"
         UniqueId="67480baf-beea-43f6-bf7d-21c7b3fb2c19" />
     </連鎖段7>
-    <!-- 5段入れ子になった Children の末端への参照をキーに含むデータモデル -->
+    <!-- 5段入れ子になった Children の末端への参照をキーに含むデータ構造 -->
     <判定根拠参照
       DbName="CRITERION_BASIS_REFERENCE"
       IsQueryable="True"
@@ -1611,7 +1611,7 @@
         </通知設定一覧>
       </設定情報>
     </ログインユーザー情報>
-    <!-- ビューにマッピングされるクエリモデル（キーあり、Childrenあり、ref-toあり） -->
+    <!-- ビューにマッピングされる、画面から検索するデータ構造（キーあり、Childrenあり、ref-toあり） -->
     <機器分類別在庫集計ビュー
       DbName="V_INVENTORY_BY_CATEGORY"
       IsQueryable="True"
@@ -1688,19 +1688,19 @@
     </診療科別患者統計ビュー>
   </DataStructures>
   <Commands>
-    <!-- シンプルなCommandModelの構造。 @[診療履歴](696c1fb8-79e6-4150-bf7a-0d7ac70a49aa) への登録を行う。-->
+    <!-- シンプルなコマンドの構造。 @[診療履歴](696c1fb8-79e6-4150-bf7a-0d7ac70a49aa) への登録を行う。-->
     <簡易診療登録
       LatinName="Simple Treatment Registration"
       Parameter="簡易診療登録Parameter:EditDto"
       ReturnValue="簡易診療登録ReturnValue:EditDto"
       UniqueId="4d167764-687c-4db8-9f3f-13fe7d287b73" />
-    <!-- コマンドモデル -->
+    <!-- コマンド -->
     <医療機器管理
       LatinName="Medical Equipment Management"
       Parameter="医療機器管理Parameter:EditDto"
       ReturnValue="医療機器管理ReturnValue:EditDto"
       UniqueId="394d98d6-d461-4873-a6a0-9de128fbe1cc" />
-    <!--引数・戻り値ともに存在しないコマンドモデルの例。
+    <!--引数・戻り値ともに存在しないコマンドの例。
 \←コメントにバックスラッシュがあるときのテスト-->
     <アプリケーション死活監視
       UniqueId="ef0fb518-440b-4cd1-81e9-707ccab1a63b" />

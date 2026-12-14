@@ -5,7 +5,7 @@ using System.Linq;
 namespace Nijo.DataStructures.IsStored;
 
 /// <summary>
-/// 永続化されるデータ構造のメンバーが必須であることを表す属性
+/// DBに保存するデータ構造のメンバーが必須であることを表す属性
 /// </summary>
 internal sealed class IsNotNullOption : NodeOption {
     internal const string ATTRIBUTE_NAME = "IsNotNull";

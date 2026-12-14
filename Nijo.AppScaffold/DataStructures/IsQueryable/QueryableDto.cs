@@ -11,7 +11,7 @@ using Nijo.Commands;
 
 namespace Nijo.DataStructures.IsQueryable {
     /// <summary>
-    /// 検索可能なデータ構造のDTO。<see cref="QueryableEditDto"/> から編集用の状態を除いた、データだけのオブジェクト。
+    /// 画面から検索するデータ構造のDTO。<see cref="QueryableEditDto"/> から編集用の状態を除いた、データだけのオブジェクト。
     /// 他の集約から参照されるときと、コマンドの引数・戻り値の種類に Dto が指定されたときに使う。
     /// </summary>
     internal static class QueryableDto {
@@ -138,7 +138,7 @@ namespace Nijo.DataStructures.IsQueryable {
 
                         // Parent の Children は生成しない（理由は IsReachedFromChild を参照）。
                         // それ以外の Children は、編集用DTOとメンバーの構成をそろえるため常に生成する。
-                        // 読み込むデータが多すぎる場合は、参照専用の検索可能なデータ構造を定義して対処する想定。
+                        // 読み込むデータが多すぎる場合は、参照専用の、画面から検索するデータ構造を定義して対処する想定。
                         if (Aggregate.IsReachedFromChild()) continue;
 
                         yield return new DtoChildrenMember(children);

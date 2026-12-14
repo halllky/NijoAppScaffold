@@ -4,7 +4,7 @@
 
 # 登録・更新・削除
 
-永続化されるデータ構造の定義から、データを保存するための部品が自動生成されます。
+DBに保存するデータ構造の定義から、データを保存するための部品が自動生成されます。
 処理の順序（読み込み → 値の設定 → 検証 → 確認メッセージ → トランザクション → 保存）は、コマンドの `Execute{コマンド名}Async` の中に開発者が明示的に書きます。
 
 | 部品                            | 提供元                                 | 役割                                                 |
@@ -200,7 +200,7 @@ if (command.TryValidate(message.従業員, out var validated)) {
 
 ```csharp
 detail.TryValidate(message, out var validated);
-// 画面側とデータモデルで項目名が違う場合
+// 画面側とDBに保存するデータ構造で項目名が違う場合
 message.As<入荷明細SaveCommandMessages>().入荷数量.MoveTo(message.数量);
 ```
 

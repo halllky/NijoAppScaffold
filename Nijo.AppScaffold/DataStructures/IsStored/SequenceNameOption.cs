@@ -5,7 +5,7 @@ using System.Linq;
 namespace Nijo.DataStructures.IsStored;
 
 /// <summary>
-/// 永続化されるデータ構造のシーケンス型の項目が採番に用いるシーケンスを指定する属性
+/// DBに保存するデータ構造のシーケンス型の項目が採番に用いるシーケンスを指定する属性
 /// </summary>
 internal sealed class SequenceNameOption : NodeOption {
     internal const string ATTRIBUTE_NAME = "SequenceName";

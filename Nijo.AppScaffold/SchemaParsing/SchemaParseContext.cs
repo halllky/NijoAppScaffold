@@ -367,7 +367,7 @@ public class SchemaParseContext {
     /// <summary>
     /// このルート要素の、ref-toによる外部参照の関係性に従った、
     /// 参照される方を先、参照する方を後、としたときの順番。
-    /// 永続化されるデータ構造、それ以外のデータ構造、コマンドの順に並ぶ。
+    /// DBに保存するデータ構造、それ以外のデータ構造、コマンドの順に並ぶ。
     /// </summary>
     public int GetIndexOfDataFlow(ISectionRoot root) {
         lock (_orderByDfLock) {
@@ -375,7 +375,7 @@ public class SchemaParseContext {
                 _rootAggregateOrderCache = new();
                 var dataStructures = GetDataStructures().ToList();
 
-                // 1) 永続化されるデータ構造（外部参照の依存関係に基づく順序）
+                // 1) DBに保存するデータ構造（外部参照の依存関係に基づく順序）
                 // 列挙するたびにこのリストから集約をクリアしていき、
                 // このリストから全ての集約が無くなったら列挙完了
                 var rest = dataStructures
@@ -415,7 +415,7 @@ public class SchemaParseContext {
                     indexForDataModels = 0;
                 }
 
-                // 2) 永続化されないデータ構造、コマンドの順に、それぞれスキーマ定義上の登場順
+                // 2) DBに保存しないデータ構造、コマンドの順に、それぞれスキーマ定義上の登場順
                 var notStoredRoots = dataStructures
                     .Where(root => !root.IsStored)
                     .Select(root => root.XElement)

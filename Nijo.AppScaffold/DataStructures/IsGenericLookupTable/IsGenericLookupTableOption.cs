@@ -14,7 +14,7 @@ using Nijo.DataStructures.Aggregates;
 namespace Nijo.DataStructures.IsGenericLookupTable;
 
 /// <summary>
-/// 永続化されるデータ構造が汎用参照テーブル（システムの運用中に値が追加削除されうる区分値を格納するテーブル）であることを表す属性
+/// DBに保存するデータ構造が汎用参照テーブル（システムの運用中に値が追加削除されうる区分値を格納するテーブル）であることを表す属性
 /// </summary>
 internal sealed class IsGenericLookupTableOption : FeatureOption {
     internal const string ATTRIBUTE_NAME = "IsGenericLookupTable";

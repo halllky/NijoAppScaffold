@@ -14,7 +14,7 @@ partial class OverridedDbContext {
     /// </summary>
     /// <returns>変更追跡に加えた管理テーブルの行。添付できないファイルがあれば null</returns>
     private async Task<List<添付ファイルDbEntity>?> Track添付ファイルの確定Async(CancellationToken ct) {
-        // 管理テーブルへの外部キーは、EF Core のモデルから探す。添付ファイルを使うデータモデルが増えても、ここを直す必要はない
+        // 管理テーブルへの外部キーは、EF Core のモデルから探す。添付ファイルを使うデータ構造が増えても、ここを直す必要はない
         var 識別子一覧 = ChangeTracker.Entries()
             .Where(entry => entry.State is EntityState.Added or EntityState.Modified)
             .SelectMany(entry => entry.Metadata.GetForeignKeys()
@@ -55,7 +55,7 @@ partial class OverridedDbContext {
     /// <summary>
     /// いずれかのデータから参照されている添付ファイルの識別子。
     /// 管理テーブルへの外部キーをもつ全テーブルと、それらの論理削除の削除済みテーブルを対象にする。
-    /// テーブルは EF Core のモデルから探すので、添付ファイルを使うデータモデルが増えても、ここを直す必要はない。
+    /// テーブルは EF Core のモデルから探すので、添付ファイルを使うデータ構造が増えても、ここを直す必要はない。
     /// 手書きのテーブルなど、外部キーを張らずに識別子を持つ場所を参照として数えたい場合は、ここに足す。
     /// </summary>
     internal IQueryable<string?> 参照されている添付ファイルの識別子() {

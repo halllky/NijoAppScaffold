@@ -13,7 +13,7 @@ using Nijo.DataStructures;
 
 namespace Nijo.DataStructures.IsStored {
     /// <summary>
-    /// 永続化されるデータ構造の新規登録・更新・削除の内容を表すコマンド。
+    /// DBに保存するデータ構造の新規登録・更新・削除の内容を表すコマンド。
     /// ルート集約のコマンドは編集できる値とバリデーションの機能を持ち、DbContextからのみインスタンス化できる。
     /// 子孫集約のコマンドは単なる入れ物であり、<c>new()</c> で作成できる。
     /// </summary>

@@ -9,7 +9,7 @@ import { RootErrors, type RootErrorsProps } from "../message/RootErrors"
 
 /**
  * useSearchConditionForm に渡す、自動生成されたモジュールのうちこのフックが使う部分。
- * 自動生成されたクエリモデルのモジュールを `import * as` したものをそのまま渡せる。
+ * 画面から検索するデータ構造の自動生成モジュールを `import * as` したものをそのまま渡せる。
  * メタデータの表は具体的な型のまま受け取る。外部参照の入力欄で、項目のパスから検索ダイアログを決めるのに使うため。
  */
 export type SearchConditionModule<

@@ -36,7 +36,7 @@ internal sealed class IsKeyOption : NodeOption {
 
         var ownerType = ctx.SchemaParseContext.GetNodeType(owner);
 
-        // 永続化されるデータ構造の子集約には付与不可
+        // DBに保存するデータ構造の子集約には付与不可
         if (ctx.Target.IsStored && ownerType == E_NodeType.ChildAggregate) {
             ctx.AddError($"{IsStoredOption.ATTRIBUTE_NAME}属性が指定されたデータ構造の子集約にはキーを指定できません。");
         }

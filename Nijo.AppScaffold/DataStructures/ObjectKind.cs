@@ -31,7 +31,7 @@ internal static class ObjectKind {
     /// </summary>
     internal const string EDIT_DTO = "EditDto";
     /// <summary>
-    /// 検索可能なデータ構造の検索条件。
+    /// 画面から検索するデータ構造の検索条件。
     /// </summary>
     internal const string SEARCH_CONDITION = "SearchCondition";
 
@@ -39,9 +39,9 @@ internal static class ObjectKind {
     /// 引数のデータ構造をコマンドの引数・戻り値にするときに指定できる種類を返します。
     /// </summary>
     /// <remarks>
-    /// 構造体にも検索可能なデータ構造にも、DTOと編集用DTOの両方を用意する。
+    /// 構造体にも画面から検索するデータ構造にも、DTOと編集用DTOの両方を用意する。
     /// 例えば外部システムから呼ぶコマンドならDTOを、画面のフォームから呼ぶコマンドなら編集用DTOを選ぶ。
-    /// 永続化されるだけのデータ構造（IsStored のみ）は画面向けのオブジェクトを持たないので、指定できない。
+    /// DBに保存するだけのデータ構造（IsStored のみ）は画面向けのオブジェクトを持たないので、指定できない。
     /// </remarks>
     internal static IReadOnlyList<string> GetAvailableForCommand(XElement rootAggregateElement) {
         if (rootAggregateElement.IsQueryable()) return [DTO, EDIT_DTO, SEARCH_CONDITION];
@@ -90,9 +90,9 @@ internal static class ObjectKind {
                     ? new QueryableEditDto(aggregate)
                     : new QueryableEditDtoWithParent(aggregate),
                 SEARCH_CONDITION => new SearchCondition.Entry(root),
-                _ => throw new InvalidOperationException($"検索可能なデータ構造から生成されないオブジェクトの種類: {kind}"),
+                _ => throw new InvalidOperationException($"画面から検索するデータ構造から生成されないオブジェクトの種類: {kind}"),
             };
         }
-        throw new InvalidOperationException($"永続化されるだけのデータ構造からは画面向けのオブジェクトが生成されません: {aggregate}");
+        throw new InvalidOperationException($"DBに保存するだけのデータ構造からは画面向けのオブジェクトが生成されません: {aggregate}");
     }
 }

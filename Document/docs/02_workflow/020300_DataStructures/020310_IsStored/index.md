@@ -1,11 +1,11 @@
 ---
-sidebar_label: IsStored（永続化）
+sidebar_label: IsStored（DBに保存する）
 sidebar_position: 1
 ---
 
-# IsStored（永続化）
+# IsStored（DBに保存する）
 
-データ構造がデータベースに永続化されることを表す属性です。
+データ構造をDBに保存することを表す属性です。
 IsStored 属性が指定されたデータ構造は、RDBMSのテーブル定義を **トランザクションの境界ごとにまとめたもの** になります。
 
 スキーマ定義ファイル (`nijo.xml`) での指定方法: `DataStructures` セクションのルート集約に `IsStored="True"` を指定します。

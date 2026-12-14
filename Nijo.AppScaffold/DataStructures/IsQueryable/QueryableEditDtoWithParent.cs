@@ -10,8 +10,8 @@ using System.Linq;
 namespace Nijo.DataStructures.IsQueryable;
 
 /// <summary>
-/// 検索可能なデータ構造の子孫の <see cref="QueryableEditDto"/> に、親のデータ（Parent）を加えたもの。
-/// 構造体が検索可能なデータ構造の子孫を編集用DTOとして参照するときの型。
+/// 画面から検索するデータ構造の子孫の <see cref="QueryableEditDto"/> に、親のデータ（Parent）を加えたもの。
+/// 構造体が、画面から検索するデータ構造の子孫を編集用DTOとして参照するときの型。
 /// </summary>
 /// <remarks>
 /// <para>

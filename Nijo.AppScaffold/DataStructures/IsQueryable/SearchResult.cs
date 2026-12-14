@@ -14,7 +14,7 @@ using Nijo.SchemaParsing;
 
 namespace Nijo.DataStructures.IsQueryable {
     /// <summary>
-    /// 検索可能なデータ構造の検索結果型。
+    /// 画面から検索するデータ構造の検索結果型。
     /// SQLのSELECT句の形と対応する。
     /// EFCoreによるWhere句の付加が可能。
     /// <see cref="QueryableEditDto"/> が持つ項目は全て検索結果型にも存在する。
@@ -207,7 +207,7 @@ namespace Nijo.DataStructures.IsQueryable {
                 // ビューにマッピングされる場合、被参照（RefFrom）のナビゲーションプロパティを列挙
                 if (entryIsView) {
                     foreach (var refFrom in Aggregate.GetRefFroms()) {
-                        // DBの実体をもたない検索可能なデータ構造やコマンドから参照された場合はナビゲーションプロパティを張らない
+                        // DBの実体をもたない、画面から検索するデータ構造やコマンドから参照された場合はナビゲーションプロパティを張らない
                         var refFromRoot = refFrom.Owner.GetRoot();
                         var hasDbEntity = refFromRoot.IsStored || refFromRoot.IsView;
 

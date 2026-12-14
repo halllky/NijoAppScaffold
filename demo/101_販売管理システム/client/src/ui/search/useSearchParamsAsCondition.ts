@@ -54,7 +54,7 @@ export function useSearchParamsAsCondition<TCondition extends Record<string, unk
 
 /**
  * Object.assign と似たようなことをネストしたオブジェクトに対して行いたいための関数。
- * なおクエリモデルの検索条件オブジェクトに配列が登場することはないので考慮不要。
+ * なお検索条件のオブジェクトに配列が登場することはないので考慮不要。
  *
  * @param source こちらのオブジェクトの値が target に代入される
  * @param target このオブジェクトのプロパティが source の内容で上書きされる
@@ -133,7 +133,7 @@ export function isEmptyObject(obj: Record<string, unknown>): boolean {
  * 例えば { a: { b: 1, c: 2 }, d: 3 } というオブジェクトは
  * { "a.b": "1", "a.c": "2", "d": "3" } という形に変換される。
  *
- * 配列はサポートしない。（クエリモデルの検索条件オブジェクトに配列が登場することはない）
+ * 配列はサポートしない。（検索条件のオブジェクトに配列が登場することはない）
  */
 export function toQueryParamRecord(obj: Record<string, unknown>): Record<string, string | string[]> {
   const result: Record<string, string | string[]> = {}

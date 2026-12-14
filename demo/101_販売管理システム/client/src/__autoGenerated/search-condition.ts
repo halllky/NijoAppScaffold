@@ -69,7 +69,7 @@ export const getSortableMembers: { [K in QueryModelType]: (() => string[]) } = {
   'ジョブ一覧': ジョブ一覧.getSortableMember,
   '添付ファイルRef': 添付ファイルRef.getSortableMember,
 }
-/** クエリモデルのメタデータ */
+/** 画面から検索するデータ構造のメタデータ */
 export const metadata: { [K in QueryModelType]: { dto: Util.AggregateMetadata.Table, searchCondition: Util.AggregateMetadata.Table } } = {
   '商品': 商品.metadata,
   '従業員Ref': 従業員Ref.metadata,

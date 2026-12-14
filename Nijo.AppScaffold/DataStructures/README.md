@@ -6,7 +6,7 @@ nijo.xml の `DataStructures` セクションに定義されるデータ構造�
 その属性の指定可否・検証・ソースコード生成のすべてを1クラスで担います。
 各属性のフォルダには、その属性のクラスと、その属性から生成されるモジュールが置かれます。
 
-- [IsStored](./IsStored/) : データベースに永続化されます。EFCoreのエンティティ、新規登録・更新・削除処理、入力検証などが生成されます。
+- [IsStored](./IsStored/) : DBに保存されます。EFCoreのエンティティ、新規登録・更新・削除処理、入力検証などが生成されます。
 - [IsQueryable](./IsQueryable/) : 画面や帳票から検索・照会されます。検索条件、検索処理、編集用DTOなどが生成されます。
 - [UseSoftDelete](./UseSoftDelete/) : IsStored の削除処理を論理削除にします。
 - [IsGenericLookupTable](./IsGenericLookupTable/) : IsStored のテーブルを、システムの運用中に値が追加削除されうる区分値（動的な定数）を格納する汎用参照テーブルにします。

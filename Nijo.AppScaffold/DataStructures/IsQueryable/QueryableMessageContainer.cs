@@ -10,7 +10,7 @@ using Nijo.DataStructures.Aggregates;
 namespace Nijo.DataStructures.IsQueryable;
 
 /// <summary>
-/// 検索可能なデータ構造の <see cref="QueryableEditDto"/>, <see cref="QueryableDto"/> の形と一致するメッセージの入れ物。
+/// 画面から検索するデータ構造の <see cref="QueryableEditDto"/>, <see cref="QueryableDto"/> の形と一致するメッセージの入れ物。
 /// 2つの形は項目が同じなので、メッセージの入れ物は1つで足りる。
 /// </summary>
 internal class QueryableMessageContainer : MessageContainer.Setter {

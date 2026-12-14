@@ -18,7 +18,7 @@ export type DataModelType
   | '売上'
   | '在庫調整'
 
-/** QueryModelの種類の一覧。ルート集約のみ。 */
+/** 画面から検索するデータ構造の種類の一覧。ルート集約のみ。 */
 export type QueryModelType
   = '商品'
   | '従業員Ref'
@@ -31,7 +31,7 @@ export type QueryModelType
   | 'ジョブ一覧'
   | '添付ファイルRef'
 
-/** QueryModelのルート集約, Child, Children の集約名。 */
+/** 画面から検索するデータ構造のルート集約, Child, Children の集約名。 */
 export type QueryModelTypeAll
   = '商品'
   | '従業員Ref'
@@ -47,14 +47,14 @@ export type QueryModelTypeAll
   | 'ジョブ一覧/スプールのファイル'
   | '添付ファイルRef'
 
-/** ほかの集約から参照されているQueryModelの種類の一覧 */
+/** ほかの集約から参照されている、画面から検索するデータ構造の種類の一覧 */
 export type ReferedQueryModelType
   = 'ref-to:商品'
   | 'ref-to:従業員Ref'
   | 'ref-to:従業員マスタ'
   | 'ref-to:添付ファイルRef'
 
-/** CommandModelの種類の一覧 */
+/** コマンドの種類の一覧 */
 export type CommandModelType
   = '入荷登録'
   | '商品データ取込'
@@ -110,7 +110,7 @@ export function getDataModelTypeList(): DataModelType[] {
   ]
 }
 
-/** QueryModelの種類の一覧を文字列として返します。 */
+/** 画面から検索するデータ構造の種類の一覧を文字列として返します。 */
 export function getQueryModelTypeList(): QueryModelType[] {
   return [
     '商品',
@@ -126,7 +126,7 @@ export function getQueryModelTypeList(): QueryModelType[] {
   ]
 }
 
-/** CommandModelの種類の一覧を文字列として返します。 */
+/** コマンドの種類の一覧を文字列として返します。 */
 export function getCommandModelTypeList(): CommandModelType[] {
   return [
     '入荷登録',

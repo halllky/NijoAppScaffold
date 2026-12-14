@@ -390,9 +390,9 @@ namespace Nijo.DataStructures.Aggregates {
             : base(xElement, ctx, previous) { }
 
         public bool IsView => XElement.Attribute(MapToViewOption.ATTRIBUTE_NAME) != null;
-        /// <summary>永続化されるデータ構造かどうか（IsStored 属性）</summary>
+        /// <summary>DBに保存するデータ構造かどうか（IsStored 属性）</summary>
         public bool IsStored => XElement.IsStored();
-        /// <summary>検索可能なデータ構造かどうか（IsQueryable 属性）</summary>
+        /// <summary>画面から検索するデータ構造かどうか（IsQueryable 属性）</summary>
         public bool IsQueryable => XElement.IsQueryable();
         public bool UseSoftDelete => XElement.Attribute(UseSoftDeleteOption.ATTRIBUTE_NAME) != null;
 

@@ -9,7 +9,7 @@ using Nijo.DataStructures.IsStored;
 namespace Nijo.DataStructures.UseSoftDelete;
 
 /// <summary>
-/// 永続化されるデータ構造の削除処理を論理削除にすることを表す属性
+/// DBに保存するデータ構造の削除処理を論理削除にすることを表す属性
 /// </summary>
 internal sealed class UseSoftDeleteOption : FeatureOption {
     internal const string ATTRIBUTE_NAME = "UseSoftDelete";

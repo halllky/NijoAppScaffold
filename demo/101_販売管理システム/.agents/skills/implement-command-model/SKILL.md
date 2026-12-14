@@ -3,9 +3,9 @@ name: implement-command-model
 description: nijo.xml で として定義した処理を C# で実装・修正するときに使う。
 ---
 
-# コマンドモデルの実装
+# コマンドの実装
 
-コマンドモデルは、利用者やスケジューラーによる「1 回の操作」を表す。
+コマンドは、利用者やスケジューラーによる「1 回の操作」を表す。
 自動生成されるのは `Execute{コマンド名}Async` の抽象メソッドと、それを呼び出す窓口だけであり、処理の中身はすべて開発者が書く。
 
 決まりと仕組みは [標準仕様書](../../../標準仕様書/README.md) を正とする。この手順書は、それを実装するときに使う具体的な名前と書き方を補うものである。
@@ -30,7 +30,7 @@ description: nijo.xml で として定義した処理を C# で実装・修正�
 | 段 | 使うもの |
 |---|---|
 | 権限の確認 | `LoginUser` |
-| 読み込み・作成 | `DbContext.LoadForEdit{データモデル名}Async`、`DbContext.LoadForEdit{データモデル名}ManyAsync`、`DbContext.LoadLatestForEdit{データモデル名}Async`、`DbContext.LoadLatestForEdit{データモデル名}WhereAsync`、`DbContext.StartCreating{データモデル名}` |
+| 読み込み・作成 | `DbContext.LoadForEdit{データ構造名}Async`、`DbContext.LoadForEdit{データ構造名}ManyAsync`、`DbContext.LoadLatestForEdit{データ構造名}Async`、`DbContext.LoadLatestForEdit{データ構造名}WhereAsync`、`DbContext.StartCreating{データ構造名}` |
 | 入力チェック | 生成されたコマンドの `TryValidate` |
 | 入力チェックだけの判定 | `context.ValidationOnly`、確認メッセージは `context.Confirms` |
 | トランザクション | `BeginTransactionAsync`（アプリケーションサービスのもの） |
@@ -58,12 +58,12 @@ description: nijo.xml で として定義した処理を C# で実装・修正�
 
 - 検証は `command.TryValidate(書き込み先, out var validated)` と書く。エラーは書き込み先の下の同名のパスに書き込まれる。書き込み先は、標準仕様書「エラーとメッセージ」の「データモデルの入力チェックのエラーの位置」に従い、画面を見て、利用者に最も自然な位置を選ぶ。
   - 階層が違うだけなら、対応する階層（例: `messages.明細名[i]`）を渡す。
-  - 項目名が違うなら、検証の後で `messages.As<{データモデル名}SaveCommandMessages>().項目名.MoveTo(messages.画面の項目名)` で移す。
+  - 項目名が違うなら、検証の後で `messages.As<{データ構造名}SaveCommandMessages>().項目名.MoveTo(messages.画面の項目名)` で移す。
   - 明細の並びが違うなど形が大きく違うなら、`messages.GetChild("集約名(キー)")` に書き込み、行ごとに画面の行へ `MoveTo` で移す。
 - 保存は `DbContext.TrySaveAsync(検証済みコマンド, messages)` と書き、`result.Success` で確かめて、失敗していれば抜ける。エラーは保存の処理が書き込む。
 - 複数件はループの後でまとめて `TrySaveAsync` に渡す。
-- 更新・削除では、画面が読み込んだ時点のバージョンを引数から受け取って `{データモデル名}KeyWithVersion` に渡し、`LoadForEdit{データモデル名}Async` または `LoadForEdit{データモデル名}ManyAsync` で読み込む。
-- 画面で編集された行ではないなど、画面が読み込んだ時点のバージョンが無い場合だけ、`LoadLatestForEdit{データモデル名}Async`（キーで1件）または `LoadLatestForEdit{データモデル名}WhereAsync`（任意の条件）で読み込む。この場合は読み込んだ時点のバージョンで排他をかける。
+- 更新・削除では、画面が読み込んだ時点のバージョンを引数から受け取って `{データ構造名}KeyWithVersion` に渡し、`LoadForEdit{データ構造名}Async` または `LoadForEdit{データ構造名}ManyAsync` で読み込む。
+- 画面で編集された行ではないなど、画面が読み込んだ時点のバージョンが無い場合だけ、`LoadLatestForEdit{データ構造名}Async`（キーで1件）または `LoadLatestForEdit{データ構造名}WhereAsync`（任意の条件）で読み込む。この場合は読み込んだ時点のバージョンで排他をかける。
 
 ## トランザクション
 

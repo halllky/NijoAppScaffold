@@ -173,7 +173,7 @@ namespace Nijo.DataStructures.IsQueryable {
         }
 
         /// <summary>
-        /// クエリ構造の定義。永続化されるデータ構造と検索可能なデータ構造の型が完全に一致する場合のみ自動生成できる。
+        /// クエリ構造の定義。DBに保存するデータ構造と画面から検索するデータ構造の型が完全に一致する場合のみ自動生成できる。
         /// </summary>
         private string RenderDataModelQuerySource(CodeRenderingContext ctx) {
             // 引数
@@ -215,7 +215,7 @@ namespace Nijo.DataStructures.IsQueryable {
                     if (prop is InstanceValueProperty valueProp) {
                         var searchResultValue = valueProp.Metadata as SearchResult.SearchResultValueMember;
 
-                        // 永続化されるデータ構造 -> MapToView 検索可能なデータ構造 の ref-to 展開値は、
+                        // DBに保存するデータ構造 -> MapToView 画面から検索するデータ構造 の ref-to 展開値は、
                         // 同じマッピングキーでも FK 列ではなくビュー実体側の値を参照する必要がある。
                         var isViewValueViaRef = searchResultValue?.IsOutOfEntryTree == true
                             && searchResultValue.ValueMember.Owner.GetRoot().IsView;

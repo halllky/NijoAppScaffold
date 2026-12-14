@@ -25,7 +25,7 @@ internal class GenericLookupTableParser {
     internal const string CATEGORIES = "Categories";
     /// <summary>
     /// <see cref="CATEGORIES"/> の属性。どのテーブルのカテゴリーかを指定。
-    /// 永続化されるデータ構造 のルート集約の <see cref="SchemaParseContext.ATTR_UNIQUE_ID"/> で指定する。
+    /// DBに保存するデータ構造 のルート集約の <see cref="SchemaParseContext.ATTR_UNIQUE_ID"/> で指定する。
     /// </summary>
     internal const string FOR = "For";
     /// <summary>
@@ -44,7 +44,7 @@ internal class GenericLookupTableParser {
     }
 
     /// <summary>
-    /// 指定の永続化されるデータ構造のルート集約に対応する <see cref="SECTION_NAME"/> セクションの内容を解釈して、汎用参照テーブルのカテゴリの一覧を返します。
+    /// 指定のDBに保存するデータ構造のルート集約に対応する <see cref="SECTION_NAME"/> セクションの内容を解釈して、汎用参照テーブルのカテゴリの一覧を返します。
     /// </summary>
     internal IEnumerable<GenericLookupTableCategory> GetCategoriesOf(RootAggregate rootAggregate) {
         var uniqueId = rootAggregate.XElement.Attribute(SchemaParseContext.ATTR_UNIQUE_ID)?.Value;

@@ -23,7 +23,7 @@ Nijoでの開発は、スキーマ定義ファイル `nijo.xml` を中心とし�
 * **[データ構造](./020300_DataStructures/index.md)**（`DataStructures` セクション）
   * アプリケーションが扱うデータの形です。
   * 以下の属性の組み合わせによって、そのデータ構造から何が自動生成されるかが決まります。
-    * **[IsStored](./020300_DataStructures/020310_IsStored/index.md)**: データベースに **永続化** されます。RDBMSのテーブル定義や、トランザクションの境界に相当します。
+    * **[IsStored](./020300_DataStructures/020310_IsStored/index.md)**: **DB に保存** されます。RDBMSのテーブル定義や、トランザクションの境界に相当します。
     * **[IsQueryable](./020300_DataStructures/020320_IsQueryable/index.md)**: 画面や帳票から **一覧検索** されます。一覧検索はどのアプリケーションでも頻出し、かつパターンが決まっている（フィルタ、ソート、ページング）ため、処理本体まで自動生成されます。
     * どちらも指定しない場合は、Webサーバーとクライアントの間で共有される **[構造体](./020300_DataStructures/020330_Structure/index.md)** になります。
 * **[コマンド](./020500_Commands/index.md)**（`Commands` セクション）

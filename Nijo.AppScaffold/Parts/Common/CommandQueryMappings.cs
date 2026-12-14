@@ -15,26 +15,26 @@ using Nijo.DataStructures;
 namespace Nijo.Parts.Common {
     /// <summary>
     /// カスタマイズ用のマッピングモジュール。
-    /// JavaScript向けに、検索可能なデータ構造やコマンドの種類を表す文字列をキーにしてそれと対応するオブジェクトや関数を返すマッピング定義。
+    /// JavaScript向けに、画面から検索するデータ構造やコマンドの種類を表す文字列をキーにしてそれと対応するオブジェクトや関数を返すマッピング定義。
     /// 特定のセクションや属性にしか関係しない対応表のモジュールは、その持ち主のフォルダの partial クラスでレンダリングする。
     /// </summary>
     internal partial class CommandQueryMappings : ISharedSourceFile<CodeRenderingContext> {
 
         /// <summary>
-        /// JavaScript用: 永続化されるデータ構造の型名のリテラル型
+        /// JavaScript用: DBに保存するデータ構造の型名のリテラル型
         /// </summary>
         internal const string DATA_MODEL_TYPE = "DataModelType";
         /// <summary>
-        /// JavaScript用: 検索可能なデータ構造の型名のリテラル型
+        /// JavaScript用: 画面から検索するデータ構造の型名のリテラル型
         /// </summary>
         internal const string QUERY_MODEL_TYPE = "QueryModelType";
         /// <summary>
-        /// JavaScript用: 検索可能なデータ構造のルート集約, Child, Children の集約名。
+        /// JavaScript用: 画面から検索するデータ構造のルート集約, Child, Children の集約名。
         /// 子孫集約の名前はルート集約からのスラッシュ区切り。
         /// </summary>
         internal const string QUERY_MODEL_TYPE_ALL = "QueryModelTypeAll";
         /// <summary>
-        /// JavaScript用: ほかの集約から参照されている検索可能なデータ構造の型名のリテラル型
+        /// JavaScript用: ほかの集約から参照されている、画面から検索するデータ構造の型名のリテラル型
         /// </summary>
         internal const string REFERED_QUERY_MODEL_TYPE = "ReferedQueryModelType";
         /// <summary>
@@ -140,7 +140,7 @@ namespace Nijo.Parts.Common {
                     """)}}
                     """)}}
 
-                    /** QueryModelの種類の一覧。ルート集約のみ。 */
+                    /** 画面から検索するデータ構造の種類の一覧。ルート集約のみ。 */
                     export type {{QUERY_MODEL_TYPE}}
                     {{If(targets.QueryModels.Length == 0, () => $$"""
                       = never
@@ -150,7 +150,7 @@ namespace Nijo.Parts.Common {
                     """)}}
                     """)}}
 
-                    /** QueryModelのルート集約, Child, Children の集約名。 */
+                    /** 画面から検索するデータ構造のルート集約, Child, Children の集約名。 */
                     export type {{QUERY_MODEL_TYPE_ALL}}
                     {{If(targets.QueryModelAggregates.Length == 0, () => $$"""
                       = never
@@ -160,7 +160,7 @@ namespace Nijo.Parts.Common {
                     """)}}
                     """)}}
 
-                    /** ほかの集約から参照されているQueryModelの種類の一覧 */
+                    /** ほかの集約から参照されている、画面から検索するデータ構造の種類の一覧 */
                     export type {{REFERED_QUERY_MODEL_TYPE}}
                     {{If(targets.ReferedRefEntries.Length > 0, () => $$"""
                     {{targets.ReferedRefEntries.OrderBy(x => x.CsClassName, StringComparer.Ordinal).SelectTextTemplate((refEntry, i) => $$"""
@@ -170,7 +170,7 @@ namespace Nijo.Parts.Common {
                       = never
                     """)}}
 
-                    /** CommandModelの種類の一覧 */
+                    /** コマンドの種類の一覧 */
                     export type {{COMMAND_MODEL_TYPE}}
                     {{If(targets.CommandModels.Length == 0, () => $$"""
                       = never
@@ -199,7 +199,7 @@ namespace Nijo.Parts.Common {
                       ]
                     }
 
-                    /** QueryModelの種類の一覧を文字列として返します。 */
+                    /** 画面から検索するデータ構造の種類の一覧を文字列として返します。 */
                     export function getQueryModelTypeList(): {{QUERY_MODEL_TYPE}}[] {
                       return [
                     {{targets.QueryModels.SelectTextTemplate(agg => $$"""
@@ -208,7 +208,7 @@ namespace Nijo.Parts.Common {
                       ]
                     }
 
-                    /** CommandModelの種類の一覧を文字列として返します。 */
+                    /** コマンドの種類の一覧を文字列として返します。 */
                     export function getCommandModelTypeList(): {{COMMAND_MODEL_TYPE}}[] {
                       return [
                     {{targets.CommandModels.SelectTextTemplate(agg => $$"""
@@ -294,15 +294,15 @@ namespace Nijo.Parts.Common {
                     .ToArray();
             }
 
-            /// <summary>永続化されるデータ構造</summary>
+            /// <summary>DBに保存するデータ構造</summary>
             internal RootAggregate[] DataModels { get; }
-            /// <summary>検索可能なデータ構造</summary>
+            /// <summary>画面から検索するデータ構造</summary>
             internal RootAggregate[] QueryModels { get; }
             /// <summary>コマンド</summary>
             internal CommandRoot[] CommandModels { get; }
             /// <summary>構造体</summary>
             internal RootAggregate[] StructureModels { get; }
-            /// <summary>検索可能なデータ構造のルート集約だけでなくツリー全部</summary>
+            /// <summary>画面から検索するデータ構造のルート集約だけでなくツリー全部</summary>
             internal AggregateBase[] QueryModelAggregates { get; }
             /// <summary>DTO 関連モジュールは、ほかの集約またはコマンドから参照されているもののみ使用可能</summary>
             internal QueryableDto.Entry[] ReferedRefEntries { get; }

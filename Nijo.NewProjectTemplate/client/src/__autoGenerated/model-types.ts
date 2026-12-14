@@ -8,19 +8,19 @@
 export type DataModelType
   = never
 
-/** QueryModelの種類の一覧。ルート集約のみ。 */
+/** 画面から検索するデータ構造の種類の一覧。ルート集約のみ。 */
 export type QueryModelType
   = never
 
-/** QueryModelのルート集約, Child, Children の集約名。 */
+/** 画面から検索するデータ構造のルート集約, Child, Children の集約名。 */
 export type QueryModelTypeAll
   = never
 
-/** ほかの集約から参照されているQueryModelの種類の一覧 */
+/** ほかの集約から参照されている、画面から検索するデータ構造の種類の一覧 */
 export type ReferedQueryModelType
   = never
 
-/** CommandModelの種類の一覧 */
+/** コマンドの種類の一覧 */
 export type CommandModelType
   = never
 
@@ -34,13 +34,13 @@ export function getDataModelTypeList(): DataModelType[] {
   ]
 }
 
-/** QueryModelの種類の一覧を文字列として返します。 */
+/** 画面から検索するデータ構造の種類の一覧を文字列として返します。 */
 export function getQueryModelTypeList(): QueryModelType[] {
   return [
   ]
 }
 
-/** CommandModelの種類の一覧を文字列として返します。 */
+/** コマンドの種類の一覧を文字列として返します。 */
 export function getCommandModelTypeList(): CommandModelType[] {
   return [
   ]

@@ -19,6 +19,6 @@ export interface SortableMemberTypeMap {
 /** ソート可能メンバー一覧取得関数 */
 export const getSortableMembers: { [K in QueryModelType]: (() => string[]) } = {
 }
-/** クエリモデルのメタデータ */
+/** 画面から検索するデータ構造のメタデータ */
 export const metadata: { [K in QueryModelType]: { dto: Util.AggregateMetadata.Table, searchCondition: Util.AggregateMetadata.Table } } = {
 }

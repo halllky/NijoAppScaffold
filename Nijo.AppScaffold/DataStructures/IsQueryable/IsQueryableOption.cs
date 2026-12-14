@@ -21,7 +21,7 @@ internal sealed class IsQueryableOption : FeatureOption {
     internal const string ATTRIBUTE_NAME = "IsQueryable";
 
     public override string AttributeName => ATTRIBUTE_NAME;
-    public override string DisplayName => "検索可能";
+    public override string DisplayName => "画面から検索する";
     public override E_NodeOptionType Type => E_NodeOptionType.Boolean;
     public override string HelpText => $$"""
         このデータ構造が画面や帳票から検索・照会されることを表します。

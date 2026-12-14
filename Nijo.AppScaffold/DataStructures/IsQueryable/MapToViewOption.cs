@@ -6,7 +6,7 @@ using System.Linq;
 namespace Nijo.DataStructures.IsQueryable;
 
 /// <summary>
-/// 検索可能なデータ構造をデータベースのビューにマッピングすることを表す属性
+/// 画面から検索するデータ構造をデータベースのビューにマッピングすることを表す属性
 /// </summary>
 internal sealed class MapToViewOption : NodeOption {
     internal const string ATTRIBUTE_NAME = "MapToView";

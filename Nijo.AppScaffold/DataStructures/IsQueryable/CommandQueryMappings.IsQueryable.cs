@@ -13,12 +13,12 @@ namespace Nijo.Parts.Common {
     partial class CommandQueryMappings {
 
         /// <summary>
-        /// 検索可能なデータ構造のメタデータの型
+        /// 画面から検索するデータ構造のメタデータの型
         /// </summary>
         private const string TS_QUERY_MODEL_METADATA = $$"""{ dto: {{TS_METADATA_TABLE}}, searchCondition: {{TS_METADATA_TABLE}} }""";
 
         /// <summary>
-        /// 検索可能なデータ構造の種類をキーにした対応表のモジュールをレンダリングします。
+        /// 画面から検索するデータ構造の種類をキーにした対応表のモジュールをレンダリングします。
         /// </summary>
         private static IEnumerable<SourceFile> RenderQueryModelModules(RenderingTargets targets) {
             // 編集用DTO
@@ -64,7 +64,7 @@ namespace Nijo.Parts.Common {
                     """)}}
                     }
                     /**
-                     * 参照先のクエリモデルのメタデータ。
+                     * 参照先の、画面から検索するデータ構造のメタデータ。
                      * 子孫集約への参照は、メタデータの表のキーがルート集約から見たパスになっていて参照先から見たパスと一致しないため含まない。
                      */
                     export const metadata: { [K in {{REFERED_QUERY_MODEL_TYPE}}]?: {{TS_QUERY_MODEL_METADATA}} } = {
@@ -107,7 +107,7 @@ namespace Nijo.Parts.Common {
                       '{{agg.PhysicalName}}': {{Q(agg, new SearchCondition.Entry(agg).GetTypeScriptSortableMemberType)}},
                     """)}}
                     }
-                    /** クエリモデルのメタデータ */
+                    /** 画面から検索するデータ構造のメタデータ */
                     export const metadata: { [K in {{QUERY_MODEL_TYPE}}]: {{TS_QUERY_MODEL_METADATA}} } = {
                     {{targets.QueryModels.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, AggregateMetadata.CONST_NAME)}},

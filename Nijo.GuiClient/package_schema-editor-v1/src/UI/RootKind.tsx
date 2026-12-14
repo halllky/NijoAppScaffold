@@ -29,7 +29,7 @@ type RootKindOption = {
 export const ROOT_KIND_OPTIONS: Record<RootKind, RootKindOption> = {
   [ROOT_KIND_DATA_STRUCTURE]: {
     displayName: "Data Structure",
-    description: "データの構造。永続化するか、検索可能にするかを選べます。どちらも選ばない場合は、Webサーバー・クライアント間で常に同期されているべき構造体になります。",
+    description: "データの構造。DBに保存するか、画面から検索するかを選べます。どちらも選ばない場合は、Webサーバー・クライアント間で常に同期されているべき構造体になります。",
     colors: ROOT_AGGREGATE_COLORS.structure,
   },
   [ROOT_KIND_COMMAND]: {
@@ -42,11 +42,11 @@ export const ROOT_KIND_OPTIONS: Record<RootKind, RootKindOption> = {
 /** データ構造の IsStored, IsQueryable 属性の選択肢定義 */
 const DATA_STRUCTURE_FLAG_OPTIONS: { key: keyof DataStructureFlags, displayName: string, description: string }[] = [{
   key: 'isStored',
-  displayName: "永続化する",
-  description: "データベースに永続化されます。EFCoreの構造定義、自動生成可能なエラーチェック、楽観的排他制御の基本機能が自動生成されます。",
+  displayName: "DBに保存する",
+  description: "DBに保存されます。EFCoreの構造定義、自動生成可能なエラーチェック、楽観的排他制御の基本機能が自動生成されます。",
 }, {
   key: 'isQueryable',
-  displayName: "検索可能",
+  displayName: "画面から検索する",
   description: "画面や帳票から検索・照会されます。一覧検索処理が自動生成されます。",
 }]
 

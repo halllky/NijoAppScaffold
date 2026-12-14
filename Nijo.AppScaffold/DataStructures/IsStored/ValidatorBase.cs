@@ -14,12 +14,12 @@ using Nijo.DataStructures.ValueMemberTypes;
 namespace Nijo.DataStructures.IsStored;
 
 /// <summary>
-/// 永続化されるデータ構造の項目1個単位の値の妥当性チェック（文字数、必須チェックなど）を行うための基底クラス。
+/// DBに保存するデータ構造の項目1個単位の値の妥当性チェック（文字数、必須チェックなど）を行うための基底クラス。
 /// チェック処理は新規登録コマンドと更新コマンドのメソッドとしてレンダリングされる。
 /// </summary>
 public abstract class ValidatorBase {
     /// <summary>
-    /// 永続化されるデータ構造の登録・更新時に実行されるバリデーターを列挙します。
+    /// DBに保存するデータ構造の登録・更新時に実行されるバリデーターを列挙します。
     /// </summary>
     internal static IEnumerable<ValidatorBase> EnumerateAll(CodeRenderingContext ctx) {
         yield return new ValidateRequired();
