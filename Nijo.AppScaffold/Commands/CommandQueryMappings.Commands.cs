@@ -31,12 +31,12 @@ namespace Nijo.Parts.Common {
         /// <summary>
         /// コマンドの種類をキーにした対応表のモジュールをレンダリングします。
         /// </summary>
-        private static IEnumerable<SourceFile> RenderCommandModelModules(RenderingTargets targets) {
+        private static IEnumerable<SourceFile> RenderCommandModules(RenderingTargets targets) {
             // コマンド のパラメータと戻り値
-            var commandParams = targets.CommandModels
+            var commandParams = targets.Commands
                 .Select(agg => (Aggregate: agg, Structure: agg.GetParameterStructure()))
                 .ToArray();
-            var commandReturnValues = targets.CommandModels
+            var commandReturnValues = targets.Commands
                 .Select(agg => (Aggregate: agg, Structure: agg.GetReturnValueStructure()))
                 .ToArray();
 
@@ -45,7 +45,7 @@ namespace Nijo.Parts.Common {
                 FileName = $"{TS_COMMAND_PARAM}.ts",
                 Contents = $$"""
                     import type * as Util from "./index"
-                    {{RenderTsModelTypesImport(COMMAND_MODEL_TYPE)}}
+                    {{RenderTsModelTypesImport(COMMAND_NAME)}}
                     {{RenderImports(commandParams.Where(x => x.Structure != null).Select(x => x.Structure!.Aggregate), false)}}
 
                     /** Commandパラメータ型一覧 */
@@ -55,7 +55,7 @@ namespace Nijo.Parts.Common {
                     """)}}
                     }
                     /** Commandパラメータ新規作成関数 */
-                    export const create: { [K in {{COMMAND_MODEL_TYPE}}]: (() => TypeMap[K]) } = {
+                    export const create: { [K in {{COMMAND_NAME}}]: (() => TypeMap[K]) } = {
                     {{commandParams.SelectTextTemplate(x => $$"""
                       '{{x.Aggregate.PhysicalName}}': {{(x.Structure == null ? "() => ({ /* 引数なし */ })" : Q(x.Structure.Aggregate, x.Structure.TsNewObjectFunction))}},
                     """)}}
@@ -64,7 +64,7 @@ namespace Nijo.Parts.Common {
                      * Commandパラメータのメタデータ。引数なしの場合は null。
                      * 引数が検索条件の場合は検索条件の表を、それ以外の場合は DTO の表を持つ。
                      */
-                    export const metadata: { [K in {{COMMAND_MODEL_TYPE}}]: {{TS_COMMAND_STRUCTURE_METADATA}} } = {
+                    export const metadata: { [K in {{COMMAND_NAME}}]: {{TS_COMMAND_STRUCTURE_METADATA}} } = {
                     {{commandParams.SelectTextTemplate(x => $$"""
                       '{{x.Aggregate.PhysicalName}}': {{RenderCommandStructureMetadata(x.Structure)}},
                     """)}}
@@ -77,7 +77,7 @@ namespace Nijo.Parts.Common {
                 FileName = $"{TS_COMMAND_RETURN_VALUE}.ts",
                 Contents = $$"""
                     import type * as Util from "./index"
-                    {{RenderTsModelTypesImport(COMMAND_MODEL_TYPE)}}
+                    {{RenderTsModelTypesImport(COMMAND_NAME)}}
                     {{RenderImports(commandReturnValues.Where(x => x.Structure != null).Select(x => x.Structure!.Aggregate), false)}}
 
                     /** Command戻り値型一覧 */
@@ -87,7 +87,7 @@ namespace Nijo.Parts.Common {
                     """)}}
                     }
                     /** Command戻り値新規作成関数 */
-                    export const create: { [K in {{COMMAND_MODEL_TYPE}}]: (() => TypeMap[K]) } = {
+                    export const create: { [K in {{COMMAND_NAME}}]: (() => TypeMap[K]) } = {
                     {{commandReturnValues.SelectTextTemplate(x => $$"""
                       '{{x.Aggregate.PhysicalName}}': {{(x.Structure == null ? "() => ({ /* 戻り値なし */ })" : Q(x.Structure.Aggregate, x.Structure.TsNewObjectFunction))}},
                     """)}}
@@ -96,7 +96,7 @@ namespace Nijo.Parts.Common {
                      * Command戻り値のメタデータ。戻り値なしの場合は null。
                      * 戻り値が検索条件の場合は検索条件の表を、それ以外の場合は DTO の表を持つ。
                      */
-                    export const metadata: { [K in {{COMMAND_MODEL_TYPE}}]: {{TS_COMMAND_STRUCTURE_METADATA}} } = {
+                    export const metadata: { [K in {{COMMAND_NAME}}]: {{TS_COMMAND_STRUCTURE_METADATA}} } = {
                     {{commandReturnValues.SelectTextTemplate(x => $$"""
                       '{{x.Aggregate.PhysicalName}}': {{RenderCommandStructureMetadata(x.Structure)}},
                     """)}}

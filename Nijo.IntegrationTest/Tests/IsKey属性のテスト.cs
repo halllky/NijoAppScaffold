@@ -5,7 +5,7 @@ namespace Nijo.IntegrationTest.Tests;
 public class IsKey属性のテスト {
 
     [Test]
-    public async Task DataModel_ルート集約でキーが必須であること() {
+    public async Task StoredDataStructure_ルート集約でキーが必須であること() {
         // 正常系：キーあり
         using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -37,7 +37,7 @@ public class IsKey属性のテスト {
     }
 
     [Test]
-    public async Task DataModel_Childrenでキーが必須であること() {
+    public async Task StoredDataStructure_Childrenでキーが必須であること() {
         // 正常系：Childrenにキーあり
         using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -75,7 +75,7 @@ public class IsKey属性のテスト {
     }
 
     [Test]
-    public async Task DataModel_Childはキー指定不可であること() {
+    public async Task StoredDataStructure_Childはキー指定不可であること() {
         // 異常系：Child内のメンバーにIsKeyを指定
         using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -100,7 +100,7 @@ public class IsKey属性のテスト {
     }
 
     [Test]
-    public async Task QueryModel_Viewにマッピングされる場合はルート集約とChildrenにキーが必須() {
+    public async Task QueryableDataStructure_Viewにマッピングされる場合はルート集約とChildrenにキーが必須() {
         // 正常系：ルートとChildrenにキーあり
         using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -150,7 +150,7 @@ public class IsKey属性のテスト {
     }
 
     [Test]
-    public async Task QueryModel_Viewにマッピングされる場合であってもChildにはキー指定不可() {
+    public async Task QueryableDataStructure_Viewにマッピングされる場合であってもChildにはキー指定不可() {
         using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
@@ -169,7 +169,7 @@ public class IsKey属性のテスト {
     }
 
     [Test]
-    public async Task QueryModel_Viewにマッピングされない場合はキー指定不可() {
+    public async Task QueryableDataStructure_Viewにマッピングされない場合はキー指定不可() {
         // ルートにキー指定
         using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -206,7 +206,7 @@ public class IsKey属性のテスト {
 
     [Test]
     public async Task その他のモデルにはキー指定不可であること() {
-        // StructureModel でテスト
+        // 構造体でテスト
         using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>

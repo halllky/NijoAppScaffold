@@ -1,10 +1,10 @@
 
 // このファイルは自動生成されました。このファイルの内容を直接書き換えても、次回の自動生成処理で上書きされるのでご注意ください。
 // ※ このファイルを生成したクラス  : CommandQueryMappings.IsQueryable.cs
-// ※ このファイルを生成したメソッド: RenderQueryModelModules
+// ※ このファイルを生成したメソッド: RenderQueryableDataStructureModules
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
-import type { QueryModelTypeAll } from "./model-types"
+import type { QueryableAggregateName } from "./model-types"
 import * as ジョブ一覧 from "./models/ジョブ一覧"
 import * as 入荷一覧 from "./models/入荷一覧"
 import * as 商品 from "./models/商品"
@@ -33,7 +33,7 @@ export interface TypeMap {
   '添付ファイルRef': 添付ファイルRef.EditDto
 }
 /** 編集用DTO新規作成関数 */
-export const create: { [K in QueryModelTypeAll]: (() => TypeMap[K]) } = {
+export const create: { [K in QueryableAggregateName]: (() => TypeMap[K]) } = {
   '商品': 商品.createNewEditDto,
   '従業員Ref': 従業員Ref.createNewEditDto,
   '従業員マスタ': 従業員マスタ.createNewEditDto,

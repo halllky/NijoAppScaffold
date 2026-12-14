@@ -4,8 +4,8 @@
 // ※ このファイルを生成したメソッド: RenderTypeScript
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
-/** DataModelの種類の一覧。ルート集約のみ。 */
-export type DataModelType
+/** DBに保存するデータ構造の種類の一覧。ルート集約のみ。 */
+export type StoredDataStructureName
   = '商品'
   | '従業員'
   | 'セッション'
@@ -19,7 +19,7 @@ export type DataModelType
   | '在庫調整'
 
 /** 画面から検索するデータ構造の種類の一覧。ルート集約のみ。 */
-export type QueryModelType
+export type QueryableDataStructureName
   = '商品'
   | '従業員Ref'
   | '従業員マスタ'
@@ -32,7 +32,7 @@ export type QueryModelType
   | '添付ファイルRef'
 
 /** 画面から検索するデータ構造のルート集約, Child, Children の集約名。 */
-export type QueryModelTypeAll
+export type QueryableAggregateName
   = '商品'
   | '従業員Ref'
   | '従業員マスタ'
@@ -48,14 +48,14 @@ export type QueryModelTypeAll
   | '添付ファイルRef'
 
 /** ほかの集約から参照されている、画面から検索するデータ構造の種類の一覧 */
-export type ReferedQueryModelType
+export type ReferedQueryableDataStructureName
   = 'ref-to:商品'
   | 'ref-to:従業員Ref'
   | 'ref-to:従業員マスタ'
   | 'ref-to:添付ファイルRef'
 
 /** コマンドの種類の一覧 */
-export type CommandModelType
+export type CommandName
   = '入荷登録'
   | '商品データ取込'
   | 'ログイン'
@@ -76,8 +76,8 @@ export type CommandModelType
   | '通知すべて既読'
   | '未読通知件数'
 
-/** StructureModelの種類の一覧 */
-export type StructureModelType
+/** 構造体の種類の一覧 */
+export type StructureName
   = '入荷詳細'
   | 'パスワード再発行Parameter'
   | '従業員一括更新Parameter'
@@ -93,8 +93,8 @@ export type StructureModelType
   | '売上新規登録ReturnValue'
   | '入荷登録ReturnValue'
 
-/** DataModelの種類の一覧を文字列として返します。 */
-export function getDataModelTypeList(): DataModelType[] {
+/** DBに保存するデータ構造の種類の一覧を文字列として返します。 */
+export function getStoredDataStructureNameList(): StoredDataStructureName[] {
   return [
     '商品',
     '従業員',
@@ -111,7 +111,7 @@ export function getDataModelTypeList(): DataModelType[] {
 }
 
 /** 画面から検索するデータ構造の種類の一覧を文字列として返します。 */
-export function getQueryModelTypeList(): QueryModelType[] {
+export function getQueryableDataStructureNameList(): QueryableDataStructureName[] {
   return [
     '商品',
     '従業員Ref',
@@ -127,7 +127,7 @@ export function getQueryModelTypeList(): QueryModelType[] {
 }
 
 /** コマンドの種類の一覧を文字列として返します。 */
-export function getCommandModelTypeList(): CommandModelType[] {
+export function getCommandNameList(): CommandName[] {
   return [
     '入荷登録',
     '商品データ取込',
@@ -151,8 +151,8 @@ export function getCommandModelTypeList(): CommandModelType[] {
   ]
 }
 
-/** StructureModelの種類の一覧を文字列として返します。 */
-export function getStructureModelTypeList(): StructureModelType[] {
+/** 構造体の種類の一覧を文字列として返します。 */
+export function getStructureNameList(): StructureName[] {
   return [
     '入荷詳細',
     'パスワード再発行Parameter',

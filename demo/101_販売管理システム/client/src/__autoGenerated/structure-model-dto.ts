@@ -1,10 +1,10 @@
 
 // このファイルは自動生成されました。このファイルの内容を直接書き換えても、次回の自動生成処理で上書きされるのでご注意ください。
 // ※ このファイルを生成したクラス  : CommandQueryMappings.Structure.cs
-// ※ このファイルを生成したメソッド: RenderStructureModelModules
+// ※ このファイルを生成したメソッド: RenderStructureModules
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
-import type { StructureModelType } from "./model-types"
+import type { StructureName } from "./model-types"
 import * as パスワード再発行Parameter from "./models/パスワード再発行Parameter"
 import * as パスワード変更Parameter from "./models/パスワード変更Parameter"
 import * as ログインParameter from "./models/ログインParameter"
@@ -20,7 +20,7 @@ import * as 従業員一括更新Parameter from "./models/従業員一括更新P
 import * as 未読通知件数ReturnValue from "./models/未読通知件数ReturnValue"
 import * as 通知既読設定Parameter from "./models/通知既読設定Parameter"
 
-/** StructureModelのDTO型一覧 */
+/** 構造体のDTO型一覧 */
 export interface TypeMap {
   '入荷詳細': 入荷詳細.Dto
   'パスワード再発行Parameter': パスワード再発行Parameter.Dto
@@ -37,8 +37,8 @@ export interface TypeMap {
   '売上新規登録ReturnValue': 売上新規登録ReturnValue.Dto
   '入荷登録ReturnValue': 入荷登録ReturnValue.Dto
 }
-/** StructureModelのDTO新規作成関数 */
-export const create: { [K in StructureModelType]: (() => TypeMap[K]) } = {
+/** 構造体のDTO新規作成関数 */
+export const create: { [K in StructureName]: (() => TypeMap[K]) } = {
   '入荷詳細': 入荷詳細.createNewDto,
   'パスワード再発行Parameter': パスワード再発行Parameter.createNewDto,
   '従業員一括更新Parameter': 従業員一括更新Parameter.createNewDto,

@@ -15,8 +15,8 @@ import * as Dto from "./dto"
 import * as EditDto from "./edit-dto"
 import * as Operation from "./operation"
 import * as SearchCondition from "./search-condition"
-import * as StructureModelDto from "./structure-model-dto"
-import * as StructureModelEditDto from "./structure-model-edit-dto"
+import * as StructureDto from "./structure-model-dto"
+import * as StructureEditDto from "./structure-model-edit-dto"
 export {
   CommandParam,
   CommandReturnValue,
@@ -24,6 +24,6 @@ export {
   EditDto,
   Operation,
   SearchCondition,
-  StructureModelDto,
-  StructureModelEditDto,
+  StructureDto,
+  StructureEditDto,
 }

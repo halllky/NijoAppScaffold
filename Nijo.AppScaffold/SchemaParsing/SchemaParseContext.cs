@@ -391,20 +391,20 @@ public class SchemaParseContext {
                     })
                     .ToList();
 
-                var indexForDataModels = 0;
+                var indexForStoredDataStructures = 0;
                 while (true) {
                     if (rest.Count == 0) break;
 
-                    var next = rest[indexForDataModels];
+                    var next = rest[indexForStoredDataStructures];
 
                     // 参照先集約が未処理ならば後回し
                     var notEnumerated = rest.Where(agg => next.refTargets.Contains(agg.root));
                     if (notEnumerated.Any()) {
                         // 集約間の循環参照が存在するなどの場合は無限ループが発生するので例外。
                         // なお循環参照はスキーマの検証でエラーにしている（DataStructuresSection.ValidateNoCircularReferences）
-                        if (indexForDataModels + 1 >= rest.Count) throw new InvalidOperationException("集約間のデータの流れを決定できません。");
+                        if (indexForStoredDataStructures + 1 >= rest.Count) throw new InvalidOperationException("集約間のデータの流れを決定できません。");
 
-                        indexForDataModels++;
+                        indexForStoredDataStructures++;
                         continue;
                     }
 
@@ -412,7 +412,7 @@ public class SchemaParseContext {
                     _rootAggregateOrderCache.Add(next.root.XElement, _rootAggregateOrderCache.Count);
 
                     rest.Remove(next);
-                    indexForDataModels = 0;
+                    indexForStoredDataStructures = 0;
                 }
 
                 // 2) DBに保存しないデータ構造、コマンドの順に、それぞれスキーマ定義上の登場順

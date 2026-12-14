@@ -1,5 +1,5 @@
 ---
-name: implement-query-model
+name: implement-queryable-data-structure
 description: nijo.xml で IsQueryable="True" が指定されているデータ構造から自動生成されたコードの理解や、ジェネレーションギャップパターンの手動実装部分を実装・修正するときに使う。
 ---
 

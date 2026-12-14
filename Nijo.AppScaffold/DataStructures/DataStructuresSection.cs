@@ -219,7 +219,7 @@ internal sealed class DataStructuresSection : Section {
         ctx.Use<Parts.CSharp.MessageContainer.BaseClass>().Register(messageContainer.CsClassName, messageContainer.CsClassName);
 
         // TypeScriptのマッピングファイルへの登録
-        ctx.Use<CommandQueryMappings>().AddStructureModel(rootAggregate);
+        ctx.Use<CommandQueryMappings>().AddStructure(rootAggregate);
 
         // 定数: メタデータ
         aggregateFile.AddTypeScriptFunction(AggregateMetadata.RenderTsConstant(rootAggregate, editDto, null, ctx));

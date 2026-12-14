@@ -1,5 +1,5 @@
 ---
-name: implement-command-model
+name: implement-command
 description: nijo.xml で として定義した処理を C# で実装・修正するときに使う。
 ---
 

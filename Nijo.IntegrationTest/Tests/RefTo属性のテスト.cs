@@ -5,7 +5,7 @@ namespace Nijo.IntegrationTest.Tests;
 public class RefTo属性のテスト {
 
     [Test]
-    public async Task DataModel_から_DataModel() {
+    public async Task StoredDataStructure_から_StoredDataStructure() {
         using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
@@ -61,7 +61,7 @@ public class RefTo属性のテスト {
     }
 
     [Test]
-    public async Task DataModel_から_QueryModel() {
+    public async Task StoredDataStructure_から_QueryableDataStructure() {
         // 正常系: MapToView=True
         using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -98,7 +98,7 @@ public class RefTo属性のテスト {
     }
 
     [Test]
-    public async Task QueryModel_から_QueryModel() {
+    public async Task QueryableDataStructure_から_QueryableDataStructure() {
         using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
@@ -116,7 +116,7 @@ public class RefTo属性のテスト {
     }
 
     [Test]
-    public async Task QueryModel_から_DataModel() {
+    public async Task QueryableDataStructure_から_StoredDataStructure() {
         // 正常系: IsQueryable=True
         using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -153,7 +153,7 @@ public class RefTo属性のテスト {
     }
 
     [Test]
-    public async Task StructureModel_から_StructureModel() {
+    public async Task Structure_から_Structure() {
         // 正常系: RefToObject指定
         using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -188,7 +188,7 @@ public class RefTo属性のテスト {
     }
 
     [Test]
-    public async Task StructureModelの子孫は参照できない() {
+    public async Task 構造体の子孫は参照できない() {
         using var project = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
@@ -207,7 +207,7 @@ public class RefTo属性のテスト {
     }
 
     [Test]
-    public async Task StructureModel_から_QueryModel() {
+    public async Task Structure_から_QueryableDataStructure() {
         // 正常系: RefToObject指定
         using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
@@ -296,7 +296,7 @@ public class RefTo属性のテスト {
     }
 
     [Test]
-    public async Task 複雑な参照関係_DataModel() {
+    public async Task 複雑な参照関係_StoredDataStructure() {
 
         // * 参照先がルートでなく子孫集約
         // * 同じ集約を複数経路でref-toしている
@@ -334,7 +334,7 @@ public class RefTo属性のテスト {
     }
 
     [Test]
-    public async Task 複雑な参照関係_QueryModelとStructureModel() {
+    public async Task 複雑な参照関係_QueryableDataStructureとStructure() {
 
         // * 構造体から、画面から検索するデータ構造のルートと子孫を DTO と編集用DTOの両方で参照している
         // * 構造体から構造体を参照している

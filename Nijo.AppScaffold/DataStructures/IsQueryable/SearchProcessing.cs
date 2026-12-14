@@ -145,9 +145,9 @@ namespace Nijo.DataStructures.IsQueryable {
                 /// {{_rootAggregate.DisplayName}}のデータベースへの問い合わせデータ構造（SQLで言うSELECT句とFROM句）を定義する
                 /// </summary>
                 {{If(_rootAggregate.IsStored, () => $$"""
-                {{RenderDataModelQuerySource(ctx)}}
+                {{RenderStoredDataStructureQuerySource(ctx)}}
                 """).ElseIf(_rootAggregate.IsView, () => $$"""
-                {{RenderQueryModelViewQuerySource(ctx)}}
+                {{RenderQueryableDataStructureViewQuerySource(ctx)}}
                 """).ElseIf(ctx.RenderingOptions.AllowNotImplemented, () => $$"""
                 protected virtual IQueryable<{{searchResult.CsClassName}}> {{CREATE_QUERY_SOURCE}}({{searchCondition.CsClassName}} searchCondition, {{ApplicationService.CONTEXT_TYPE_PARAMETER}} context) {
                     throw new NotImplementedException("クエリ構造が定義されていません。このメソッドをオーバライドし、{{_rootAggregate.DisplayName.Replace("\"", "\\\"")}}の各項目がどのテーブルから取得されるかを定義してください。");
@@ -175,7 +175,7 @@ namespace Nijo.DataStructures.IsQueryable {
         /// <summary>
         /// クエリ構造の定義。DBに保存するデータ構造と画面から検索するデータ構造の型が完全に一致する場合のみ自動生成できる。
         /// </summary>
-        private string RenderDataModelQuerySource(CodeRenderingContext ctx) {
+        private string RenderStoredDataStructureQuerySource(CodeRenderingContext ctx) {
             // 引数
             var searchCondition = new SearchCondition.Entry(_rootAggregate);
 
@@ -311,7 +311,7 @@ namespace Nijo.DataStructures.IsQueryable {
             }
         }
 
-        private string RenderQueryModelViewQuerySource(CodeRenderingContext ctx) {
+        private string RenderQueryableDataStructureViewQuerySource(CodeRenderingContext ctx) {
             // 引数
             var searchCondition = new SearchCondition.Entry(_rootAggregate);
 

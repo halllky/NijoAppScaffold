@@ -5,9 +5,9 @@
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
 import type * as Util from "./index"
-import type { QueryModelType, StructureModelType } from "./model-types"
+import type { QueryableDataStructureName, StructureName } from "./model-types"
 import type * as EditDto from "./edit-dto"
-import type * as StructureModelEditDto from "./structure-model-edit-dto"
+import type * as StructureEditDto from "./structure-model-edit-dto"
 
 /**
  * 2つのDTOをディープイコールで比較し、等しい場合はtrueを返す関数。
@@ -29,16 +29,16 @@ import type * as StructureModelEditDto from "./structure-model-edit-dto"
  * @param option 比較ルールのオプション
  */
 export const deepEqualFunction: {
-  [K in QueryModelType | StructureModelType]: (
-    left: K extends QueryModelType
+  [K in QueryableDataStructureName | StructureName]: (
+    left: K extends QueryableDataStructureName
       ? EditDto.TypeMap[K]
-      : K extends StructureModelType
-      ? StructureModelEditDto.TypeMap[K]
+      : K extends StructureName
+      ? StructureEditDto.TypeMap[K]
       : never,
-    right: K extends QueryModelType
+    right: K extends QueryableDataStructureName
       ? EditDto.TypeMap[K]
-      : K extends StructureModelType
-      ? StructureModelEditDto.TypeMap[K]
+      : K extends StructureName
+      ? StructureEditDto.TypeMap[K]
       : never,
     option?: Util.EditDtoDeepEqualOption
   ) => boolean

@@ -37,7 +37,7 @@ internal sealed class CommandsSection : Section {
         ctx.Use<OperationCatalog>().Add(rootAggregate, commandProcessing.ToCatalogDefinition());
 
         // カスタムロジック用モジュール
-        ctx.Use<CommandQueryMappings>().AddCommandModel(rootAggregate);
+        ctx.Use<CommandQueryMappings>().AddCommand(rootAggregate);
 
         sourceFile.ExecuteRendering(ctx);
     }

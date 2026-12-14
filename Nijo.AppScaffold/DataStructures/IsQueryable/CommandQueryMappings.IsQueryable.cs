@@ -15,28 +15,28 @@ namespace Nijo.Parts.Common {
         /// <summary>
         /// 画面から検索するデータ構造のメタデータの型
         /// </summary>
-        private const string TS_QUERY_MODEL_METADATA = $$"""{ dto: {{TS_METADATA_TABLE}}, searchCondition: {{TS_METADATA_TABLE}} }""";
+        private const string TS_QUERYABLE_DATA_STRUCTURE_METADATA = $$"""{ dto: {{TS_METADATA_TABLE}}, searchCondition: {{TS_METADATA_TABLE}} }""";
 
         /// <summary>
         /// 画面から検索するデータ構造の種類をキーにした対応表のモジュールをレンダリングします。
         /// </summary>
-        private static IEnumerable<SourceFile> RenderQueryModelModules(RenderingTargets targets) {
+        private static IEnumerable<SourceFile> RenderQueryableDataStructureModules(RenderingTargets targets) {
             // 編集用DTO
             yield return new SourceFile {
                 FileName = $"{TS_EDIT_DTO}.ts",
                 Contents = $$"""
-                    {{RenderTsModelTypesImport(QUERY_MODEL_TYPE_ALL)}}
-                    {{RenderImports(targets.QueryModels, false)}}
+                    {{RenderTsModelTypesImport(QUERYABLE_AGGREGATE_NAME)}}
+                    {{RenderImports(targets.QueryableDataStructures, false)}}
 
                     /** 編集用DTO型一覧 */
                     export interface TypeMap {
-                    {{targets.QueryModelAggregates.SelectTextTemplate(agg => $$"""
+                    {{targets.QueryableAggregates.SelectTextTemplate(agg => $$"""
                       '{{agg.EnumerateThisAndAncestors().Select(x => x.PhysicalName).Join("/")}}': {{Q(agg, new QueryableEditDto(agg).TsTypeName)}}
                     """)}}
                     }
                     /** 編集用DTO新規作成関数 */
-                    export const create: { [K in {{QUERY_MODEL_TYPE_ALL}}]: (() => TypeMap[K]) } = {
-                    {{targets.QueryModelAggregates.SelectTextTemplate(agg => $$"""
+                    export const create: { [K in {{QUERYABLE_AGGREGATE_NAME}}]: (() => TypeMap[K]) } = {
+                    {{targets.QueryableAggregates.SelectTextTemplate(agg => $$"""
                       '{{agg.EnumerateThisAndAncestors().Select(x => x.PhysicalName).Join("/")}}': {{Q(agg, new QueryableEditDto(agg).TsNewObjectFunction)}},
                     """)}}
                     }
@@ -48,7 +48,7 @@ namespace Nijo.Parts.Common {
                 FileName = $"{TS_DTO}.ts",
                 Contents = $$"""
                     import type * as Util from "./index"
-                    {{RenderTsModelTypesImport(REFERED_QUERY_MODEL_TYPE)}}
+                    {{RenderTsModelTypesImport(REFERED_QUERYABLE_DATA_STRUCTURE_NAME)}}
                     {{RenderImports(targets.ReferedRefEntries.Select(x => x.Aggregate), false)}}
 
                     /** DTO型一覧 */
@@ -58,7 +58,7 @@ namespace Nijo.Parts.Common {
                     """)}}
                     }
                     /** DTO新規作成関数 */
-                    export const create: { [K in {{REFERED_QUERY_MODEL_TYPE}}]: (() => TypeMap[K]) } = {
+                    export const create: { [K in {{REFERED_QUERYABLE_DATA_STRUCTURE_NAME}}]: (() => TypeMap[K]) } = {
                     {{targets.ReferedRefEntries.SelectTextTemplate(refEntry => $$"""
                       '{{refEntry.Aggregate.RefEntryName}}': {{Q(refEntry.Aggregate, refEntry.TsNewObjectFunction)}},
                     """)}}
@@ -67,7 +67,7 @@ namespace Nijo.Parts.Common {
                      * 参照先の、画面から検索するデータ構造のメタデータ。
                      * 子孫集約への参照は、メタデータの表のキーがルート集約から見たパスになっていて参照先から見たパスと一致しないため含まない。
                      */
-                    export const metadata: { [K in {{REFERED_QUERY_MODEL_TYPE}}]?: {{TS_QUERY_MODEL_METADATA}} } = {
+                    export const metadata: { [K in {{REFERED_QUERYABLE_DATA_STRUCTURE_NAME}}]?: {{TS_QUERYABLE_DATA_STRUCTURE_METADATA}} } = {
                     {{targets.ReferedRefEntries.Where(refEntry => refEntry.Aggregate is RootAggregate).SelectTextTemplate(refEntry => $$"""
                       '{{refEntry.Aggregate.RefEntryName}}': {{Q(refEntry.Aggregate, AggregateMetadata.CONST_NAME)}},
                     """)}}
@@ -80,36 +80,36 @@ namespace Nijo.Parts.Common {
                 FileName = $"{TS_SEARCH_CONDITION}.ts",
                 Contents = $$"""
                     import type * as Util from "./index"
-                    {{RenderTsModelTypesImport(QUERY_MODEL_TYPE)}}
-                    {{RenderImports(targets.QueryModels, false)}}
+                    {{RenderTsModelTypesImport(QUERYABLE_DATA_STRUCTURE_NAME)}}
+                    {{RenderImports(targets.QueryableDataStructures, false)}}
 
                     /** SearchCondition型一覧 */
                     export interface TypeMap {
-                    {{targets.QueryModels.SelectTextTemplate(agg => $$"""
+                    {{targets.QueryableDataStructures.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, new SearchCondition.Entry(agg).TsTypeName)}}
                     """)}}
                     }
                     /** SearchCondition新規作成関数 */
-                    export const create: { [K in {{QUERY_MODEL_TYPE}}]: (() => TypeMap[K]) } = {
-                    {{targets.QueryModels.SelectTextTemplate(agg => $$"""
+                    export const create: { [K in {{QUERYABLE_DATA_STRUCTURE_NAME}}]: (() => TypeMap[K]) } = {
+                    {{targets.QueryableDataStructures.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, new SearchCondition.Entry(agg).TsNewObjectFunction)}},
                     """)}}
                     }
                     /** ソート可能メンバーの型（「昇順」「降順」抜き） */
                     export interface SortableMemberTypeMap {
-                    {{targets.QueryModels.SelectTextTemplate(agg => $$"""
+                    {{targets.QueryableDataStructures.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, new SearchCondition.Entry(agg).TypeScriptSortableMemberType)}}
                     """)}}
                     }
                     /** ソート可能メンバー一覧取得関数 */
-                    export const getSortableMembers: { [K in {{QUERY_MODEL_TYPE}}]: (() => string[]) } = {
-                    {{targets.QueryModels.SelectTextTemplate(agg => $$"""
+                    export const getSortableMembers: { [K in {{QUERYABLE_DATA_STRUCTURE_NAME}}]: (() => string[]) } = {
+                    {{targets.QueryableDataStructures.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, new SearchCondition.Entry(agg).GetTypeScriptSortableMemberType)}},
                     """)}}
                     }
                     /** 画面から検索するデータ構造のメタデータ */
-                    export const metadata: { [K in {{QUERY_MODEL_TYPE}}]: {{TS_QUERY_MODEL_METADATA}} } = {
-                    {{targets.QueryModels.SelectTextTemplate(agg => $$"""
+                    export const metadata: { [K in {{QUERYABLE_DATA_STRUCTURE_NAME}}]: {{TS_QUERYABLE_DATA_STRUCTURE_METADATA}} } = {
+                    {{targets.QueryableDataStructures.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, AggregateMetadata.CONST_NAME)}},
                     """)}}
                     }

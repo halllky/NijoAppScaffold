@@ -91,7 +91,7 @@ internal sealed class IsStoredOption : FeatureOption {
         aggregateFile.AddCSharpClass(KeyClass.KeyClassEntry.RenderClassDeclaringRecursively(rootAggregate, ctx), "Class_KeyClass");
 
         // カスタムロジック用モジュール
-        ctx.Use<CommandQueryMappings>().AddDataModel(rootAggregate);
+        ctx.Use<CommandQueryMappings>().AddStoredDataStructure(rootAggregate);
     }
 
     public override void RenderCommon(CodeRenderingContext ctx) {

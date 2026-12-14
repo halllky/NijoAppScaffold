@@ -15,25 +15,25 @@ namespace Nijo.Parts.Common {
         /// <summary>
         /// 構造体の種類をキーにした対応表のモジュールをレンダリングします。
         /// </summary>
-        private static IEnumerable<SourceFile> RenderStructureModelModules(RenderingTargets targets) {
-            yield return RenderModule(TS_STRUCTURE_MODEL_DTO, "DTO", agg => new StructureDto(agg));
-            yield return RenderModule(TS_STRUCTURE_MODEL_EDIT_DTO, "編集用DTO", agg => new StructureEditDto(agg));
+        private static IEnumerable<SourceFile> RenderStructureModules(RenderingTargets targets) {
+            yield return RenderModule(TS_STRUCTURE_DTO, "DTO", agg => new StructureDto(agg));
+            yield return RenderModule(TS_STRUCTURE_EDIT_DTO, "編集用DTO", agg => new StructureEditDto(agg));
 
             SourceFile RenderModule(string fileName, string objectKindName, Func<RootAggregate, ICreatablePresentationLayerStructure> createStructure) => new() {
                 FileName = $"{fileName}.ts",
                 Contents = $$"""
-                    {{RenderTsModelTypesImport(STRUCTURE_MODEL_TYPE)}}
-                    {{RenderImports(targets.StructureModels, false)}}
+                    {{RenderTsModelTypesImport(STRUCTURE_NAME)}}
+                    {{RenderImports(targets.Structures, false)}}
 
-                    /** StructureModelの{{objectKindName}}型一覧 */
+                    /** 構造体の{{objectKindName}}型一覧 */
                     export interface TypeMap {
-                    {{targets.StructureModels.SelectTextTemplate(agg => $$"""
+                    {{targets.Structures.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, createStructure(agg).TsTypeName)}}
                     """)}}
                     }
-                    /** StructureModelの{{objectKindName}}新規作成関数 */
-                    export const create: { [K in {{STRUCTURE_MODEL_TYPE}}]: (() => TypeMap[K]) } = {
-                    {{targets.StructureModels.SelectTextTemplate(agg => $$"""
+                    /** 構造体の{{objectKindName}}新規作成関数 */
+                    export const create: { [K in {{STRUCTURE_NAME}}]: (() => TypeMap[K]) } = {
+                    {{targets.Structures.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, createStructure(agg).TsNewObjectFunction)}},
                     """)}}
                     }

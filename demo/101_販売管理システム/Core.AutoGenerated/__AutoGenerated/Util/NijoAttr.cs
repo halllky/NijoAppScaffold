@@ -297,7 +297,7 @@ public sealed class StringSearchBehaviorAttribute : System.Attribute {
 /// <summary>
 /// 最大長
 /// <para>
-/// DataModelのMaxLengthはDB桁数定義にのみ使用される。こちらは画面制御で使用。
+/// DBに保存するデータ構造のMaxLengthはDB桁数定義にのみ使用される。こちらは画面制御で使用。
 /// </para>
 /// この Attribute は自動生成後のアプリケーションの共通処理内部でリフレクションを使用して動的な処理を行う際に使われることを想定しています。
 /// 自動生成されたソースコード自体がこの Attribute を使用することはありません。

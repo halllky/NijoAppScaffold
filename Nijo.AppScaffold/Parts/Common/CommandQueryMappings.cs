@@ -23,34 +23,34 @@ namespace Nijo.Parts.Common {
         /// <summary>
         /// JavaScript用: DBに保存するデータ構造の型名のリテラル型
         /// </summary>
-        internal const string DATA_MODEL_TYPE = "DataModelType";
+        internal const string STORED_DATA_STRUCTURE_NAME = "StoredDataStructureName";
         /// <summary>
         /// JavaScript用: 画面から検索するデータ構造の型名のリテラル型
         /// </summary>
-        internal const string QUERY_MODEL_TYPE = "QueryModelType";
+        internal const string QUERYABLE_DATA_STRUCTURE_NAME = "QueryableDataStructureName";
         /// <summary>
         /// JavaScript用: 画面から検索するデータ構造のルート集約, Child, Children の集約名。
         /// 子孫集約の名前はルート集約からのスラッシュ区切り。
         /// </summary>
-        internal const string QUERY_MODEL_TYPE_ALL = "QueryModelTypeAll";
+        internal const string QUERYABLE_AGGREGATE_NAME = "QueryableAggregateName";
         /// <summary>
         /// JavaScript用: ほかの集約から参照されている、画面から検索するデータ構造の型名のリテラル型
         /// </summary>
-        internal const string REFERED_QUERY_MODEL_TYPE = "ReferedQueryModelType";
+        internal const string REFERED_QUERYABLE_DATA_STRUCTURE_NAME = "ReferedQueryableDataStructureName";
         /// <summary>
         /// JavaScript用: コマンドの型名のリテラル型
         /// </summary>
-        internal const string COMMAND_MODEL_TYPE = "CommandModelType";
+        internal const string COMMAND_NAME = "CommandName";
         /// <summary>
         /// JavaScript用: 構造体の型名のリテラル型
         /// </summary>
-        internal const string STRUCTURE_MODEL_TYPE = "StructureModelType";
+        internal const string STRUCTURE_NAME = "StructureName";
 
         private readonly Lock _lock = new();
-        private readonly List<RootAggregate> _queryModels = [];
-        private readonly List<CommandRoot> _commandModels = [];
-        private readonly List<RootAggregate> _dataModels = [];
-        private readonly List<RootAggregate> _structureModels = [];
+        private readonly List<RootAggregate> _queryableDataStructures = [];
+        private readonly List<CommandRoot> _commands = [];
+        private readonly List<RootAggregate> _storedDataStructures = [];
+        private readonly List<RootAggregate> _structures = [];
 
         void ISharedSourceFile<CodeRenderingContext>.RegisterDependencies(CodeRenderingContext ctx) {
             // ディープイコールのオプション型に依存しているので
@@ -81,8 +81,8 @@ namespace Nijo.Parts.Common {
             [TS_SEARCH_CONDITION] = "SearchCondition",
             [TS_COMMAND_PARAM] = "CommandParam",
             [TS_COMMAND_RETURN_VALUE] = "CommandReturnValue",
-            [TS_STRUCTURE_MODEL_DTO] = "StructureModelDto",
-            [TS_STRUCTURE_MODEL_EDIT_DTO] = "StructureModelEditDto",
+            [TS_STRUCTURE_DTO] = "StructureDto",
+            [TS_STRUCTURE_EDIT_DTO] = "StructureEditDto",
         };
         private const string TS_MODEL_TYPES = "model-types";
         private const string TS_EDIT_DTO = "edit-dto";
@@ -90,8 +90,8 @@ namespace Nijo.Parts.Common {
         private const string TS_SEARCH_CONDITION = "search-condition";
         private const string TS_COMMAND_PARAM = "command-param";
         private const string TS_COMMAND_RETURN_VALUE = "command-return-value";
-        private const string TS_STRUCTURE_MODEL_DTO = "structure-model-dto";
-        private const string TS_STRUCTURE_MODEL_EDIT_DTO = "structure-model-edit-dto";
+        private const string TS_STRUCTURE_DTO = "structure-model-dto";
+        private const string TS_STRUCTURE_EDIT_DTO = "structure-model-edit-dto";
         private const string TS_DEEP_EQUAL_FUNCTION = "deep-equal-function";
 
         /// <summary>
@@ -124,44 +124,44 @@ namespace Nijo.Parts.Common {
         }
 
         private IEnumerable<SourceFile> RenderTypeScript(CodeRenderingContext ctx) {
-            var targets = new RenderingTargets(ctx, _dataModels, _queryModels, _commandModels, _structureModels);
+            var targets = new RenderingTargets(ctx, _storedDataStructures, _queryableDataStructures, _commands, _structures);
 
             // Data,Command,Queryの種類の一覧
             yield return new SourceFile {
                 FileName = $"{TS_MODEL_TYPES}.ts",
                 Contents = $$"""
-                    /** DataModelの種類の一覧。ルート集約のみ。 */
-                    export type {{DATA_MODEL_TYPE}}
-                    {{If(targets.DataModels.Length == 0, () => $$"""
+                    /** DBに保存するデータ構造の種類の一覧。ルート集約のみ。 */
+                    export type {{STORED_DATA_STRUCTURE_NAME}}
+                    {{If(targets.StoredDataStructures.Length == 0, () => $$"""
                       = never
                     """).Else(() => $$"""
-                    {{targets.DataModels.SelectTextTemplate((agg, i) => $$"""
+                    {{targets.StoredDataStructures.SelectTextTemplate((agg, i) => $$"""
                       {{(i == 0 ? "=" : "|")}} '{{agg.PhysicalName}}'
                     """)}}
                     """)}}
 
                     /** 画面から検索するデータ構造の種類の一覧。ルート集約のみ。 */
-                    export type {{QUERY_MODEL_TYPE}}
-                    {{If(targets.QueryModels.Length == 0, () => $$"""
+                    export type {{QUERYABLE_DATA_STRUCTURE_NAME}}
+                    {{If(targets.QueryableDataStructures.Length == 0, () => $$"""
                       = never
                     """).Else(() => $$"""
-                    {{targets.QueryModels.SelectTextTemplate((agg, i) => $$"""
+                    {{targets.QueryableDataStructures.SelectTextTemplate((agg, i) => $$"""
                       {{(i == 0 ? "=" : "|")}} '{{agg.PhysicalName}}'
                     """)}}
                     """)}}
 
                     /** 画面から検索するデータ構造のルート集約, Child, Children の集約名。 */
-                    export type {{QUERY_MODEL_TYPE_ALL}}
-                    {{If(targets.QueryModelAggregates.Length == 0, () => $$"""
+                    export type {{QUERYABLE_AGGREGATE_NAME}}
+                    {{If(targets.QueryableAggregates.Length == 0, () => $$"""
                       = never
                     """).Else(() => $$"""
-                    {{targets.QueryModelAggregates.SelectTextTemplate((agg, i) => $$"""
+                    {{targets.QueryableAggregates.SelectTextTemplate((agg, i) => $$"""
                       {{(i == 0 ? "=" : "|")}} '{{agg.EnumerateThisAndAncestors().Select(x => x.PhysicalName).Join("/")}}'
                     """)}}
                     """)}}
 
                     /** ほかの集約から参照されている、画面から検索するデータ構造の種類の一覧 */
-                    export type {{REFERED_QUERY_MODEL_TYPE}}
+                    export type {{REFERED_QUERYABLE_DATA_STRUCTURE_NAME}}
                     {{If(targets.ReferedRefEntries.Length > 0, () => $$"""
                     {{targets.ReferedRefEntries.OrderBy(x => x.CsClassName, StringComparer.Ordinal).SelectTextTemplate((refEntry, i) => $$"""
                       {{(i == 0 ? "=" : "|")}} '{{refEntry.Aggregate.RefEntryName}}'
@@ -171,56 +171,56 @@ namespace Nijo.Parts.Common {
                     """)}}
 
                     /** コマンドの種類の一覧 */
-                    export type {{COMMAND_MODEL_TYPE}}
-                    {{If(targets.CommandModels.Length == 0, () => $$"""
+                    export type {{COMMAND_NAME}}
+                    {{If(targets.Commands.Length == 0, () => $$"""
                       = never
                     """).Else(() => $$"""
-                    {{targets.CommandModels.SelectTextTemplate((agg, i) => $$"""
+                    {{targets.Commands.SelectTextTemplate((agg, i) => $$"""
                       {{(i == 0 ? "=" : "|")}} '{{agg.PhysicalName}}'
                     """)}}
                     """)}}
 
-                    /** StructureModelの種類の一覧 */
-                    export type {{STRUCTURE_MODEL_TYPE}}
-                    {{If(targets.StructureModels.Length == 0, () => $$"""
+                    /** 構造体の種類の一覧 */
+                    export type {{STRUCTURE_NAME}}
+                    {{If(targets.Structures.Length == 0, () => $$"""
                       = never
                     """).Else(() => $$"""
-                    {{targets.StructureModels.SelectTextTemplate((agg, i) => $$"""
+                    {{targets.Structures.SelectTextTemplate((agg, i) => $$"""
                       {{(i == 0 ? "=" : "|")}} '{{agg.PhysicalName}}'
                     """)}}
                     """)}}
 
-                    /** DataModelの種類の一覧を文字列として返します。 */
-                    export function getDataModelTypeList(): {{DATA_MODEL_TYPE}}[] {
+                    /** DBに保存するデータ構造の種類の一覧を文字列として返します。 */
+                    export function getStoredDataStructureNameList(): {{STORED_DATA_STRUCTURE_NAME}}[] {
                       return [
-                    {{targets.DataModels.SelectTextTemplate(agg => $$"""
+                    {{targets.StoredDataStructures.SelectTextTemplate(agg => $$"""
                         '{{agg.PhysicalName}}',
                     """)}}
                       ]
                     }
 
                     /** 画面から検索するデータ構造の種類の一覧を文字列として返します。 */
-                    export function getQueryModelTypeList(): {{QUERY_MODEL_TYPE}}[] {
+                    export function getQueryableDataStructureNameList(): {{QUERYABLE_DATA_STRUCTURE_NAME}}[] {
                       return [
-                    {{targets.QueryModels.SelectTextTemplate(agg => $$"""
+                    {{targets.QueryableDataStructures.SelectTextTemplate(agg => $$"""
                         '{{agg.PhysicalName}}',
                     """)}}
                       ]
                     }
 
                     /** コマンドの種類の一覧を文字列として返します。 */
-                    export function getCommandModelTypeList(): {{COMMAND_MODEL_TYPE}}[] {
+                    export function getCommandNameList(): {{COMMAND_NAME}}[] {
                       return [
-                    {{targets.CommandModels.SelectTextTemplate(agg => $$"""
+                    {{targets.Commands.SelectTextTemplate(agg => $$"""
                         '{{agg.PhysicalName}}',
                     """)}}
                       ]
                     }
 
-                    /** StructureModelの種類の一覧を文字列として返します。 */
-                    export function getStructureModelTypeList(): {{STRUCTURE_MODEL_TYPE}}[] {
+                    /** 構造体の種類の一覧を文字列として返します。 */
+                    export function getStructureNameList(): {{STRUCTURE_NAME}}[] {
                       return [
-                    {{targets.StructureModels.SelectTextTemplate(agg => $$"""
+                    {{targets.Structures.SelectTextTemplate(agg => $$"""
                         '{{agg.PhysicalName}}',
                     """)}}
                       ]
@@ -233,40 +233,40 @@ namespace Nijo.Parts.Common {
                     """,
             };
 
-            foreach (var sourceFile in RenderQueryModelModules(targets)) yield return sourceFile;
-            foreach (var sourceFile in RenderCommandModelModules(targets)) yield return sourceFile;
-            foreach (var sourceFile in RenderStructureModelModules(targets)) yield return sourceFile;
+            foreach (var sourceFile in RenderQueryableDataStructureModules(targets)) yield return sourceFile;
+            foreach (var sourceFile in RenderCommandModules(targets)) yield return sourceFile;
+            foreach (var sourceFile in RenderStructureModules(targets)) yield return sourceFile;
 
             // ディープイコール関数
             yield return new SourceFile {
                 FileName = $"{TS_DEEP_EQUAL_FUNCTION}.ts",
                 Contents = $$"""
                     import type * as Util from "./index"
-                    {{RenderTsModelTypesImport(QUERY_MODEL_TYPE, STRUCTURE_MODEL_TYPE)}}
+                    {{RenderTsModelTypesImport(QUERYABLE_DATA_STRUCTURE_NAME, STRUCTURE_NAME)}}
                     import type * as {{TsNamespaceModules[TS_EDIT_DTO]}} from "./{{TS_EDIT_DTO}}"
-                    import type * as {{TsNamespaceModules[TS_STRUCTURE_MODEL_EDIT_DTO]}} from "./{{TS_STRUCTURE_MODEL_EDIT_DTO}}"
-                    {{RenderImports(targets.QueryModels.Concat(targets.StructureModels), false)}}
+                    import type * as {{TsNamespaceModules[TS_STRUCTURE_EDIT_DTO]}} from "./{{TS_STRUCTURE_EDIT_DTO}}"
+                    {{RenderImports(targets.QueryableDataStructures.Concat(targets.Structures), false)}}
 
                     {{DeepEqualFunction.JSDOC}}
                     export const deepEqualFunction: {
-                      [K in {{QUERY_MODEL_TYPE}} | {{STRUCTURE_MODEL_TYPE}}]: (
-                        left: K extends {{QUERY_MODEL_TYPE}}
+                      [K in {{QUERYABLE_DATA_STRUCTURE_NAME}} | {{STRUCTURE_NAME}}]: (
+                        left: K extends {{QUERYABLE_DATA_STRUCTURE_NAME}}
                           ? {{TsNamespaceModules[TS_EDIT_DTO]}}.TypeMap[K]
-                          : K extends {{STRUCTURE_MODEL_TYPE}}
-                          ? {{TsNamespaceModules[TS_STRUCTURE_MODEL_EDIT_DTO]}}.TypeMap[K]
+                          : K extends {{STRUCTURE_NAME}}
+                          ? {{TsNamespaceModules[TS_STRUCTURE_EDIT_DTO]}}.TypeMap[K]
                           : never,
-                        right: K extends {{QUERY_MODEL_TYPE}}
+                        right: K extends {{QUERYABLE_DATA_STRUCTURE_NAME}}
                           ? {{TsNamespaceModules[TS_EDIT_DTO]}}.TypeMap[K]
-                          : K extends {{STRUCTURE_MODEL_TYPE}}
-                          ? {{TsNamespaceModules[TS_STRUCTURE_MODEL_EDIT_DTO]}}.TypeMap[K]
+                          : K extends {{STRUCTURE_NAME}}
+                          ? {{TsNamespaceModules[TS_STRUCTURE_EDIT_DTO]}}.TypeMap[K]
                           : never,
                         option?: Util.{{DeepEqualFunction.OptionType.TYPENAME}}
                       ) => boolean
                     } = {
-                    {{targets.QueryModels.SelectTextTemplate(agg => $$"""
+                    {{targets.QueryableDataStructures.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, new DeepEqualFunction(new QueryableEditDto(agg)).FunctionName)}},
                     """)}}
-                    {{targets.StructureModels.SelectTextTemplate(agg => $$"""
+                    {{targets.Structures.SelectTextTemplate(agg => $$"""
                       '{{agg.PhysicalName}}': {{Q(agg, new DeepEqualFunction(new StructureEditDto(agg)).FunctionName)}},
                     """)}}
                     }
@@ -278,56 +278,56 @@ namespace Nijo.Parts.Common {
         /// 対応表に載せるルート集約などを、データの流れの順に並べたもの
         /// </summary>
         private sealed class RenderingTargets {
-            internal RenderingTargets(CodeRenderingContext ctx, IEnumerable<RootAggregate> dataModels, IEnumerable<RootAggregate> queryModels, IEnumerable<CommandRoot> commandModels, IEnumerable<RootAggregate> structureModels) {
-                DataModels = dataModels.OrderByDataFlow(ctx.Schema).ToArray();
-                QueryModels = queryModels.OrderByDataFlow(ctx.Schema).ToArray();
-                CommandModels = commandModels.OrderByDataFlow(ctx.Schema).ToArray();
-                StructureModels = structureModels.OrderByDataFlow(ctx.Schema).ToArray();
+            internal RenderingTargets(CodeRenderingContext ctx, IEnumerable<RootAggregate> storedDataStructures, IEnumerable<RootAggregate> queryableDataStructures, IEnumerable<CommandRoot> commands, IEnumerable<RootAggregate> structures) {
+                StoredDataStructures = storedDataStructures.OrderByDataFlow(ctx.Schema).ToArray();
+                QueryableDataStructures = queryableDataStructures.OrderByDataFlow(ctx.Schema).ToArray();
+                Commands = commands.OrderByDataFlow(ctx.Schema).ToArray();
+                Structures = structures.OrderByDataFlow(ctx.Schema).ToArray();
 
-                QueryModelAggregates = QueryModels
+                QueryableAggregates = QueryableDataStructures
                     .SelectMany(x => x.EnumerateThisAndDescendants())
                     .OrderBy(x => x.GetRoot().GetIndexOfDataFlow(ctx.Schema))
                     .ThenBy(x => x.GetOrderInTree())
                     .ToArray();
-                ReferedRefEntries = QueryModels
+                ReferedRefEntries = QueryableDataStructures
                     .SelectMany(rootAggregate => QueryableDto.GetReferedMembersRecursively(rootAggregate).Entries)
                     .ToArray();
             }
 
             /// <summary>DBに保存するデータ構造</summary>
-            internal RootAggregate[] DataModels { get; }
+            internal RootAggregate[] StoredDataStructures { get; }
             /// <summary>画面から検索するデータ構造</summary>
-            internal RootAggregate[] QueryModels { get; }
+            internal RootAggregate[] QueryableDataStructures { get; }
             /// <summary>コマンド</summary>
-            internal CommandRoot[] CommandModels { get; }
+            internal CommandRoot[] Commands { get; }
             /// <summary>構造体</summary>
-            internal RootAggregate[] StructureModels { get; }
+            internal RootAggregate[] Structures { get; }
             /// <summary>画面から検索するデータ構造のルート集約だけでなくツリー全部</summary>
-            internal AggregateBase[] QueryModelAggregates { get; }
+            internal AggregateBase[] QueryableAggregates { get; }
             /// <summary>DTO 関連モジュールは、ほかの集約またはコマンドから参照されているもののみ使用可能</summary>
             internal QueryableDto.Entry[] ReferedRefEntries { get; }
         }
-        internal CommandQueryMappings AddQueryModel(RootAggregate rootAggregate) {
+        internal CommandQueryMappings AddQueryableDataStructure(RootAggregate rootAggregate) {
             lock (_lock) {
-                _queryModels.Add(rootAggregate);
+                _queryableDataStructures.Add(rootAggregate);
                 return this;
             }
         }
-        internal CommandQueryMappings AddCommandModel(CommandRoot rootAggregate) {
+        internal CommandQueryMappings AddCommand(CommandRoot rootAggregate) {
             lock (_lock) {
-                _commandModels.Add(rootAggregate);
+                _commands.Add(rootAggregate);
                 return this;
             }
         }
-        internal CommandQueryMappings AddDataModel(RootAggregate rootAggregate) {
+        internal CommandQueryMappings AddStoredDataStructure(RootAggregate rootAggregate) {
             lock (_lock) {
-                _dataModels.Add(rootAggregate);
+                _storedDataStructures.Add(rootAggregate);
                 return this;
             }
         }
-        internal CommandQueryMappings AddStructureModel(RootAggregate rootAggregate) {
+        internal CommandQueryMappings AddStructure(RootAggregate rootAggregate) {
             lock (_lock) {
-                _structureModels.Add(rootAggregate);
+                _structures.Add(rootAggregate);
                 return this;
             }
         }

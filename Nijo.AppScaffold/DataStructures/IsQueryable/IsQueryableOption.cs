@@ -171,7 +171,7 @@ internal sealed class IsQueryableOption : FeatureOption {
         // - ナビゲーション用関数
         // など
         ctx.Use<CommandQueryMappings>()
-            .AddQueryModel(rootAggregate);
+            .AddQueryableDataStructure(rootAggregate);
 
         // 定数: メタデータ
         aggregateFile.AddTypeScriptFunction(AggregateMetadata.RenderTsConstant(rootAggregate, editDto, searchCondition.FilterRoot, ctx));

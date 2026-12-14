@@ -4,50 +4,50 @@
 // ※ このファイルを生成したメソッド: RenderTypeScript
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
-/** DataModelの種類の一覧。ルート集約のみ。 */
-export type DataModelType
+/** DBに保存するデータ構造の種類の一覧。ルート集約のみ。 */
+export type StoredDataStructureName
   = never
 
 /** 画面から検索するデータ構造の種類の一覧。ルート集約のみ。 */
-export type QueryModelType
+export type QueryableDataStructureName
   = never
 
 /** 画面から検索するデータ構造のルート集約, Child, Children の集約名。 */
-export type QueryModelTypeAll
+export type QueryableAggregateName
   = never
 
 /** ほかの集約から参照されている、画面から検索するデータ構造の種類の一覧 */
-export type ReferedQueryModelType
+export type ReferedQueryableDataStructureName
   = never
 
 /** コマンドの種類の一覧 */
-export type CommandModelType
+export type CommandName
   = never
 
-/** StructureModelの種類の一覧 */
-export type StructureModelType
+/** 構造体の種類の一覧 */
+export type StructureName
   = never
 
-/** DataModelの種類の一覧を文字列として返します。 */
-export function getDataModelTypeList(): DataModelType[] {
+/** DBに保存するデータ構造の種類の一覧を文字列として返します。 */
+export function getStoredDataStructureNameList(): StoredDataStructureName[] {
   return [
   ]
 }
 
 /** 画面から検索するデータ構造の種類の一覧を文字列として返します。 */
-export function getQueryModelTypeList(): QueryModelType[] {
+export function getQueryableDataStructureNameList(): QueryableDataStructureName[] {
   return [
   ]
 }
 
 /** コマンドの種類の一覧を文字列として返します。 */
-export function getCommandModelTypeList(): CommandModelType[] {
+export function getCommandNameList(): CommandName[] {
   return [
   ]
 }
 
-/** StructureModelの種類の一覧を文字列として返します。 */
-export function getStructureModelTypeList(): StructureModelType[] {
+/** 構造体の種類の一覧を文字列として返します。 */
+export function getStructureNameList(): StructureName[] {
   return [
   ]
 }

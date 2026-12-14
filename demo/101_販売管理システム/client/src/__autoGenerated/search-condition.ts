@@ -1,11 +1,11 @@
 
 // このファイルは自動生成されました。このファイルの内容を直接書き換えても、次回の自動生成処理で上書きされるのでご注意ください。
 // ※ このファイルを生成したクラス  : CommandQueryMappings.IsQueryable.cs
-// ※ このファイルを生成したメソッド: RenderQueryModelModules
+// ※ このファイルを生成したメソッド: RenderQueryableDataStructureModules
 // ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
 
 import type * as Util from "./index"
-import type { QueryModelType } from "./model-types"
+import type { QueryableDataStructureName } from "./model-types"
 import * as ジョブ一覧 from "./models/ジョブ一覧"
 import * as 入荷一覧 from "./models/入荷一覧"
 import * as 商品 from "./models/商品"
@@ -31,7 +31,7 @@ export interface TypeMap {
   '添付ファイルRef': 添付ファイルRef.SearchCondition
 }
 /** SearchCondition新規作成関数 */
-export const create: { [K in QueryModelType]: (() => TypeMap[K]) } = {
+export const create: { [K in QueryableDataStructureName]: (() => TypeMap[K]) } = {
   '商品': 商品.createNewSearchCondition,
   '従業員Ref': 従業員Ref.createNewSearchCondition,
   '従業員マスタ': 従業員マスタ.createNewSearchCondition,
@@ -57,7 +57,7 @@ export interface SortableMemberTypeMap {
   '添付ファイルRef': 添付ファイルRef.SortableMember
 }
 /** ソート可能メンバー一覧取得関数 */
-export const getSortableMembers: { [K in QueryModelType]: (() => string[]) } = {
+export const getSortableMembers: { [K in QueryableDataStructureName]: (() => string[]) } = {
   '商品': 商品.getSortableMember,
   '従業員Ref': 従業員Ref.getSortableMember,
   '従業員マスタ': 従業員マスタ.getSortableMember,
@@ -70,7 +70,7 @@ export const getSortableMembers: { [K in QueryModelType]: (() => string[]) } = {
   '添付ファイルRef': 添付ファイルRef.getSortableMember,
 }
 /** 画面から検索するデータ構造のメタデータ */
-export const metadata: { [K in QueryModelType]: { dto: Util.AggregateMetadata.Table, searchCondition: Util.AggregateMetadata.Table } } = {
+export const metadata: { [K in QueryableDataStructureName]: { dto: Util.AggregateMetadata.Table, searchCondition: Util.AggregateMetadata.Table } } = {
   '商品': 商品.metadata,
   '従業員Ref': 従業員Ref.metadata,
   '従業員マスタ': 従業員マスタ.metadata,
