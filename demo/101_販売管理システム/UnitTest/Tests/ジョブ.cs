@@ -24,6 +24,22 @@ partial class DB接続あり_更新あり {
 
     [Test]
     [Category("DB接続あり（更新あり）")]
+    public async Task 起動したユーザーを記録しない指定をするとログイン中でも定期実行のジョブと同じ扱いになる() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(起動したユーザーを記録しない指定をするとログイン中でも定期実行のジョブと同じ扱いになる));
+        var queue = CreateジョブキューFor(scope, 何もしないジョブ);
+        await Add従業員Async(scope.App.DbContext, "USER_A");
+
+        var id = await RegisterジョブAsAsync(scope, "USER_A", app => app.RegisterジョブAsync(何もしないジョブ, 起動したユーザーを記録する: false), 登録日時: null);
+        while (await queue.Run次のジョブAsync(CancellationToken.None)) { }
+
+        var job = await Loadジョブ(scope, id);
+        Assert.That(job.状態, Is.EqualTo(ジョブの状態.正常終了));
+        Assert.That(job.起動したユーザー, Is.Null);
+        Assert.That(await scope.App.DbContext.通知DbSet.AnyAsync(), Is.False);
+    }
+
+    [Test]
+    [Category("DB接続あり（更新あり）")]
     public async Task ジョブは登録された順に1件ずつ実行され結果が記録される() {
         var scope = TestUtilImpl.Instance.CreateScope(nameof(ジョブは登録された順に1件ずつ実行され結果が記録される));
         var executed = new List<string>();

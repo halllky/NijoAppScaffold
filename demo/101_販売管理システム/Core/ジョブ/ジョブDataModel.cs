@@ -19,27 +19,32 @@ partial class OverridedApplicationService {
     /// ログインユーザーがいれば画面から起動したジョブとみなし、そのユーザーを起動したユーザーとして記録する。
     /// </summary>
     /// <param name="種類">引数をとらないジョブの種類</param>
+    /// <param name="起動したユーザーを記録する">
+    /// false にすると、ログインユーザーがいても起動したユーザーを記録せず、定期実行のジョブと同じ扱いになる。
+    /// 業務処理の中で、利用者の操作とは別の処理として登録するジョブ（通知のメール送信など）に使う。
+    /// 記録すると、操作した利用者に終了の通知が届き、その利用者のジョブ一覧にも表示されてしまうため。
+    /// </param>
     /// <returns>登録したジョブの ID</returns>
     /// <exception cref="InvalidOperationException">トランザクションが開始されていない場合</exception>
-    public Task<string> RegisterジョブAsync(ジョブの種類 種類) {
+    public Task<string> RegisterジョブAsync(ジョブの種類 種類, bool 起動したユーザーを記録する = true) {
         if (種類.Has引数) throw new ArgumentException($"ジョブの種類「{種類.Name}」には引数を渡してください。", nameof(種類));
-        return RegisterジョブAsync(種類.Name, 引数: null);
+        return RegisterジョブAsync(種類.Name, 引数: null, 起動したユーザーを記録する);
     }
 
-    /// <inheritdoc cref="RegisterジョブAsync(ジョブの種類)"/>
+    /// <inheritdoc cref="RegisterジョブAsync(ジョブの種類, bool)"/>
     /// <param name="種類">引数をとるジョブの種類</param>
     /// <param name="引数">ジョブの本体に渡す引数</param>
-    public Task<string> RegisterジョブAsync<TArgument>(ジョブの種類<TArgument> 種類, TArgument 引数) {
-        return RegisterジョブAsync(種類.Name, ジョブの種類<TArgument>.SerializeArgument(引数));
+    public Task<string> RegisterジョブAsync<TArgument>(ジョブの種類<TArgument> 種類, TArgument 引数, bool 起動したユーザーを記録する = true) {
+        return RegisterジョブAsync(種類.Name, ジョブの種類<TArgument>.SerializeArgument(引数), 起動したユーザーを記録する);
     }
 
-    private async Task<string> RegisterジョブAsync(string 種類, string? 引数) {
+    private async Task<string> RegisterジョブAsync(string 種類, string? 引数, bool 起動したユーザーを記録する) {
         var command = DbContext.StartCreatingジョブ();
         command.ジョブID = Guid.NewGuid().ToString();
         command.種類 = 種類;
         command.引数 = 引数;
         command.状態 = ジョブの状態.待機;
-        command.起動したユーザー = LoginUser?.従業員番号;
+        command.起動したユーザー = 起動したユーザーを記録する ? LoginUser?.従業員番号 : null;
 
         // 登録内容は利用者の入力ではなくプログラムが決めるので、保存できない内容はプログラムの誤りとして例外にする
         var errors = new MessageSetter([], new MessageContainer());
