@@ -12,7 +12,12 @@ partial class OverridedApplicationService {
             if (!notification.TryValidate(messages, out var validated)) return;
             commands.Add(validated);
         }
-        if (commands.Count == 0 || context.ValidationOnly) return;
+        // 一覧に表示されていない通知も既読になり、まとめて未読に戻す手段もないので、確認を挟む
+        if (context.ValidationOnly) {
+            context.Confirms.Add(MSG.MarkAllNotificationsReadConfirm());
+            return;
+        }
+        if (commands.Count == 0) return;
 
         await using var tran = await BeginTransactionAsync();
         var result = await DbContext.TrySaveAsync(commands, messages);

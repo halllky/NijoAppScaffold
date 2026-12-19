@@ -1053,7 +1053,7 @@ Webアプリケーションなので明示的にログアウトしない限り�
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="ログインユーザー全員"
       Parameter="通知既読設定Parameter:EditDto"
       UniqueId="a5448bce-1ea3-471a-98cd-cf248e5cf4cb" />
-    <!--ログインユーザー宛ての未読の通知を、すべて既読にする。-->
+    <!--ログインユーザー宛ての未読の通知を、すべて既読にする。まとめて未読に戻す手段がないので、確認を挟む。-->
     <通知すべて既読
       Custom-7c1f3a2e-5b84-4d0a-9e61-2f8b4c6d1a35="ログインユーザー全員"
       UniqueId="e80781a6-dbe4-47b9-aec7-f163a7e8ac92" />
@@ -1282,6 +1282,10 @@ Webアプリケーションなので明示的にログアウトしない限り�
         DisplayName="通知不在"
         Template="通知が見つかりません。"
         UniqueId="7f1a66ab-fc1e-42b6-8496-af9688c0bd14" />
+      <MarkAllNotificationsReadConfirm
+        DisplayName="通知すべて既読の確認"
+        Template="未読の通知をすべて既読にしますか？一覧に表示されていない通知も既読になり、まとめて未読に戻すことはできません。"
+        UniqueId="3d79a89a-8ca4-4bdf-9e86-b996936e99b2" />
       <SpoolFileNameFilterError
         DisplayName="スプールのファイル名での絞り込み"
         Template="スプールのファイルの名前では絞り込めません。"

@@ -243,6 +243,12 @@ export const createTemplates = <TKind extends TemplateKind>(templateKind: TKind)
      */
     NotificationNotFoundError: (): string => `通知が見つかりません。`,
     /**
+     * `未読の通知をすべて既読にしますか？一覧に表示されていない通知も既読になり、まとめて未読に戻すことはできません。`
+     *
+     * 通知すべて既読の確認
+     */
+    MarkAllNotificationsReadConfirm: (): string => `未読の通知をすべて既読にしますか？一覧に表示されていない通知も既読になり、まとめて未読に戻すことはできません。`,
+    /**
      * `スプールのファイルの名前では絞り込めません。`
      *
      * スプールのファイル名での絞り込み
@@ -746,6 +752,12 @@ export const TemplatePattern = {
      * 通知不在
      */
     NotificationNotFoundError: (): string => `通知が見つかりません。`,
+    /**
+     * `未読の通知をすべて既読にしますか？一覧に表示されていない通知も既読になり、まとめて未読に戻すことはできません。`
+     *
+     * 通知すべて既読の確認
+     */
+    MarkAllNotificationsReadConfirm: (): string => `未読の通知をすべて既読にしますか？一覧に表示されていない通知も既読になり、まとめて未読に戻すことはできません。`,
     /**
      * `スプールのファイルの名前では絞り込めません。`
      *

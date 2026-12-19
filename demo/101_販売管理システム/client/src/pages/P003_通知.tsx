@@ -40,7 +40,7 @@ function P003_通知() {
   const navigate = ReactRouter.useNavigate()
   const reload = () => navigate({ pathname: location.pathname, search: location.search }, { replace: true })
 
-  // 既読と未読の切り替えと、すべて既読は、取り消しが容易な操作なので確認を挟まない
+  // 1件ずつの既読と未読の切り替えは、取り消しが容易な操作なので確認を挟まない
   const set既読 = async (row: 通知一覧.EditDto, 既読: boolean) => {
     const param = { ...通知既読設定Parameter.createNewEditDto(), 通知ID: row.通知ID, 既読 }
     const result = await callOperationAsync('通知既読設定', param, { confirmed: true })
@@ -51,7 +51,9 @@ function P003_通知() {
     reload()
   }
   const handleすべて既読 = async () => {
-    const result = await callOperationAsync('通知すべて既読', {}, { confirmed: true })
+    // まとめて未読に戻す手段がないので、確認を挟む
+    const result = await callOperationAsync('通知すべて既読', {})
+    if (result.type === 'canceled') return
     if (result.type === 'error') setServerMessages(result.messages)
     reload()
   }

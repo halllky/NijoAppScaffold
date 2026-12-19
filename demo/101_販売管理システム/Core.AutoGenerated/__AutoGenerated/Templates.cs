@@ -285,6 +285,13 @@ public abstract class Templates<TKind> where TKind : ITemplateKind {
         /// </summary>
         public static string NotificationNotFoundError() => $"通知が見つかりません。";
         /// <summary>
+        /// <c>未読の通知をすべて既読にしますか？一覧に表示されていない通知も既読になり、まとめて未読に戻すことはできません。</c>
+        /// <para>
+        /// 通知すべて既読の確認
+        /// </para>
+        /// </summary>
+        public static string MarkAllNotificationsReadConfirm() => $"未読の通知をすべて既読にしますか？一覧に表示されていない通知も既読になり、まとめて未読に戻すことはできません。";
+        /// <summary>
         /// <c>スプールのファイルの名前では絞り込めません。</c>
         /// <para>
         /// スプールのファイル名での絞り込み
@@ -877,6 +884,13 @@ public static class TemplatePattern {
         /// </para>
         /// </summary>
         public static string NotificationNotFoundError() => $"通知が見つかりません。";
+        /// <summary>
+        /// <c>未読の通知をすべて既読にしますか？一覧に表示されていない通知も既読になり、まとめて未読に戻すことはできません。</c>
+        /// <para>
+        /// 通知すべて既読の確認
+        /// </para>
+        /// </summary>
+        public static string MarkAllNotificationsReadConfirm() => $"未読の通知をすべて既読にしますか？一覧に表示されていない通知も既読になり、まとめて未読に戻すことはできません。";
         /// <summary>
         /// <c>スプールのファイルの名前では絞り込めません。</c>
         /// <para>
