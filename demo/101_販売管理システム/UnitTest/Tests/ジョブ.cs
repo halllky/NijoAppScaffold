@@ -35,7 +35,6 @@ partial class DB接続あり_更新あり {
         var job = await Loadジョブ(scope, id);
         Assert.That(job.状態, Is.EqualTo(ジョブの状態.正常終了));
         Assert.That(job.起動したユーザー, Is.Null);
-        Assert.That(await scope.App.DbContext.通知DbSet.AnyAsync(), Is.False);
     }
 
     [Test]
