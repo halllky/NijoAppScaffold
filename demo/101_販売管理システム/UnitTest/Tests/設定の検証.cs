@@ -40,5 +40,8 @@ public class 設定の検証 {
             MaxFileSizeMegabytes = 10,
             UnreferencedRetentionDays = 90,
         },
+        Notification = new() {
+            ReadRetentionDays = 90,
+        },
     };
 }

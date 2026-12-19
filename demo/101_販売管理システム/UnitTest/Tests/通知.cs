@@ -67,8 +67,8 @@ partial class DB接続あり_更新あり {
         var scope = TestUtilImpl.Instance.CreateScope(nameof(クリーンナップは保存期間を過ぎた既読の通知と宛先のいない通知を削除する));
         var app = scope.App;
         var db = app.DbContext;
-        var expired = app.CurrentTime - OverridedApplicationService.既読の通知の保存期間 - TimeSpan.FromMinutes(1);
-        var recent = app.CurrentTime - OverridedApplicationService.既読の通知の保存期間 + TimeSpan.FromMinutes(1);
+        var expired = app.CurrentTime - app.既読の通知の保存期間 - TimeSpan.FromMinutes(1);
+        var recent = app.CurrentTime - app.既読の通知の保存期間 + TimeSpan.FromMinutes(1);
 
         await Add従業員Async(db, "ADMIN", 権限区分.システム管理者);
         await Add従業員Async(db, "USER_A");

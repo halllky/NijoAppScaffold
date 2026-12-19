@@ -8,7 +8,7 @@ partial class OverridedApplicationService {
     /// 既読になった通知を残しておく期間。これを過ぎたものはクリーンナップで削除する。
     /// 未読の通知は期間によらず削除しない。
     /// </summary>
-    public static readonly TimeSpan 既読の通知の保存期間 = TimeSpan.FromDays(90);
+    public TimeSpan 既読の通知の保存期間 => TimeSpan.FromDays(Settings.Notification.ReadRetentionDays);
 
     /// <summary>
     /// ユーザー宛ての通知を作る。宛先1人につき1件作る。
