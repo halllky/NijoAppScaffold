@@ -154,6 +154,7 @@ partial class OverridedApplicationService {
 
     /// <summary>
     /// ジョブの結果を記録する。画面から起動したジョブなら、起動したユーザーに終了を通知する。
+    /// 通知は結果の記録とは別のトランザクションで作る。起動したユーザーが削除されているなどで通知を作れなくても、結果は記録するため。
     /// </summary>
     internal async Task Recordジョブの結果Async(string ジョブID, ジョブの状態 状態, string? 結果メッセージ) {
         var job = await DbContext
@@ -167,18 +168,27 @@ partial class OverridedApplicationService {
             throw new InvalidOperationException($"ジョブの結果を記録できません: {string.Join(", ", errors.GetAllMessages())}");
         }
 
-        await using var tran = await BeginTransactionAsync();
-        var result = await DbContext.TrySaveAsync(validated, errors);
-        if (!result.Success) {
-            throw new InvalidOperationException($"ジョブの結果を記録できませんでした: {string.Join(", ", errors.GetAllMessages())}");
+        await using (var tran = await BeginTransactionAsync()) {
+            var result = await DbContext.TrySaveAsync(validated, errors);
+            if (!result.Success) {
+                throw new InvalidOperationException($"ジョブの結果を記録できませんでした: {string.Join(", ", errors.GetAllMessages())}");
+            }
+            await tran.CommitAsync();
         }
-        if (job.起動したユーザー != null) {
+
+        if (job.起動したユーザー == null) return;
+        if (!await DbContext.従業員DbSet.AnyAsync(e => e.従業員番号 == job.起動したユーザー)) return;
+        try {
+            await using var tran = await BeginTransactionAsync();
             var 本文 = 状態 == ジョブの状態.正常終了
                 ? MSG.JobSucceededNotification(job.種類!)
                 : MSG.JobFailedNotification(job.種類!);
             await Create通知Async([job.起動したユーザー], 本文, PAGES_URL.P004());
+            await tran.CommitAsync();
+        } catch (Exception ex) {
+            // 確かめた直後にユーザーが削除された場合など。結果は記録済みなので、ジョブの終了の扱いは変えない
+            Log.LogError(ex, "ジョブ {JobId} の終了を通知できませんでした。", ジョブID);
         }
-        await tran.CommitAsync();
     }
 
     /// <summary>

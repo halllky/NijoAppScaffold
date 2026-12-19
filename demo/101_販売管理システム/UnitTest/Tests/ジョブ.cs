@@ -166,6 +166,22 @@ partial class DB接続あり_更新あり {
 
     [Test]
     [Category("DB接続あり（更新あり）")]
+    public async Task 起動したユーザーがジョブの終了前に削除されても結果は記録される() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(起動したユーザーがジョブの終了前に削除されても結果は記録される));
+        var queue = CreateジョブキューFor(scope, 何もしないジョブ);
+        await Add従業員Async(scope.App.DbContext, "USER_A");
+        var id = await RegisterジョブAsAsync(scope, "USER_A", 何もしないジョブ);
+        await scope.App.DbContext.セッションDbSet.ExecuteDeleteAsync();
+        await scope.App.DbContext.従業員DbSet.Where(e => e.従業員番号 == "USER_A").ExecuteDeleteAsync();
+
+        while (await queue.Run次のジョブAsync(CancellationToken.None)) { }
+
+        var job = await Loadジョブ(scope, id);
+        Assert.That(job.状態, Is.EqualTo(ジョブの状態.正常終了));
+    }
+
+    [Test]
+    [Category("DB接続あり（更新あり）")]
     public async Task このサーバーで実行中のまま残っているジョブは起動のときに中断として異常終了にする() {
         var scope = TestUtilImpl.Instance.CreateScope(nameof(このサーバーで実行中のまま残っているジョブは起動のときに中断として異常終了にする));
         var queue = CreateジョブキューFor(scope, 何もしないジョブ);
