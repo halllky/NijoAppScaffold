@@ -30,6 +30,6 @@ partial class DB接続あり_更新あり {
 
         var csv = await File.ReadAllLinesAsync(Path.Combine(scope.App.Settings.Job.Get作業フォルダ(job.ジョブID!), "spool", "取込結果.csv"));
         Assert.That(csv, Has.Length.EqualTo(3), "見出しと、商品ごとに1行");
-        Assert.That(await db.通知DbSet.Select(n => n.宛先).ToListAsync(), Is.EqualTo(new[] { "ADMIN" }), "起動したユーザーに終了を通知する");
+        Assert.That(await db.通知DbSet.Select(n => n.宛先_従業員番号).ToListAsync(), Is.EqualTo(new[] { "ADMIN" }), "起動したユーザーに終了を通知する");
     }
 }

@@ -925,10 +925,10 @@ namespace MyApp.Migrations {
                     .HasColumnName("リンク先")
                     .HasColumnOrder(3);
 
-                b.Property<string>("宛先")
+                b.Property<string>("宛先_従業員番号")
                     .IsRequired()
                     .HasColumnType("TEXT")
-                    .HasColumnName("宛先")
+                    .HasColumnName("宛先_従業員番号")
                     .HasColumnOrder(1);
 
                 b.Property<DateTime?>("既読日時")
@@ -946,7 +946,7 @@ namespace MyApp.Migrations {
                 b.HasKey("通知ID")
                     .HasName("PK_通知");
 
-                b.HasIndex("宛先", "既読日時")
+                b.HasIndex("宛先_従業員番号", "既読日時")
                     .HasDatabaseName("IX_通知_宛先_既読日時");
 
                 b.ToTable("通知", (string)null);
@@ -1109,6 +1109,17 @@ namespace MyApp.Migrations {
                 b.Navigation("Parent");
             });
 
+            modelBuilder.Entity("MyApp.通知DbEntity", b => {
+                b.HasOne("MyApp.従業員DbEntity", "宛先")
+                    .WithMany("RefFrom通知_宛先")
+                    .HasForeignKey("宛先_従業員番号")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("FK_従業員_通知_X4974657");
+
+                b.Navigation("宛先");
+            });
+
             modelBuilder.Entity("MyApp.入荷DbEntity", b => {
                 b.Navigation("RefFrom入荷明細_入荷");
 
@@ -1149,6 +1160,8 @@ namespace MyApp.Migrations {
                 b.Navigation("RefFrom在庫調整_担当者");
 
                 b.Navigation("RefFrom売上_担当者");
+
+                b.Navigation("RefFrom通知_宛先");
 
                 b.Navigation("権限");
             });

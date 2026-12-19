@@ -141,7 +141,7 @@ partial class DB接続あり_更新あり {
         while (await queue.Run次のジョブAsync(CancellationToken.None)) { }
 
         var notifications = await scope.App.DbContext.通知DbSet.AsNoTracking().OrderBy(n => n.本文).ToListAsync();
-        Assert.That(notifications.Select(n => n.宛先), Is.All.EqualTo("USER_A"));
+        Assert.That(notifications.Select(n => n.宛先_従業員番号), Is.All.EqualTo("USER_A"));
         Assert.That(notifications.Select(n => n.本文), Is.EquivalentTo(new[] {
             "ジョブ「何もしないジョブ」が正常終了しました。",
             "ジョブ「失敗するジョブ」が異常終了しました。",
@@ -169,7 +169,7 @@ partial class DB接続あり_更新あり {
         Assert.That(jobs["このサーバーで実行中"], Is.EqualTo(ジョブの状態.異常終了));
         Assert.That(jobs["他のサーバーで実行中"], Is.EqualTo(ジョブの状態.実行中));
         Assert.That(jobs["待機"], Is.EqualTo(ジョブの状態.待機), "中断したジョブを自動で実行し直すことはない");
-        Assert.That(await db.通知DbSet.CountAsync(n => n.宛先 == "USER_A"), Is.EqualTo(1));
+        Assert.That(await db.通知DbSet.CountAsync(n => n.宛先_従業員番号 == "USER_A"), Is.EqualTo(1));
     }
 
     [Test]

@@ -9,6 +9,7 @@ partial class DB接続あり_更新あり {
     public async Task 通知は業務のデータと一緒に確定し取り消されれば残らない() {
         var scope = TestUtilImpl.Instance.CreateScope(nameof(通知は業務のデータと一緒に確定し取り消されれば残らない));
         var app = scope.App;
+        await Add従業員Async(app.DbContext, "USER_A");
 
         await using (var tran = await app.BeginTransactionAsync()) {
             await app.Create通知Async(["USER_A"], "取り消される通知");
@@ -21,7 +22,7 @@ partial class DB接続あり_更新あり {
 
         var saved = await app.DbContext.通知DbSet.AsNoTracking().ToListAsync();
         Assert.That(saved.Select(n => n.本文), Is.EqualTo(new[] { "確定する通知" }));
-        Assert.That(saved[0].宛先, Is.EqualTo("USER_A"));
+        Assert.That(saved[0].宛先_従業員番号, Is.EqualTo("USER_A"));
         Assert.That(saved[0].リンク先, Is.EqualTo("/uriage/1"));
         Assert.That(saved[0].既読日時, Is.Null);
     }
@@ -31,13 +32,15 @@ partial class DB接続あり_更新あり {
     public async Task 通知は宛先1人につき1件作られる() {
         var scope = TestUtilImpl.Instance.CreateScope(nameof(通知は宛先1人につき1件作られる));
         var app = scope.App;
+        await Add従業員Async(app.DbContext, "USER_A");
+        await Add従業員Async(app.DbContext, "USER_B");
 
         await using (var tran = await app.BeginTransactionAsync()) {
             await app.Create通知Async(["USER_A", "USER_B", "USER_A"], "本文");
             await tran.CommitAsync();
         }
 
-        var recipients = await app.DbContext.通知DbSet.Select(n => n.宛先).ToListAsync();
+        var recipients = await app.DbContext.通知DbSet.Select(n => n.宛先_従業員番号).ToListAsync();
         Assert.That(recipients, Is.EquivalentTo(new[] { "USER_A", "USER_B" }));
     }
 
@@ -63,8 +66,18 @@ partial class DB接続あり_更新あり {
 
     [Test]
     [Category("DB接続あり（更新あり）")]
-    public async Task クリーンナップは保存期間を過ぎた既読の通知と宛先のいない通知を削除する() {
-        var scope = TestUtilImpl.Instance.CreateScope(nameof(クリーンナップは保存期間を過ぎた既読の通知と宛先のいない通知を削除する));
+    public async Task 存在しないユーザーを宛先にすると例外になる() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(存在しないユーザーを宛先にすると例外になる));
+        var app = scope.App;
+
+        await using var tran = await app.BeginTransactionAsync();
+        Assert.ThrowsAsync<InvalidOperationException>(() => app.Create通知Async(["NO_SUCH_USER"], "本文"));
+    }
+
+    [Test]
+    [Category("DB接続あり（更新あり）")]
+    public async Task クリーンナップは保存期間を過ぎた既読の通知を削除する() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(クリーンナップは保存期間を過ぎた既読の通知を削除する));
         var app = scope.App;
         var db = app.DbContext;
         var expired = app.CurrentTime - app.既読の通知の保存期間 - TimeSpan.FromMinutes(1);
@@ -75,8 +88,7 @@ partial class DB接続あり_更新あり {
         await Add通知Async(db,
             New通知("保存期間を過ぎた既読", "USER_A", 既読日時: expired),
             New通知("保存期間内の既読", "USER_A", 既読日時: recent),
-            New通知("古い未読", "USER_A", 既読日時: null),
-            New通知("宛先のいない未読", "DELETED_USER", 既読日時: null));
+            New通知("古い未読", "USER_A", 既読日時: null));
 
         await using (var request = await NewRequestAsAsync(scope, "ADMIN")) {
             await request.Value.ExecuteクリーンナップAsync(new MessageSetter([], new()), new OperationContext { ValidationOnly = false });
@@ -88,9 +100,28 @@ partial class DB接続あり_更新あり {
 
     [Test]
     [Category("DB接続あり（更新あり）")]
+    public async Task ユーザーを削除するとそのユーザー宛ての通知も削除される() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(ユーザーを削除するとそのユーザー宛ての通知も削除される));
+        var db = scope.App.DbContext;
+        await Add従業員Async(db, "USER_A");
+        await Add従業員Async(db, "USER_B");
+        await Add通知Async(db,
+            New通知("残る未読", "USER_A", 既読日時: null),
+            New通知("消える未読", "USER_B", 既読日時: null));
+
+        // EF Core の変更追跡を通さず、DB の外部キーの削除時の動作で消えることを確かめる
+        await db.従業員DbSet.Where(e => e.従業員番号 == "USER_B").ExecuteDeleteAsync();
+
+        var remaining = await db.通知DbSet.Select(n => n.通知ID).ToListAsync();
+        Assert.That(remaining, Is.EqualTo(new[] { "残る未読" }));
+    }
+
+    [Test]
+    [Category("DB接続あり（更新あり）")]
     public async Task 通知一覧はログインユーザー宛ての通知だけを新しい順に返す() {
         var scope = TestUtilImpl.Instance.CreateScope(nameof(通知一覧はログインユーザー宛ての通知だけを新しい順に返す));
         await Add従業員Async(scope.App.DbContext, "USER_A");
+        await Add従業員Async(scope.App.DbContext, "USER_B");
         await Add通知Async(scope.App.DbContext,
             New通知("古い自分宛て", "USER_A", 既読日時: null, 作成日時: new DateTime(2026, 1, 1)),
             New通知("新しい自分宛て", "USER_A", 既読日時: null, 作成日時: new DateTime(2026, 1, 2)),
@@ -126,6 +157,7 @@ partial class DB接続あり_更新あり {
     public async Task 他のユーザー宛ての通知は既読にできない() {
         var scope = TestUtilImpl.Instance.CreateScope(nameof(他のユーザー宛ての通知は既読にできない));
         await Add従業員Async(scope.App.DbContext, "USER_A");
+        await Add従業員Async(scope.App.DbContext, "USER_B");
         await Add通知Async(scope.App.DbContext, New通知("他人宛て", "USER_B", 既読日時: null));
 
         var messages = await Execute通知既読設定Async(scope, "USER_A", "他人宛て", 既読: true);
@@ -139,6 +171,7 @@ partial class DB接続あり_更新あり {
     public async Task すべて既読にすると自分宛ての未読の通知だけが既読になり未読の件数が0になる() {
         var scope = TestUtilImpl.Instance.CreateScope(nameof(すべて既読にすると自分宛ての未読の通知だけが既読になり未読の件数が0になる));
         await Add従業員Async(scope.App.DbContext, "USER_A");
+        await Add従業員Async(scope.App.DbContext, "USER_B");
         await Add通知Async(scope.App.DbContext,
             New通知("自分宛て1", "USER_A", 既読日時: null),
             New通知("自分宛て2", "USER_A", 既読日時: null),
@@ -219,7 +252,7 @@ partial class DB接続あり_更新あり {
     /// </summary>
     private static 通知DbEntity New通知(string 通知ID, string 宛先, DateTime? 既読日時, DateTime? 作成日時 = null) => new() {
         通知ID = 通知ID,
-        宛先 = 宛先,
+        宛先_従業員番号 = 宛先,
         本文 = 通知ID,
         既読日時 = 既読日時,
         CreatedAt = 作成日時,

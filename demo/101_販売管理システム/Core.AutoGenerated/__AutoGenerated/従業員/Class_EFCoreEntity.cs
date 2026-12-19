@@ -58,6 +58,8 @@ public partial class 従業員DbEntity {
     public virtual ICollection<在庫調整DbEntity> RefFrom在庫調整_担当者 { get; set; } = [];
     [NijoAttr.IsNotNull]
     public virtual ICollection<セッションDbEntity> RefFromセッション_ユーザ { get; set; } = [];
+    [NijoAttr.IsNotNull]
+    public virtual ICollection<通知DbEntity> RefFrom通知_宛先 { get; set; } = [];
 
     /// <summary>このオブジェクトと比較対象のオブジェクトの主キーが一致するかを返します。</summary>
     public bool KeyEquals(従業員DbEntity entity) {

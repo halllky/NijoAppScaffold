@@ -69,7 +69,7 @@ public partial class OverridedDummyDataGenerator {
 
     private static 通知DbEntity New管理者宛ての通知(string 本文, string? リンク先, DateTime? 既読日時, DateTime 作成日時) => new() {
         通知ID = Guid.NewGuid().ToString(),
-        宛先 = ADMIN_USER_ID,
+        宛先_従業員番号 = ADMIN_USER_ID,
         本文 = 本文,
         リンク先 = リンク先,
         既読日時 = 既読日時,

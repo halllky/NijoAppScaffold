@@ -20,6 +20,7 @@ partial class OverridedApplicationService {
     /// <param name="リンク先">関係する画面の URL のパス。"/" で始まる、このアプリケーションの中のパスに限る</param>
     /// <exception cref="InvalidOperationException">トランザクションが開始されていない場合</exception>
     /// <exception cref="ArgumentException">リンク先がこのアプリケーションの中のパスでない場合や、本文などが通知として保存できない場合</exception>
+    /// <exception cref="InvalidOperationException">存在しないユーザーを宛先にした場合など、通知を保存できなかった場合</exception>
     public async Task Create通知Async(IEnumerable<string> 宛先一覧, string 本文, string? リンク先 = null) {
         if (リンク先 != null && !Isアプリケーションの中のパス(リンク先)) {
             throw new ArgumentException($"通知のリンク先は、このアプリケーションの中の URL のパスで指定してください: {リンク先}", nameof(リンク先));
@@ -30,7 +31,7 @@ partial class OverridedApplicationService {
         foreach (var 宛先 in 宛先一覧.Distinct()) {
             var command = DbContext.StartCreating通知();
             command.通知ID = Guid.NewGuid().ToString();
-            command.宛先 = 宛先;
+            command.宛先 = new() { 従業員番号 = 宛先 };
             command.本文 = 本文;
             command.リンク先 = リンク先;
 
@@ -55,20 +56,18 @@ partial class OverridedApplicationService {
     /// <exception cref="InvalidOperationException">ログインしていない場合</exception>
     private IQueryable<通知DbEntity> Filter自分宛て(IQueryable<通知DbEntity> query) {
         var 従業員番号 = LoginUser?.従業員番号 ?? throw new InvalidOperationException("ログインしていない状態で、ログインユーザー宛ての通知が参照されました。");
-        return query.Where(n => n.宛先 == 従業員番号);
+        return query.Where(n => n.宛先_従業員番号 == 従業員番号);
     }
 
     /// <summary>
-    /// クリーンナップで、不要になった通知を削除する。
-    /// 既読になってから保存期間が過ぎたものと、宛先のユーザーが削除されたものが対象。
-    /// 宛先はユーザーへの外部参照ではないので、ユーザーを削除しても通知は残る。未読のものは他に削除される機会がないので、ここで削除する。
+    /// クリーンナップで、既読になってから保存期間が過ぎた通知を削除する。
+    /// 宛先のユーザーを削除したときの通知は、外部キーの削除時の動作でユーザーと一緒に削除されるので、ここでは扱わない。
     /// </summary>
     /// <returns>削除した件数</returns>
     private async Task<int> Delete不要な通知Async() {
         var threshold = CurrentTime - 既読の通知の保存期間;
         return await DbContext.通知DbSet
-            .Where(n => n.既読日時 < threshold
-                     || !DbContext.従業員DbSet.Any(e => e.従業員番号 == n.宛先))
+            .Where(n => n.既読日時 < threshold)
             .ExecuteDeleteAsync();
     }
 

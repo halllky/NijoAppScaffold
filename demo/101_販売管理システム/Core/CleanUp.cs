@@ -40,7 +40,7 @@ partial class OverridedApplicationService {
             .Where(k => k.CreatedAt < idempotencyKeyThreshold)
             .ExecuteDeleteAsync();
 
-        // 不要になったユーザー宛ての通知を削除
+        // 保存期間を過ぎた既読の通知を削除
         var deletedNotificationCount = await Delete不要な通知Async();
 
         // 保存期間を過ぎたジョブの記録と作業フォルダを削除
