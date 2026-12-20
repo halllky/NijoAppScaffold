@@ -80,9 +80,9 @@ internal sealed class JobWorker(ジョブキュー queue, RuntimeSetting setting
 
     /// <summary>
     /// 繰り返し実行する処理の、連続した失敗を扱う。
-    /// 失敗は毎回 Error で出力する。続けて失敗している間に原因が変わっても、新しいエラーが埋もれないようにするため。
-    /// 運用担当者へのメールは、エラーの通知の仕組みがまとめるので、ここでは数を抑えない。
-    /// 回復したら、そのことを Information で出力する。
+    /// 失敗するたびに Error レベルのログを出力する。続けて失敗している間に原因が変わったときに、新しいエラーが埋もれないようにするため。
+    /// Error レベルのログが続いても、運用担当者へのメールは一定の間隔でまとめて送られるので、ここではログの出力回数を抑えない。
+    /// 回復したら、そのことを Information レベルのログに出力する。
     /// </summary>
     private sealed class ContinuousFailure(ILogger logger, string message) {
         private bool _failing;

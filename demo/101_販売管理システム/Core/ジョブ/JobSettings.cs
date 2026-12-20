@@ -8,7 +8,7 @@ namespace MyApp.Core.ジョブ;
 public class JobSettings {
     /// <summary>
     /// ジョブごとの作業フォルダを作るフォルダ。相対パスの場合は appsettings.json のあるフォルダからの相対パス。
-    /// 作業フォルダはジョブの実行中だけ使い、ジョブが終わったら削除する。サーバーが複数台の場合も、共有する必要はない。
+    /// 作業フォルダは、ジョブを実行するサーバーがジョブの実行中だけ使い、ジョブが終わったら削除する。そのため、サーバーが複数台の場合も、このフォルダを共有ストレージにする必要はない。
     /// </summary>
     [Required]
     public string WorkDirectory { get; set; } = string.Empty;

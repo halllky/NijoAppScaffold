@@ -11,8 +11,8 @@ namespace Demo101.Migrations {
                 name: "IX_ジョブ_状態_登録日時",
                 table: "ジョブ");
 
-            // 列の型を変えるときに今の値が写されるので、その前に、今のジョブ ID を登録順の連番に振り直しておく。
-            // 振り直す前のジョブ ID の名前の作業フォルダは、記録が無いものとしてクリーンナップで削除される
+            // 列の型を変えると、今の値がそのまま新しい列に入る。今のジョブ ID は GUID の文字列で整数の列に入らないので、先に登録順の連番に振り直しておく。
+            // 作業フォルダの直下にある、振り直す前の ID の名前のフォルダは、クリーンナップで削除される
             migrationBuilder.Sql("""
                 CREATE TEMP TABLE ジョブID対応 AS
                     SELECT ジョブID AS 旧ID, ROW_NUMBER() OVER (ORDER BY CreatedAt, ジョブID) AS 新ID FROM ジョブ;

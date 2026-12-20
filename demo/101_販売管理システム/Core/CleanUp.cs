@@ -43,7 +43,7 @@ partial class OverridedApplicationService {
         // 保存期間を過ぎた既読の通知を削除
         var deletedNotificationCount = await Delete不要な通知Async();
 
-        // 保存期間を過ぎたジョブの記録とスプール、残った作業フォルダを削除
+        // 保存期間を過ぎたジョブの記録とスプールフォルダ、ジョブの終了時に削除できずに残った作業フォルダを削除
         var deletedJobCount = await Delete保存期間を過ぎたジョブAsync();
 
         // 一時保存のまま期限を過ぎた添付ファイルと、参照されなくなってから一定期間が過ぎた添付ファイルを削除

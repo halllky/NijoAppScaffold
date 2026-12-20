@@ -20,9 +20,9 @@ partial class OverridedApplicationService {
     /// </summary>
     /// <param name="種類">引数をとらないジョブの種類</param>
     /// <param name="起動したユーザーを記録する">
-    /// false にすると、ログインユーザーがいても起動したユーザーを記録せず、定期実行のジョブと同じ扱いになる。
-    /// 業務処理の中で、利用者の操作とは別の処理として登録するジョブに使う。
-    /// 記録すると、操作した利用者が起動したジョブとして扱われてしまうため。
+    /// false にすると、ログインユーザーがいても起動したユーザーを記録しない。そのジョブは、定期実行のジョブと同じく、起動したユーザーのいないジョブとして扱われる。
+    /// 業務処理の中で、利用者の操作とは関係なく登録するジョブで false にする。
+    /// true のままだと、たまたまその業務処理を動かした利用者が、そのジョブを起動したことになってしまう。
     /// </param>
     /// <returns>登録したジョブの ID</returns>
     /// <exception cref="InvalidOperationException">トランザクションが開始されていない場合</exception>
@@ -146,7 +146,7 @@ partial class OverridedApplicationService {
     }
 
     /// <summary>
-    /// 作業フォルダを削除する。使用中のファイルがあるなどで削除できなかったものは、クリーンナップで改めて削除を試みる。
+    /// 作業フォルダを削除する。使用中のファイルがあるなどで削除できなかった場合は、クリーンナップで改めて削除を試みる。
     /// </summary>
     private void Delete作業フォルダ(string path) {
         try {
@@ -167,7 +167,7 @@ partial class OverridedApplicationService {
 
     /// <summary>
     /// ジョブの結果を記録する。画面から起動したジョブなら、起動したユーザーに終了を通知する。
-    /// 通知は結果の記録とは別のトランザクションで作る。起動したユーザーが削除されているなどで通知を作れなくても、結果は記録するため。
+    /// 通知は結果の記録とは別のトランザクションで作る。起動したユーザーが削除されているなどで通知を作れなくても、結果の記録まで取り消されないようにするため。
     /// </summary>
     internal async Task Recordジョブの結果Async(long ジョブID, ジョブの状態 状態, string? 結果メッセージ) {
         var job = await DbContext
@@ -189,6 +189,7 @@ partial class OverridedApplicationService {
             await tran.CommitAsync();
         }
 
+        // 起動したユーザーがいない場合や、ジョブの実行中にそのユーザーが削除された場合は、通知しない
         if (job.起動したユーザー == null) return;
         if (!await DbContext.従業員DbSet.AnyAsync(e => e.従業員番号 == job.起動したユーザー)) return;
         try {
@@ -199,7 +200,8 @@ partial class OverridedApplicationService {
             await Create通知Async([job.起動したユーザー], 本文, PAGES_URL.P004());
             await tran.CommitAsync();
         } catch (Exception ex) {
-            // 確かめた直後にユーザーが削除された場合など。結果は記録済みなので、ジョブの終了の扱いは変えない
+            // 起動したユーザーがいることを調べてから通知を作るまでの間に、そのユーザーが削除されると、ここで例外になる。
+            // 結果は記録済みなので、例外は投げ直さずにログに残すだけにして、ジョブの状態は変えない
             Log.LogError(ex, "ジョブ {JobId} の終了を通知できませんでした。", ジョブID);
         }
     }
@@ -219,8 +221,8 @@ partial class OverridedApplicationService {
     /// 終了から保存期間が過ぎたジョブの記録を削除する。クリーンナップで呼ぶ。
     /// あわせて、次のフォルダを削除する。
     /// <list type="bullet">
-    /// <item>記録が無くなったジョブのスプールフォルダ</item>
-    /// <item>このサーバーの作業フォルダのうち、このサーバーで実行中のジョブのもの以外。ジョブの終了時に削除できなかったものが残っている</item>
+    /// <item>記録が無いジョブのスプールフォルダ</item>
+    /// <item>このサーバーの作業フォルダのうち、実行中のジョブのもの以外（ジョブの終了時に削除できずに残ったもの）</item>
     /// </list>
     /// スプールフォルダを共有ストレージにしていない場合、ほかのサーバーのスプールフォルダは、そのサーバーでクリーンナップを実行したときに削除される。
     /// </summary>
