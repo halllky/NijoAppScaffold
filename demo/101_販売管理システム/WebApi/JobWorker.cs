@@ -80,20 +80,16 @@ internal sealed class JobWorker(ジョブキュー queue, RuntimeSetting setting
 
     /// <summary>
     /// 繰り返し実行する処理の、連続した失敗を扱う。
-    /// DB の障害中などに同じエラーのログがポーリングのたびに出力され続けないよう、連続して失敗している間は最初の1回だけ Error にする。
+    /// 失敗は毎回 Error で出力する。続けて失敗している間に原因が変わっても、新しいエラーが埋もれないようにするため。
+    /// 運用担当者へのメールは、エラーの通知の仕組みがまとめるので、ここでは数を抑えない。
+    /// 回復したら、そのことを Information で出力する。
     /// </summary>
     private sealed class ContinuousFailure(ILogger logger, string message) {
         private bool _failing;
-
         public void Fail(Exception ex) {
-            if (_failing) {
-                logger.LogDebug(ex, "{Message}（続けて失敗しています）", message);
-            } else {
-                logger.LogError(ex, "{Message}", message);
-                _failing = true;
-            }
+            logger.LogError(ex, "{Message}", message);
+            _failing = true;
         }
-
         public void Recover() {
             if (!_failing) return;
             logger.LogInformation("回復しました。それまでのエラー: {Message}", message);
