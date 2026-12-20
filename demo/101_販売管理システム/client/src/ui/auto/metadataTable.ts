@@ -24,6 +24,7 @@ export function valueInputKindOf(member: AggregateMetadata.Value): ValueInputKin
     case 'word': return 'text'
     case 'description': return 'textArea'
     case 'int':
+    case 'long':
     case 'decimal':
     case 'sequence':
     case 'sequence-long':

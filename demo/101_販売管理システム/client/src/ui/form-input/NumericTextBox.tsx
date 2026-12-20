@@ -238,7 +238,7 @@ type NumericFormat = {
 type NumericRange = { from?: string | null, to?: string | null }
 
 function isNumericMember(member: AggregateMetadata.Value): boolean {
-  return member.type === 'int' || member.type === 'decimal' || member.type === 'sequence' || member.type === 'sequence-long' || member.type === 'year'
+  return member.type === 'int' || member.type === 'long' || member.type === 'decimal' || member.type === 'sequence' || member.type === 'sequence-long' || member.type === 'year'
 }
 
 /** メタデータから数値の書式を求める */
@@ -253,12 +253,12 @@ function numericFormatOf(member: AggregateMetadata.Member): NumericFormat {
     const totalDigit = member.totalDigit ?? 18
     decimalDigit = member.decimalPlace ?? (member.totalDigit === undefined ? 2 : 0)
     integerDigit = Math.max(totalDigit - decimalDigit, 0)
-  } else if (member.kind === 'value' && member.type === 'sequence-long') {
-    // 64ビットのシーケンス。桁数の指定が無い場合は64ビット整数の最大の桁数。範囲に収まるかは別に検証する（integerRange）
+  } else if (member.kind === 'value' && (member.type === 'long' || member.type === 'sequence-long')) {
+    // 64ビットの整数とシーケンス。桁数の指定が無い場合は64ビット整数の最大の桁数。範囲に収まるかは別に検証する（integerRange）
     integerDigit = member.totalDigit ?? 19
     decimalDigit = 0
   } else {
-    // 整数と32ビットのシーケンス。桁数の指定が無い場合は32ビット整数の最大の桁数。範囲に収まるかは別に検証する（integerRange）
+    // 32ビットの整数とシーケンス。桁数の指定が無い場合は32ビット整数の最大の桁数。範囲に収まるかは別に検証する（integerRange）
     integerDigit = member.totalDigit ?? 10
     decimalDigit = 0
   }
@@ -268,7 +268,7 @@ function numericFormatOf(member: AggregateMetadata.Member): NumericFormat {
     integerDigit,
     decimalDigit,
     integerRange: member.kind === 'value' && member.type === 'decimal' ? undefined
-      : member.kind === 'value' && member.type === 'sequence-long' ? INT64_RANGE
+      : member.kind === 'value' && (member.type === 'long' || member.type === 'sequence-long') ? INT64_RANGE
       : INT32_RANGE,
     commaSeparated: suffix !== undefined,
     suffix,

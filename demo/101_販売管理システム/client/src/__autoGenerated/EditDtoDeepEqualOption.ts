@@ -13,6 +13,8 @@ export interface DeepEqualValueMemberTypeMap {
   Description: string
   /** 整数型 */
   Integer: string
+  /** 整数型（64ビット） */
+  Long: string
   /** 実数型 */
   Decimal: string
   /** シーケンス型 */

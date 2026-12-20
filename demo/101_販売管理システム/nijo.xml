@@ -817,7 +817,7 @@ Webアプリケーションなので明示的にログアウトしない限り�
       IsQueryable="True"
       UniqueId="9b9830f1-bade-476b-a356-9c789a33d6a3">
       <ジョブID
-        Type="sequence-long"
+        Type="long"
         UniqueId="25bba41f-cab4-4c08-99e0-138ca2689bb8" />
       <種類
         Type="word"

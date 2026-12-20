@@ -249,7 +249,7 @@ export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDe
   // ------ 値比較関数 --------
 
   function areEqualジョブ一覧(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
-    if (!equals('SequenceLong', left.ジョブID, right.ジョブID)) return false;
+    if (!equals('Long', left.ジョブID, right.ジョブID)) return false;
     if (!equals('Word', left.種類, right.種類)) return false;
     if (!equals('Enum', left.状態, right.状態, 'ジョブの状態')) return false;
     if (!equals('Word', left.起動したユーザー, right.起動したユーザー)) return false;
@@ -292,7 +292,7 @@ export const metadata = {
       parent: null,
       isOutsideTree: false,
       uniqueId: '25bba41f-cab4-4c08-99e0-138ca2689bb8',
-      type: 'sequence-long',
+      type: 'long',
       displayName: 'ジョブID',
     },
     '種類': {
@@ -375,7 +375,7 @@ export const metadata = {
       parent: null,
       isOutsideTree: false,
       uniqueId: '25bba41f-cab4-4c08-99e0-138ca2689bb8',
-      type: 'sequence-long',
+      type: 'long',
       displayName: 'ジョブID',
     },
     '種類': {
