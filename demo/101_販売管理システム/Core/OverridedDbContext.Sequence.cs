@@ -2,8 +2,8 @@ namespace MyApp;
 
 /// <summary>
 /// sequence 型と sequence-long 型の項目の採番設定。
-/// それぞれの override 先のメソッドは、スキーマ定義にその型の項目が1つ以上あるときだけ自動生成される。
-/// sequence-long 型はジョブの ID が使っている。sequence 型を使う項目が無くなったら、sequence 型の方のメソッドは削除する。
+/// override する基底のメソッドは、スキーマ定義にその型の項目が1つ以上あるときだけ自動生成される。
+/// その型の項目が無くなると、基底のメソッドが生成されなくなってコンパイルエラーになるので、対応するメソッドを削除すること。
 /// </summary>
 partial class OverridedDbContext {
 

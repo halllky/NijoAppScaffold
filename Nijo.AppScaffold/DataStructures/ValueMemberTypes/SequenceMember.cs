@@ -14,7 +14,7 @@ using Nijo.DataStructures.Aggregates;
 namespace Nijo.DataStructures.ValueMemberTypes {
     /// <summary>
     /// シーケンス。RDBMS登録時にデータベース側で採番処理がなされる整数型。
-    /// C# の型を変えたものを派生クラスで定義する（<see cref="SequenceLongMember"/>）。
+    /// C# の型だけが異なるシーケンスは、このクラスを継承して定義する（<see cref="SequenceLongMember"/>）。
     /// </summary>
     internal class SequenceMember : IValueMemberType {
         /// <summary>C# の整数型の名前</summary>
@@ -41,7 +41,9 @@ namespace Nijo.DataStructures.ValueMemberTypes {
         }
 
         void IValueMemberType.Validate(XElement element, SchemaParseContext context, Action<XElement, string> addError) {
-            // 採番するのは DB に保存するデータ構造だけ。検索結果のデータ構造などでは、保存したシーケンスの値を受け取るだけなので、シーケンス名は要らない
+            // シーケンス名は、DB に保存するデータ構造で、DB に採番させるために使う。
+            // 検索結果のデータ構造など、DB に保存しないデータ構造では採番しないので、シーケンス名は指定しなくてよい（指定もできない）。
+            // そのため、この項目が属するデータ構造（スキーマ定義の直下の要素）が DB に保存するものかどうかを見る
             var root = element.AncestorsAndSelf().Last(el => el.Parent?.Parent != null);
             if (root.Attribute(IsStoredOption.ATTRIBUTE_NAME)?.Value != "True") return;
 
@@ -61,7 +63,7 @@ namespace Nijo.DataStructures.ValueMemberTypes {
 
         void IValueMemberType.RegisterDependencies(CodeRenderingContext ctx) {
             // この型のシーケンスが1個以上定義されている場合、シーケンス採番の構文をユーザーに定義させる。
-            // C# の型ごとに引数の型が異なるので、派生クラスの型とは区別する
+            // 定義させるメソッドの引数の型は C# の型ごとに異なる。is で判定すると派生クラスの項目も該当してしまうので、型が完全に一致する項目だけを数える
             var hasSequence = ctx.Schema
                 .GetDataStructures()
                 .Where(root => root.IsStored)
@@ -117,7 +119,7 @@ namespace Nijo.DataStructures.ValueMemberTypes {
     }
 
     /// <summary>
-    /// 64ビット整数のシーケンス。32ビットでは足りないほど採番されるもの（ジョブの記録など）に使う。
+    /// 64ビット整数のシーケンス。32ビット整数（最大値は約21億）では足りないほど件数が増えうるデータ（処理の履歴など）に使う。
     /// </summary>
     internal class SequenceLongMember : SequenceMember {
         protected override string CsTypeName => "long";
