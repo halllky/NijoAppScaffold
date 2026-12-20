@@ -14,18 +14,26 @@ using Nijo.DataStructures.Aggregates;
 namespace Nijo.DataStructures.ValueMemberTypes {
     /// <summary>
     /// シーケンス。RDBMS登録時にデータベース側で採番処理がなされる整数型。
+    /// C# の型を変えたものを派生クラスで定義する（<see cref="SequenceLongMember"/>）。
     /// </summary>
     internal class SequenceMember : IValueMemberType {
-        string IValueMemberType.TypePhysicalName => "Sequence";
-        string IValueMemberType.SchemaTypeName => "sequence";
-        string IValueMemberType.CsDomainTypeName => "int";
-        string IValueMemberType.CsPrimitiveTypeName => "int";
+        /// <summary>C# の整数型の名前</summary>
+        protected virtual string CsTypeName => "int";
+        protected virtual string TypePhysicalName => "Sequence";
+        protected virtual string SchemaTypeName => "sequence";
+        protected virtual string DisplayName => "シーケンス型";
+        protected virtual string RangeDescription => "32ビット整数（最大値は約21億）";
+
+        string IValueMemberType.TypePhysicalName => TypePhysicalName;
+        string IValueMemberType.SchemaTypeName => SchemaTypeName;
+        string IValueMemberType.CsDomainTypeName => CsTypeName;
+        string IValueMemberType.CsPrimitiveTypeName => CsTypeName;
         string IValueMemberType.TsTypeName => "string";
-        string IValueMemberType.DisplayName => "シーケンス型";
+        string IValueMemberType.DisplayName => DisplayName;
 
         string IValueMemberType.RenderSpecificationMarkdown() {
             return $$"""
-                自動採番される整数値を格納する型です。
+                自動採番される整数値を格納する型です。値の範囲は{{RangeDescription}}です。
                 データベース側で自動的に連番が付与されます。
                 主キーや管理番号など、一意性が必要な数値データに適しています。
                 検索時の挙動は範囲検索（以上・以下）が可能です。
@@ -33,6 +41,10 @@ namespace Nijo.DataStructures.ValueMemberTypes {
         }
 
         void IValueMemberType.Validate(XElement element, SchemaParseContext context, Action<XElement, string> addError) {
+            // 採番するのは DB に保存するデータ構造だけ。検索結果のデータ構造などでは、保存したシーケンスの値を受け取るだけなので、シーケンス名は要らない
+            var root = element.AncestorsAndSelf().Last(el => el.Parent?.Parent != null);
+            if (root.Attribute(IsStoredOption.ATTRIBUTE_NAME)?.Value != "True") return;
+
             var sequenceName = element.Attribute(SequenceNameOption.ATTRIBUTE_NAME);
             if (sequenceName is null || string.IsNullOrWhiteSpace(sequenceName.Value)) {
                 addError(element, "シーケンス名が指定されていません。");
@@ -40,7 +52,7 @@ namespace Nijo.DataStructures.ValueMemberTypes {
         }
 
         ValueMemberSearchBehavior? IValueMemberType.SearchBehavior => new() {
-            FilterCsTypeName = $"{FromTo.CS_CLASS_NAME}<int?>",
+            FilterCsTypeName = $"{FromTo.CS_CLASS_NAME}<{CsTypeName}?>",
             FilterTsTypeName = "{ from?: string | null; to?: string | null }",
             RenderTsNewObjectFunctionValue = () => "{ from: '', to: '' }",
             RenderFiltering = ctx => RangeSearchRenderer.RenderRangeSearchFiltering(ctx),
@@ -48,13 +60,14 @@ namespace Nijo.DataStructures.ValueMemberTypes {
 
 
         void IValueMemberType.RegisterDependencies(CodeRenderingContext ctx) {
-            // シーケンスが1個以上定義されている場合、シーケンス採番の構文をユーザーに定義させる
+            // この型のシーケンスが1個以上定義されている場合、シーケンス採番の構文をユーザーに定義させる。
+            // C# の型ごとに引数の型が異なるので、派生クラスの型とは区別する
             var hasSequence = ctx.Schema
                 .GetDataStructures()
                 .Where(root => root.IsStored)
                 .SelectMany(root => root.EnumerateThisAndDescendants())
                 .SelectMany(agg => agg.GetMembers())
-                .Any(member => member is ValueMember vm && vm.Type is SequenceMember);
+                .Any(member => member is ValueMember vm && vm.Type.GetType() == GetType());
             if (hasSequence) {
                 ctx.Use<DbContextClass>().AddAdditionalMethod(
                     $$"""
@@ -63,11 +76,11 @@ namespace Nijo.DataStructures.ValueMemberTypes {
                     /// シーケンス作成定義、採番構文定義をしてください。
                     /// <code>
                     /// // SQL Server の場合
-                    /// modelBuilder.HasSequence<int>(sequenceName).StartsAt(1).IncrementsBy(1);
+                    /// modelBuilder.HasSequence<{{CsTypeName}}>(sequenceName).StartsAt(1).IncrementsBy(1);
                     /// property.HasDefaultValueSql($"NEXT VALUE FOR {sequenceName}");
                     ///
                     /// // Oracle の場合
-                    /// modelBuilder.HasSequence<int>(sequenceName).StartsAt(1).IncrementsBy(1);
+                    /// modelBuilder.HasSequence<{{CsTypeName}}>(sequenceName).StartsAt(1).IncrementsBy(1);
                     /// property.HasDefaultValueSql($"NEXTVAL('{sequenceName}')");
                     ///
                     /// // SQLite の場合（SQLiteにはシーケンスがないため、AUTO_INCREMENTを使用）
@@ -77,7 +90,7 @@ namespace Nijo.DataStructures.ValueMemberTypes {
                     protected abstract void {{CONFIGURE_MEMBER}}(
                         Microsoft.EntityFrameworkCore.ModelBuilder modelBuilder,
                         Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder entity,
-                        Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<int?> property,
+                        Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<{{CsTypeName}}?> property,
                         string sequenceName);
                     """);
             }
@@ -101,5 +114,16 @@ namespace Nijo.DataStructures.ValueMemberTypes {
         /// </summary>
         internal const string CONFIGURE_MEMBER = "ConfigureSequenceMember";
         #endregion 採番処理
+    }
+
+    /// <summary>
+    /// 64ビット整数のシーケンス。32ビットでは足りないほど採番されるもの（ジョブの記録など）に使う。
+    /// </summary>
+    internal class SequenceLongMember : SequenceMember {
+        protected override string CsTypeName => "long";
+        protected override string TypePhysicalName => "SequenceLong";
+        protected override string SchemaTypeName => "sequence-long";
+        protected override string DisplayName => "シーケンス型（64ビット）";
+        protected override string RangeDescription => "64ビット整数（最大値は約922京）";
     }
 }

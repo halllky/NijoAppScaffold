@@ -26,6 +26,7 @@ export function valueInputKindOf(member: AggregateMetadata.Value): ValueInputKin
     case 'int':
     case 'decimal':
     case 'sequence':
+    case 'sequence-long':
     case 'year': return 'numeric'
     case 'date':
     case 'datetime':

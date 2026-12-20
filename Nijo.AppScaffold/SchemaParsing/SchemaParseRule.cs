@@ -55,6 +55,7 @@ public class SchemaParseRule {
             new IntMember(),
             new DecimalMember(),
             new SequenceMember(),
+            new SequenceLongMember(),
             // 日付系
             new DateTimeMember(),
             new DateMember(),
