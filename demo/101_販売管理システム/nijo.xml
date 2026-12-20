@@ -769,10 +769,12 @@ Webアプリケーションなので明示的にログアウトしない限り�
     <ジョブ
       IsStored="True"
       UniqueId="380ab309-2f96-4bf0-9500-fd759477bdee">
+      <!--登録した順に振る番号。待機中のジョブはこの順に取り出す。-->
       <ジョブID
         IsKey="True"
         IsNotNull="True"
-        Type="word"
+        SequenceName="JOB_SEQ"
+        Type="sequence-long"
         UniqueId="a2d4bd9e-9eaa-4925-8715-d212470ccd5c" />
       <!--ジョブの種類の名前。ジョブの本体として呼ぶアプリケーションサービスのメソッドは、この名前で決まる。-->
       <種類
@@ -815,7 +817,7 @@ Webアプリケーションなので明示的にログアウトしない限り�
       IsQueryable="True"
       UniqueId="9b9830f1-bade-476b-a356-9c789a33d6a3">
       <ジョブID
-        Type="word"
+        Type="sequence-long"
         UniqueId="25bba41f-cab4-4c08-99e0-138ca2689bb8" />
       <種類
         Type="word"

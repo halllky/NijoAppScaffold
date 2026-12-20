@@ -25,16 +25,14 @@ partial class OverridedApplicationService {
     }
 
     /// <summary>
-    /// 並び順の指定がなければ、新しく登録したジョブから並べる。
-    /// 同じ日時に登録されたジョブの並びがページの切り替えで入れ替わらないよう、最後にジョブIDで並べる。
+    /// 並び順の指定がなければ、新しく登録したジョブから並べる。ジョブ ID は登録した順に振られるので、ジョブ ID の降順にする。
     /// </summary>
     protected override IQueryable<ジョブ一覧SearchResult> AppendOrderByClause(IQueryable<ジョブ一覧SearchResult> query, ジョブ一覧SearchCondition searchCondition) {
         if (searchCondition.Sort.Count > 0) {
             return base.AppendOrderByClause(query, searchCondition);
         }
         return query
-            .OrderByDescending(j => j.登録日時)
-            .ThenBy(j => j.ジョブID);
+            .OrderByDescending(j => j.ジョブID);
     }
 
     /// <summary>
@@ -42,7 +40,7 @@ partial class OverridedApplicationService {
     /// </summary>
     protected override IEnumerable<ジョブ一覧EditDto> OnAfterLoaded(IEnumerable<ジョブ一覧EditDto> currentPageItems, ジョブ一覧SearchCondition searchCondition, OperationContext context) {
         foreach (var item in currentPageItems) {
-            item.スプールのファイル = Getスプールのファイル名(item.ジョブID!)
+            item.スプールのファイル = Getスプールのファイル名(item.ジョブID!.Value)
                 .Select(name => new スプールのファイルEditDto { ファイル名 = name, ExistsInDatabase = true })
                 .ToList();
             yield return item;

@@ -27,15 +27,15 @@ namespace MyApp;
 [NijoAttr.IsStored]
 public partial class ジョブKey {
     /// <summary>ジョブID</summary>
-    [NijoAttr.IsKey, NijoAttr.IsNotNull]
-    public required string? ジョブID { get; set; }
+    [NijoAttr.IsKey, NijoAttr.IsNotNull, NijoAttr.SequenceName("JOB_SEQ")]
+    public required long? ジョブID { get; set; }
 
     /// <summary>
     /// <see cref="ジョブCreateCommand"/> を <see cref="ジョブKey"> のインスタンスに変換します。
     /// </summary>
     public static ジョブKey FromCreateCommand(ジョブCreateCommand createCommand) {
         return new ジョブKey {
-            ジョブID = createCommand.ジョブID,
+            ジョブID = null,
         };
     }
     /// <summary>

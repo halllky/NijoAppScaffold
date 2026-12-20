@@ -26,7 +26,7 @@ partial class OverridedApplicationService {
     /// </param>
     /// <returns>登録したジョブの ID</returns>
     /// <exception cref="InvalidOperationException">トランザクションが開始されていない場合</exception>
-    public Task<string> RegisterジョブAsync(ジョブの種類 種類, bool 起動したユーザーを記録する = true) {
+    public Task<long> RegisterジョブAsync(ジョブの種類 種類, bool 起動したユーザーを記録する = true) {
         if (種類.Has引数) throw new ArgumentException($"ジョブの種類「{種類.Name}」には引数を渡してください。", nameof(種類));
         return RegisterジョブAsync(種類.Name, 引数: null, 起動したユーザーを記録する);
     }
@@ -34,13 +34,12 @@ partial class OverridedApplicationService {
     /// <inheritdoc cref="RegisterジョブAsync(ジョブの種類, bool)"/>
     /// <param name="種類">引数をとるジョブの種類</param>
     /// <param name="引数">ジョブの本体に渡す引数</param>
-    public Task<string> RegisterジョブAsync<TArgument>(ジョブの種類<TArgument> 種類, TArgument 引数, bool 起動したユーザーを記録する = true) {
+    public Task<long> RegisterジョブAsync<TArgument>(ジョブの種類<TArgument> 種類, TArgument 引数, bool 起動したユーザーを記録する = true) {
         return RegisterジョブAsync(種類.Name, ジョブの種類<TArgument>.SerializeArgument(引数), 起動したユーザーを記録する);
     }
 
-    private async Task<string> RegisterジョブAsync(string 種類, string? 引数, bool 起動したユーザーを記録する) {
+    private async Task<long> RegisterジョブAsync(string 種類, string? 引数, bool 起動したユーザーを記録する) {
         var command = DbContext.StartCreatingジョブ();
-        command.ジョブID = Guid.NewGuid().ToString();
         command.種類 = 種類;
         command.引数 = 引数;
         command.状態 = ジョブの状態.待機;
@@ -55,7 +54,7 @@ partial class OverridedApplicationService {
         if (!result.Success) {
             throw new InvalidOperationException($"ジョブを登録できませんでした: {string.Join(", ", errors.GetAllMessages())}");
         }
-        return command.ジョブID;
+        return result.Updated.ジョブID!.Value;
     }
 
     /// <summary>
@@ -94,8 +93,7 @@ partial class OverridedApplicationService {
         while (true) {
             var candidate = (await DbContext.LoadLatestForEditジョブWhereAsync(query => query
                 .Where(j => j.状態 == ジョブの状態.待機)
-                .OrderBy(j => j.CreatedAt)
-                .ThenBy(j => j.ジョブID)
+                .OrderBy(j => j.ジョブID)
                 .Take(1)))
                 .SingleOrDefault();
             if (candidate == null) return null;
@@ -117,7 +115,7 @@ partial class OverridedApplicationService {
             }
             await tran.CommitAsync();
 
-            return new(candidate.ジョブID!, candidate.種類!, candidate.引数, candidate.起動したユーザー);
+            return new(candidate.ジョブID!.Value, candidate.種類!, candidate.引数, candidate.起動したユーザー);
         }
     }
 
@@ -156,7 +154,7 @@ partial class OverridedApplicationService {
     /// ジョブの結果を記録する。画面から起動したジョブなら、起動したユーザーに終了を通知する。
     /// 通知は結果の記録とは別のトランザクションで作る。起動したユーザーが削除されているなどで通知を作れなくても、結果は記録するため。
     /// </summary>
-    internal async Task Recordジョブの結果Async(string ジョブID, ジョブの状態 状態, string? 結果メッセージ) {
+    internal async Task Recordジョブの結果Async(long ジョブID, ジョブの状態 状態, string? 結果メッセージ) {
         var job = await DbContext
             .LoadLatestForEditジョブAsync(new() { ジョブID = ジョブID })
             ?? throw new InvalidOperationException($"ジョブ {ジョブID} が見つかりません。");
@@ -195,10 +193,10 @@ partial class OverridedApplicationService {
     /// このサーバーで実行中のまま残っているジョブの ID を返す。
     /// サーバーの起動時点では、このサーバーで実行中のジョブは無いはずなので、これらは前回の停止で中断されたものである。
     /// </summary>
-    internal async Task<string[]> Load中断されたジョブIDAsync() {
+    internal async Task<long[]> Load中断されたジョブIDAsync() {
         return await DbContext.ジョブDbSet
             .Where(j => j.状態 == ジョブの状態.実行中 && j.実行したサーバー == Environment.MachineName)
-            .Select(j => j.ジョブID!)
+            .Select(j => j.ジョブID!.Value)
             .ToArrayAsync();
     }
 
@@ -217,14 +215,18 @@ partial class OverridedApplicationService {
         var workDirectory = new DirectoryInfo(Settings.Job.WorkDirectory);
         if (!workDirectory.Exists) return deletedCount;
 
-        var folderIds = workDirectory.GetDirectories().Select(d => d.Name).ToArray();
-        var existingIds = await DbContext.ジョブDbSet
-            .Where(j => folderIds.Contains(j.ジョブID))
-            .Select(j => j.ジョブID!)
-            .ToArrayAsync();
-        foreach (var id in folderIds.Except(existingIds)) {
+        // フォルダの名前はジョブ ID。数値でない名前のフォルダも、対応する記録が無いものとして削除する
+        var folders = workDirectory.GetDirectories();
+        var folderIds = folders.Select(d => long.TryParse(d.Name, out var id) ? id : (long?)null).OfType<long>().ToArray();
+        var existingIds = (await DbContext.ジョブDbSet
+            .Where(j => folderIds.Contains(j.ジョブID!.Value))
+            .Select(j => j.ジョブID!.Value)
+            .ToArrayAsync())
+            .Select(id => id.ToString())
+            .ToHashSet();
+        foreach (var id in folders.Select(d => d.Name).Where(name => !existingIds.Contains(name))) {
             try {
-                Directory.Delete(Settings.Job.Get作業フォルダ(id), recursive: true);
+                Directory.Delete(Path.Combine(workDirectory.FullName, id), recursive: true);
             } catch (IOException ex) {
                 // 使用中のファイルがある場合など。次回のクリーンナップで改めて削除を試みる
                 Log.LogWarning(ex, "ジョブの作業フォルダを削除できませんでした: {Directory}", id);

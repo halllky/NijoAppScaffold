@@ -14,7 +14,7 @@ partial class OverridedApplicationService {
     /// <param name="ファイル名">スプールフォルダ内のファイル名。パスの区切り文字を含むものは受け付けない</param>
     /// <returns>ファイルの絶対パス。ダウンロードできるファイルが無ければ null</returns>
     /// <exception cref="InvalidOperationException">ログインしていない場合</exception>
-    public async Task<string?> FindスプールのファイルAsync(string ジョブID, string ファイル名) {
+    public async Task<string?> FindスプールのファイルAsync(long ジョブID, string ファイル名) {
         if (!Isスプールフォルダ直下のファイル名(ファイル名)) return null;
 
         var visible = await Filter閲覧できるジョブ(DbContext.ジョブDbSet).AnyAsync(j => j.ジョブID == ジョブID);
@@ -28,14 +28,14 @@ partial class OverridedApplicationService {
     /// ジョブのスプールフォルダにあるファイルの名前を返す。
     /// 作業フォルダはジョブを実行したサーバーにしかないので、別のサーバーで実行したジョブでは空になる。
     /// </summary>
-    private IEnumerable<string> Getスプールのファイル名(string ジョブID) {
+    private IEnumerable<string> Getスプールのファイル名(long ジョブID) {
         var spool = new DirectoryInfo(Getスプールフォルダ(ジョブID));
         return spool.Exists
             ? spool.GetFiles().Select(f => f.Name).Order()
             : [];
     }
 
-    private string Getスプールフォルダ(string ジョブID) {
+    private string Getスプールフォルダ(long ジョブID) {
         return Path.Combine(Settings.Job.Get作業フォルダ(ジョブID), 実行中のジョブ.スプールフォルダの名前);
     }
 

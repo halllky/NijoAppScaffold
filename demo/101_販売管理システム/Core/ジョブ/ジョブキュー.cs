@@ -57,7 +57,7 @@ public sealed class ジョブキュー {
         using var logScope = _logger.BeginScope(new Dictionary<string, string?> {
             [OverridedApplicationService.LOG_SCOPEPROP_LOGIN_USERID] = taken.起動したユーザー,
             [OverridedApplicationService.LOG_SCOPEPROP_PROCESS_NAME] = taken.種類,
-            [OverridedApplicationService.LOG_SCOPEPROP_SCOPE_ID] = taken.ジョブID,
+            [OverridedApplicationService.LOG_SCOPEPROP_SCOPE_ID] = taken.ジョブID.ToString(),
         });
         _logger.LogInformation("ジョブを開始します。");
 
@@ -80,7 +80,7 @@ public sealed class ジョブキュー {
     /// サーバーの起動時、ジョブの実行を始める前に呼ぶ。中断したジョブの自動での再実行はしない。
     /// </summary>
     public async Task Abort中断されたジョブAsync() {
-        string[] ids;
+        long[] ids;
         await using (var scope = _scopeFactory.CreateAsyncScope()) {
             ids = await App(scope).Load中断されたジョブIDAsync();
         }
@@ -90,7 +90,7 @@ public sealed class ジョブキュー {
             using var logScope = _logger.BeginScope(new Dictionary<string, string?> {
                 [OverridedApplicationService.LOG_SCOPEPROP_LOGIN_USERID] = job.起動したユーザー,
                 [OverridedApplicationService.LOG_SCOPEPROP_PROCESS_NAME] = job.種類,
-                [OverridedApplicationService.LOG_SCOPEPROP_SCOPE_ID] = job.ジョブID,
+                [OverridedApplicationService.LOG_SCOPEPROP_SCOPE_ID] = job.ジョブID.ToString(),
             });
             _logger.LogError("前回のサーバーの停止のときに実行中だったジョブを、中断として異常終了にします。");
             await Record結果Async(id, job.種類!, job.起動したユーザー, ジョブの状態.異常終了, MSG.JobInterruptedBeforeRestartResult());
@@ -127,7 +127,7 @@ public sealed class ジョブキュー {
     /// <summary>
     /// ジョブの結果を記録する。更新者はそのジョブとして記録する。
     /// </summary>
-    private async Task Record結果Async(string ジョブID, string 種類, string? 起動したユーザー, ジョブの状態 状態, string? 結果メッセージ) {
+    private async Task Record結果Async(long ジョブID, string 種類, string? 起動したユーザー, ジョブの状態 状態, string? 結果メッセージ) {
         await using var scope = _scopeFactory.CreateAsyncScope();
         var app = App(scope);
         await app.ActAsジョブAsync(種類, 起動したユーザー);
@@ -140,4 +140,4 @@ public sealed class ジョブキュー {
 /// <summary>
 /// キューから取り出して実行中にしたジョブ
 /// </summary>
-internal sealed record 取り出したジョブ(string ジョブID, string 種類, string? 引数, string? 起動したユーザー);
+internal sealed record 取り出したジョブ(long ジョブID, string 種類, string? 引数, string? 起動したユーザー);

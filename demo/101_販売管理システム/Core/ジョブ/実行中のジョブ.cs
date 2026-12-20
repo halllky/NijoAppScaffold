@@ -5,7 +5,7 @@ namespace MyApp.Core.ジョブ;
 /// </summary>
 public sealed class 実行中のジョブ {
 
-    internal 実行中のジョブ(string ジョブID, string? 引数, string 作業フォルダ, CancellationToken cancellationToken) {
+    internal 実行中のジョブ(long ジョブID, string? 引数, string 作業フォルダ, CancellationToken cancellationToken) {
         this.ジョブID = ジョブID;
         this.引数 = 引数;
         this.作業フォルダ = 作業フォルダ;
@@ -13,7 +13,7 @@ public sealed class 実行中のジョブ {
     }
 
     /// <summary>ジョブ ID</summary>
-    public string ジョブID { get; }
+    public long ジョブID { get; }
 
     /// <summary>
     /// このジョブ専用の、サーバー上の作業フォルダの絶対パス。実行前に作成される。一時ファイルなどを自由に置いてよい。

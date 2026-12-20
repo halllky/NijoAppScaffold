@@ -13,7 +13,7 @@ export type SearchCondition = Util.SearchConditionBaseType<SearchConditionFilter
 
 /** ジョブ一覧の検索時の検索条件の絞り込み条件の型。 */
 export type SearchConditionFilter = {
-  ジョブID?: string | null
+  ジョブID?: { from?: string | null; to?: string | null }
   種類?: string | null
   状態?: { '待機'?: boolean | null, '実行中'?: boolean | null, '正常終了'?: boolean | null, '異常終了'?: boolean | null }
   起動したユーザー?: string | null
@@ -108,7 +108,7 @@ export type EditDto_スプールのファイル = {
 export function createNewSearchCondition(): SearchCondition {
   return {
     filter: {
-      ジョブID: '',
+      ジョブID: { from: '', to: '' },
       種類: '',
       状態: { '待機': false, '実行中': false, '正常終了': false, '異常終了': false },
       起動したユーザー: '',
@@ -249,7 +249,7 @@ export function deepEqual(left: EditDto, right: EditDto, option?: Util.EditDtoDe
   // ------ 値比較関数 --------
 
   function areEqualジョブ一覧(left: EditDto, right: EditDto, equals: Exclude<Util.EditDtoDeepEqualOption["compareFunction"], undefined>): boolean {
-    if (!equals('Word', left.ジョブID, right.ジョブID)) return false;
+    if (!equals('SequenceLong', left.ジョブID, right.ジョブID)) return false;
     if (!equals('Word', left.種類, right.種類)) return false;
     if (!equals('Enum', left.状態, right.状態, 'ジョブの状態')) return false;
     if (!equals('Word', left.起動したユーザー, right.起動したユーザー)) return false;
@@ -292,7 +292,7 @@ export const metadata = {
       parent: null,
       isOutsideTree: false,
       uniqueId: '25bba41f-cab4-4c08-99e0-138ca2689bb8',
-      type: 'word',
+      type: 'sequence-long',
       displayName: 'ジョブID',
     },
     '種類': {
@@ -375,7 +375,7 @@ export const metadata = {
       parent: null,
       isOutsideTree: false,
       uniqueId: '25bba41f-cab4-4c08-99e0-138ca2689bb8',
-      type: 'word',
+      type: 'sequence-long',
       displayName: 'ジョブID',
     },
     '種類': {

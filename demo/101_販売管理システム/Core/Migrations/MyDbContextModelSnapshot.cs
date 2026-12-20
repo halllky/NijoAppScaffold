@@ -15,10 +15,12 @@ namespace MyApp.Migrations {
             modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
 
             modelBuilder.Entity("MyApp.ジョブDbEntity", b => {
-                b.Property<string>("ジョブID")
-                    .HasColumnType("TEXT")
+                b.Property<long>("ジョブID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
                     .HasColumnName("ジョブID")
-                    .HasColumnOrder(0);
+                    .HasColumnOrder(0)
+                    .HasAnnotation("Sqlite:Autoincrement", true);
 
                 b.Property<string>("CreateUser")
                     .HasColumnType("TEXT")
@@ -90,8 +92,8 @@ namespace MyApp.Migrations {
                 b.HasKey("ジョブID")
                     .HasName("PK_ジョブ");
 
-                b.HasIndex("状態", "CreatedAt")
-                    .HasDatabaseName("IX_ジョブ_状態_登録日時");
+                b.HasIndex("状態", "ジョブID")
+                    .HasDatabaseName("IX_ジョブ_状態_ジョブID");
 
                 b.ToTable("ジョブ", (string)null);
             });

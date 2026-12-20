@@ -41,7 +41,7 @@ export namespace AggregateMetadata {
   export type Value = MemberBase & {
     kind: 'value'
     /** 値の型名。このメンバーが enum または value-ojbect の場合は undefined になる */
-    type?: 'word' | 'description' | 'int' | 'decimal' | 'sequence' | 'datetime' | 'date' | 'yearmonth' | 'year' | 'bool' | 'bytearray'
+    type?: 'word' | 'description' | 'int' | 'decimal' | 'sequence' | 'sequence-long' | 'datetime' | 'date' | 'yearmonth' | 'year' | 'bool' | 'bytearray'
     /** 列挙体の型名。このメンバーが列挙体の場合のみ */
     enumType?: keyof EnumDefs.EnumTypeMap
     /** 値オブジェクトの型名。このメンバーが値オブジェクトの場合のみ */

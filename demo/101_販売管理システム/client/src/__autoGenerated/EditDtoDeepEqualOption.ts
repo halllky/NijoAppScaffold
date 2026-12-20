@@ -17,6 +17,8 @@ export interface DeepEqualValueMemberTypeMap {
   Decimal: string
   /** シーケンス型 */
   Sequence: string
+  /** シーケンス型（64ビット） */
+  SequenceLong: string
   /** 日付時刻 */
   DateTime: string
   /** 日付型 */

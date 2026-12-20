@@ -13,7 +13,7 @@ public static class JobSpoolEndpoints {
     /// </summary>
     public static void MapJobSpoolDownload(this IEndpointRouteBuilder endpoints) {
         var pattern = TemplatePattern.API_URL.JobSpoolFile("{ジョブID}", "{ファイル名}");
-        endpoints.MapGet(pattern, async (string ジョブID, string ファイル名, HttpContext httpContext) => {
+        endpoints.MapGet(pattern, async (long ジョブID, string ファイル名, HttpContext httpContext) => {
             var app = httpContext.RequestServices.GetRequiredService<OverridedApplicationService>();
             var path = await app.FindスプールのファイルAsync(ジョブID, ファイル名);
             if (path == null) return Results.NotFound();

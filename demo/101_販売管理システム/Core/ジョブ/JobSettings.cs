@@ -27,7 +27,7 @@ public class JobSettings {
     /// <summary>
     /// ジョブの作業フォルダの絶対パスを返す。
     /// </summary>
-    public string Get作業フォルダ(string ジョブID) => Path.Combine(WorkDirectory, ジョブID);
+    public string Get作業フォルダ(long ジョブID) => Path.Combine(WorkDirectory, ジョブID.ToString());
 
     /// <summary>
     /// 相対パスで指定された項目を、appsettings.json のあるフォルダを基準にした絶対パスにする。

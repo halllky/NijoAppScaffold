@@ -29,7 +29,7 @@ partial class DB接続あり_更新あり {
         var queue = CreateジョブキューFor(scope, 何もしないジョブ);
         await Add従業員Async(scope.App.DbContext, "USER_A");
 
-        var id = await RegisterジョブAsAsync(scope, "USER_A", app => app.RegisterジョブAsync(何もしないジョブ, 起動したユーザーを記録する: false), 登録日時: null);
+        var id = await RegisterジョブAsAsync(scope, "USER_A", app => app.RegisterジョブAsync(何もしないジョブ, 起動したユーザーを記録する: false));
         while (await queue.Run次のジョブAsync(CancellationToken.None)) { }
 
         var job = await Loadジョブ(scope, id);
@@ -49,8 +49,8 @@ partial class DB接続あり_更新あり {
         });
         var queue = CreateジョブキューFor(scope, 記録するジョブ);
         await Add従業員Async(scope.App.DbContext, "USER_A");
-        var first = await RegisterジョブAsAsync(scope, "USER_A", 記録するジョブ, "1件目", 登録日時: new DateTime(2026, 1, 1));
-        var second = await RegisterジョブAsAsync(scope, "USER_A", 記録するジョブ, "2件目", 登録日時: new DateTime(2026, 1, 2));
+        var first = await RegisterジョブAsAsync(scope, "USER_A", 記録するジョブ, "1件目");
+        var second = await RegisterジョブAsAsync(scope, "USER_A", 記録するジョブ, "2件目");
 
         Assert.That(await queue.Run次のジョブAsync(CancellationToken.None), Is.True);
         Assert.That(executed, Is.EqualTo(new[] { "1件目" }));
@@ -117,7 +117,7 @@ partial class DB接続あり_更新あり {
         await queue.Run次のジョブAsync(CancellationToken.None);
         await queue.Run次のジョブAsync(CancellationToken.None);
 
-        var jobs = await scope.App.DbContext.ジョブDbSet.AsNoTracking().ToDictionaryAsync(j => j.ジョブID!);
+        var jobs = await scope.App.DbContext.ジョブDbSet.AsNoTracking().ToDictionaryAsync(j => j.ジョブID!.Value);
         Assert.That(jobs.Values.Select(j => j.状態), Is.All.EqualTo(ジョブの状態.異常終了));
         Assert.That(jobs[説明あり].結果メッセージ, Is.EqualTo("取り込めないデータがありました。"));
         Assert.That(jobs[説明なし].結果メッセージ, Is.EqualTo("エラーが発生したため、異常終了しました。"));
@@ -149,9 +149,9 @@ partial class DB接続あり_更新あり {
         var 失敗するジョブ = new ジョブの種類("失敗するジョブ", (app, job) => throw new InvalidOperationException());
         var queue = CreateジョブキューFor(scope, 何もしないジョブ, 失敗するジョブ);
         await Add従業員Async(scope.App.DbContext, "USER_A");
-        await RegisterジョブAsAsync(scope, "USER_A", 何もしないジョブ, 登録日時: new DateTime(2026, 1, 1));
-        await RegisterジョブAsAsync(scope, "USER_A", 失敗するジョブ, 登録日時: new DateTime(2026, 1, 2));
-        await RegisterジョブAsAsync(scope, null, 何もしないジョブ, 登録日時: new DateTime(2026, 1, 3));
+        await RegisterジョブAsAsync(scope, "USER_A", 何もしないジョブ);
+        await RegisterジョブAsAsync(scope, "USER_A", 失敗するジョブ);
+        await RegisterジョブAsAsync(scope, null, 何もしないジョブ);
 
         while (await queue.Run次のジョブAsync(CancellationToken.None)) { }
 
@@ -196,7 +196,7 @@ partial class DB接続あり_更新あり {
 
         await queue.Abort中断されたジョブAsync();
 
-        var jobs = await db.ジョブDbSet.AsNoTracking().ToDictionaryAsync(j => j.ジョブID!, j => j.状態);
+        var jobs = await db.ジョブDbSet.AsNoTracking().ToDictionaryAsync(j => j.引数!, j => j.状態);
         Assert.That(jobs["このサーバーで実行中"], Is.EqualTo(ジョブの状態.異常終了));
         Assert.That(jobs["他のサーバーで実行中"], Is.EqualTo(ジョブの状態.実行中));
         Assert.That(jobs["待機"], Is.EqualTo(ジョブの状態.待機), "中断したジョブを自動で実行し直すことはない");
@@ -260,18 +260,21 @@ partial class DB接続あり_更新あり {
             Newジョブ("古い待機", ジョブの状態.待機, null));
         await db.SaveChangesAsync();
         db.ChangeTracker.Clear();
-        foreach (var id in new[] { "保存期間を過ぎた正常終了", "保存期間内の正常終了", "記録の無いジョブ" }) {
+        var ids = await LoadジョブIDsByNameAsync(db);
+        foreach (var id in new[] { ids["保存期間を過ぎた正常終了"], ids["保存期間内の正常終了"], 999999 }) {
             Directory.CreateDirectory(Path.Combine(app.Settings.Job.Get作業フォルダ(id), "spool"));
         }
+        // ジョブIDでない名前のフォルダも、記録の無いものとして削除される
+        Directory.CreateDirectory(Path.Combine(app.Settings.Job.WorkDirectory, "記録の無いジョブ"));
 
         await using (var request = await NewRequestAsAsync(scope, "ADMIN")) {
             await request.Value.ExecuteクリーンナップAsync(new MessageSetter([], new()), new OperationContext { ValidationOnly = false });
         }
 
-        var remaining = await db.ジョブDbSet.Select(j => j.ジョブID).ToListAsync();
+        var remaining = await db.ジョブDbSet.Select(j => j.引数).ToListAsync();
         Assert.That(remaining, Is.EquivalentTo(new[] { "保存期間内の正常終了", "古い待機" }));
         var folders = Directory.GetDirectories(app.Settings.Job.WorkDirectory).Select(Path.GetFileName);
-        Assert.That(folders, Is.EquivalentTo(new[] { "保存期間内の正常終了" }));
+        Assert.That(folders, Is.EquivalentTo(new[] { ids["保存期間内の正常終了"].ToString() }));
     }
 
     [Test]
@@ -288,8 +291,9 @@ partial class DB接続あり_更新あり {
         await db.SaveChangesAsync();
         db.ChangeTracker.Clear();
 
-        Assert.That(await LoadジョブIDsAsync(scope, "USER_A"), Is.EquivalentTo(new[] { "USER_Aのジョブ" }));
-        Assert.That(await LoadジョブIDsAsync(scope, "ADMIN"), Is.EquivalentTo(new[] { "USER_Aのジョブ", "USER_Bのジョブ", "定期実行のジョブ" }));
+        var ids = await LoadジョブIDsByNameAsync(db);
+        Assert.That(await LoadジョブIDsAsync(scope, "USER_A"), Is.EquivalentTo(new[] { ids["USER_Aのジョブ"] }));
+        Assert.That(await LoadジョブIDsAsync(scope, "ADMIN"), Is.EquivalentTo(new[] { ids["USER_Aのジョブ"], ids["USER_Bのジョブ"], ids["定期実行のジョブ"] }));
     }
 
     [Test]
@@ -315,18 +319,25 @@ partial class DB接続あり_更新あり {
         Assert.That(loaded!.CurrentPageItems.Single().スプールのファイル.Select(f => f.ファイル名), Is.EqualTo(new[] { "結果.csv" }), "一覧にはスプールのファイルの名前が載る");
     }
 
-    private static async Task<string[]> LoadジョブIDsAsync(TestScopeImpl scope, string ログインユーザー) {
+    private static async Task<long[]> LoadジョブIDsAsync(TestScopeImpl scope, string ログインユーザー) {
         await using var request = await NewRequestAsAsync(scope, ログインユーザー);
         var loaded = await request.Value.LoadAsync(new ジョブ一覧SearchCondition(), new ジョブ一覧SearchConditionMessages([], new()), new OperationContext { ValidationOnly = false });
-        return loaded!.CurrentPageItems.Select(j => j.ジョブID!).ToArray();
+        return loaded!.CurrentPageItems.Select(j => j.ジョブID!.Value).ToArray();
     }
 
-    private static async Task<string?> FindスプールのファイルAsAsync(TestScopeImpl scope, string ログインユーザー, string ジョブID, string ファイル名) {
+    private static async Task<string?> FindスプールのファイルAsAsync(TestScopeImpl scope, string ログインユーザー, long ジョブID, string ファイル名) {
         await using var request = await NewRequestAsAsync(scope, ログインユーザー);
         return await request.Value.FindスプールのファイルAsync(ジョブID, ファイル名);
     }
 
     private static readonly ジョブの種類 何もしないジョブ = new("何もしないジョブ", (app, job) => Task.CompletedTask);
+
+    /// <summary>
+    /// <see cref="Newジョブ"/> で作ったジョブの、名前からジョブIDへの対応を返す。
+    /// </summary>
+    private static Task<Dictionary<string, long>> LoadジョブIDsByNameAsync(OverridedDbContext db) {
+        return db.ジョブDbSet.AsNoTracking().ToDictionaryAsync(j => j.引数!, j => j.ジョブID!.Value);
+    }
 
     /// <summary>
     /// テスト用のジョブの種類だけを扱うジョブキューを作る。
@@ -337,45 +348,39 @@ partial class DB接続あり_更新あり {
 
     /// <summary>
     /// 指定した従業員がログインしている状態で、ジョブを登録する。従業員が null ならログインしていない状態で登録する。
-    /// 登録日時を指定した場合は、登録後にその日時で上書きする。
     /// </summary>
-    private static Task<string> RegisterジョブAsAsync(TestScopeImpl scope, string? 従業員番号, ジョブの種類 種類, DateTime? 登録日時 = null) {
-        return RegisterジョブAsAsync(scope, 従業員番号, app => app.RegisterジョブAsync(種類), 登録日時);
+    private static Task<long> RegisterジョブAsAsync(TestScopeImpl scope, string? 従業員番号, ジョブの種類 種類) {
+        return RegisterジョブAsAsync(scope, 従業員番号, app => app.RegisterジョブAsync(種類));
     }
 
-    /// <inheritdoc cref="RegisterジョブAsAsync(TestScopeImpl, string?, ジョブの種類, DateTime?)"/>
-    private static Task<string> RegisterジョブAsAsync<TArgument>(TestScopeImpl scope, string? 従業員番号, ジョブの種類<TArgument> 種類, TArgument 引数, DateTime? 登録日時 = null) {
-        return RegisterジョブAsAsync(scope, 従業員番号, app => app.RegisterジョブAsync(種類, 引数), 登録日時);
+    /// <inheritdoc cref="RegisterジョブAsAsync(TestScopeImpl, string?, ジョブの種類)"/>
+    private static Task<long> RegisterジョブAsAsync<TArgument>(TestScopeImpl scope, string? 従業員番号, ジョブの種類<TArgument> 種類, TArgument 引数) {
+        return RegisterジョブAsAsync(scope, 従業員番号, app => app.RegisterジョブAsync(種類, 引数));
     }
 
-    private static async Task<string> RegisterジョブAsAsync(TestScopeImpl scope, string? 従業員番号, Func<OverridedApplicationService, Task<string>> registerAsync, DateTime? 登録日時) {
+    private static async Task<long> RegisterジョブAsAsync(TestScopeImpl scope, string? 従業員番号, Func<OverridedApplicationService, Task<long>> registerAsync) {
         if (従業員番号 == null) {
             // 前に登録したときのログインが残っていれば、ログインしていない状態に戻す
             await scope.App.DbContext.セッションDbSet.ExecuteDeleteAsync();
         }
         await using var request = 従業員番号 == null ? NewRequest(scope) : await NewRequestAsAsync(scope, 従業員番号);
-        string id;
+        long id;
         await using (var tran = await request.Value.BeginTransactionAsync()) {
             id = await registerAsync(request.Value);
             await tran.CommitAsync();
         }
-        if (登録日時 != null) {
-            await request.Value.DbContext.ジョブDbSet
-                .Where(j => j.ジョブID == id)
-                .ExecuteUpdateAsync(s => s.SetProperty(j => j.CreatedAt, 登録日時));
-        }
         return id;
     }
 
-    private static async Task<ジョブDbEntity> Loadジョブ(TestScopeImpl scope, string ジョブID) {
+    private static async Task<ジョブDbEntity> Loadジョブ(TestScopeImpl scope, long ジョブID) {
         return await scope.App.DbContext.ジョブDbSet.AsNoTracking().SingleAsync(j => j.ジョブID == ジョブID);
     }
 
     /// <summary>
-    /// テストの前提となるジョブ。ジョブIDには、どのジョブかを識別するための名前を入れる。
+    /// テストの前提となるジョブ。ジョブIDは保存のときに振られるので、どのジョブかを識別するための名前を引数に入れる。
     /// </summary>
-    private static ジョブDbEntity Newジョブ(string ジョブID, ジョブの状態 状態, string? 実行したサーバー, string? 起動したユーザー = null, DateTime? 終了日時 = null) => new() {
-        ジョブID = ジョブID,
+    private static ジョブDbEntity Newジョブ(string 名前, ジョブの状態 状態, string? 実行したサーバー, string? 起動したユーザー = null, DateTime? 終了日時 = null) => new() {
+        引数 = 名前,
         種類 = 何もしないジョブ.Name,
         状態 = 状態,
         実行したサーバー = 実行したサーバー,
