@@ -51,7 +51,7 @@ function P003_通知() {
     reload()
   }
   const handleすべて既読 = async () => {
-    // まとめて未読に戻す手段がないので、確認を挟む
+    // まとめて未読に戻す手段がないので、確認済みとしては呼ばず、サーバーが出す確認を利用者に見せる
     const result = await callOperationAsync('通知すべて既読', {})
     if (result.type === 'canceled') return
     if (result.type === 'error') setServerMessages(result.messages)

@@ -18,9 +18,8 @@ partial class OverridedApplicationService {
     /// <param name="宛先一覧">宛先のユーザーの従業員番号</param>
     /// <param name="本文">通知の本文</param>
     /// <param name="リンク先">関係する画面の URL のパス。"/" で始まる、このアプリケーションの中のパスに限る</param>
-    /// <exception cref="InvalidOperationException">トランザクションが開始されていない場合</exception>
-    /// <exception cref="ArgumentException">リンク先がこのアプリケーションの中のパスでない場合や、本文などが通知として保存できない場合</exception>
-    /// <exception cref="InvalidOperationException">存在しないユーザーを宛先にした場合など、通知を保存できなかった場合</exception>
+    /// <exception cref="InvalidOperationException">トランザクションが開始されていない場合。また、存在しないユーザーを宛先にした場合など、DB への保存に失敗した場合</exception>
+    /// <exception cref="ArgumentException">リンク先がこのアプリケーションの中のパスでない場合や、本文などが保存前の検証を通らない場合</exception>
     public async Task Create通知Async(IEnumerable<string> 宛先一覧, string 本文, string? リンク先 = null) {
         if (リンク先 != null && !Isアプリケーションの中のパス(リンク先)) {
             throw new ArgumentException($"通知のリンク先は、このアプリケーションの中の URL のパスで指定してください: {リンク先}", nameof(リンク先));
@@ -61,7 +60,7 @@ partial class OverridedApplicationService {
 
     /// <summary>
     /// クリーンナップで、既読になってから保存期間が過ぎた通知を削除する。
-    /// 宛先のユーザーを削除したときの通知は、外部キーの削除時の動作でユーザーと一緒に削除されるので、ここでは扱わない。
+    /// 削除されたユーザー宛ての通知は、外部キーの削除時の動作でユーザーと一緒に削除されるので、ここでは扱わない。
     /// </summary>
     /// <returns>削除した件数</returns>
     private async Task<int> Delete不要な通知Async() {
