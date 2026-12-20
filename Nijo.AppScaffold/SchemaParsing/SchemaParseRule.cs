@@ -53,6 +53,7 @@ public class SchemaParseRule {
             new Description(),
             // 数値系
             new IntMember(),
+            new LongMember(),
             new DecimalMember(),
             new SequenceMember(),
             new SequenceLongMember(),

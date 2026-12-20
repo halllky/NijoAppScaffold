@@ -41,12 +41,6 @@ namespace Nijo.DataStructures.ValueMemberTypes {
         }
 
         void IValueMemberType.Validate(XElement element, SchemaParseContext context, Action<XElement, string> addError) {
-            // シーケンス名は、DB に保存するデータ構造で、DB に採番させるために使う。
-            // 検索結果のデータ構造など、DB に保存しないデータ構造では採番しないので、シーケンス名は指定しなくてよい（指定もできない）。
-            // そのため、この項目が属するデータ構造（スキーマ定義の直下の要素）が DB に保存するものかどうかを見る
-            var root = element.AncestorsAndSelf().Last(el => el.Parent?.Parent != null);
-            if (root.Attribute(IsStoredOption.ATTRIBUTE_NAME)?.Value != "True") return;
-
             var sequenceName = element.Attribute(SequenceNameOption.ATTRIBUTE_NAME);
             if (sequenceName is null || string.IsNullOrWhiteSpace(sequenceName.Value)) {
                 addError(element, "シーケンス名が指定されていません。");
