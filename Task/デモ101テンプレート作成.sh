@@ -61,6 +61,12 @@ else
   unzip -q "$ARCHIVE_ZIP" -d "$WORK_DIR"
 fi
 
+echo "コメントと文書の書き方のスキルを加えます。"
+# nijo 本体の開発でも使うのでリポジトリ直下に置いているが、テンプレートのコメントや標準仕様書を保守するときにも要る
+for skill in japanese-writing cleanup-comment write-spec-chapter; do
+  cp -R "$NIJO_ROOT/.agents/skills/$skill" "$WORK_DIR/.agents/skills/"
+done
+
 echo "販売管理業務固有の部分を削除し、名前を既定の名前に戻します。"
 dotnet run --project "$SCRIPT_DIR/Demo101TemplateBuilder/Demo101TemplateBuilder.csproj" -- "$WORK_DIR"
 if [ $? -ne 0 ]; then
