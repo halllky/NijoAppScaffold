@@ -120,13 +120,14 @@ partial class OverridedApplicationService {
     }
 
     /// <summary>
-    /// 取り出したジョブの本体を実行する。作業フォルダとスプールフォルダは実行前に作成する。
+    /// 取り出したジョブの本体を実行する。作業フォルダとスプールフォルダは実行前に作成し、作業フォルダは実行後に削除する。
     /// 本体が例外を投げたら、Error レベルでログを出力し、異常終了とする。
     /// </summary>
     /// <returns>終了時の状態と、利用者向けの結果のメッセージ</returns>
     internal async Task<(ジョブの状態 状態, string? 結果メッセージ)> Executeジョブの本体Async(取り出したジョブ taken, ジョブの種類 種類, CancellationToken cancellationToken) {
-        var job = new 実行中のジョブ(taken.ジョブID, taken.引数, Settings.Job.Get作業フォルダ(taken.ジョブID), cancellationToken);
+        var job = new 実行中のジョブ(taken.ジョブID, taken.引数, Settings.Job.Get作業フォルダ(taken.ジョブID), Settings.Job.Getスプールフォルダ(taken.ジョブID), cancellationToken);
         try {
+            Directory.CreateDirectory(job.作業フォルダ);
             Directory.CreateDirectory(job.スプールフォルダ);
             await 種類.ExecuteAsync(this, job);
             return (ジョブの状態.正常終了, job.結果メッセージ);
@@ -138,6 +139,20 @@ partial class OverridedApplicationService {
         } catch (Exception ex) {
             Log.LogError(ex, "ジョブが異常終了しました。");
             return (ジョブの状態.異常終了, job.結果メッセージ ?? MSG.JobFailedResult());
+
+        } finally {
+            Delete作業フォルダ(job.作業フォルダ);
+        }
+    }
+
+    /// <summary>
+    /// 作業フォルダを削除する。使用中のファイルがあるなどで削除できなかったものは、クリーンナップで改めて削除を試みる。
+    /// </summary>
+    private void Delete作業フォルダ(string path) {
+        try {
+            if (Directory.Exists(path)) Directory.Delete(path, recursive: true);
+        } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) {
+            Log.LogWarning(ex, "ジョブの作業フォルダを削除できませんでした: {Directory}", path);
         }
     }
 
@@ -202,8 +217,12 @@ partial class OverridedApplicationService {
 
     /// <summary>
     /// 終了から保存期間が過ぎたジョブの記録を削除する。クリーンナップで呼ぶ。
-    /// あわせて、このサーバーの作業フォルダのうち、記録が無くなったジョブのものを削除する。
-    /// 作業フォルダはジョブを実行したサーバーにしかないので、ほかのサーバーの作業フォルダは、そのサーバーでクリーンナップを実行したときに削除される。
+    /// あわせて、次のフォルダを削除する。
+    /// <list type="bullet">
+    /// <item>記録が無くなったジョブのスプールフォルダ</item>
+    /// <item>このサーバーの作業フォルダのうち、このサーバーで実行中のジョブのもの以外。ジョブの終了時に削除できなかったものが残っている</item>
+    /// </list>
+    /// スプールフォルダを共有ストレージにしていない場合、ほかのサーバーのスプールフォルダは、そのサーバーでクリーンナップを実行したときに削除される。
     /// </summary>
     /// <returns>削除した記録の件数</returns>
     private async Task<int> Delete保存期間を過ぎたジョブAsync() {
@@ -212,28 +231,34 @@ partial class OverridedApplicationService {
             .Where(j => (j.状態 == ジョブの状態.正常終了 || j.状態 == ジョブの状態.異常終了) && j.終了日時 < threshold)
             .ExecuteDeleteAsync();
 
-        var workDirectory = new DirectoryInfo(Settings.Job.WorkDirectory);
-        if (!workDirectory.Exists) return deletedCount;
-
-        // フォルダの名前はジョブ ID。数値でない名前のフォルダも、対応する記録が無いものとして削除する
-        var folders = workDirectory.GetDirectories();
-        var folderIds = folders.Select(d => long.TryParse(d.Name, out var id) ? id : (long?)null).OfType<long>().ToArray();
-        var existingIds = (await DbContext.ジョブDbSet
-            .Where(j => folderIds.Contains(j.ジョブID!.Value))
+        var existingIds = await DbContext.ジョブDbSet
             .Select(j => j.ジョブID!.Value)
-            .ToArrayAsync())
-            .Select(id => id.ToString())
-            .ToHashSet();
-        foreach (var id in folders.Select(d => d.Name).Where(name => !existingIds.Contains(name))) {
+            .ToArrayAsync();
+        Deleteフォルダ(Settings.Job.SpoolDirectory, existingIds);
+
+        var runningIds = await DbContext.ジョブDbSet
+            .Where(j => j.状態 == ジョブの状態.実行中 && j.実行したサーバー == Environment.MachineName)
+            .Select(j => j.ジョブID!.Value)
+            .ToArrayAsync();
+        Deleteフォルダ(Settings.Job.WorkDirectory, runningIds);
+
+        return deletedCount;
+    }
+
+    /// <summary>
+    /// 指定したフォルダの直下にある、ジョブごとのフォルダを、残すジョブのもの以外すべて削除する。
+    /// フォルダの名前はジョブ ID。数値でない名前のフォルダも削除する。
+    /// </summary>
+    private void Deleteフォルダ(string parent, IEnumerable<long> 残すジョブID) {
+        if (!Directory.Exists(parent)) return;
+        var keep = 残すジョブID.Select(id => id.ToString()).ToHashSet();
+        foreach (var folder in Directory.GetDirectories(parent).Where(f => !keep.Contains(Path.GetFileName(f)))) {
             try {
-                Directory.Delete(Path.Combine(workDirectory.FullName, id), recursive: true);
-            } catch (IOException ex) {
+                Directory.Delete(folder, recursive: true);
+            } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) {
                 // 使用中のファイルがある場合など。次回のクリーンナップで改めて削除を試みる
-                Log.LogWarning(ex, "ジョブの作業フォルダを削除できませんでした: {Directory}", id);
-            } catch (UnauthorizedAccessException ex) {
-                Log.LogWarning(ex, "ジョブの作業フォルダを削除できませんでした: {Directory}", id);
+                Log.LogWarning(ex, "ジョブのフォルダを削除できませんでした: {Directory}", folder);
             }
         }
-        return deletedCount;
     }
 }

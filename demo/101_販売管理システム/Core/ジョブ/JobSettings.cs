@@ -8,10 +8,18 @@ namespace MyApp.Core.ジョブ;
 public class JobSettings {
     /// <summary>
     /// ジョブごとの作業フォルダを作るフォルダ。相対パスの場合は appsettings.json のあるフォルダからの相対パス。
-    /// サーバーが複数台の場合も、共有フォルダにする必要はない。作業フォルダは、ジョブを実行したサーバーにだけ作られる。
+    /// 作業フォルダはジョブの実行中だけ使い、ジョブが終わったら削除する。サーバーが複数台の場合も、共有する必要はない。
     /// </summary>
     [Required]
     public string WorkDirectory { get; set; } = string.Empty;
+    /// <summary>
+    /// ジョブごとのスプールフォルダ（利用者がダウンロードできるファイルを置くフォルダ）を作るフォルダ。相対パスの場合は appsettings.json のあるフォルダからの相対パス。
+    /// スプールフォルダはジョブの記録と同じ期間だけ残す。
+    /// サーバーが複数台の場合は、どのサーバーからも読み書きできる共有ストレージ（NAS やファイルサーバーなど）にすること。
+    /// 共有しないと、ジョブを実行したサーバー以外がダウンロードの要求を受けたときに、ファイルが見つからない。
+    /// </summary>
+    [Required]
+    public string SpoolDirectory { get; set; } = string.Empty;
     /// <summary>
     /// 1台のサーバーで同時に実行するジョブの数。
     /// </summary>
@@ -28,6 +36,10 @@ public class JobSettings {
     /// ジョブの作業フォルダの絶対パスを返す。
     /// </summary>
     public string Get作業フォルダ(long ジョブID) => Path.Combine(WorkDirectory, ジョブID.ToString());
+    /// <summary>
+    /// ジョブのスプールフォルダの絶対パスを返す。
+    /// </summary>
+    public string Getスプールフォルダ(long ジョブID) => Path.Combine(SpoolDirectory, ジョブID.ToString());
 
     /// <summary>
     /// 相対パスで指定された項目を、appsettings.json のあるフォルダを基準にした絶対パスにする。
@@ -36,6 +48,9 @@ public class JobSettings {
     internal void ResolvePaths(string basePath) {
         if (!string.IsNullOrWhiteSpace(WorkDirectory)) {
             WorkDirectory = Path.GetFullPath(WorkDirectory, basePath);
+        }
+        if (!string.IsNullOrWhiteSpace(SpoolDirectory)) {
+            SpoolDirectory = Path.GetFullPath(SpoolDirectory, basePath);
         }
     }
 }

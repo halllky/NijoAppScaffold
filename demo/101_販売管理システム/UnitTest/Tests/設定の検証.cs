@@ -32,6 +32,7 @@ public class 設定の検証 {
         },
         Job = new() {
             WorkDirectory = "Job",
+            SpoolDirectory = "Spool",
             MaxConcurrency = 1,
             ShutdownTimeoutSeconds = 30,
         },

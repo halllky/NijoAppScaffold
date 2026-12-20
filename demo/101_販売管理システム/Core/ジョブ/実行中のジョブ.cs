@@ -5,10 +5,11 @@ namespace MyApp.Core.ジョブ;
 /// </summary>
 public sealed class 実行中のジョブ {
 
-    internal 実行中のジョブ(long ジョブID, string? 引数, string 作業フォルダ, CancellationToken cancellationToken) {
+    internal 実行中のジョブ(long ジョブID, string? 引数, string 作業フォルダ, string スプールフォルダ, CancellationToken cancellationToken) {
         this.ジョブID = ジョブID;
         this.引数 = 引数;
         this.作業フォルダ = 作業フォルダ;
+        this.スプールフォルダ = スプールフォルダ;
         CancellationToken = cancellationToken;
     }
 
@@ -17,15 +18,16 @@ public sealed class 実行中のジョブ {
 
     /// <summary>
     /// このジョブ専用の、サーバー上の作業フォルダの絶対パス。実行前に作成される。一時ファイルなどを自由に置いてよい。
-    /// ジョブの終了から一定期間が経つと、クリーンナップで中身ごと削除される。
+    /// ジョブが終わると、正常終了か異常終了かによらず中身ごと削除される。残したいファイルはスプールフォルダに置くこと。
     /// </summary>
     public string 作業フォルダ { get; }
 
     /// <summary>
-    /// 作業フォルダ内にある、利用者がダウンロードできるファイルを置くフォルダ（スプール）の絶対パス。実行前に作成される。
+    /// 利用者がダウンロードできるファイルを置くフォルダ（スプール）の絶対パス。実行前に作成される。
     /// ここに置いたファイルは、ジョブを起動したユーザーとシステム管理者が、ジョブ一覧画面からダウンロードできる。
+    /// ジョブの記録がクリーンナップで削除されるときに、一緒に削除される。
     /// </summary>
-    public string スプールフォルダ => Path.Combine(作業フォルダ, スプールフォルダの名前);
+    public string スプールフォルダ { get; }
 
     /// <summary>
     /// サーバーの停止時にキャンセルされるトークン。キャンセルされたら、なるべく早く処理を打ち切って <see cref="OperationCanceledException"/> を投げること。
@@ -41,7 +43,4 @@ public sealed class 実行中のジョブ {
 
     /// <summary>ジョブの登録時に渡された引数の JSON</summary>
     internal string? 引数 { get; }
-
-    /// <summary>作業フォルダ内のスプールフォルダの名前</summary>
-    internal const string スプールフォルダの名前 = "spool";
 }

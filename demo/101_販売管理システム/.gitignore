@@ -18,6 +18,7 @@ appsettings.Development.json
 
 # ジョブの作業フォルダ
 /WebApi.Job
+/WebApi.Spool
 
 # 添付ファイルの保存先
 /WebApi.Attachment

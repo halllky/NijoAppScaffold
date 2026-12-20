@@ -28,7 +28,7 @@ partial class DB接続あり_更新あり {
         Assert.That(job.結果メッセージ, Is.EqualTo("2 件のうち、1 件を取り込みました。1 件は取り込めませんでした。理由は取込結果のファイルを参照してください。"));
         Assert.That(await db.商品DbSet.Select(p => p.外部システム側ID).ToListAsync(), Is.EqualTo(new[] { "EX67890" }));
 
-        var csv = await File.ReadAllLinesAsync(Path.Combine(scope.App.Settings.Job.Get作業フォルダ(job.ジョブID!.Value), "spool", "取込結果.csv"));
+        var csv = await File.ReadAllLinesAsync(Path.Combine(scope.App.Settings.Job.Getスプールフォルダ(job.ジョブID!.Value), "取込結果.csv"));
         Assert.That(csv, Has.Length.EqualTo(3), "見出しと、商品ごとに1行");
         Assert.That(await db.通知DbSet.Select(n => n.宛先_従業員番号).ToListAsync(), Is.EqualTo(new[] { "ADMIN" }), "起動したユーザーに終了を通知する");
     }

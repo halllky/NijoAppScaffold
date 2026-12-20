@@ -26,7 +26,7 @@ partial class OverridedApplicationService {
 
     /// <summary>
     /// ジョブのスプールフォルダにあるファイルの名前を返す。
-    /// 作業フォルダはジョブを実行したサーバーにしかないので、別のサーバーで実行したジョブでは空になる。
+    /// スプールフォルダを共有ストレージにしていない場合、別のサーバーで実行したジョブでは空になる。
     /// </summary>
     private IEnumerable<string> Getスプールのファイル名(long ジョブID) {
         var spool = new DirectoryInfo(Getスプールフォルダ(ジョブID));
@@ -36,7 +36,7 @@ partial class OverridedApplicationService {
     }
 
     private string Getスプールフォルダ(long ジョブID) {
-        return Path.Combine(Settings.Job.Get作業フォルダ(ジョブID), 実行中のジョブ.スプールフォルダの名前);
+        return Settings.Job.Getスプールフォルダ(ジョブID);
     }
 
     /// <summary>

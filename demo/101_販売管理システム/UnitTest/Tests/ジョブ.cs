@@ -86,20 +86,27 @@ partial class DB接続あり_更新あり {
 
     [Test]
     [Category("DB接続あり（更新あり）")]
-    public async Task ジョブの本体には作業フォルダとスプールフォルダが作られる() {
-        var scope = TestUtilImpl.Instance.CreateScope(nameof(ジョブの本体には作業フォルダとスプールフォルダが作られる));
-        string? spool = null;
+    public async Task ジョブの本体には作業フォルダとスプールフォルダが作られ作業フォルダは終了時に削除される() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(ジョブの本体には作業フォルダとスプールフォルダが作られ作業フォルダは終了時に削除される));
+        var 失敗するか = false;
         var ファイルを作るジョブ = new ジョブの種類("ファイルを作るジョブ", async (app, job) => {
-            spool = job.スプールフォルダ;
+            await File.WriteAllTextAsync(Path.Combine(job.作業フォルダ, "一時.txt"), "tmp");
             await File.WriteAllTextAsync(Path.Combine(job.スプールフォルダ, "結果.csv"), "a,b");
+            if (失敗するか) throw new InvalidOperationException();
         });
         var queue = CreateジョブキューFor(scope, ファイルを作るジョブ);
-        var id = await RegisterジョブAsAsync(scope, null, ファイルを作るジョブ);
+        var settings = scope.App.Settings.Job;
 
+        var 正常終了 = await RegisterジョブAsAsync(scope, null, ファイルを作るジョブ);
+        await queue.Run次のジョブAsync(CancellationToken.None);
+        失敗するか = true;
+        var 異常終了 = await RegisterジョブAsAsync(scope, null, ファイルを作るジョブ);
         await queue.Run次のジョブAsync(CancellationToken.None);
 
-        Assert.That(spool, Does.StartWith(scope.App.Settings.Job.Get作業フォルダ(id)));
-        Assert.That(File.Exists(Path.Combine(spool!, "結果.csv")), Is.True);
+        foreach (var id in new[] { 正常終了, 異常終了 }) {
+            Assert.That(Directory.Exists(settings.Get作業フォルダ(id)), Is.False, "作業フォルダは、正常終了でも異常終了でも削除される");
+            Assert.That(File.Exists(Path.Combine(settings.Getスプールフォルダ(id), "結果.csv")), Is.True, "スプールは残る");
+        }
     }
 
     [Test]
@@ -246,8 +253,8 @@ partial class DB接続あり_更新あり {
 
     [Test]
     [Category("DB接続あり（更新あり）")]
-    public async Task クリーンナップは保存期間を過ぎた終了したジョブの記録と作業フォルダを削除する() {
-        var scope = TestUtilImpl.Instance.CreateScope(nameof(クリーンナップは保存期間を過ぎた終了したジョブの記録と作業フォルダを削除する));
+    public async Task クリーンナップは保存期間を過ぎた終了したジョブの記録とスプールと残った作業フォルダを削除する() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(クリーンナップは保存期間を過ぎた終了したジョブの記録とスプールと残った作業フォルダを削除する));
         var app = scope.App;
         var db = app.DbContext;
         var expired = app.CurrentTime - OverridedApplicationService.終了したジョブの保存期間 - TimeSpan.FromMinutes(1);
@@ -257,24 +264,33 @@ partial class DB接続あり_更新あり {
             Newジョブ("保存期間を過ぎた正常終了", ジョブの状態.正常終了, Environment.MachineName, 終了日時: expired),
             Newジョブ("保存期間を過ぎた異常終了", ジョブの状態.異常終了, Environment.MachineName, 終了日時: expired),
             Newジョブ("保存期間内の正常終了", ジョブの状態.正常終了, Environment.MachineName, 終了日時: recent),
-            Newジョブ("古い待機", ジョブの状態.待機, null));
+            Newジョブ("古い待機", ジョブの状態.待機, null),
+            Newジョブ("このサーバーで実行中", ジョブの状態.実行中, Environment.MachineName),
+            Newジョブ("他のサーバーで実行中", ジョブの状態.実行中, "OTHER_SERVER"));
         await db.SaveChangesAsync();
         db.ChangeTracker.Clear();
         var ids = await LoadジョブIDsByNameAsync(db);
+        var settings = app.Settings.Job;
         foreach (var id in new[] { ids["保存期間を過ぎた正常終了"], ids["保存期間内の正常終了"], 999999 }) {
-            Directory.CreateDirectory(Path.Combine(app.Settings.Job.Get作業フォルダ(id), "spool"));
+            Directory.CreateDirectory(settings.Getスプールフォルダ(id));
         }
-        // ジョブIDでない名前のフォルダも、記録の無いものとして削除される
-        Directory.CreateDirectory(Path.Combine(app.Settings.Job.WorkDirectory, "記録の無いジョブ"));
+        foreach (var id in new[] { ids["保存期間内の正常終了"], ids["このサーバーで実行中"], ids["他のサーバーで実行中"] }) {
+            Directory.CreateDirectory(settings.Get作業フォルダ(id));
+        }
+        // ジョブIDでない名前のフォルダも削除される
+        Directory.CreateDirectory(Path.Combine(settings.SpoolDirectory, "記録の無いジョブ"));
+        Directory.CreateDirectory(Path.Combine(settings.WorkDirectory, "記録の無いジョブ"));
 
         await using (var request = await NewRequestAsAsync(scope, "ADMIN")) {
             await request.Value.ExecuteクリーンナップAsync(new MessageSetter([], new()), new OperationContext { ValidationOnly = false });
         }
 
         var remaining = await db.ジョブDbSet.Select(j => j.引数).ToListAsync();
-        Assert.That(remaining, Is.EquivalentTo(new[] { "保存期間内の正常終了", "古い待機" }));
-        var folders = Directory.GetDirectories(app.Settings.Job.WorkDirectory).Select(Path.GetFileName);
-        Assert.That(folders, Is.EquivalentTo(new[] { ids["保存期間内の正常終了"].ToString() }));
+        Assert.That(remaining, Is.EquivalentTo(new[] { "保存期間内の正常終了", "古い待機", "このサーバーで実行中", "他のサーバーで実行中" }));
+        var spools = Directory.GetDirectories(settings.SpoolDirectory).Select(Path.GetFileName);
+        Assert.That(spools, Is.EquivalentTo(new[] { ids["保存期間内の正常終了"].ToString() }), "スプールは記録が残っているジョブのものだけが残る");
+        var works = Directory.GetDirectories(settings.WorkDirectory).Select(Path.GetFileName);
+        Assert.That(works, Is.EquivalentTo(new[] { ids["このサーバーで実行中"].ToString() }), "作業フォルダはこのサーバーで実行中のジョブのものだけが残る");
     }
 
     [Test]

@@ -9,7 +9,7 @@ public static class JobSpoolEndpoints {
     /// テンプレート文字列に定義した、スプールのファイルの URL を GET で登録する。ログインが必要。
     /// ダウンロードの権限（起動したユーザーかシステム管理者か）は、アプリケーションサービスが確認する。
     /// 権限のないファイルは、存在しないファイルと同じく 404 を返す。
-    /// 作業フォルダはジョブを実行したサーバーにしかないので、ほかのサーバーが受けたリクエストも 404 になる。
+    /// スプールフォルダを共有ストレージにしていない場合、ジョブを実行したサーバー以外が受けたリクエストも 404 になる。
     /// </summary>
     public static void MapJobSpoolDownload(this IEndpointRouteBuilder endpoints) {
         var pattern = TemplatePattern.API_URL.JobSpoolFile("{ジョブID}", "{ファイル名}");
