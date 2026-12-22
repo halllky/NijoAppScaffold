@@ -20,6 +20,8 @@ import * as 入荷詳細画面初期表示Parameter from "./models/入荷詳細�
 import * as 商品 from "./models/商品"
 import * as 商品一覧 from "./models/商品一覧"
 import * as 商品在庫増減履歴 from "./models/商品在庫増減履歴"
+import * as 商品管理システムの商品 from "./models/商品管理システムの商品"
+import * as 商品管理システムの在庫数量 from "./models/商品管理システムの在庫数量"
 import * as 在庫調整Parameter from "./models/在庫調整Parameter"
 import * as 売上一覧 from "./models/売上一覧"
 import * as 売上新規登録ReturnValue from "./models/売上新規登録ReturnValue"
@@ -83,6 +85,8 @@ export const deepEqualFunction: {
   '売上詳細': 売上詳細.deepEqual,
   '売上詳細画面初期表示Parameter': 売上詳細画面初期表示Parameter.deepEqual,
   '在庫調整Parameter': 在庫調整Parameter.deepEqual,
+  '商品管理システムの商品': 商品管理システムの商品.deepEqual,
+  '商品管理システムの在庫数量': 商品管理システムの在庫数量.deepEqual,
   'ログインParameter': ログインParameter.deepEqual,
   'パスワード変更Parameter': パスワード変更Parameter.deepEqual,
   '通知既読設定Parameter': 通知既読設定Parameter.deepEqual,

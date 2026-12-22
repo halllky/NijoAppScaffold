@@ -307,6 +307,8 @@ public partial class MessageSetter : IMessageSetter {
         if (type == typeof(商品一覧SearchConditionMessages)) return new 商品一覧SearchConditionMessages(path, context);
         if (type == typeof(商品在庫増減履歴Messages)) return new 商品在庫増減履歴Messages(path, context);
         if (type == typeof(商品在庫増減履歴SearchConditionMessages)) return new 商品在庫増減履歴SearchConditionMessages(path, context);
+        if (type == typeof(商品管理システムの商品Messages)) return new 商品管理システムの商品Messages(path, context);
+        if (type == typeof(商品管理システムの在庫数量Messages)) return new 商品管理システムの在庫数量Messages(path, context);
         if (type == typeof(在庫調整ParameterMessages)) return new 在庫調整ParameterMessages(path, context);
         if (type == typeof(在庫調整SaveCommandMessages)) return new 在庫調整SaveCommandMessages(path, context);
         if (type == typeof(売上SaveCommandMessages)) return new 売上SaveCommandMessages(path, context);
@@ -360,6 +362,8 @@ public partial class MessageSetter : IMessageSetter {
             if (itemType == typeof(商品一覧SearchConditionMessages)) return new MessageSetterList<商品一覧SearchConditionMessages>(path, index => new 商品一覧SearchConditionMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(商品在庫増減履歴Messages)) return new MessageSetterList<商品在庫増減履歴Messages>(path, index => new 商品在庫増減履歴Messages([.. path, index.ToString()], context), context);
             if (itemType == typeof(商品在庫増減履歴SearchConditionMessages)) return new MessageSetterList<商品在庫増減履歴SearchConditionMessages>(path, index => new 商品在庫増減履歴SearchConditionMessages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(商品管理システムの商品Messages)) return new MessageSetterList<商品管理システムの商品Messages>(path, index => new 商品管理システムの商品Messages([.. path, index.ToString()], context), context);
+            if (itemType == typeof(商品管理システムの在庫数量Messages)) return new MessageSetterList<商品管理システムの在庫数量Messages>(path, index => new 商品管理システムの在庫数量Messages([.. path, index.ToString()], context), context);
             if (itemType == typeof(在庫調整ParameterMessages)) return new MessageSetterList<在庫調整ParameterMessages>(path, index => new 在庫調整ParameterMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(在庫調整SaveCommandMessages)) return new MessageSetterList<在庫調整SaveCommandMessages>(path, index => new 在庫調整SaveCommandMessages([.. path, index.ToString()], context), context);
             if (itemType == typeof(売上SaveCommandMessages)) return new MessageSetterList<売上SaveCommandMessages>(path, index => new 売上SaveCommandMessages([.. path, index.ToString()], context), context);
