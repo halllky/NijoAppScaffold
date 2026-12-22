@@ -84,6 +84,8 @@ export type StructureName
   | '売上詳細'
   | '売上詳細画面初期表示Parameter'
   | '在庫調整Parameter'
+  | '商品管理システムの商品'
+  | '商品管理システムの在庫数量'
   | 'ログインParameter'
   | 'パスワード変更Parameter'
   | '通知既読設定Parameter'
@@ -160,6 +162,8 @@ export function getStructureNameList(): StructureName[] {
     '売上詳細',
     '売上詳細画面初期表示Parameter',
     '在庫調整Parameter',
+    '商品管理システムの商品',
+    '商品管理システムの在庫数量',
     'ログインParameter',
     'パスワード変更Parameter',
     '通知既読設定Parameter',

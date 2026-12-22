@@ -11,7 +11,7 @@ public class 商品管理システムMock : I商品管理システム {
 
     private readonly OverridedApplicationService _app;
 
-    public IEnumerable<ProductImportData> Enumerate商品データ() {
+    public IEnumerable<商品管理システムの商品Dto> Enumerate商品データ() {
         var mockDataPath = ResolveMockJsonPath();
 
         // モックファイルが無い場合はサンプルを作成
@@ -19,21 +19,21 @@ public class 商品管理システムMock : I商品管理システム {
             File.WriteAllText(mockDataPath, JsonSerializer.Serialize(new MockJsonDataType {
                 Read = [
                     new() {
-                        ExternalId = "EX12345",
-                        Name = "サンプル商品A",
-                        Price = 1000,
-                        TaxType = "課税対象",
+                        外部システム側ID = "EX12345",
+                        商品名 = "サンプル商品A",
+                        売値単価_税抜 = 1000,
+                        消費税区分 = "課税対象",
                     },
                     new() {
-                        ExternalId = "EX67890",
-                        Name = "サンプル商品B",
-                        Price = 2000,
-                        TaxType = "非課税",
+                        外部システム側ID = "EX67890",
+                        商品名 = "サンプル商品B",
+                        売値単価_税抜 = 2000,
+                        消費税区分 = "非課税",
                     },
                 ],
                 Write = new() {
-                    { "EX12345", new() { NewQuantity = 50, UpdatedAt = _app.CurrentTime } },
-                    { "EX67890", new() { NewQuantity = 30, UpdatedAt = _app.CurrentTime } },
+                    { "EX12345", new() { 外部システム側ID = "EX12345", 在庫数量 = 50, 更新日時 = _app.CurrentTime } },
+                    { "EX67890", new() { 外部システム側ID = "EX67890", 在庫数量 = 30, 更新日時 = _app.CurrentTime } },
                 },
             }, new JsonSerializerOptions {
                 Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
@@ -51,13 +51,13 @@ public class 商品管理システムMock : I商品管理システム {
         return externalData.Read;
     }
 
-    public void Update在庫数量(string externalProductId, int newStockQuantity) {
+    public void Update在庫数量(商品管理システムの在庫数量Dto 在庫) {
 
         if (_app.CurrentTransaction == null) {
             throw new InvalidOperationException("外部リソース更新はトランザクションスコープ内でのみ実行可能です。");
         }
 
-        _app.CurrentTransaction.Prepare($"商品管理システム（モック） 在庫数更新 ID={externalProductId}", async cancellationToken => {
+        _app.CurrentTransaction.Prepare($"商品管理システム（モック） 在庫数更新 ID={在庫.外部システム側ID}", async cancellationToken => {
             var mockDataPath = ResolveMockJsonPath();
 
             // ファイルが無い場合は新規作成
@@ -81,22 +81,15 @@ public class 商品管理システムMock : I商品管理システム {
                     var jsonString = await reader.ReadToEndAsync(cancellationToken);
                     var externalData = JsonSerializer.Deserialize<MockJsonDataType>(jsonString) ?? new MockJsonDataType();
 
-                    if (externalData.Write.TryGetValue(externalProductId, out var value)) {
-                        if (value.UpdatedAt > _app.CurrentTime) {
-                            // より新しいデータがある場合はスキップ
-                            _app.Log.LogWarning("商品管理システム（モック） より新しいデータがあるので更新をスキップ: ID={externalProductId}, Current={currentTime}, Existing={existingUpdatedAt}",
-                                externalProductId,
-                                _app.CurrentTime,
-                                value.UpdatedAt);
-                            return;
-                        }
-                    } else {
-                        value = new QuantityUpdateInterfaceType();
-                        externalData.Write[externalProductId] = value;
+                    if (externalData.Write.TryGetValue(在庫.外部システム側ID!, out var existing) && existing.更新日時 > 在庫.更新日時) {
+                        // より新しいデータがある場合はスキップ
+                        _app.Log.LogWarning("商品管理システム（モック） より新しいデータがあるので更新をスキップ: ID={externalProductId}, Current={currentTime}, Existing={existingUpdatedAt}",
+                            在庫.外部システム側ID,
+                            在庫.更新日時,
+                            existing.更新日時);
+                        return;
                     }
-
-                    value.NewQuantity = newStockQuantity;
-                    value.UpdatedAt = _app.CurrentTime;
+                    externalData.Write[在庫.外部システム側ID!] = 在庫;
 
                     // 先頭に戻して書き込み
                     fs.Seek(0, SeekOrigin.Begin);
@@ -108,9 +101,9 @@ public class 商品管理システムMock : I商品管理システム {
                     }, cancellationToken);
 
                     _app.Log.LogInformation("商品管理システム（モック） 在庫数を更新しました: ID={externalProductId}, NewQuantity={newStockQuantity}, UpdatedAt={currentTime}",
-                        externalProductId,
-                        newStockQuantity,
-                        _app.CurrentTime);
+                        在庫.外部システム側ID,
+                        在庫.在庫数量,
+                        在庫.更新日時);
 
                     return;
 
@@ -147,10 +140,10 @@ public class 商品管理システムMock : I商品管理システム {
         /// <summary>
         /// 参照側IF
         /// </summary>
-        public List<ProductImportData> Read { get; set; } = [];
+        public List<商品管理システムの商品Dto> Read { get; set; } = [];
         /// <summary>
         /// 更新側IF。辞書のキーは外部システム側の商品ID。
         /// </summary>
-        public Dictionary<string, QuantityUpdateInterfaceType> Write { get; set; } = [];
+        public Dictionary<string, 商品管理システムの在庫数量Dto> Write { get; set; } = [];
     }
 }

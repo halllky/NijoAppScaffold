@@ -12,6 +12,8 @@ import * as ログインユーザー情報 from "./models/ログインユーザ�
 import * as 入荷登録ReturnValue from "./models/入荷登録ReturnValue"
 import * as 入荷詳細 from "./models/入荷詳細"
 import * as 入荷詳細画面初期表示Parameter from "./models/入荷詳細画面初期表示Parameter"
+import * as 商品管理システムの商品 from "./models/商品管理システムの商品"
+import * as 商品管理システムの在庫数量 from "./models/商品管理システムの在庫数量"
 import * as 在庫調整Parameter from "./models/在庫調整Parameter"
 import * as 売上新規登録ReturnValue from "./models/売上新規登録ReturnValue"
 import * as 売上詳細 from "./models/売上詳細"
@@ -28,6 +30,8 @@ export interface TypeMap {
   '売上詳細': 売上詳細.EditDto
   '売上詳細画面初期表示Parameter': 売上詳細画面初期表示Parameter.EditDto
   '在庫調整Parameter': 在庫調整Parameter.EditDto
+  '商品管理システムの商品': 商品管理システムの商品.EditDto
+  '商品管理システムの在庫数量': 商品管理システムの在庫数量.EditDto
   'ログインParameter': ログインParameter.EditDto
   'パスワード変更Parameter': パスワード変更Parameter.EditDto
   '通知既読設定Parameter': 通知既読設定Parameter.EditDto
@@ -45,6 +49,8 @@ export const create: { [K in StructureName]: (() => TypeMap[K]) } = {
   '売上詳細': 売上詳細.createNewEditDto,
   '売上詳細画面初期表示Parameter': 売上詳細画面初期表示Parameter.createNewEditDto,
   '在庫調整Parameter': 在庫調整Parameter.createNewEditDto,
+  '商品管理システムの商品': 商品管理システムの商品.createNewEditDto,
+  '商品管理システムの在庫数量': 商品管理システムの在庫数量.createNewEditDto,
   'ログインParameter': ログインParameter.createNewEditDto,
   'パスワード変更Parameter': パスワード変更Parameter.createNewEditDto,
   '通知既読設定Parameter': 通知既読設定Parameter.createNewEditDto,

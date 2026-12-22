@@ -29,7 +29,7 @@ partial class OverridedApplicationService {
     /// トランザクションは商品1件ごとなので、異常終了しても、取り込めた商品はロールバックされない。
     /// </summary>
     private async Task Run商品データ取込Async(実行中のジョブ job) {
-        var results = new List<(Core.外部システム.商品管理システム.ProductImportData Item, string Result)>();
+        var results = new List<(商品管理システムの商品Dto Item, string Result)>();
         foreach (var item in 商品管理システム.Enumerate商品データ()) {
             job.CancellationToken.ThrowIfCancellationRequested();
             results.Add((item, await Import商品Async(item)));
@@ -53,18 +53,18 @@ partial class OverridedApplicationService {
     /// 商品1件を、外部システム側IDで検索し、新規登録または更新する。
     /// </summary>
     /// <returns>取込の結果。登録・更新、または取り込めなかった理由</returns>
-    private async Task<string> Import商品Async(Core.外部システム.商品管理システム.ProductImportData item) {
-        Log.LogInformation("処理開始: {itemName} ({itemExternalId})", item.Name, item.ExternalId);
+    private async Task<string> Import商品Async(商品管理システムの商品Dto item) {
+        Log.LogInformation("処理開始: {itemName} ({itemExternalId})", item.商品名, item.外部システム側ID);
 
         // 消費税区分の変換 (文字列 -> Enum)
-        if (!Enum.TryParse<消費税区分>(item.TaxType, out var taxType)) {
-            Log.LogWarning("不正な消費税区分です: {itemTaxType} (商品: {itemName})", item.TaxType, item.Name);
-            return MSG_DEMO101.InvalidTaxTypeReason(item.TaxType);
+        if (!Enum.TryParse<消費税区分>(item.消費税区分, out var taxType)) {
+            Log.LogWarning("不正な消費税区分です: {itemTaxType} (商品: {itemName})", item.消費税区分, item.商品名);
+            return MSG_DEMO101.InvalidTaxTypeReason(item.消費税区分 ?? "");
         }
 
         // 外部システムIDで検索。
         // 読み込み時点のバージョンで楽観排他をかける。
-        var loaded = await DbContext.LoadLatestForEdit商品WhereAsync(query => query.Where(x => x.外部システム側ID == item.ExternalId));
+        var loaded = await DbContext.LoadLatestForEdit商品WhereAsync(query => query.Where(x => x.外部システム側ID == item.外部システム側ID));
         var existing = loaded.SingleOrDefault();
 
         // 取込の結果は利用者が CSV で見るので、エラーは1件ごとの入れ物に集めて文章にする
@@ -73,16 +73,16 @@ partial class OverridedApplicationService {
         if (existing == null) {
             // 新規登録
             var createCommand = DbContext.StartCreating商品();
-            createCommand.外部システム側ID = item.ExternalId;
-            createCommand.商品名 = item.Name;
-            createCommand.売値単価_税抜 = item.Price;
+            createCommand.外部システム側ID = item.外部システム側ID;
+            createCommand.商品名 = item.商品名;
+            createCommand.売値単価_税抜 = item.売値単価_税抜;
             createCommand.消費税区分 = taxType;
             createCommand.TryValidate(errors, out validated);
 
         } else {
             // 更新
-            existing.商品名 = item.Name;
-            existing.売値単価_税抜 = item.Price;
+            existing.商品名 = item.商品名;
+            existing.売値単価_税抜 = item.売値単価_税抜;
             existing.消費税区分 = taxType;
             existing.TryValidate(errors, out validated);
         }
@@ -101,14 +101,14 @@ partial class OverridedApplicationService {
     /// <summary>
     /// 取込結果を CSV ファイルに出力する。Excel で開いても文字化けしないよう、BOM 付きの UTF-8 にする。
     /// </summary>
-    private static async Task Write取込結果Async(string path, IEnumerable<(Core.外部システム.商品管理システム.ProductImportData Item, string Result)> results) {
+    private static async Task Write取込結果Async(string path, IEnumerable<(商品管理システムの商品Dto Item, string Result)> results) {
         var csv = new StringBuilder();
         csv.AppendLine("外部システム側ID,商品名,結果");
         foreach (var (item, result) in results) {
-            csv.AppendLine(string.Join(",", Escape(item.ExternalId), Escape(item.Name), Escape(result)));
+            csv.AppendLine(string.Join(",", Escape(item.外部システム側ID), Escape(item.商品名), Escape(result)));
         }
         await File.WriteAllTextAsync(path, csv.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
 
-        static string Escape(string value) => $"\"{value.Replace("\"", "\"\"")}\"";
+        static string Escape(string? value) => $"\"{value?.Replace("\"", "\"\"")}\"";
     }
 }

@@ -11,29 +11,9 @@ public interface I商品管理システム {
     /// <summary>
     /// 最新の商品データを取得して返します。
     /// </summary>
-    IEnumerable<ProductImportData> Enumerate商品データ();
+    IEnumerable<商品管理システムの商品Dto> Enumerate商品データ();
     /// <summary>
     /// 在庫数量を更新します。
     /// </summary>
-    /// <param name="externalProductId">外部システムの商品ID</param>
-    /// <param name="newStockQuantity">新しい在庫数量</param>
-    void Update在庫数量(string externalProductId, int newStockQuantity);
-}
-
-/// <summary>
-/// 商品管理システムから取込む商品データの形式
-/// </summary>
-public class ProductImportData {
-    public string ExternalId { get; set; } = string.Empty;
-    public string Name { get; set; } = string.Empty;
-    public decimal Price { get; set; }
-    public string TaxType { get; set; } = string.Empty;
-}
-
-/// <summary>
-/// こちらのシステムが在庫数量更新を通知する際のインターフェースの型
-/// </summary>
-public class QuantityUpdateInterfaceType {
-    public int NewQuantity { get; set; }
-    public DateTime UpdatedAt { get; set; }
+    void Update在庫数量(商品管理システムの在庫数量Dto 在庫);
 }

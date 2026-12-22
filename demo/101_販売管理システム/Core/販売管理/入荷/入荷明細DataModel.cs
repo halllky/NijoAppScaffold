@@ -60,10 +60,11 @@ partial class OverridedApplicationService {
                 .AsNoTracking()
                 .SingleAsync(x => x.商品SEQ == 商品SEQ);
 
-            商品管理システム.Update在庫数量(
-                externalProductId: shohin.外部システム側ID!,
-                newStockQuantity: totalStock
-            );
+            商品管理システム.Update在庫数量(new() {
+                外部システム側ID = shohin.外部システム側ID,
+                在庫数量 = totalStock,
+                更新日時 = CurrentTime,
+            });
         }
     }
 }

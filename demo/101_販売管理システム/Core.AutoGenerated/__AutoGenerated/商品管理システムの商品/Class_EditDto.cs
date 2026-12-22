@@ -1,0 +1,57 @@
+﻿
+// このファイルは自動生成されました。このファイルの内容を直接書き換えても、次回の自動生成処理で上書きされるのでご注意ください。
+// ※ このファイルを生成したクラス  : DataStructuresSection.cs
+// ※ このファイルを生成したメソッド: Render
+// ※ このファイルを生成した nijo のバージョン: 0.0.0-dev
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.Logging;
+
+namespace MyApp;
+
+
+#region 編集用DTO
+/// <summary>
+/// 商品管理システムの商品の編集用DTO。
+/// </summary>
+public partial class 商品管理システムの商品EditDto {
+    /// <summary>
+    /// 画面初期表示から保存までの間でこのインスタンスを識別する番号。
+    /// GUIでのでの利用を想定している。例えば通常の主キーはデータベース保存前は未定義であり
+    /// エラーメッセージとの紐づけなどに使用できないため、そういった用途に使用する。
+    /// </summary>
+    [JsonPropertyName("instanceId")]
+    public string InstanceId { get; set; } = Guid.NewGuid().ToString();
+
+    /// <summary>
+    /// 商品管理システムでの商品の識別番号
+    /// </summary>
+    public string? 外部システム側ID { get; set; }
+    public string? 商品名 { get; set; }
+    public decimal? 売値単価_税抜 { get; set; }
+    /// <summary>
+    /// 商品管理システムでの区分の名前。このシステムの消費税区分に無い値が送られてくることもあるため、文字列で受け取る。
+    /// </summary>
+    public string? 消費税区分 { get; set; }
+
+    /// <summary>このデータがDBに保存済みかどうか</summary>
+    [JsonPropertyName("existsInDatabase")]
+    public bool ExistsInDatabase { get; set; }
+    /// <summary>このデータに更新がかかっているかどうか</summary>
+    [JsonPropertyName("willBeChanged")]
+    public bool WillBeChanged { get; set; }
+    /// <summary>このデータが更新確定時に削除されるかどうか</summary>
+    [JsonPropertyName("willBeDeleted")]
+    public bool WillBeDeleted { get; set; }
+}
+#endregion 編集用DTO
