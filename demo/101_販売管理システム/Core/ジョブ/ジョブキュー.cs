@@ -104,21 +104,23 @@ public sealed class ジョブキュー {
     /// <param name="前回の確認日時">前回これを呼んだときの戻り値。サーバーの起動後の初回は null を渡す。null のときは何も登録しない</param>
     /// <returns>今回の確認日時。次回の呼び出しに渡す</returns>
     public async Task<DateTime> Register予定のジョブAsync(DateTime? 前回の確認日時) {
-        DateTime now;
-        await using (var scope = _scopeFactory.CreateAsyncScope()) {
-            now = App(scope).CurrentTime;
-        }
+        await using var scope = _scopeFactory.CreateAsyncScope();
+        var app = App(scope);
+        var now = app.CurrentTime;
         if (前回の確認日時 == null) return now;
 
-        foreach (var 種類 in _種類.Values) {
-            if (種類.予定?.Has予定の時刻(前回の確認日時.Value, now) != true) continue;
+        // 失敗すると、呼び出し元は同じ確認日時からやり直す。一部の種類だけが登録済みになって、やり直しで二重に登録されることのないよう、まとめて確定する
+        var registered = new List<(ジョブの種類 種類, long ジョブID)>();
+        await using (var tran = await app.BeginTransactionAsync()) {
+            foreach (var 種類 in _種類.Values) {
+                if (種類.予定?.Has予定の時刻(前回の確認日時.Value, now) != true) continue;
 
-            await using var scope = _scopeFactory.CreateAsyncScope();
-            var app = App(scope);
-            await app.ActAsジョブAsync(種類.Name, 起動したユーザー: null);
-            await using var tran = await app.BeginTransactionAsync();
-            var id = await app.RegisterジョブAsync(種類);
+                await app.ActAsジョブAsync(種類.Name, 起動したユーザー: null);
+                registered.Add((種類, await app.RegisterジョブAsync(種類)));
+            }
             await tran.CommitAsync();
+        }
+        foreach (var (種類, id) in registered) {
             _logger.LogInformation("定期実行のジョブ「{Kind}」（予定: {Schedule}）を登録しました。ジョブID: {JobId}", 種類.Name, 種類.予定, id);
         }
         return now;

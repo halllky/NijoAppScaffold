@@ -8,9 +8,10 @@ public class 設定の検証 {
         var settings = CreateValidSettings();
         settings.BusinessTimeZone = "";
         settings.ErrorNotification.ThrottleMinutes = 0;
+        settings.Job.ExecutesJobs = null;
 
         var ex = Assert.Throws<InvalidOperationException>(settings.ThrowIfInvalid);
-        Assert.That(ex!.Message, Does.Contain("MyApp:BusinessTimeZone").And.Contain("MyApp:ErrorNotification:ThrottleMinutes"));
+        Assert.That(ex!.Message, Does.Contain("MyApp:BusinessTimeZone").And.Contain("MyApp:ErrorNotification:ThrottleMinutes").And.Contain("MyApp:Job:ExecutesJobs"));
     }
 
     [Test]
@@ -31,6 +32,7 @@ public class 設定の検証 {
             ThrottleMinutes = 10,
         },
         Job = new() {
+            ExecutesJobs = true,
             WorkDirectory = "Job",
             SpoolDirectory = "Spool",
             MaxConcurrency = 1,

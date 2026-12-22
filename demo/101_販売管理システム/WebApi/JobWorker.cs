@@ -3,7 +3,7 @@ using MyApp.Core.ジョブ;
 namespace MyApp.WebApi;
 
 /// <summary>
-/// WebApi のプロセス内で常駐し、ジョブを実行するバックグラウンドサービス。
+/// WebApi のプロセス内で常駐し、ジョブを実行するバックグラウンドサービス。設定ファイルでジョブの実行役に指定されたサーバーでだけ動く。
 /// 起動時に、前回の停止で中断されたジョブを異常終了にしてから、次の2つを並行して繰り返す。
 /// <list type="bullet">
 /// <item>待機中のジョブを登録順に取り出して実行する。同時実行数は設定ファイルで指定する</item>
@@ -20,6 +20,12 @@ internal sealed class JobWorker(ジョブキュー queue, RuntimeSetting setting
     private static readonly TimeSpan POLLING_INTERVAL = TimeSpan.FromSeconds(5);
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken) {
+        if (settings.Job.ExecutesJobs != true) {
+            logger.LogInformation("このサーバーはジョブの実行役ではないため、ジョブを実行しません。");
+            return;
+        }
+        logger.LogInformation("このサーバーはジョブの実行役です。ジョブの実行を始めます。");
+
         // DB に接続できないなどの理由で失敗しても、ジョブの実行は開始する。中断されたジョブが実行中のまま残るだけで、ほかのジョブには影響しないため
         try {
             await queue.Abort中断されたジョブAsync();

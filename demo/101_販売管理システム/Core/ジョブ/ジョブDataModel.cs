@@ -9,7 +9,7 @@ namespace MyApp;
 partial class OverridedApplicationService {
 
     /// <summary>
-    /// 終了したジョブの記録と作業フォルダの保存期間。これを過ぎたものはクリーンナップで削除する。
+    /// 終了したジョブの記録とスプールフォルダの保存期間。これを過ぎたものはクリーンナップで削除する。
     /// </summary>
     public static readonly TimeSpan 終了したジョブの保存期間 = TimeSpan.FromDays(90);
 
@@ -86,7 +86,7 @@ partial class OverridedApplicationService {
 
     /// <summary>
     /// 待機中のジョブのうち最も早く登録されたものを、実行中に更新して返す。
-    /// ほかのスレッドやサーバーが先に取り出したジョブは楽観排他エラーで更新に失敗するので、その場合は次のジョブを探す。
+    /// ほかのスレッドが先に取り出したジョブは楽観排他エラーで更新に失敗するので、その場合は次のジョブを探す。
     /// </summary>
     /// <returns>取り出したジョブ。待機中のジョブが無ければ null</returns>
     internal async Task<取り出したジョブ?> Take次のジョブAsync() {
@@ -122,9 +122,15 @@ partial class OverridedApplicationService {
     /// <summary>
     /// 取り出したジョブの本体を実行する。作業フォルダとスプールフォルダは実行前に作成し、作業フォルダは実行後に削除する。
     /// 本体が例外を投げたら、Error レベルでログを出力し、異常終了とする。
+    /// 起動したユーザーが削除されていたら、本体を実行せずに異常終了とする。ログインユーザーなしで実行すると、起動したユーザーとは違う権限で動いてしまうため。
     /// </summary>
     /// <returns>終了時の状態と、利用者向けの結果のメッセージ</returns>
     internal async Task<(ジョブの状態 状態, string? 結果メッセージ)> Executeジョブの本体Async(取り出したジョブ taken, ジョブの種類 種類, CancellationToken cancellationToken) {
+        if (taken.起動したユーザー != null && LoginUser == null) {
+            Log.LogError("ジョブを起動したユーザー「{User}」が削除されているため、実行しません。", taken.起動したユーザー);
+            return (ジョブの状態.異常終了, MSG.JobFailedResult());
+        }
+
         var job = new 実行中のジョブ(taken.ジョブID, taken.引数, Settings.Job.Get作業フォルダ(taken.ジョブID), Settings.Job.Getスプールフォルダ(taken.ジョブID), cancellationToken);
         try {
             Directory.CreateDirectory(job.作業フォルダ);
@@ -207,12 +213,13 @@ partial class OverridedApplicationService {
     }
 
     /// <summary>
-    /// このサーバーで実行中のまま残っているジョブの ID を返す。
-    /// サーバーの起動時点では、このサーバーで実行中のジョブは無いはずなので、これらは前回の停止で中断されたものである。
+    /// 実行中のまま残っているジョブの ID を返す。
+    /// ジョブを実行するサーバーは1台だけなので、そのサーバーの起動時点で実行中のジョブは、前回の停止で中断されたものである。
+    /// 実行したサーバーでは絞り込まない。実行役を別のサーバーに変えたときや、サーバーの名前が変わったときにも、中断されたジョブを見つけられるようにするため。
     /// </summary>
     internal async Task<long[]> Load中断されたジョブIDAsync() {
         return await DbContext.ジョブDbSet
-            .Where(j => j.状態 == ジョブの状態.実行中 && j.実行したサーバー == Environment.MachineName)
+            .Where(j => j.状態 == ジョブの状態.実行中)
             .Select(j => j.ジョブID!.Value)
             .ToArrayAsync();
     }
@@ -222,9 +229,8 @@ partial class OverridedApplicationService {
     /// あわせて、次のフォルダを削除する。
     /// <list type="bullet">
     /// <item>記録が無いジョブのスプールフォルダ</item>
-    /// <item>このサーバーの作業フォルダのうち、実行中のジョブのもの以外（ジョブの終了時に削除できずに残ったもの）</item>
+    /// <item>作業フォルダのうち、実行中のジョブのもの以外（ジョブの終了時に削除できずに残ったもの）</item>
     /// </list>
-    /// スプールフォルダを共有ストレージにしていない場合、ほかのサーバーのスプールフォルダは、そのサーバーでクリーンナップを実行したときに削除される。
     /// </summary>
     /// <returns>削除した記録の件数</returns>
     private async Task<int> Delete保存期間を過ぎたジョブAsync() {
@@ -244,7 +250,7 @@ partial class OverridedApplicationService {
         Deleteフォルダ(spoolFolders, existingIds);
 
         var runningIds = await DbContext.ジョブDbSet
-            .Where(j => j.状態 == ジョブの状態.実行中 && j.実行したサーバー == Environment.MachineName)
+            .Where(j => j.状態 == ジョブの状態.実行中)
             .Select(j => j.ジョブID!.Value)
             .ToArrayAsync();
         Deleteフォルダ(workFolders, runningIds);

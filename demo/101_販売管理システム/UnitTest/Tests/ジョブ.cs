@@ -173,13 +173,15 @@ partial class DB接続あり_更新あり {
 
     [Test]
     [Category("DB接続あり（更新あり）")]
-    public async Task 起動したユーザーがジョブの終了前に削除されても結果は記録される() {
-        var scope = TestUtilImpl.Instance.CreateScope(nameof(起動したユーザーがジョブの終了前に削除されても結果は記録される));
-        var queue = CreateジョブキューFor(scope, 何もしないジョブ);
+    public async Task 起動したユーザーが実行中に削除されても結果は記録される() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(起動したユーザーが実行中に削除されても結果は記録される));
+        var ユーザーを削除するジョブ = new ジョブの種類("ユーザーを削除するジョブ", async (app, job) => {
+            await app.DbContext.セッションDbSet.ExecuteDeleteAsync();
+            await app.DbContext.従業員DbSet.Where(e => e.従業員番号 == "USER_A").ExecuteDeleteAsync();
+        });
+        var queue = CreateジョブキューFor(scope, ユーザーを削除するジョブ);
         await Add従業員Async(scope.App.DbContext, "USER_A");
-        var id = await RegisterジョブAsAsync(scope, "USER_A", 何もしないジョブ);
-        await scope.App.DbContext.セッションDbSet.ExecuteDeleteAsync();
-        await scope.App.DbContext.従業員DbSet.Where(e => e.従業員番号 == "USER_A").ExecuteDeleteAsync();
+        var id = await RegisterジョブAsAsync(scope, "USER_A", ユーザーを削除するジョブ);
 
         while (await queue.Run次のジョブAsync(CancellationToken.None)) { }
 
@@ -189,14 +191,36 @@ partial class DB接続あり_更新あり {
 
     [Test]
     [Category("DB接続あり（更新あり）")]
-    public async Task このサーバーで実行中のまま残っているジョブは起動のときに中断として異常終了にする() {
-        var scope = TestUtilImpl.Instance.CreateScope(nameof(このサーバーで実行中のまま残っているジョブは起動のときに中断として異常終了にする));
+    public async Task 起動したユーザーが実行を始める前に削除されたジョブは実行せずに異常終了にする() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(起動したユーザーが実行を始める前に削除されたジョブは実行せずに異常終了にする));
+        var 実行されたか = false;
+        var 記録するジョブ = new ジョブの種類("記録するジョブ", (app, job) => {
+            実行されたか = true;
+            return Task.CompletedTask;
+        });
+        var queue = CreateジョブキューFor(scope, 記録するジョブ);
+        await Add従業員Async(scope.App.DbContext, "USER_A");
+        var id = await RegisterジョブAsAsync(scope, "USER_A", 記録するジョブ);
+        await scope.App.DbContext.セッションDbSet.ExecuteDeleteAsync();
+        await scope.App.DbContext.従業員DbSet.Where(e => e.従業員番号 == "USER_A").ExecuteDeleteAsync();
+
+        while (await queue.Run次のジョブAsync(CancellationToken.None)) { }
+
+        var job = await Loadジョブ(scope, id);
+        Assert.That(実行されたか, Is.False);
+        Assert.That(job.状態, Is.EqualTo(ジョブの状態.異常終了));
+    }
+
+    [Test]
+    [Category("DB接続あり（更新あり）")]
+    public async Task 実行中のまま残っているジョブは実行したサーバーによらず起動のときに中断として異常終了にする() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(実行中のまま残っているジョブは実行したサーバーによらず起動のときに中断として異常終了にする));
         var queue = CreateジョブキューFor(scope, 何もしないジョブ);
         var db = scope.App.DbContext;
         await Add従業員Async(db, "USER_A");
         db.ジョブDbSet.AddRange(
             Newジョブ("このサーバーで実行中", ジョブの状態.実行中, Environment.MachineName, 起動したユーザー: "USER_A"),
-            Newジョブ("他のサーバーで実行中", ジョブの状態.実行中, "OTHER_SERVER"),
+            Newジョブ("前の実行役のサーバーで実行中", ジョブの状態.実行中, "OTHER_SERVER"),
             Newジョブ("待機", ジョブの状態.待機, null));
         await db.SaveChangesAsync();
         db.ChangeTracker.Clear();
@@ -205,7 +229,7 @@ partial class DB接続あり_更新あり {
 
         var jobs = await db.ジョブDbSet.AsNoTracking().ToDictionaryAsync(j => j.引数!, j => j.状態);
         Assert.That(jobs["このサーバーで実行中"], Is.EqualTo(ジョブの状態.異常終了));
-        Assert.That(jobs["他のサーバーで実行中"], Is.EqualTo(ジョブの状態.実行中));
+        Assert.That(jobs["前の実行役のサーバーで実行中"], Is.EqualTo(ジョブの状態.異常終了), "実行役のサーバーを変えても、中断されたジョブが実行中のまま残らない");
         Assert.That(jobs["待機"], Is.EqualTo(ジョブの状態.待機), "中断したジョブを自動で実行し直すことはない");
         Assert.That(await db.通知DbSet.CountAsync(n => n.宛先_従業員番号 == "USER_A"), Is.EqualTo(1));
     }
@@ -226,6 +250,25 @@ partial class DB接続あり_更新あり {
         Assert.That(registered.Select(j => j.種類), Is.EqualTo(new[] { "毎分のジョブ" }), "予定の時刻を何度過ぎていても、1回だけ登録する");
         Assert.That(registered[0].起動したユーザー, Is.Null);
         Assert.That(registered[0].CreateUser, Is.EqualTo("毎分のジョブ"), "定期実行のジョブの作成者は、ジョブの種類");
+    }
+
+    [Test]
+    [Category("DB接続あり（更新あり）")]
+    public async Task 定期実行のジョブの登録は一部の種類が失敗したらすべて取り消される() {
+        var scope = TestUtilImpl.Instance.CreateScope(nameof(定期実行のジョブの登録は一部の種類が失敗したらすべて取り消される));
+        var 毎分 = ジョブの予定.間隔(TimeSpan.FromMinutes(1));
+        var 登録できるジョブ = new ジョブの種類("登録できるジョブ", (app, job) => Task.CompletedTask, 毎分);
+        var 登録に失敗するジョブ = new ジョブの種類("登録に失敗するジョブ", (app, job) => Task.CompletedTask, 毎分);
+        var now = scope.App.CurrentTime;
+        await scope.App.DbContext.Database.ExecuteSqlRawAsync("""
+            CREATE TRIGGER "登録を失敗させる" BEFORE INSERT ON "ジョブ" WHEN NEW."種類" = '登録に失敗するジョブ'
+            BEGIN SELECT RAISE(ABORT, 'テスト用のエラー'); END;
+            """);
+
+        var queue = CreateジョブキューFor(scope, 登録できるジョブ, 登録に失敗するジョブ);
+        Assert.CatchAsync(() => queue.Register予定のジョブAsync(now - TimeSpan.FromMinutes(2)));
+
+        Assert.That(await scope.App.DbContext.ジョブDbSet.CountAsync(), Is.EqualTo(0), "やり直したときに二重に登録されないよう、1件も残らない");
     }
 
     [Test]
@@ -265,8 +308,7 @@ partial class DB接続あり_更新あり {
             Newジョブ("保存期間を過ぎた異常終了", ジョブの状態.異常終了, Environment.MachineName, 終了日時: expired),
             Newジョブ("保存期間内の正常終了", ジョブの状態.正常終了, Environment.MachineName, 終了日時: recent),
             Newジョブ("古い待機", ジョブの状態.待機, null),
-            Newジョブ("このサーバーで実行中", ジョブの状態.実行中, Environment.MachineName),
-            Newジョブ("他のサーバーで実行中", ジョブの状態.実行中, "OTHER_SERVER"));
+            Newジョブ("実行中", ジョブの状態.実行中, Environment.MachineName));
         await db.SaveChangesAsync();
         db.ChangeTracker.Clear();
         var ids = await LoadジョブIDsByNameAsync(db);
@@ -274,7 +316,7 @@ partial class DB接続あり_更新あり {
         foreach (var id in new[] { ids["保存期間を過ぎた正常終了"], ids["保存期間内の正常終了"], 999999 }) {
             Directory.CreateDirectory(settings.Getスプールフォルダ(id));
         }
-        foreach (var id in new[] { ids["保存期間内の正常終了"], ids["このサーバーで実行中"], ids["他のサーバーで実行中"] }) {
+        foreach (var id in new[] { ids["保存期間内の正常終了"], ids["実行中"] }) {
             Directory.CreateDirectory(settings.Get作業フォルダ(id));
         }
         // ジョブIDでない名前のフォルダも削除される
@@ -286,11 +328,11 @@ partial class DB接続あり_更新あり {
         }
 
         var remaining = await db.ジョブDbSet.Select(j => j.引数).ToListAsync();
-        Assert.That(remaining, Is.EquivalentTo(new[] { "保存期間内の正常終了", "古い待機", "このサーバーで実行中", "他のサーバーで実行中" }));
+        Assert.That(remaining, Is.EquivalentTo(new[] { "保存期間内の正常終了", "古い待機", "実行中" }));
         var spools = Directory.GetDirectories(settings.SpoolDirectory).Select(Path.GetFileName);
         Assert.That(spools, Is.EquivalentTo(new[] { ids["保存期間内の正常終了"].ToString() }), "スプールは記録が残っているジョブのものだけが残る");
         var works = Directory.GetDirectories(settings.WorkDirectory).Select(Path.GetFileName);
-        Assert.That(works, Is.EquivalentTo(new[] { ids["このサーバーで実行中"].ToString() }), "作業フォルダはこのサーバーで実行中のジョブのものだけが残る");
+        Assert.That(works, Is.EquivalentTo(new[] { ids["実行中"].ToString() }), "作業フォルダは実行中のジョブのものだけが残る");
     }
 
     [Test]
