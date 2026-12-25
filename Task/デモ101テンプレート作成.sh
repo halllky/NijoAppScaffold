@@ -63,7 +63,7 @@ fi
 
 echo "コメントと文書の書き方のスキルを加えます。"
 # nijo 本体の開発でも使うのでリポジトリ直下に置いているが、テンプレートのコメントや標準仕様書を保守するときにも要る
-for skill in japanese-writing cleanup-comment write-spec-chapter; do
+for skill in japanese-writing cleanup-comment; do
   cp -R "$NIJO_ROOT/.agents/skills/$skill" "$WORK_DIR/.agents/skills/"
 done
 
