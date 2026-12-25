@@ -108,7 +108,7 @@ public static class Demo101TemplatePruner
         "Core/販売管理",
         "UnitTest/Tests/販売管理",
         // 販売管理業務の実装の見本を案内する文書。案内先のファイルがテンプレートでは削除されるため
-        "標準仕様書_参考実装.md",
+        "標準仕様書/参考実装_販売管理.md",
         // 業務テーブルを含むDBスキーマに依存するもの
         "Core/Migrations",
         "Core/MigrationsScript",
