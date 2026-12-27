@@ -44,4 +44,4 @@ description: nijo.xml で IsQueryable="True" が指定されているデータ�
 
 ## 読み込み後処理（`OnAfterLoaded`）と検索の前のチェック（`ValidateSearchCondition`）
 
-使いどころと制約は標準仕様書の「検索処理の作り」に従う。
+使いどころと制約は、標準仕様書の「検索」の章の概要と「検索処理の作り」に従う。
