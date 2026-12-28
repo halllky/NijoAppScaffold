@@ -44,7 +44,7 @@ public partial class 添付ファイルRefSearchCondition {
 #region 検索条件フィルター
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.内部処理のみ)]
 public partial class 添付ファイルRefSearchConditionFilter {
-    [NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
+    [NijoAttr.IsKey, NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
     public string? 識別子 { get; set; }
     public string? 名前 { get; set; }
     public FromTo<int?>? サイズ { get; set; }

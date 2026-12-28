@@ -44,6 +44,7 @@ public partial class 売上一覧SearchCondition {
 #region 検索条件フィルター
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.権限で指定), NijoAttr.OperationAccessRole(global::MyApp.権限区分.販売担当)]
 public partial class 売上一覧SearchConditionFilter {
+    [NijoAttr.IsKey]
     public FromTo<int?>? 売上SEQ { get; set; }
     public FromTo<DateTime?>? 売上日時 { get; set; }
     public 従業員RefSearchConditionFilter 担当者 { get; set; } = new();

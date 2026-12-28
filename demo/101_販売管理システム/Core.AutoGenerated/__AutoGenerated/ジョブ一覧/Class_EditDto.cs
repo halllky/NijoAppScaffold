@@ -34,6 +34,7 @@ public partial class ジョブ一覧EditDto {
     [JsonPropertyName("instanceId")]
     public string InstanceId { get; set; } = Guid.NewGuid().ToString();
 
+    [NijoAttr.IsKey]
     public long? ジョブID { get; set; }
     public string? 種類 { get; set; }
     public ジョブの状態? 状態 { get; set; }

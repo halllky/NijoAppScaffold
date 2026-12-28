@@ -199,6 +199,7 @@ export const metadata = {
       type: 'int',
       displayName: '商品SEQ',
       comment: '非表示',
+      isKey: true,
     },
     '外部システム側ID': {
       kind: 'value',
@@ -252,6 +253,7 @@ export const metadata = {
       type: 'int',
       displayName: '商品SEQ',
       comment: '非表示',
+      isKey: true,
     },
     '外部システム側ID': {
       kind: 'value',

@@ -190,6 +190,7 @@ export const metadata = {
       uniqueId: '6a13f7b3-8f6e-4b70-a153-7b03606ded8d',
       type: 'word',
       displayName: '通知ID',
+      isKey: true,
     },
     '本文': {
       kind: 'value',
@@ -233,6 +234,7 @@ export const metadata = {
       uniqueId: '6a13f7b3-8f6e-4b70-a153-7b03606ded8d',
       type: 'word',
       displayName: '通知ID',
+      isKey: true,
     },
     '本文': {
       kind: 'value',

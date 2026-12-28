@@ -294,6 +294,7 @@ export const metadata = {
       uniqueId: '25bba41f-cab4-4c08-99e0-138ca2689bb8',
       type: 'long',
       displayName: 'ジョブID',
+      isKey: true,
     },
     '種類': {
       kind: 'value',
@@ -377,6 +378,7 @@ export const metadata = {
       uniqueId: '25bba41f-cab4-4c08-99e0-138ca2689bb8',
       type: 'long',
       displayName: 'ジョブID',
+      isKey: true,
     },
     '種類': {
       kind: 'value',

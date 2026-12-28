@@ -254,6 +254,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
       UniqueId="7e844312-66b4-4693-b8eb-c4d3a4dd2565">
       <従業員番号
         Custom-df2fcd23-6cd1-4320-b03d-fd4b797567da="NFKC"
+        IsKey="True"
         StringSearchBehavior="Exact"
         Type="word"
         UniqueId="91f94ec3-0cff-4468-84df-dbba8091f1c8" />
@@ -321,6 +322,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
       UniqueId="7508f4ed-a9ba-4c3d-b258-eb328affebdc">
       <従業員番号
         Custom-df2fcd23-6cd1-4320-b03d-fd4b797567da="NFKC"
+        IsKey="True"
         StringSearchBehavior="Exact"
         Type="word"
         UniqueId="525a40bd-74c1-4c09-aea1-4cc238e05c59" />
@@ -357,6 +359,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
       IsQueryable="True"
       UniqueId="d0929a1e-1490-42c3-a728-d740c85ff7b7">
       <売上SEQ
+        IsKey="True"
         Type="int"
         UniqueId="90702d06-0234-4726-aa4c-f7d793f86090" />
       <売上日時
@@ -454,6 +457,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
       UniqueId="ca790c30-db44-4439-9452-2a1310a901bb">
       <!--UUID-->
       <入荷ID
+        IsKey="True"
         StringSearchBehavior="Exact"
         Type="word"
         UniqueId="1f7d351c-4779-45fe-91c0-c21dde51c77e" />
@@ -484,6 +488,7 @@ toCの取引のため相手方（顧客）の情報は含んでいない。-->
       UniqueId="cf33b04a-b6a2-4559-b98c-563ddcc76394">
       <!--非表示-->
       <商品SEQ
+        IsKey="True"
         Type="int"
         UniqueId="b583f019-e406-407e-94db-588a6c19dadc" />
       <外部システム側ID
@@ -766,6 +771,7 @@ Webアプリケーションなので明示的にログアウトしない限り�
       IsQueryable="True"
       UniqueId="beffc950-74ba-48ec-b9fb-407d52c12533">
       <通知ID
+        IsKey="True"
         Type="word"
         UniqueId="6a13f7b3-8f6e-4b70-a153-7b03606ded8d" />
       <本文
@@ -851,6 +857,7 @@ Webアプリケーションなので明示的にログアウトしない限り�
       IsQueryable="True"
       UniqueId="9b9830f1-bade-476b-a356-9c789a33d6a3">
       <ジョブID
+        IsKey="True"
         Type="long"
         UniqueId="25bba41f-cab4-4c08-99e0-138ca2689bb8" />
       <種類
@@ -928,6 +935,7 @@ Webアプリケーションなので明示的にログアウトしない限り�
       IsQueryable="True"
       UniqueId="0aeb194b-3f9f-44f5-87af-a5366c7f3789">
       <識別子
+        IsKey="True"
         StringSearchBehavior="Exact"
         Type="word"
         UniqueId="201f61a2-2816-400d-8297-936521a057c1" />

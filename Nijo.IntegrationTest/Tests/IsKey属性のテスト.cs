@@ -169,8 +169,8 @@ public class IsKey属性のテスト {
     }
 
     [Test]
-    public async Task QueryableDataStructure_Viewにマッピングされない場合はキー指定不可() {
-        // ルートにキー指定
+    public async Task QueryableDataStructure_Viewにマッピングされない場合はルート集約にのみ任意でキーを指定できる() {
+        // 正常系：ルートにキーあり
         using var project1 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
@@ -180,28 +180,35 @@ public class IsKey属性のテスト {
               </DataStructures>
             </NijoAppScaffold>
             """);
-        var errors1 = await project1.EnumerateValidationErrorsAsync();
-        var allErrors1 = errors1.SelectMany(e => {
-            return e.OwnErrors.Concat(e.AttributeErrors.Values.SelectMany(v => v));
-        });
+        Assert.That(await project1.EnumerateValidationErrorsAsync(), Is.Empty);
 
-        Assert.That(allErrors1, Does.Contain("IsQueryable属性のみが指定されたデータ構造のルート集約には、ビューにマッピングされない場合はキーを指定できません。"));
-
-        // Childrenにキー指定
+        // 正常系：ルートにキーなし
         using var project2 = await NijoTestUtil.CreateNewProjectAsync($$"""
             <NijoAppScaffold>
               <DataStructures>
                 <Query2 IsQueryable="True">
-                  <Children Type="children">
-                     <ChildId Type="int" IsKey="True" />
-                  </Children>
+                  <Id Type="int" />
                 </Query2>
               </DataStructures>
             </NijoAppScaffold>
             """);
-        var errors2 = await project2.EnumerateValidationErrorsAsync();
-        var allErrors2 = errors2.SelectMany(e => e.AttributeErrors.Values.SelectMany(v => v));
-        Assert.That(allErrors2, Does.Contain("IsQueryable属性のみが指定されたデータ構造の子配列には、ビューにマッピングされない場合はキーを指定できません。"));
+        Assert.That(await project2.EnumerateValidationErrorsAsync(), Is.Empty);
+
+        // 異常系：Childrenにキーあり
+        using var project3 = await NijoTestUtil.CreateNewProjectAsync($$"""
+            <NijoAppScaffold>
+              <DataStructures>
+                <Query3 IsQueryable="True">
+                  <Children Type="children">
+                     <ChildId Type="int" IsKey="True" />
+                  </Children>
+                </Query3>
+              </DataStructures>
+            </NijoAppScaffold>
+            """);
+        var errors3 = await project3.EnumerateValidationErrorsAsync();
+        var allErrors3 = errors3.SelectMany(e => e.AttributeErrors.Values.SelectMany(v => v));
+        Assert.That(allErrors3, Does.Contain("IsQueryable属性のみが指定されたデータ構造の子配列には、ビューにマッピングされない場合はキーを指定できません。"));
     }
 
     [Test]

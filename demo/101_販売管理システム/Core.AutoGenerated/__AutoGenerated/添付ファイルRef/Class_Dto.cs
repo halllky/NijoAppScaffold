@@ -26,7 +26,7 @@ namespace MyApp;
 /// </summary>
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.内部処理のみ)]
 public partial class 添付ファイルRefDto {
-    [NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
+    [NijoAttr.IsKey, NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
     public string? 識別子 { get; set; }
     public string? 名前 { get; set; }
     public int? サイズ { get; set; }

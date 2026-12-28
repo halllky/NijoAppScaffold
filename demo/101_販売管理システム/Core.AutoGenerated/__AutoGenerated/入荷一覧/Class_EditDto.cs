@@ -37,7 +37,7 @@ public partial class 入荷一覧EditDto {
     /// <summary>
     /// UUID
     /// </summary>
-    [NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
+    [NijoAttr.IsKey, NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
     public string? 入荷ID { get; set; }
     public DateTime? 入荷日時 { get; set; }
     public 従業員RefDto 担当者 { get; set; } = new();

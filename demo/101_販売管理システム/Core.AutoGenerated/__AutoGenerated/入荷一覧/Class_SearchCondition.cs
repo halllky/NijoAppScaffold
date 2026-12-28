@@ -44,7 +44,7 @@ public partial class 入荷一覧SearchCondition {
 #region 検索条件フィルター
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.権限で指定), NijoAttr.OperationAccessRole(global::MyApp.権限区分.入荷担当)]
 public partial class 入荷一覧SearchConditionFilter {
-    [NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
+    [NijoAttr.IsKey, NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
     public string? 入荷ID { get; set; }
     public FromTo<DateTime?>? 入荷日時 { get; set; }
     public 従業員RefSearchConditionFilter 担当者 { get; set; } = new();

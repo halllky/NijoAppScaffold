@@ -37,6 +37,7 @@ public partial class 商品一覧EditDto {
     /// <summary>
     /// 非表示
     /// </summary>
+    [NijoAttr.IsKey]
     public int? 商品SEQ { get; set; }
     [NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Range)]
     public string? 外部システム側ID { get; set; }

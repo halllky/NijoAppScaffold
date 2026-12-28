@@ -202,6 +202,7 @@ export const metadata = {
       uniqueId: '90702d06-0234-4726-aa4c-f7d793f86090',
       type: 'int',
       displayName: '売上SEQ',
+      isKey: true,
     },
     '売上日時': {
       kind: 'value',
@@ -227,6 +228,7 @@ export const metadata = {
       uniqueId: '91f94ec3-0cff-4468-84df-dbba8091f1c8',
       type: 'word',
       displayName: '従業員番号',
+      isKey: true,
       stringSearchBehavior: 'Exact',
       stringNormalization: 'NFKC',
     },
@@ -273,6 +275,7 @@ export const metadata = {
       uniqueId: '90702d06-0234-4726-aa4c-f7d793f86090',
       type: 'int',
       displayName: '売上SEQ',
+      isKey: true,
     },
     '売上日時': {
       kind: 'value',
@@ -298,6 +301,7 @@ export const metadata = {
       uniqueId: '91f94ec3-0cff-4468-84df-dbba8091f1c8',
       type: 'word',
       displayName: '従業員番号',
+      isKey: true,
       stringSearchBehavior: 'Exact',
       stringNormalization: 'NFKC',
     },

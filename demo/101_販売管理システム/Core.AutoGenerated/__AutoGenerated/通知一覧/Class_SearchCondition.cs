@@ -44,6 +44,7 @@ public partial class 通知一覧SearchCondition {
 #region 検索条件フィルター
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.ログインユーザー全員)]
 public partial class 通知一覧SearchConditionFilter {
+    [NijoAttr.IsKey]
     public string? 通知ID { get; set; }
     public string? 本文 { get; set; }
     public string? リンク先 { get; set; }

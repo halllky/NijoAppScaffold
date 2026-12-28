@@ -34,7 +34,7 @@ public partial class 添付ファイルRefEditDto {
     [JsonPropertyName("instanceId")]
     public string InstanceId { get; set; } = Guid.NewGuid().ToString();
 
-    [NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
+    [NijoAttr.IsKey, NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Exact)]
     public string? 識別子 { get; set; }
     public string? 名前 { get; set; }
     public int? サイズ { get; set; }

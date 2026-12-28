@@ -44,6 +44,7 @@ public partial class 商品一覧SearchCondition {
 #region 検索条件フィルター
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.権限で指定), NijoAttr.OperationAccessRole(global::MyApp.権限区分.入荷担当, global::MyApp.権限区分.販売担当)]
 public partial class 商品一覧SearchConditionFilter {
+    [NijoAttr.IsKey]
     public FromTo<int?>? 商品SEQ { get; set; }
     [NijoAttr.StringSearchBehavior(NijoAttr.StringSearchBehaviorAttribute.E_Value.Range)]
     public FromTo<string?>? 外部システム側ID { get; set; }

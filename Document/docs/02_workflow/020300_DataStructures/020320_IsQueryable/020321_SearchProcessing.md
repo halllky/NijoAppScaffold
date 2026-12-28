@@ -125,6 +125,10 @@ protected override IQueryable<OrderQuerySearchResult> AppendWhereClause(
 ## AppendOrderByClause — ORDER BY 句（自動生成）
 
 `Sort` プロパティに指定されたソートキーに基づいて ORDER BY 句を追加します。
+指定されたソートキーの後には、`IsKey` を指定した項目の順で並べます。
+ソートキーの値が同じ行が多くても順番が決まるので、ページを切り替えたときに行が重複したり抜けたりしません。
+`IsKey` の指定は任意ですが、ページングする一覧では、行を1つに特定できる項目に指定してください。
+
 こちらも自動生成されますが、デフォルトのソート順を変更したい場合はオーバーライドできます。
 
 ```csharp

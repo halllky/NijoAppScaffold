@@ -34,6 +34,7 @@ public partial class 売上一覧EditDto {
     [JsonPropertyName("instanceId")]
     public string InstanceId { get; set; } = Guid.NewGuid().ToString();
 
+    [NijoAttr.IsKey]
     public int? 売上SEQ { get; set; }
     public DateTime? 売上日時 { get; set; }
     public 従業員RefDto 担当者 { get; set; } = new();

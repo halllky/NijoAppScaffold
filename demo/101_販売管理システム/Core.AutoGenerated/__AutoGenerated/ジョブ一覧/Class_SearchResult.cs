@@ -28,6 +28,7 @@ namespace MyApp;
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.ログインユーザー全員)]
 public partial class ジョブ一覧SearchResult {
     /// <summary>ジョブID</summary>
+    [NijoAttr.IsKey]
     public long? ジョブID { get; set; }
     /// <summary>種類</summary>
     public string? 種類 { get; set; }

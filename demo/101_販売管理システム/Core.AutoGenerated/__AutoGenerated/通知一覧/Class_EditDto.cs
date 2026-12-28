@@ -34,6 +34,7 @@ public partial class 通知一覧EditDto {
     [JsonPropertyName("instanceId")]
     public string InstanceId { get; set; } = Guid.NewGuid().ToString();
 
+    [NijoAttr.IsKey]
     public string? 通知ID { get; set; }
     public string? 本文 { get; set; }
     /// <summary>

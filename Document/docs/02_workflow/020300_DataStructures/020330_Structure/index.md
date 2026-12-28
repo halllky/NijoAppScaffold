@@ -88,7 +88,7 @@ public partial class OrderFormEditDto {
 
 ## 制約
 
-- キー（`IsKey`）は指定できますが、DB のキー制約としては機能しません
+- キー（`IsKey`）は指定できません
 - 外部参照（`ref-to`）には `RefToObject` 属性が必須です。外部キー制約は生成されません
 - 構造体の子孫（Child, Children）は参照できません。参照できるのはルートだけです
 - 外部参照を循環させることはできません

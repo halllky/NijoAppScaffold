@@ -245,6 +245,7 @@ export const metadata = {
       uniqueId: '525a40bd-74c1-4c09-aea1-4cc238e05c59',
       type: 'word',
       displayName: '従業員番号',
+      isKey: true,
       stringSearchBehavior: 'Exact',
       stringNormalization: 'NFKC',
     },

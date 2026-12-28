@@ -44,6 +44,7 @@ public partial class ジョブ一覧SearchCondition {
 #region 検索条件フィルター
 [NijoAttr.IsQueryable, NijoAttr.OperationAccessLevel(NijoAttr.OperationAccessLevelAttribute.E_Value.ログインユーザー全員)]
 public partial class ジョブ一覧SearchConditionFilter {
+    [NijoAttr.IsKey]
     public FromTo<long?>? ジョブID { get; set; }
     public string? 種類 { get; set; }
     public ジョブの状態SearchCondition? 状態 { get; set; }

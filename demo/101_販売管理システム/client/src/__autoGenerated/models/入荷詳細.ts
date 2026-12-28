@@ -431,6 +431,7 @@ export const metadata = {
       uniqueId: '91f94ec3-0cff-4468-84df-dbba8091f1c8',
       type: 'word',
       displayName: '従業員番号',
+      isKey: true,
       stringSearchBehavior: 'Exact',
       stringNormalization: 'NFKC',
     },
@@ -612,6 +613,7 @@ export const metadata = {
       uniqueId: '201f61a2-2816-400d-8297-936521a057c1',
       type: 'word',
       displayName: '識別子',
+      isKey: true,
       stringSearchBehavior: 'Exact',
     },
     '添付書類.ファイル.名前': {

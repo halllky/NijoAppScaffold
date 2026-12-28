@@ -16,13 +16,16 @@ internal sealed class IsKeyOption : NodeOption {
     public override string DisplayName => "キー";
     public override E_NodeOptionType Type => E_NodeOptionType.Boolean;
     public override string HelpText => $$"""
-        この項目がその集約のキーであることを表します。
-        {{IsStoredOption.ATTRIBUTE_NAME}} が指定されたデータ構造のルート集約またはChildrenの場合、指定必須。
-        {{IsQueryableOption.ATTRIBUTE_NAME}} のみが指定されたデータ構造のキーは、ビューにマッピングされる場合のみ指定可能。
+        この項目がその集約のキーであることを表します。キーの働きは、データ構造の種類によって異なります。
 
-        なお、{{IsQueryableOption.ATTRIBUTE_NAME}} のみが指定されたデータ構造のキーに依存する自動生成処理は無い。
-        編集用DTOの主キーアサイン関数にのみ影響する。
-        （カスタマイズ処理でURLと編集用DTOの間のデータのやり取りに使用する想定）
+        - {{IsStoredOption.ATTRIBUTE_NAME}} が指定されたデータ構造: DBの主キーになります。ルート集約とChildrenには指定必須です。
+        - {{MapToViewOption.ATTRIBUTE_NAME}} が指定されたデータ構造: ビューの行を特定するキーになります。Child/Childrenがある場合、ルート集約とChildrenには指定必須です。
+        - それ以外の、{{IsQueryableOption.ATTRIBUTE_NAME}} のみが指定されたデータ構造: DBの主キーにはなりません。ルート集約にだけ、任意で指定できます。
+
+        {{IsQueryableOption.ATTRIBUTE_NAME}} が指定されたデータ構造では、一覧検索の結果が、指定された並び順の後にルート集約のキーの順で並びます。
+        キーを指定しないと、並び順の値が同じ行どうしの順番が決まらず、ページを切り替えたときに同じ行が重複したり、抜けたりする可能性があります。
+        検索結果の行を1つに特定できる項目（複数の項目の組み合わせでもよい）がある場合は、その項目に指定してください。
+        外部参照の項目に指定する場合は、参照先のデータ構造にもキーが必要です。
         """;
 
     public override bool IsAvailable(NodeOptionTarget target) {
@@ -48,12 +51,9 @@ internal sealed class IsKeyOption : NodeOption {
             if (ownerType == E_NodeType.ChildAggregate) {
                 ctx.AddError($"{IsQueryableOption.ATTRIBUTE_NAME}属性のみが指定されたデータ構造の子集約にはキーを指定できません。");
             }
-            // 子配列とルート集約は、ビューにマッピングされない場合は付与不可
+            // 子配列は、ビューにマッピングされない場合は付与不可。一覧検索の並び順にはルート集約のキーだけを使うので、指定しても効果が無いため
             if (ownerType == E_NodeType.ChildrenAggregate && !isView) {
                 ctx.AddError($"{IsQueryableOption.ATTRIBUTE_NAME}属性のみが指定されたデータ構造の子配列には、ビューにマッピングされない場合はキーを指定できません。");
-            }
-            if (ownerType == E_NodeType.RootAggregate && !isView) {
-                ctx.AddError($"{IsQueryableOption.ATTRIBUTE_NAME}属性のみが指定されたデータ構造のルート集約には、ビューにマッピングされない場合はキーを指定できません。");
             }
         }
     }
