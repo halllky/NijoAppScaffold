@@ -13,10 +13,14 @@ export interface DeepEqualValueMemberTypeMap {
   Description: string
   /** 整数型 */
   Integer: string
+  /** 整数型（64ビット） */
+  Long: string
   /** 実数型 */
   Decimal: string
   /** シーケンス型 */
   Sequence: string
+  /** シーケンス型（64ビット） */
+  SequenceLong: string
   /** 日付時刻 */
   DateTime: string
   /** 日付型 */
