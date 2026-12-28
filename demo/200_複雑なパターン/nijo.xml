@@ -1492,6 +1492,1629 @@
           UniqueId="902dd311-650f-482e-99c8-7242db2a0ef0" />
       </参照明細>
     </判定根拠参照>
+    <!--
+      ここから、外部参照の参照元と参照先の組み合わせを網羅するデータ構造。
+      参照元の種類（DB保存、DB保存検索、ビュー、検索、構造体）と参照の置き場所（ルート、ルートのキー、Child、Children、Childrenのキー）の組ごとに参照元を1つ作り、
+      参照先の種類（DB保存、DB保存検索、ビュー、検索キーあり、検索キーなし、構造体、汎用参照）とその位置（ルート、子、明細）のうち、検証で禁止されていないものをすべて参照する。
+      参照元2段は、参照先がさらに別の種類を参照しているときに、参照先の参照先まで展開する処理を確かめる。
+      どの組み合わせでも、生成・ビルド・実行ができなければならない。
+    -->
+    <参照先_DB保存
+      IsStored="True"
+      UniqueId="82686bf3-f386-48b2-b495-adcd9d68a27c">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="25402b79-6894-44f3-a8a8-8225eaefb234" />
+      <名称
+        Type="word"
+        UniqueId="5152c262-546e-47e6-8582-1a852fe35214" />
+      <参照先_DB保存_子
+        Type="child"
+        UniqueId="bbd91eb5-d8b9-4232-b285-50d09fbe345f">
+        <子の名称
+          Type="word"
+          UniqueId="f0b9b12e-f9e4-4a60-9a88-d29d9f610e82" />
+      </参照先_DB保存_子>
+      <参照先_DB保存_明細
+        Type="children"
+        UniqueId="41df6577-7d59-48d7-865a-44335b9a67db">
+        <明細番号
+          IsKey="True"
+          Type="int"
+          UniqueId="a597e4e1-6a92-4754-b0ef-e34310aeef3f" />
+        <明細の名称
+          Type="word"
+          UniqueId="114965f1-55a2-4766-8b20-c3073aa6fd03" />
+      </参照先_DB保存_明細>
+    </参照先_DB保存>
+    <参照先_DB保存検索
+      IsQueryable="True"
+      IsStored="True"
+      UniqueId="e56bc9b7-12f1-4686-ae02-190b12f1509a">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="d5391129-087e-4183-aa3d-a3f94a6093d6" />
+      <名称
+        Type="word"
+        UniqueId="1a6d0b81-016c-466c-91e3-45f0edc11ad4" />
+      <参照先_DB保存検索_子
+        Type="child"
+        UniqueId="2ed7e057-9968-46ed-9302-97ed6d1bdc13">
+        <子の名称
+          Type="word"
+          UniqueId="e2c3ddd4-ca8f-445c-b4eb-1cb33f1cefa5" />
+      </参照先_DB保存検索_子>
+      <参照先_DB保存検索_明細
+        Type="children"
+        UniqueId="33342381-6edf-4f27-b6c4-9f2743668936">
+        <明細番号
+          IsKey="True"
+          Type="int"
+          UniqueId="7b97d109-addf-426b-a847-aeefbea2fb86" />
+        <明細の名称
+          Type="word"
+          UniqueId="68a2f5a7-1a4b-4de5-9756-54482f095ff4" />
+      </参照先_DB保存検索_明細>
+    </参照先_DB保存検索>
+    <参照先_ビュー
+      IsQueryable="True"
+      MapToView="True"
+      UniqueId="4d9cf653-e55b-43db-bd48-2813f8ee798e">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="ca447900-9ccc-4cbd-8135-278fefae81a1" />
+      <名称
+        Type="word"
+        UniqueId="556a5b0d-3a1e-4514-8297-7297bc8b5ec7" />
+      <参照先_ビュー_子
+        Type="child"
+        UniqueId="c665dcf1-b01a-4499-a4d9-405660d4f6e2">
+        <子の名称
+          Type="word"
+          UniqueId="74deb499-c509-4e16-9e5f-581cb57a8713" />
+      </参照先_ビュー_子>
+      <参照先_ビュー_明細
+        Type="children"
+        UniqueId="2846750d-f121-4e9a-9205-8c090fa58d6c">
+        <明細番号
+          IsKey="True"
+          Type="int"
+          UniqueId="4f6d193b-77db-43ae-8bb6-f65b01e09fa7" />
+        <明細の名称
+          Type="word"
+          UniqueId="2fa85c9e-b38d-4d0d-924f-052e069bc30f" />
+      </参照先_ビュー_明細>
+    </参照先_ビュー>
+    <参照先_検索キーあり
+      IsQueryable="True"
+      UniqueId="853a1f55-a64d-4b37-a58d-47d9a4cde1d4">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="962117f8-7c33-48e7-b7ec-8c9933f2a424" />
+      <名称
+        Type="word"
+        UniqueId="59f94af0-786e-4ff0-be1b-cacf17cdfe78" />
+      <参照先_検索キーあり_子
+        Type="child"
+        UniqueId="237ef402-6d16-4c02-a3b2-af59194041cf">
+        <子の名称
+          Type="word"
+          UniqueId="a20e14a9-e31e-451a-ab53-2f35ff21e8b4" />
+      </参照先_検索キーあり_子>
+      <参照先_検索キーあり_明細
+        Type="children"
+        UniqueId="0640dc67-48c0-4994-9d1a-bab7c0c63bbe">
+        <明細番号
+          Type="int"
+          UniqueId="7f0cf17c-ef67-47c9-a265-f7a00e175426" />
+        <明細の名称
+          Type="word"
+          UniqueId="3707126b-817c-4fe2-850a-fc1532970afa" />
+      </参照先_検索キーあり_明細>
+    </参照先_検索キーあり>
+    <参照先_検索キーなし
+      IsQueryable="True"
+      UniqueId="54b6e67c-38b2-4992-8a42-76d5e11c4a12">
+      <ID
+        Type="word"
+        UniqueId="2e48ec2e-3b2d-4e74-adce-66497fc5b525" />
+      <名称
+        Type="word"
+        UniqueId="485c3e2c-c29c-401c-b138-4f87aa225904" />
+      <参照先_検索キーなし_子
+        Type="child"
+        UniqueId="ae2d4afd-e89e-44be-9a84-eccbe7600fb9">
+        <子の名称
+          Type="word"
+          UniqueId="a1bc9713-da58-496f-a49f-1f83e5656fc4" />
+      </参照先_検索キーなし_子>
+      <参照先_検索キーなし_明細
+        Type="children"
+        UniqueId="e0225a4a-52c2-4810-b671-2fc02a8cfb3b">
+        <明細番号
+          Type="int"
+          UniqueId="7ac627dd-13b9-44f2-9b1d-cde1716a0885" />
+        <明細の名称
+          Type="word"
+          UniqueId="c08c97b3-bb8d-474b-a050-18a0908949db" />
+      </参照先_検索キーなし_明細>
+    </参照先_検索キーなし>
+    <参照先_構造体
+      UniqueId="07e347f6-6bbe-4508-96da-43ad2e28fe17">
+      <ID
+        Type="word"
+        UniqueId="9d4b9116-85b3-4e4c-8ef0-32116db79e5d" />
+      <名称
+        Type="word"
+        UniqueId="be7bd2cb-6788-4aaf-9c80-eeabbd68fbad" />
+      <参照先_構造体_子
+        Type="child"
+        UniqueId="43555664-3005-43e7-9308-13bb5a52f1a7">
+        <子の名称
+          Type="word"
+          UniqueId="e263b259-b6da-40cf-bb46-0f9c04eb7c21" />
+      </参照先_構造体_子>
+      <参照先_構造体_明細
+        Type="children"
+        UniqueId="a7ce89f2-e88c-405b-9c8a-9b82f9873ab3">
+        <明細番号
+          Type="int"
+          UniqueId="cec08c76-4abf-4672-a45e-c09452795877" />
+        <明細の名称
+          Type="word"
+          UniqueId="db577f37-0602-4560-acfa-89ef6b90c4a9" />
+      </参照先_構造体_明細>
+    </参照先_構造体>
+    <参照先_汎用参照
+      IsGenericLookupTable="True"
+      IsStored="True"
+      UniqueId="c060b75e-8284-4254-822a-b714d92dd5c4">
+      <区分
+        IsHardCodedPrimaryKey="True"
+        IsKey="True"
+        Type="word"
+        UniqueId="1c773237-d98c-4fb2-9c3c-28b43df22aea" />
+      <コード
+        IsKey="True"
+        Type="word"
+        UniqueId="d0c283aa-22c7-42a2-b422-6327a39fcfde" />
+      <名称
+        Type="word"
+        UniqueId="60aad7da-e26e-4102-b117-50ee3317e591" />
+    </参照先_汎用参照>
+    <参照元_DB保存_ルート
+      IsStored="True"
+      UniqueId="40063e5a-ea11-47bc-899f-ce41e007b9d0">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="10bff345-72f1-47ef-9a80-596be1176d95" />
+      <DB保存
+        Type="ref-to:参照先_DB保存"
+        UniqueId="bac9dcb3-2828-4c31-a3fc-035ec8bc7bd1" />
+      <DB保存_子
+        Type="ref-to:参照先_DB保存/参照先_DB保存_子"
+        UniqueId="94a92c29-25a5-4b61-9275-cb7dbe09292d" />
+      <DB保存_明細
+        Type="ref-to:参照先_DB保存/参照先_DB保存_明細"
+        UniqueId="afd21494-ad9f-4c9d-8a5b-1491a1eebb48" />
+      <DB保存検索
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="1cdfd393-9eb9-47ba-a7f1-3553cbe78333" />
+      <DB保存検索_子
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="b491f9da-1c7d-4f6b-857b-05b15f32c5f5" />
+      <DB保存検索_明細
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="f62cf35a-433e-4087-acb6-dd4a9084857e" />
+      <ビュー
+        Type="ref-to:参照先_ビュー"
+        UniqueId="290f9799-eb44-4a69-89fa-7e0667ba77ec" />
+      <ビュー_子
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="ce297757-48bc-4155-8611-1ff267366a5f" />
+      <ビュー_明細
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="85034200-9feb-4ec6-be77-3247c5d9881a" />
+      <汎用参照
+        Category="区分1"
+        Type="ref-to:参照先_汎用参照"
+        UniqueId="84820032-b6d1-450e-b929-3abddff62b82" />
+    </参照元_DB保存_ルート>
+    <参照元_DB保存_ルートのキー
+      IsStored="True"
+      UniqueId="7aa37722-1030-449a-9246-0d834496106a">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="56bc0b6c-9690-43e5-b620-97498b9f27d2" />
+      <DB保存
+        IsKey="True"
+        Type="ref-to:参照先_DB保存"
+        UniqueId="0d4ea28e-3f8b-407b-9546-8f453561e631" />
+      <DB保存_子
+        IsKey="True"
+        Type="ref-to:参照先_DB保存/参照先_DB保存_子"
+        UniqueId="d8a83ad2-0dbf-4f03-aeec-30c7b9aea985" />
+      <DB保存_明細
+        IsKey="True"
+        Type="ref-to:参照先_DB保存/参照先_DB保存_明細"
+        UniqueId="ea2a36ea-1296-483f-994e-018e301a69db" />
+      <DB保存検索
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="2b0eaef4-3867-47aa-a14f-9479f5d9a9cc" />
+      <DB保存検索_子
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="7e48bd31-efb6-4b20-9551-0a35dbe8c043" />
+      <DB保存検索_明細
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="c6feb1d8-1e7f-4c8f-938c-daebc59cfc80" />
+      <ビュー
+        IsKey="True"
+        Type="ref-to:参照先_ビュー"
+        UniqueId="32fed615-d768-49f0-9deb-6801222dae9b" />
+      <ビュー_子
+        IsKey="True"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="08850c08-df97-45bd-baa7-d0e6fbe66ca4" />
+      <ビュー_明細
+        IsKey="True"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="038585c8-2baa-445a-a776-e4e7db7ca604" />
+      <汎用参照
+        Category="区分1"
+        IsKey="True"
+        Type="ref-to:参照先_汎用参照"
+        UniqueId="598a3f44-549d-440e-91c5-bd31ae660661" />
+    </参照元_DB保存_ルートのキー>
+    <参照元_DB保存_Child
+      IsStored="True"
+      UniqueId="e2941164-b6b4-407c-9bc7-935d8f0899d2">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="676f296f-e5d4-4669-86d9-6f8d5ee78714" />
+      <参照元_DB保存_Child_子
+        Type="child"
+        UniqueId="dee86747-7060-4e34-86c2-29d775771b0a">
+        <DB保存
+          Type="ref-to:参照先_DB保存"
+          UniqueId="2767947e-a109-4180-9585-71b49b548434" />
+        <DB保存_子
+          Type="ref-to:参照先_DB保存/参照先_DB保存_子"
+          UniqueId="24de2f2c-bc74-4133-a37c-8f6be3832e57" />
+        <DB保存_明細
+          Type="ref-to:参照先_DB保存/参照先_DB保存_明細"
+          UniqueId="f852de47-35cd-4775-afa4-002dd56f0800" />
+        <DB保存検索
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="e58c271a-5646-47a3-b099-6866f56c2e3c" />
+        <DB保存検索_子
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="f3808ed5-a2c8-43fd-b5a5-71fee643f613" />
+        <DB保存検索_明細
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="aff1a7da-d7fe-4de6-a759-2e70fa9ca2fe" />
+        <ビュー
+          Type="ref-to:参照先_ビュー"
+          UniqueId="25b8d680-7672-4f3d-9286-b8860c9a404e" />
+        <ビュー_子
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="2b7852cf-2656-40c2-ae8b-fe916b037b03" />
+        <ビュー_明細
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="3652d8db-222a-48ad-8054-04b76d535f31" />
+        <汎用参照
+          Category="区分1"
+          Type="ref-to:参照先_汎用参照"
+          UniqueId="d2016151-5a9e-4ce1-88ce-c100d6399d7c" />
+      </参照元_DB保存_Child_子>
+    </参照元_DB保存_Child>
+    <参照元_DB保存_Children
+      IsStored="True"
+      UniqueId="f39b843f-3f4c-4ded-ad40-720c2853f3bf">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="60930f04-ca2d-4a30-b16a-6ec9c9d05559" />
+      <参照元_DB保存_Children_明細
+        Type="children"
+        UniqueId="ea63bf56-6e78-430b-be12-70d09d83f4f5">
+        <明細番号
+          IsKey="True"
+          Type="int"
+          UniqueId="fe3f3ad9-91b5-4c87-b3c4-52c589428b04" />
+        <DB保存
+          Type="ref-to:参照先_DB保存"
+          UniqueId="15640f77-f647-4c2d-bc6b-ee55ecdea18f" />
+        <DB保存_子
+          Type="ref-to:参照先_DB保存/参照先_DB保存_子"
+          UniqueId="9e550bbb-7a88-4645-ab42-48feeb5ef440" />
+        <DB保存_明細
+          Type="ref-to:参照先_DB保存/参照先_DB保存_明細"
+          UniqueId="4f3d0f6a-5858-4897-ba72-97069ef86198" />
+        <DB保存検索
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="863f9513-b5a8-4527-8b16-319a01df703f" />
+        <DB保存検索_子
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="81800377-75a2-486b-bf94-ac3278c6a13b" />
+        <DB保存検索_明細
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="01e95698-7a56-4e1e-a75a-41c80ada90ac" />
+        <ビュー
+          Type="ref-to:参照先_ビュー"
+          UniqueId="ba812547-ffba-441f-8213-122d43afeb33" />
+        <ビュー_子
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="e8c08404-17ee-4357-a553-c64fbdc0227b" />
+        <ビュー_明細
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="0d2845a9-fadd-48cf-974b-17454fe55328" />
+        <汎用参照
+          Category="区分1"
+          Type="ref-to:参照先_汎用参照"
+          UniqueId="dc1a941e-0274-48f5-a8a1-f61dc67f0d5e" />
+      </参照元_DB保存_Children_明細>
+    </参照元_DB保存_Children>
+    <参照元_DB保存_Childrenのキー
+      IsStored="True"
+      UniqueId="93b1addc-216a-4464-9855-84695bb1aa80">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="ad91f3f3-be1e-4ab0-9fc2-65678e35a32a" />
+      <参照元_DB保存_Childrenのキー_明細
+        Type="children"
+        UniqueId="dab835e5-3bc0-4b5c-a9f1-6d2f560bb995">
+        <明細番号
+          IsKey="True"
+          Type="int"
+          UniqueId="eea7d466-d5ba-4dc8-bb72-0ba0c75875fa" />
+        <DB保存
+          IsKey="True"
+          Type="ref-to:参照先_DB保存"
+          UniqueId="bc24f8e3-7e68-4b6d-8b51-06888955c6f3" />
+        <DB保存_子
+          IsKey="True"
+          Type="ref-to:参照先_DB保存/参照先_DB保存_子"
+          UniqueId="ec5a028d-7acb-4524-8883-518a58e949a6" />
+        <DB保存_明細
+          IsKey="True"
+          Type="ref-to:参照先_DB保存/参照先_DB保存_明細"
+          UniqueId="91671635-46d6-484d-a40a-e3518c39f26d" />
+        <DB保存検索
+          IsKey="True"
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="123c9e60-5583-4087-ae29-a4da7e77bc95" />
+        <DB保存検索_子
+          IsKey="True"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="803b4ea8-fc97-4845-90b6-64938f168395" />
+        <DB保存検索_明細
+          IsKey="True"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="0ca304af-dc19-401e-8f1b-6958c362b502" />
+        <ビュー
+          IsKey="True"
+          Type="ref-to:参照先_ビュー"
+          UniqueId="00920971-fedc-4e78-9bd2-c5d1b9c61de9" />
+        <ビュー_子
+          IsKey="True"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="e33d7040-93f6-4d20-8580-d486e391b3c1" />
+        <ビュー_明細
+          IsKey="True"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="f19a2850-33c9-42d7-bbb5-45b10d39b834" />
+        <汎用参照
+          Category="区分1"
+          IsKey="True"
+          Type="ref-to:参照先_汎用参照"
+          UniqueId="c7e716f7-0118-458a-b8af-7898c21b171b" />
+      </参照元_DB保存_Childrenのキー_明細>
+    </参照元_DB保存_Childrenのキー>
+    <参照元_DB保存検索_ルート
+      IsQueryable="True"
+      IsStored="True"
+      UniqueId="d8af4c35-1fc1-4610-87ab-c3dddd13b36c">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="52a152dd-7cb9-4e0d-9724-63ae3888aa54" />
+      <DB保存検索
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="ce5f36c2-6ec1-41b3-b3ff-c419d353d7dc" />
+      <DB保存検索_子
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="97248ec9-00c0-46ab-a7d5-0b998888c4b4" />
+      <DB保存検索_明細
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="01a137dc-3482-40fe-8179-634a7fd5156e" />
+      <ビュー
+        Type="ref-to:参照先_ビュー"
+        UniqueId="f43b7cb5-77d8-45af-9a6e-13704332c907" />
+      <ビュー_子
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="da727d13-39b1-41a5-9aa0-b39ee5c51955" />
+      <ビュー_明細
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="c21b6d67-d420-440f-a599-c7db3320b31d" />
+    </参照元_DB保存検索_ルート>
+    <参照元_DB保存検索_ルートのキー
+      IsQueryable="True"
+      IsStored="True"
+      UniqueId="8699389a-f093-43ba-bc92-b73bf0fcd164">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="41b7bc35-7824-4821-b19c-f49856679bf4" />
+      <DB保存検索
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="baa90622-6b8b-444c-bfef-79dfeccfe8de" />
+      <DB保存検索_子
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="51bbf087-ea90-4df0-99f3-579596338bf6" />
+      <DB保存検索_明細
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="b6150a69-ea3a-4b02-af29-af96f516be86" />
+      <ビュー
+        IsKey="True"
+        Type="ref-to:参照先_ビュー"
+        UniqueId="33199d1b-eb67-404d-b738-acf22f4cdaf8" />
+      <ビュー_子
+        IsKey="True"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="54f33021-7f36-4eb0-a67c-33397b91e13c" />
+      <ビュー_明細
+        IsKey="True"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="b8e4407d-f0a8-42ba-a0d5-75fd8eb273cf" />
+    </参照元_DB保存検索_ルートのキー>
+    <参照元_DB保存検索_Child
+      IsQueryable="True"
+      IsStored="True"
+      UniqueId="d7e9840b-33a8-40b6-8b61-06ce21eed305">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="be1d4abe-05a4-4535-adca-a86b587ce78a" />
+      <参照元_DB保存検索_Child_子
+        Type="child"
+        UniqueId="294cec56-8a00-41a5-96b0-2059c4556c26">
+        <DB保存検索
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="574cce8f-f80e-4093-b184-b032e2135252" />
+        <DB保存検索_子
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="0b538a73-6187-4e7c-bc1c-49f82241654e" />
+        <DB保存検索_明細
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="a36647b4-cee1-4724-a8b7-d410ab7ba4f1" />
+        <ビュー
+          Type="ref-to:参照先_ビュー"
+          UniqueId="2f4c460f-d173-44dc-a775-1e3e84b8f32d" />
+        <ビュー_子
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="d6e6f23e-7442-47dc-b641-c2ca0e66e58f" />
+        <ビュー_明細
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="c0c017e0-eef2-441f-872e-d87d1a288cbb" />
+      </参照元_DB保存検索_Child_子>
+    </参照元_DB保存検索_Child>
+    <参照元_DB保存検索_Children
+      IsQueryable="True"
+      IsStored="True"
+      UniqueId="0ab6aceb-2250-4725-93e1-166603aa683a">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="d161b673-4904-4a93-a8af-0e12488ad131" />
+      <参照元_DB保存検索_Children_明細
+        Type="children"
+        UniqueId="d3b4c458-cc35-40b0-ad14-2e6cdc280474">
+        <明細番号
+          IsKey="True"
+          Type="int"
+          UniqueId="735127f5-d04e-4cca-8dcb-aa3941bf038b" />
+        <DB保存検索
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="f6fff841-9965-4877-92a8-b1b1cb21c39a" />
+        <DB保存検索_子
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="758e1d16-8028-470f-b7d4-50efe6f5c002" />
+        <DB保存検索_明細
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="bc7e392a-e65e-45db-bb17-4cc7adbe9982" />
+        <ビュー
+          Type="ref-to:参照先_ビュー"
+          UniqueId="9868a346-cf17-420c-8aae-cb223f3929b2" />
+        <ビュー_子
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="4f22bf46-7662-4132-ad53-2252d2d57f8f" />
+        <ビュー_明細
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="e3a83b2b-f41f-429e-8bab-c0e9b95a4ba8" />
+      </参照元_DB保存検索_Children_明細>
+    </参照元_DB保存検索_Children>
+    <参照元_DB保存検索_Childrenのキー
+      IsQueryable="True"
+      IsStored="True"
+      UniqueId="c26854a9-d563-4b8f-af73-4935ab28a475">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="0126bd8a-c7e5-4d49-bd1d-b519804d46a6" />
+      <参照元_DB保存検索_Childrenのキー_明細
+        Type="children"
+        UniqueId="2edd1549-e6db-4abf-ae22-77eb8030b55b">
+        <明細番号
+          IsKey="True"
+          Type="int"
+          UniqueId="9859dade-45b9-4d1a-8141-58c0a0754e6b" />
+        <DB保存検索
+          IsKey="True"
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="bba753f7-7903-40f7-9c79-7c085912fd96" />
+        <DB保存検索_子
+          IsKey="True"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="973a2daa-ec5c-41d5-8fdb-3b7a34b9ba62" />
+        <DB保存検索_明細
+          IsKey="True"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="2bd4bf8e-3fa3-4289-9ad9-1730e8542d7b" />
+        <ビュー
+          IsKey="True"
+          Type="ref-to:参照先_ビュー"
+          UniqueId="1eb88c23-a709-479f-bc73-31c4c3201174" />
+        <ビュー_子
+          IsKey="True"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="b4ae610c-aeb0-4378-85eb-ac8ab4d9c3d1" />
+        <ビュー_明細
+          IsKey="True"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="8614b575-7d1f-472f-b0f2-7f1fec34d4bc" />
+      </参照元_DB保存検索_Childrenのキー_明細>
+    </参照元_DB保存検索_Childrenのキー>
+    <参照元_ビュー_ルート
+      IsQueryable="True"
+      MapToView="True"
+      UniqueId="49e8b821-098d-4b79-a070-c2e7084b9fa1">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="2f9fb64f-29ae-4d2d-b821-76389c4c740f" />
+      <DB保存検索
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="af151e1e-2d05-49ce-b9b0-b94998e79cc9" />
+      <DB保存検索_子
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="de30e9d6-62cc-4ea9-842f-fa5a9fab67d3" />
+      <DB保存検索_明細
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="c0b22eef-524e-450b-9864-6c9868785f0e" />
+      <ビュー
+        Type="ref-to:参照先_ビュー"
+        UniqueId="a052e8a9-c78f-401d-b250-b5ae86b79690" />
+      <ビュー_子
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="caa7d2d2-51f8-48be-9723-b361e08907e1" />
+      <ビュー_明細
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="8f7e2c3f-58d1-42c8-a1cb-f7b8fac79edc" />
+      <検索キーあり
+        Type="ref-to:参照先_検索キーあり"
+        UniqueId="6df86330-1aac-4c24-88dc-c36812ab3fce" />
+      <検索キーあり_子
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+        UniqueId="28980520-aee0-40c4-ad70-5d0246e98759" />
+      <検索キーあり_明細
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+        UniqueId="d5533a3a-de67-4fa1-a012-f84c168dff91" />
+      <検索キーなし
+        Type="ref-to:参照先_検索キーなし"
+        UniqueId="a504e8ea-2575-4a06-898b-d753b8ee50b2" />
+      <検索キーなし_子
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+        UniqueId="7f9805be-3396-4a83-92cf-28ba47ac5913" />
+      <検索キーなし_明細
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+        UniqueId="90f5a83a-795a-45e4-929c-e7f558f83677" />
+    </参照元_ビュー_ルート>
+    <参照元_ビュー_ルートのキー
+      IsQueryable="True"
+      MapToView="True"
+      UniqueId="48d6818b-dcc0-4974-8847-fe3eadad84fc">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="861dc0d1-a92b-477b-9d12-4178e7bc57b9" />
+      <DB保存検索
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="b8a456dc-32ea-42ff-be3a-a71a44befe63" />
+      <DB保存検索_子
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="d08972c1-0986-48bb-a351-52f128a82c28" />
+      <DB保存検索_明細
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="d204aeb0-a0f3-4970-87bf-7b8a958f43e2" />
+      <ビュー
+        IsKey="True"
+        Type="ref-to:参照先_ビュー"
+        UniqueId="690686b6-4a87-4b5a-9112-70de0511e4a8" />
+      <ビュー_子
+        IsKey="True"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="c9fe9d4e-70dc-4432-8d64-0d641811b4cf" />
+      <ビュー_明細
+        IsKey="True"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="0c2a6ed1-d96f-4891-b0c1-4a2df0b586f9" />
+      <検索キーあり
+        IsKey="True"
+        Type="ref-to:参照先_検索キーあり"
+        UniqueId="104a33e7-1d2f-42f6-b795-9cffd8d2af10" />
+      <検索キーあり_子
+        IsKey="True"
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+        UniqueId="fb884f60-cbfa-4df9-a5bf-b9146077aa2a" />
+      <検索キーあり_明細
+        IsKey="True"
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+        UniqueId="9d6bdb5a-655c-4dca-8acb-6dcb544af4d7" />
+      <検索キーなし
+        IsKey="True"
+        Type="ref-to:参照先_検索キーなし"
+        UniqueId="50a565ae-5170-4c87-8b3d-a20708723d5b" />
+      <検索キーなし_子
+        IsKey="True"
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+        UniqueId="a2631d36-6740-4a48-82f1-ac15620bdc8f" />
+      <検索キーなし_明細
+        IsKey="True"
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+        UniqueId="0031975a-964c-44a2-b0e8-5d50b1d0ae68" />
+    </参照元_ビュー_ルートのキー>
+    <参照元_ビュー_Child
+      IsQueryable="True"
+      MapToView="True"
+      UniqueId="edef15d2-50b3-46e2-8d09-5835e3d8ad54">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="e7c29471-5c85-4fa5-9b10-430383f1257d" />
+      <参照元_ビュー_Child_子
+        Type="child"
+        UniqueId="365d4e4f-af06-475a-8f2f-e8d10cc78034">
+        <DB保存検索
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="f71aca35-add2-4912-ae73-d87b0e861f0e" />
+        <DB保存検索_子
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="a29b88b3-2f45-4ab7-bd8b-f956e0776aee" />
+        <DB保存検索_明細
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="663e18e5-5ffe-41d5-b03f-5cb9596886f4" />
+        <ビュー
+          Type="ref-to:参照先_ビュー"
+          UniqueId="e36ed53b-6008-493e-8a9a-26977004d5fa" />
+        <ビュー_子
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="e96bb62c-235f-4efa-93b2-5684d713a0d3" />
+        <ビュー_明細
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="74cde16e-9423-4172-be13-ac070372a884" />
+        <検索キーあり
+          Type="ref-to:参照先_検索キーあり"
+          UniqueId="688f6c37-c84b-4018-8a1d-ebe67ea69877" />
+        <検索キーあり_子
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+          UniqueId="8cdd3fb8-6e52-4bcd-aa31-144cb8c9ce4a" />
+        <検索キーあり_明細
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+          UniqueId="352b2e7d-15d4-4937-b959-1243bc609dc1" />
+        <検索キーなし
+          Type="ref-to:参照先_検索キーなし"
+          UniqueId="0f606cd6-b146-4f95-8dcd-d54e2b93df8a" />
+        <検索キーなし_子
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+          UniqueId="e7716692-357e-4e89-ab2e-077ca23bd1c1" />
+        <検索キーなし_明細
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+          UniqueId="a1bff764-3cf5-43a9-b751-42d8f5efea83" />
+      </参照元_ビュー_Child_子>
+    </参照元_ビュー_Child>
+    <参照元_ビュー_Children
+      IsQueryable="True"
+      MapToView="True"
+      UniqueId="d21d1f95-6f25-4a0c-9c9b-dd677d87bbfc">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="664552a0-9207-4d7d-9dd4-8845da5f950d" />
+      <参照元_ビュー_Children_明細
+        Type="children"
+        UniqueId="cdd2c7bc-a31f-47a5-a604-3c0fa55e17ae">
+        <明細番号
+          IsKey="True"
+          Type="int"
+          UniqueId="4bd6daa1-7f8b-44b7-9380-c2d16b9ee622" />
+        <DB保存検索
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="274cbb35-b6e7-4d50-aa3e-2ea1c18aae9d" />
+        <DB保存検索_子
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="82fcd76a-173c-4703-a459-37554f4e00e7" />
+        <DB保存検索_明細
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="ca87feb6-08be-4281-be99-e6115917d1b4" />
+        <ビュー
+          Type="ref-to:参照先_ビュー"
+          UniqueId="86e578cf-3ba1-49f5-8335-4d390ebb6664" />
+        <ビュー_子
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="e221e88b-ca6c-4573-8c28-ca45dee7f12b" />
+        <ビュー_明細
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="ea88986d-0aad-42bf-abef-82700d8ef3a8" />
+        <検索キーあり
+          Type="ref-to:参照先_検索キーあり"
+          UniqueId="d3be3561-5e85-4ba0-96d5-f383a832e3d4" />
+        <検索キーあり_子
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+          UniqueId="764e7828-8574-40e7-987c-ab26dd42408d" />
+        <検索キーあり_明細
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+          UniqueId="a7b0c214-2495-429f-9351-d1f63a377078" />
+        <検索キーなし
+          Type="ref-to:参照先_検索キーなし"
+          UniqueId="939a5a70-9134-4722-b2aa-47df836d5ee0" />
+        <検索キーなし_子
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+          UniqueId="42e87be6-15aa-4cfe-bdb9-d3e3e882428b" />
+        <検索キーなし_明細
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+          UniqueId="a66a6719-1f4f-4370-83ff-4141970f1c1a" />
+      </参照元_ビュー_Children_明細>
+    </参照元_ビュー_Children>
+    <参照元_ビュー_Childrenのキー
+      IsQueryable="True"
+      MapToView="True"
+      UniqueId="5254ad1b-daf2-4ebe-94d7-2f3b18572c3e">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="f4e236e5-6cc7-48e4-9758-8a6e86e952b4" />
+      <参照元_ビュー_Childrenのキー_明細
+        Type="children"
+        UniqueId="88ea26f1-7803-4911-8da1-97d393b646b7">
+        <明細番号
+          IsKey="True"
+          Type="int"
+          UniqueId="e6a4f1e5-5524-4a4b-a3ac-cac8de53b758" />
+        <DB保存検索
+          IsKey="True"
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="1787ae09-0e77-466e-823e-9a05ab92651f" />
+        <DB保存検索_子
+          IsKey="True"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="c650a0d7-a4d2-4ce7-a7b2-a17af9f9acef" />
+        <DB保存検索_明細
+          IsKey="True"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="0b327f66-34fc-4f9e-8908-2e1703db356b" />
+        <ビュー
+          IsKey="True"
+          Type="ref-to:参照先_ビュー"
+          UniqueId="a158fdcf-8c8f-460d-925c-42de4ca3b5c6" />
+        <ビュー_子
+          IsKey="True"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="15f27cbc-7891-461c-b073-142a6f6cfc10" />
+        <ビュー_明細
+          IsKey="True"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="63e5d61e-1b5c-4f4e-a3f2-6571f5f0a9e7" />
+        <検索キーあり
+          IsKey="True"
+          Type="ref-to:参照先_検索キーあり"
+          UniqueId="03e38eff-5028-48ff-9205-c694f494c71d" />
+        <検索キーあり_子
+          IsKey="True"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+          UniqueId="6b6f7117-2092-4eee-8af3-c69f578c4847" />
+        <検索キーあり_明細
+          IsKey="True"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+          UniqueId="9a39d5c4-9ec5-4ecb-98e8-2a1c9d677d32" />
+        <検索キーなし
+          IsKey="True"
+          Type="ref-to:参照先_検索キーなし"
+          UniqueId="d64f32b0-b3bb-4d83-a748-95f8d62c4966" />
+        <検索キーなし_子
+          IsKey="True"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+          UniqueId="5b39687e-2df2-48aa-9fb6-ca44b9edd1d5" />
+        <検索キーなし_明細
+          IsKey="True"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+          UniqueId="a81e921d-b1ea-46f0-a0b3-94382e3229f4" />
+      </参照元_ビュー_Childrenのキー_明細>
+    </参照元_ビュー_Childrenのキー>
+    <参照元_検索_ルート
+      IsQueryable="True"
+      UniqueId="a1bf2efb-6c05-4786-b6db-7409c6841015">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="9568e51a-3e0a-410f-a2b1-912155bfb599" />
+      <DB保存検索
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="29aa7d77-24c5-4c8c-a70c-95b434dad238" />
+      <DB保存検索_子
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="75b81459-bfaa-4449-aeef-55f4ee962523" />
+      <DB保存検索_明細
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="5bb42f63-0182-49c7-922b-06dc31631efb" />
+      <ビュー
+        Type="ref-to:参照先_ビュー"
+        UniqueId="54ffb343-e59f-4b8f-9ae9-c843caa20941" />
+      <ビュー_子
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="f1c6b2b6-f1f7-4825-887c-98296f777c7c" />
+      <ビュー_明細
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="9a48d28f-dfb8-4c30-a6f0-0a1e2306d762" />
+      <検索キーあり
+        Type="ref-to:参照先_検索キーあり"
+        UniqueId="a2fd41c6-b960-4a76-b0cc-ae1edb9f125d" />
+      <検索キーあり_子
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+        UniqueId="a04050e8-7038-4c44-9dbd-02aec6b47ebe" />
+      <検索キーあり_明細
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+        UniqueId="61de89ca-36f9-4ed0-9a53-14221b1f8834" />
+      <検索キーなし
+        Type="ref-to:参照先_検索キーなし"
+        UniqueId="7920265d-4f92-4ec3-89bf-7f6081cc726f" />
+      <検索キーなし_子
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+        UniqueId="0f653dcf-7a9c-4ccf-b9af-60fb865dceda" />
+      <検索キーなし_明細
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+        UniqueId="3cefbe3e-2003-4744-9879-83730c9779e2" />
+    </参照元_検索_ルート>
+    <参照元_検索_ルートのキー
+      IsQueryable="True"
+      UniqueId="fcab18d0-43a5-4af2-a46d-e7e0ac5d802b">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="b0f4abe0-ff76-45de-b08f-ad698f78cde5" />
+      <DB保存検索
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="c2f4bd49-ca9b-42af-a0f6-4f62044b345d" />
+      <DB保存検索_子
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="e09a5de2-ae72-4741-808e-df28942e0b64" />
+      <DB保存検索_明細
+        IsKey="True"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="d24a8a30-f644-43af-b728-19e2acf8ac96" />
+      <ビュー
+        IsKey="True"
+        Type="ref-to:参照先_ビュー"
+        UniqueId="04117a6a-f06c-4a71-b4cd-3add078714a3" />
+      <ビュー_子
+        IsKey="True"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="0f22b6cd-ae5d-46de-803d-1723213969ab" />
+      <ビュー_明細
+        IsKey="True"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="924624e4-a1be-49d5-b510-500439d1c6a4" />
+      <検索キーあり
+        IsKey="True"
+        Type="ref-to:参照先_検索キーあり"
+        UniqueId="7cda3867-7632-482e-ac32-d4b8eefe5fb1" />
+      <検索キーあり_子
+        IsKey="True"
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+        UniqueId="1df29d54-883a-460e-ae1c-b83c8a0d5e30" />
+      <検索キーあり_明細
+        IsKey="True"
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+        UniqueId="f073ecc7-c117-4ffc-9b99-f2865daac8ae" />
+      <検索キーなし
+        IsKey="True"
+        Type="ref-to:参照先_検索キーなし"
+        UniqueId="418f3f6c-a853-4ead-826d-8910d26ac27c" />
+      <検索キーなし_子
+        IsKey="True"
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+        UniqueId="a12f3810-179a-4483-a4ad-555e9c9941ea" />
+      <検索キーなし_明細
+        IsKey="True"
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+        UniqueId="bd048cf8-083a-4897-a32c-812460f3950d" />
+    </参照元_検索_ルートのキー>
+    <参照元_検索_Child
+      IsQueryable="True"
+      UniqueId="71850e0d-310f-44ac-abcb-37cde08846a7">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="b12e0451-f5b2-476a-af66-b4c0b0e10b30" />
+      <参照元_検索_Child_子
+        Type="child"
+        UniqueId="bc3ab7dd-6b5c-4f03-934f-7a72f56ae5d1">
+        <DB保存検索
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="2e63e297-421e-4c03-8341-63d2e722bc63" />
+        <DB保存検索_子
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="ab116f9f-4bb0-4ede-8242-f6f38cd11bcd" />
+        <DB保存検索_明細
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="9ae331ad-2699-48c7-8b7a-3e436994d519" />
+        <ビュー
+          Type="ref-to:参照先_ビュー"
+          UniqueId="e8a6c237-6d8b-4a31-8e94-d28234782226" />
+        <ビュー_子
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="d84ec397-efdc-47e8-bb81-4e624782b026" />
+        <ビュー_明細
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="11056010-d61e-4065-b4e4-212c3966c40a" />
+        <検索キーあり
+          Type="ref-to:参照先_検索キーあり"
+          UniqueId="df5d0174-7599-47cf-bd75-7af2be1e1eb8" />
+        <検索キーあり_子
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+          UniqueId="a9917959-5477-44d4-8573-068df70c9160" />
+        <検索キーあり_明細
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+          UniqueId="dd77d729-7c3c-4afe-841c-139de7ae6bca" />
+        <検索キーなし
+          Type="ref-to:参照先_検索キーなし"
+          UniqueId="2813aaa8-4bf9-41c1-a45f-14c6169c43ea" />
+        <検索キーなし_子
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+          UniqueId="541050fd-1f3d-489e-b79e-6f240b258b22" />
+        <検索キーなし_明細
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+          UniqueId="01f1c940-efcc-43fe-a0f7-d6e15c54b5fa" />
+      </参照元_検索_Child_子>
+    </参照元_検索_Child>
+    <参照元_検索_Children
+      IsQueryable="True"
+      UniqueId="d14d43ae-f605-4757-ae1a-e738d8cd223e">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="84e38b5e-ac89-4aa4-b6ab-4606bbeb7e55" />
+      <参照元_検索_Children_明細
+        Type="children"
+        UniqueId="b0e75fec-4010-4e6c-baf4-42998eb13bed">
+        <明細番号
+          Type="int"
+          UniqueId="955ac59d-fb9e-4133-853b-fe3f05cad9f1" />
+        <DB保存検索
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="7cf57cea-51b6-46e2-ac18-d870744cc063" />
+        <DB保存検索_子
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="9008edb9-21c3-4dff-956f-6c993586a857" />
+        <DB保存検索_明細
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="04d655e2-4273-41a7-aa7a-a6b315a76d27" />
+        <ビュー
+          Type="ref-to:参照先_ビュー"
+          UniqueId="5f6ca30a-0c65-4b17-9671-aecd7213a0e5" />
+        <ビュー_子
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="689f60cc-d566-4cda-be15-90496ebcd1ba" />
+        <ビュー_明細
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="e3f1faf0-159b-466c-8f54-9b245b98b5cc" />
+        <検索キーあり
+          Type="ref-to:参照先_検索キーあり"
+          UniqueId="6a198d80-ad58-4a1e-9223-9c67e7170ff1" />
+        <検索キーあり_子
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+          UniqueId="04911efe-ecfc-444c-919c-22f0d0b5bb3f" />
+        <検索キーあり_明細
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+          UniqueId="b0618115-4b70-4400-bb86-88440b812bbc" />
+        <検索キーなし
+          Type="ref-to:参照先_検索キーなし"
+          UniqueId="7f516b4b-a694-45f8-9058-00329d3917a9" />
+        <検索キーなし_子
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+          UniqueId="524b77d4-16c3-4202-a5c9-4a4da51b365c" />
+        <検索キーなし_明細
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+          UniqueId="3b6a63f9-5bea-4b1a-b2ed-2d0bdd36a8a3" />
+      </参照元_検索_Children_明細>
+    </参照元_検索_Children>
+    <参照元_構造体DTO_ルート
+      UniqueId="1af99003-8dad-405f-91ef-b71e40ab1e54">
+      <ID
+        Type="word"
+        UniqueId="a25499b4-c749-4f4f-ac40-006c498f18fa" />
+      <DB保存検索
+        RefToObject="Dto"
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="a71344a7-6c91-4712-997c-f0581e5f7f6f" />
+      <DB保存検索_子
+        RefToObject="Dto"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="f754e8e3-f144-4310-8ac2-7a0e43ff64bd" />
+      <DB保存検索_明細
+        RefToObject="Dto"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="6757a0dd-973f-48d1-9094-e5289822ba2c" />
+      <ビュー
+        RefToObject="Dto"
+        Type="ref-to:参照先_ビュー"
+        UniqueId="d0b8f3d9-04ea-48a8-8962-8ef54930e791" />
+      <ビュー_子
+        RefToObject="Dto"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="52f4697b-e630-4702-ac0a-abece50b9ccf" />
+      <ビュー_明細
+        RefToObject="Dto"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="f2f12372-1084-44f8-b264-f9fc7392d071" />
+      <検索キーあり
+        RefToObject="Dto"
+        Type="ref-to:参照先_検索キーあり"
+        UniqueId="56c81ce5-98dc-47ca-af43-527283e0791e" />
+      <検索キーあり_子
+        RefToObject="Dto"
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+        UniqueId="be9137fc-05ad-4bcc-8dc3-3573bd83fa5d" />
+      <検索キーあり_明細
+        RefToObject="Dto"
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+        UniqueId="2ea7845e-1fd0-4310-9a4d-b3b6e87e4769" />
+      <検索キーなし
+        RefToObject="Dto"
+        Type="ref-to:参照先_検索キーなし"
+        UniqueId="e2f87dbd-0ac2-467c-ba68-47b13049ca89" />
+      <検索キーなし_子
+        RefToObject="Dto"
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+        UniqueId="f4326387-cd82-4382-bf4d-812145edc098" />
+      <検索キーなし_明細
+        RefToObject="Dto"
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+        UniqueId="b78c99c1-ff9a-401b-9430-cdbb5040991c" />
+      <構造体
+        RefToObject="Dto"
+        Type="ref-to:参照先_構造体"
+        UniqueId="8924c1d7-89e9-4e5c-861b-bb7b32e54339" />
+    </参照元_構造体DTO_ルート>
+    <参照元_構造体DTO_Child
+      UniqueId="809d7757-304e-4743-ad1e-f96ec654ac46">
+      <ID
+        Type="word"
+        UniqueId="cc20a672-4e71-4a0f-b077-59ddfe735e77" />
+      <参照元_構造体DTO_Child_子
+        Type="child"
+        UniqueId="5555d459-ca2d-4202-9e7b-9ab8910d73d3">
+        <DB保存検索
+          RefToObject="Dto"
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="3f393e60-2d7d-4c52-b9f1-c5eec5e49852" />
+        <DB保存検索_子
+          RefToObject="Dto"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="6666f2ac-8f0b-455d-90aa-f981c2c4711d" />
+        <DB保存検索_明細
+          RefToObject="Dto"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="dc4bbba8-b31b-4384-8123-b95d1287d608" />
+        <ビュー
+          RefToObject="Dto"
+          Type="ref-to:参照先_ビュー"
+          UniqueId="2dc2ec86-e685-4312-930f-2ad37d8bd8ea" />
+        <ビュー_子
+          RefToObject="Dto"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="6182f753-91b4-4eba-8f18-29a9f5cba3bd" />
+        <ビュー_明細
+          RefToObject="Dto"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="5cb36610-8398-4256-9c00-f6c99a673a0c" />
+        <検索キーあり
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーあり"
+          UniqueId="3b9505f6-6742-4281-bb1b-0dbb6109f2c5" />
+        <検索キーあり_子
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+          UniqueId="9c02d7bb-3b6a-445b-86f9-7f5845a06b8f" />
+        <検索キーあり_明細
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+          UniqueId="ac374ffc-00f1-4703-9875-3f7e3f2d3427" />
+        <検索キーなし
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーなし"
+          UniqueId="c27d6177-8a7b-4425-9f7d-7c000440db0b" />
+        <検索キーなし_子
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+          UniqueId="15f08e04-2369-4937-af01-e8e8d22364f9" />
+        <検索キーなし_明細
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+          UniqueId="3324fa8a-dc0f-4fee-8cad-b055b5ba99a3" />
+        <構造体
+          RefToObject="Dto"
+          Type="ref-to:参照先_構造体"
+          UniqueId="e795195c-ed32-4bc5-ad45-4d6458a585ba" />
+      </参照元_構造体DTO_Child_子>
+    </参照元_構造体DTO_Child>
+    <参照元_構造体DTO_Children
+      UniqueId="e838793f-c228-4ba9-a75d-e409c7b9a485">
+      <ID
+        Type="word"
+        UniqueId="ef02f66d-e4b2-4dac-a5c2-e1a09b0d55c7" />
+      <参照元_構造体DTO_Children_明細
+        Type="children"
+        UniqueId="1aabf7d9-37ba-447f-a1e6-a22f5fa3f756">
+        <明細番号
+          Type="int"
+          UniqueId="4c3dc61a-ca13-4324-bc78-14e7ea9181f6" />
+        <DB保存検索
+          RefToObject="Dto"
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="a94fddc9-f89d-40a6-9ef8-b3df2999cb24" />
+        <DB保存検索_子
+          RefToObject="Dto"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="f81b5411-dfd4-47c2-a94b-53d10cf84d83" />
+        <DB保存検索_明細
+          RefToObject="Dto"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="d9979978-36d1-438c-87fd-56b0e1351f86" />
+        <ビュー
+          RefToObject="Dto"
+          Type="ref-to:参照先_ビュー"
+          UniqueId="cc7e6c50-1536-4808-87ee-248830cda2bf" />
+        <ビュー_子
+          RefToObject="Dto"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="aea142ad-4d56-4a5a-8792-d7b7402bf6d8" />
+        <ビュー_明細
+          RefToObject="Dto"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="6c7bfb42-8747-4ca5-9f16-583f883fed73" />
+        <検索キーあり
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーあり"
+          UniqueId="d8ddf417-c257-476b-9f6c-4a825142ac03" />
+        <検索キーあり_子
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+          UniqueId="c3bec6ca-3fdb-4bf0-bc00-472ed76f968b" />
+        <検索キーあり_明細
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+          UniqueId="18b94dfd-6348-4f09-98d2-fd68142e069d" />
+        <検索キーなし
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーなし"
+          UniqueId="75ccf4c0-3649-4f6b-9798-611a01e34944" />
+        <検索キーなし_子
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+          UniqueId="14d3d9a6-27fd-4352-93b4-593ef7717269" />
+        <検索キーなし_明細
+          RefToObject="Dto"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+          UniqueId="473709c5-460f-4eb7-ad71-66da1e355780" />
+        <構造体
+          RefToObject="Dto"
+          Type="ref-to:参照先_構造体"
+          UniqueId="7f627cf7-3bdd-4f0f-b90b-3fa9706ae5ff" />
+      </参照元_構造体DTO_Children_明細>
+    </参照元_構造体DTO_Children>
+    <参照元_構造体編集用DTO_ルート
+      UniqueId="7cd83a69-34c9-4bd4-9e60-14da4186c9a3">
+      <ID
+        Type="word"
+        UniqueId="5ee18d7e-7386-4fa8-b148-99f4de802d50" />
+      <DB保存検索
+        RefToObject="EditDto"
+        Type="ref-to:参照先_DB保存検索"
+        UniqueId="aec5a36c-2165-48c9-82ad-adeb74ae5bab" />
+      <DB保存検索_子
+        RefToObject="EditDto"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+        UniqueId="070d8318-a315-4af8-8ce4-5ac482cbdb57" />
+      <DB保存検索_明細
+        RefToObject="EditDto"
+        Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+        UniqueId="f6a1ace2-0084-48f9-8eec-f63cd41d8d68" />
+      <ビュー
+        RefToObject="EditDto"
+        Type="ref-to:参照先_ビュー"
+        UniqueId="3bf27af0-4f81-47b4-a94a-a57dcd6570ee" />
+      <ビュー_子
+        RefToObject="EditDto"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+        UniqueId="4474bc2d-cfc6-447e-bd2e-2bd4f9b54216" />
+      <ビュー_明細
+        RefToObject="EditDto"
+        Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+        UniqueId="8bd6f43b-09f3-4c67-8a02-c8916b5f8d90" />
+      <検索キーあり
+        RefToObject="EditDto"
+        Type="ref-to:参照先_検索キーあり"
+        UniqueId="6c8f505b-6a36-4a6f-9dca-4b627c007239" />
+      <検索キーあり_子
+        RefToObject="EditDto"
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+        UniqueId="5e9a7946-65f6-482d-981b-977b3d743c12" />
+      <検索キーあり_明細
+        RefToObject="EditDto"
+        Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+        UniqueId="f5f741f7-c90c-46c0-9eb6-68dd8f80b13f" />
+      <検索キーなし
+        RefToObject="EditDto"
+        Type="ref-to:参照先_検索キーなし"
+        UniqueId="a6fa00f5-8c10-48e3-88b7-9b54562a8223" />
+      <検索キーなし_子
+        RefToObject="EditDto"
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+        UniqueId="1e92e921-bc9f-4af3-ba7f-d574fd3ca9d6" />
+      <検索キーなし_明細
+        RefToObject="EditDto"
+        Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+        UniqueId="514033bf-a092-49f9-a4d7-3ec394a5d333" />
+      <構造体
+        RefToObject="EditDto"
+        Type="ref-to:参照先_構造体"
+        UniqueId="acc6d3bb-9328-4e97-971d-c29dba7a01cd" />
+    </参照元_構造体編集用DTO_ルート>
+    <参照元_構造体編集用DTO_Child
+      UniqueId="eb71c21d-a9fc-4169-b1a7-348e1e2c5d49">
+      <ID
+        Type="word"
+        UniqueId="b8d4b666-2827-46c0-b3f6-011b1bf2ed65" />
+      <参照元_構造体編集用DTO_Child_子
+        Type="child"
+        UniqueId="b22936d0-76ba-4c15-963c-1c110ff6de51">
+        <DB保存検索
+          RefToObject="EditDto"
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="68a533ec-9dad-47f3-a489-73b4011d005f" />
+        <DB保存検索_子
+          RefToObject="EditDto"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="7fa9faab-e2d5-4f74-87bb-b06bbe5be35d" />
+        <DB保存検索_明細
+          RefToObject="EditDto"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="f980ebae-ecf8-49e3-95cc-99f1238fc720" />
+        <ビュー
+          RefToObject="EditDto"
+          Type="ref-to:参照先_ビュー"
+          UniqueId="824ee076-ed20-4e47-9fc9-421a0ee54958" />
+        <ビュー_子
+          RefToObject="EditDto"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="927c3f58-8228-4ffb-9df0-f07ffa45af1d" />
+        <ビュー_明細
+          RefToObject="EditDto"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="31d99187-d0cb-4ac0-91f1-603f62223818" />
+        <検索キーあり
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーあり"
+          UniqueId="9dd58f1d-160d-4bde-ac20-f607fe4cb8ba" />
+        <検索キーあり_子
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+          UniqueId="d77b0553-91bb-4b7d-8d8d-99796bb77c0f" />
+        <検索キーあり_明細
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+          UniqueId="69f57f53-4447-409f-88dd-43eaebb25564" />
+        <検索キーなし
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーなし"
+          UniqueId="797d4c40-73a8-4e2e-9264-2bd18f54225c" />
+        <検索キーなし_子
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+          UniqueId="c9d8029f-65c2-40b3-9f35-03e6c19f1888" />
+        <検索キーなし_明細
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+          UniqueId="df4d8b45-f592-4773-9283-cc517f72bc02" />
+        <構造体
+          RefToObject="EditDto"
+          Type="ref-to:参照先_構造体"
+          UniqueId="604b3f71-1b6e-4bf8-805a-59ada4773085" />
+      </参照元_構造体編集用DTO_Child_子>
+    </参照元_構造体編集用DTO_Child>
+    <参照元_構造体編集用DTO_Children
+      UniqueId="7f41f645-24ea-4653-b315-b3fca619831a">
+      <ID
+        Type="word"
+        UniqueId="289b2f6b-2ddf-45b5-b5fe-8bedc812eb82" />
+      <参照元_構造体編集用DTO_Children_明細
+        Type="children"
+        UniqueId="bdd5d198-a091-45d5-9aa5-86d9d7dd9d78">
+        <明細番号
+          Type="int"
+          UniqueId="253053f7-9c99-44c0-9efe-58c1ae0fcb37" />
+        <DB保存検索
+          RefToObject="EditDto"
+          Type="ref-to:参照先_DB保存検索"
+          UniqueId="a0a1ec76-69ba-4d4b-9db8-772b5f4b94a1" />
+        <DB保存検索_子
+          RefToObject="EditDto"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_子"
+          UniqueId="abcc845c-3725-4b83-923a-a1f615fb875a" />
+        <DB保存検索_明細
+          RefToObject="EditDto"
+          Type="ref-to:参照先_DB保存検索/参照先_DB保存検索_明細"
+          UniqueId="dab36612-88eb-4b66-8747-40d65769a184" />
+        <ビュー
+          RefToObject="EditDto"
+          Type="ref-to:参照先_ビュー"
+          UniqueId="855c0c03-f460-4b9d-b5a4-3fea276a15ba" />
+        <ビュー_子
+          RefToObject="EditDto"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_子"
+          UniqueId="4b932b5c-83ce-4f8f-83ef-314538e9b95f" />
+        <ビュー_明細
+          RefToObject="EditDto"
+          Type="ref-to:参照先_ビュー/参照先_ビュー_明細"
+          UniqueId="19b65364-9a23-4559-ac58-28f1600f1bfd" />
+        <検索キーあり
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーあり"
+          UniqueId="c1cdc37c-54ef-4b73-ab56-ca68337fd5f2" />
+        <検索キーあり_子
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_子"
+          UniqueId="3eaf50e5-7cb9-4f61-95ca-85342c8892bf" />
+        <検索キーあり_明細
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーあり/参照先_検索キーあり_明細"
+          UniqueId="c842aacf-6b65-4d27-8f9f-ff6331de7ebc" />
+        <検索キーなし
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーなし"
+          UniqueId="2e51a8e4-3597-4feb-8b27-e9b5ec5138b7" />
+        <検索キーなし_子
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_子"
+          UniqueId="2ec48ed6-9a3c-46bd-a932-90469c1da226" />
+        <検索キーなし_明細
+          RefToObject="EditDto"
+          Type="ref-to:参照先_検索キーなし/参照先_検索キーなし_明細"
+          UniqueId="92190490-725d-4ee3-8e9d-6d0df3e2f8b0" />
+        <構造体
+          RefToObject="EditDto"
+          Type="ref-to:参照先_構造体"
+          UniqueId="4964c65b-2cc5-49de-a1b6-6664f10d5f03" />
+      </参照元_構造体編集用DTO_Children_明細>
+    </参照元_構造体編集用DTO_Children>
+    <参照元2段_DB保存_ルート
+      IsStored="True"
+      UniqueId="917aaca6-7d57-458a-8120-4fde7ba2cb40">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="56b7ef0e-987d-4a72-840e-6ccfee6f724a" />
+      <経由_DB保存
+        Type="ref-to:参照元_DB保存_ルート"
+        UniqueId="638d2d79-85b1-4736-beac-8210003472e6" />
+      <経由_DB保存検索
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="02a97a59-713f-4365-92a1-3e8ccd537774" />
+      <経由_ビュー
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="9fbc3d4d-dc50-4a17-8612-1f051078f87c" />
+    </参照元2段_DB保存_ルート>
+    <参照元2段_DB保存_ルートのキー
+      IsStored="True"
+      UniqueId="aef43eac-cc18-4e68-bf08-fabfc2f3b1b4">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="9d535794-3a65-4ed4-816e-e57bd9d0648b" />
+      <経由_DB保存
+        IsKey="True"
+        Type="ref-to:参照元_DB保存_ルート"
+        UniqueId="06c429d2-0ca6-4a7f-84b3-762cf3ab6e90" />
+      <経由_DB保存検索
+        IsKey="True"
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="9c24f585-2c37-4b39-b977-495b67acf639" />
+      <経由_ビュー
+        IsKey="True"
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="d8110d40-06d5-44b1-9d9a-f622fdbfe161" />
+    </参照元2段_DB保存_ルートのキー>
+    <参照元2段_DB保存検索_ルート
+      IsQueryable="True"
+      IsStored="True"
+      UniqueId="c3903f1c-4cee-44fc-8ab7-1a202de7032d">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="b240fc94-3e7e-48b1-80c1-8e58ddbab8ee" />
+      <経由_DB保存検索
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="d4b79d1c-6cb4-48e7-826e-25d3c5136a3f" />
+      <経由_ビュー
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="1690edac-2b6d-4cc9-a9c3-f82b9cf25ce9" />
+    </参照元2段_DB保存検索_ルート>
+    <参照元2段_DB保存検索_ルートのキー
+      IsQueryable="True"
+      IsStored="True"
+      UniqueId="a5a427ab-5db4-489e-9db9-427fd6b2e329">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="f4871514-0fbe-4f2c-bd09-16856f90c575" />
+      <経由_DB保存検索
+        IsKey="True"
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="2b458b28-3dda-491c-b97e-45cb76ebeb5e" />
+      <経由_ビュー
+        IsKey="True"
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="56ec82f3-39c3-4dbb-8e6d-7a54729e4033" />
+    </参照元2段_DB保存検索_ルートのキー>
+    <参照元2段_ビュー_ルート
+      IsQueryable="True"
+      MapToView="True"
+      UniqueId="813fa328-8d75-4213-8d5a-cef1340df49a">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="9843c773-d789-40b7-9e54-f14a3ff2e7e7" />
+      <経由_DB保存検索
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="a6ef0b4c-6543-40dd-bcf1-298d4036ab1c" />
+      <経由_ビュー
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="f9cddae7-dcd6-468a-8c49-28810ca144f0" />
+      <経由_検索
+        Type="ref-to:参照元_検索_ルート"
+        UniqueId="ccb15129-827c-448b-9496-eea87fd5a479" />
+    </参照元2段_ビュー_ルート>
+    <参照元2段_ビュー_ルートのキー
+      IsQueryable="True"
+      MapToView="True"
+      UniqueId="dc513dc9-b8af-445b-b8e6-9bce09afe725">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="90c8dd49-9135-43ac-96e9-1ce878b62e1c" />
+      <経由_DB保存検索
+        IsKey="True"
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="c3bcde4e-a861-4d3a-a7ce-8addb045fa8c" />
+      <経由_ビュー
+        IsKey="True"
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="ba1e6cfd-f17d-45b2-b48c-d7eda0a02d9f" />
+      <経由_検索
+        IsKey="True"
+        Type="ref-to:参照元_検索_ルート"
+        UniqueId="5182b524-c82f-4158-b203-24a9c592caa3" />
+    </参照元2段_ビュー_ルートのキー>
+    <参照元2段_検索_ルート
+      IsQueryable="True"
+      UniqueId="0e021400-6a12-47a9-afff-4b0fc5ec9f06">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="2cd885b3-951e-4343-a082-d9301d40c87c" />
+      <経由_DB保存検索
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="641afd0b-be93-4fab-8516-0bf3c9416af9" />
+      <経由_ビュー
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="757ba512-e4eb-41be-b9db-9cb0aef2c7bf" />
+      <経由_検索
+        Type="ref-to:参照元_検索_ルート"
+        UniqueId="845a596d-6618-4fb2-82e9-e1a59ba889a6" />
+    </参照元2段_検索_ルート>
+    <参照元2段_検索_ルートのキー
+      IsQueryable="True"
+      UniqueId="5eaf7452-af02-41fc-b3ea-e150f33c72c3">
+      <ID
+        IsKey="True"
+        Type="word"
+        UniqueId="178d21c0-d32e-4d96-a089-f7bead074ed3" />
+      <経由_DB保存検索
+        IsKey="True"
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="de7e871e-98d3-4ca8-93c5-fc62805281c9" />
+      <経由_ビュー
+        IsKey="True"
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="d91768ca-3e12-4f0d-a5ef-c369682fd2dc" />
+      <経由_検索
+        IsKey="True"
+        Type="ref-to:参照元_検索_ルート"
+        UniqueId="26b02496-2867-4980-b94d-93b1d194c1a1" />
+    </参照元2段_検索_ルートのキー>
+    <参照元2段_構造体DTO_ルート
+      UniqueId="16b32bae-5b2f-43c7-9146-9eac3078fe0e">
+      <ID
+        Type="word"
+        UniqueId="2cce34af-7b7d-488f-b86c-aa06d20412f4" />
+      <経由_DB保存検索
+        RefToObject="Dto"
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="ec720956-6f67-48a4-8a16-a4c53f2dbf2f" />
+      <経由_ビュー
+        RefToObject="Dto"
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="3bf64ad8-efed-4b95-945e-e17ee7afc21b" />
+      <経由_検索
+        RefToObject="Dto"
+        Type="ref-to:参照元_検索_ルート"
+        UniqueId="f2461102-fcba-46ce-a32e-1ba1ccd3f337" />
+      <経由_構造体DTO
+        RefToObject="Dto"
+        Type="ref-to:参照元_構造体DTO_ルート"
+        UniqueId="cf748e6a-e42e-4943-a1ae-c8773234210f" />
+    </参照元2段_構造体DTO_ルート>
+    <参照元2段_構造体編集用DTO_ルート
+      UniqueId="730baa2a-6896-4160-95ea-77e11ebdef08">
+      <ID
+        Type="word"
+        UniqueId="c7ebcb8f-5fac-4b61-8368-83684a4fed19" />
+      <経由_DB保存検索
+        RefToObject="EditDto"
+        Type="ref-to:参照元_DB保存検索_ルート"
+        UniqueId="311baecf-edea-44b8-9a10-dd52cbcd7c98" />
+      <経由_ビュー
+        RefToObject="EditDto"
+        Type="ref-to:参照元_ビュー_ルート"
+        UniqueId="6434ad51-5a4d-49a5-a80a-311be82789a3" />
+      <経由_検索
+        RefToObject="EditDto"
+        Type="ref-to:参照元_検索_ルート"
+        UniqueId="ff033fa4-e5da-417f-82d2-21c1f26e79ce" />
+      <経由_構造体編集用DTO
+        RefToObject="EditDto"
+        Type="ref-to:参照元_構造体編集用DTO_ルート"
+        UniqueId="32aac8aa-09ca-4609-8a44-cb1a1e6bad12" />
+    </参照元2段_構造体編集用DTO_ルート>
     <!-- ログインユーザー情報の構造体定義 -->
     <ログインユーザー情報
       LatinName="Login User Information"
@@ -1687,6 +3310,16 @@
         UniqueId="view-pat-stats-datetime-001" />
     </診療科別患者統計ビュー>
   </DataStructures>
+  <GenericLookupTableCategories>
+    <Categories
+      For="c060b75e-8284-4254-822a-b714d92dd5c4">
+      <区分1>
+        <Key
+          For="1c773237-d98c-4fb2-9c3c-28b43df22aea"
+          Value="X" />
+      </区分1>
+    </Categories>
+  </GenericLookupTableCategories>
   <Commands>
     <!-- シンプルなコマンドの構造。 @[診療履歴](696c1fb8-79e6-4150-bf7a-0d7ac70a49aa) への登録を行う。-->
     <簡易診療登録
